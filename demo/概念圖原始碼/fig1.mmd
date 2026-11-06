@@ -1,0 +1,13 @@
+flowchart TD
+    U["使用者（我和聯盟玩家）<br/>在 Gradio 用中文提問，或選一個對戰週"] --> RT{"Router（LLM）<br/>判斷要做哪件事"}
+    RT -->|"① 球員分析"| PA["Tool Use<br/>查成績、Statcast 預期數據<br/>RAG：進階數據名詞、聯盟規則"]
+    RT -->|"② 交易／撿人評估"| PL["Planning<br/>拆成多個查詢與計算步驟"]
+    RT -->|"③ 對戰戰報"| RC["戰報流程<br/>（見圖 2）"]
+    PA --> PY
+    PL --> PY
+    RC --> PY
+    PY["<b>Python 工具層（不經過 LLM）</b><br/>ESPN Fantasy API：計分規則、陣容、每日得分<br/>MLB Stats API：逐場成績<br/>Baseball Savant：Statcast 預期數據<br/>計分模組：依聯盟規則算 Fantasy 分數"]
+    PY --> W["LLM 撰寫建議或戰報<br/>（只能用 Python 給的數字）"]
+    W --> RF{"Reflection<br/>程式核對數字 ＋ LLM 查核"}
+    RF -->|"有錯：退回修改"| W
+    RF -->|"通過"| O["輸出到 Gradio<br/>建議、圖表、戰報"]

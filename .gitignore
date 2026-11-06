@@ -1,0 +1,12 @@
+# 登入憑證與金鑰：不可上傳
+.espn_cookies
+.groq_key
+*.key
+.env
+# 本機暫存
+.ipynb_checkpoints/
+__pycache__/
+cache_raw/
+繳交說明*.md
+截圖/
+.venv/

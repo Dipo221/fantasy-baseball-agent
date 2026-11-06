@@ -1,0 +1,226 @@
+{
+ "facts": {
+  "week": 23,
+  "stage": "季後賽首輪",
+  "dates": "2026-09-07 ~ 2026-09-13",
+  "my_team": "Merrill Madness",
+  "opponent": "晉級季後賽的費納寶",
+  "final_score": {
+   "my": 403.5,
+   "opp": 401.0
+  },
+  "daily": [
+   {
+    "day": 1,
+    "date": "2026-09-07",
+    "my_points": 55.0,
+    "opp_points": 54.5,
+    "cumulative_diff": 0.5
+   },
+   {
+    "day": 2,
+    "date": "2026-09-08",
+    "my_points": 54.0,
+    "opp_points": 94.0,
+    "cumulative_diff": -39.5
+   },
+   {
+    "day": 3,
+    "date": "2026-09-09",
+    "my_points": 49.0,
+    "opp_points": 39.0,
+    "cumulative_diff": -29.5
+   },
+   {
+    "day": 4,
+    "date": "2026-09-10",
+    "my_points": 52.0,
+    "opp_points": 21.5,
+    "cumulative_diff": 1.0
+   },
+   {
+    "day": 5,
+    "date": "2026-09-11",
+    "my_points": 58.0,
+    "opp_points": 94.0,
+    "cumulative_diff": -35.0
+   },
+   {
+    "day": 6,
+    "date": "2026-09-12",
+    "my_points": 50.5,
+    "opp_points": 67.5,
+    "cumulative_diff": -52.0
+   },
+   {
+    "day": 7,
+    "date": "2026-09-13",
+    "my_points": 85.0,
+    "opp_points": 30.5,
+    "cumulative_diff": 2.5
+   }
+  ],
+  "lead_changes": 4,
+  "largest_deficit": {
+   "points": 52.0,
+   "after_day": 6,
+   "date": "2026-09-12"
+  },
+  "best_day": {
+   "day": 7,
+   "date": "2026-09-13",
+   "margin": 54.5
+  },
+  "my_top3_week": [
+   {
+    "name": "Jackson Merrill",
+    "points": 49.5
+   },
+   {
+    "name": "Corey Seager",
+    "points": 30.0
+   },
+   {
+    "name": "Cal Quantrill",
+    "points": 30.0
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Brice Turang",
+    "points": 45.5
+   },
+   {
+    "name": "Jesus Luzardo",
+    "points": 41.0
+   },
+   {
+    "name": "Cody Bellinger",
+    "points": 38.5
+   }
+  ],
+  "my_lowest_week": {
+   "name": "Kyle Stowers",
+   "points": -7.0
+  },
+  "opp_lowest_week": {
+   "name": "Foster Griffin",
+   "points": -6.0
+  },
+  "final_day": {
+   "date": "2026-09-13",
+   "my_points": 85.0,
+   "opp_points": 30.5,
+   "my_top": [
+    {
+     "name": "Jackson Jobe",
+     "points": 23.0,
+     "line": "沒有出賽"
+    },
+    {
+     "name": "Cal Quantrill",
+     "points": 16.0,
+     "line": "沒有出賽"
+    },
+    {
+     "name": "Corey Seager",
+     "points": 13.0,
+     "line": "沒有出賽"
+    },
+    {
+     "name": "Nick Pivetta",
+     "points": 9.0,
+     "line": "沒有出賽"
+    }
+   ],
+   "opp_top": [
+    {
+     "name": "Eury Perez",
+     "points": 10.0,
+     "line": "沒有出賽"
+    },
+    {
+     "name": "Jake Irvin",
+     "points": 10.0,
+     "line": "沒有出賽"
+    }
+   ]
+  },
+  "single_day_20plus": [
+   {
+    "team": "對手",
+    "date": "2026-09-07",
+    "name": "Jesus Luzardo",
+    "points": 41.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "我",
+    "date": "2026-09-09",
+    "name": "Jackson Merrill",
+    "points": 24.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "我",
+    "date": "2026-09-10",
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "我",
+    "date": "2026-09-10",
+    "name": "Jared Jones",
+    "points": 28.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "對手",
+    "date": "2026-09-10",
+    "name": "Cristian Javier",
+    "points": 20.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "我",
+    "date": "2026-09-12",
+    "name": "Ranger Suarez",
+    "points": 24.0,
+    "line": "沒有出賽"
+   },
+   {
+    "team": "我",
+    "date": "2026-09-13",
+    "name": "Jackson Jobe",
+    "points": 23.0,
+    "line": "沒有出賽"
+   }
+  ],
+  "my_bench_points": [
+   {
+    "date": "2026-09-09",
+    "name": "Michael Soroka",
+    "points": 8.0
+   }
+  ]
+ },
+ "draft": "**Merrill Madness 逆轉晉級季後賽的費納寶，終以 403.5 : 401.0 險勝！**  \n\n2026 年 9 月 7 日至 13 日，季後賽首輪的七天激戰如同過山車，Merrill Madness（我方）在四次領先互換與最高 52 分的落後後，終於在最後一天翻盤，將晉級季後賽的費納寶（對手）逼至僅差 2.5 分的窘境，成功挺進下一輪。\n\n### 開局：僅差半分的平衡  \n首日（9 月 7 日）雙方交鋒激烈，我方以 55.0 分稍微領先 0.5 分（55.0 : 54.5），為整週奠定了緊張的基調。雙隊的首發陣容皆有不錯表現，尤其對手的 Jesus Luzardo 在此日貢獻 41.0 分，成為唯一突破 20 分的大戶。\n\n### 中段：對手狂潮，我方陷入低谷  \n第二天（9 月 8 日）費納寶發動猛烈攻勢，單日拿下 94.0 分，將總差拉至 -39.5 分。此後的第三天，我方仍只能拿到 49.0 分，差距縮至 -29.5 分。第六天（9 月 12 日）更是達到本週最大落差 52.0 分，我方僅得 50.5 分，對手則以 67.5 分將我方逼至最深谷。\n\n在這段期間，對手的 Brice Turang（45.5 分）與 Jesus Luzardo（41.0 分）持續提供高分；而我方的表現則較為分散，唯一的亮點是 Jackson Merrill 在第 9 日的 24.0 分，以及 Zack Wheeler、Jared Jones 在第 10 日分別拿下 24.0 與 28.0 分，卻仍無法彌補整體的分數缺口。\n\n### 轉捩點：第 4 天的短暫反彈  \n第 4 天（9 月 10 日）成為本週唯一的逆轉契機，我方以 52.0 分對陣對手的 21.5 分，一舉將累積差距翻正至 1.0 分。此日的關鍵貢獻來自 Zack Wheeler（24.0 分）與 Jared Jones（28.0 分），兩人同時「沒有出賽」的線上狀態卻意外爆發，為我方爭取寶貴的喘息空間。\n\n### 結局：第 7 天的壓哨大逆襲  \n最終日（9 月 13 日），Merrill Madness 以 85.0 分的狂飆領先，對手僅得 30.5 分，將累積差距拉回至正值 2.5 分，奠定最終 403.5 : 401.0 的勝局。此日的得分來源相當集中，Jackson Jobe（23.0 分）與 Cal Quantrill（16.0 分）分別在「沒有出賽」的情況下爆發，Corey Seager 亦送出 13.0 分，Nick Pivetta 亦添 9.0 分，讓全隊在關鍵時刻完成絕對的得分爆發。\n\n對手方面，最後一天僅有 Eury Perez 與 Jake Irvin 各自拿下 10.0 分，無法阻止被追分的命運。  \n\n### 本週亮點與遺憾  \n- **我方最佳三名**：Jackson Merrill（49.5 分）、Corey Seager（30.0 分）與 Cal Quantrill（30.0 分）。  \n- **對手最佳三名**：Brice Turang（45.5 分）、Jesus Luzardo（41.0 分）與 Cody Bellinger（38.5 分）。  \n- **最低分**：我方的 Kyle Stowers 失分 -7.0，對手的 Foster Griffin 失分 -6.0。  \n- **單日 20 分以上**：我方在第 9、10、12、13 天皆有球員突破 20 分，對手則在第 7、10 天各有一次。  \n- **板凳貢獻**：9 月 9 日 Michael Soroka 替補上陣拿下 8.0 分，為隊伍提供了微弱的補強。\n\n本週共發生四次領先互換，最終在第 7 天以 54.5 分的最大單日差距完成逆轉。Merrill Madness 以堅韌不拔的精神，將季後賽的門票緊緊握在手中，期待在接下來的對決中持續發揮這股後勁。祝福隊伍在未來的賽程裡再創佳績！",
+ "draft_number_flags": [],
+ "check": {
+  "ok": false,
+  "problems": [
+   {
+    "quote": "對手則在第 7、10 天各有一次。",
+    "issue": "事實中對手在第 10 天只有 Cristian Javier 得到 20 分，未達「20 分以上」的標準；只有第 7 天的 Jesus Luzardo 超過 20 分。",
+    "fix": "改為「對手則在第 7 天有一次 20 分以上的得分」或說明第 10 天僅有 20 分，未達 20 分以上。"
+   }
+  ]
+ },
+ "final": "**Merrill Madness 逆轉晉級季後賽的費納寶，終以 403.5 : 401.0 險勝！**  \n\n2026 年 9 月 7 日至 13 日，季後賽首輪的七天激戰如同過山車。Merrill Madness（我方）在四次領先互換與最高 52 分的落後後，於最後一天完成翻盤，將晉級季後賽的費納寶（對手）逼至僅差 2.5 分的窘境，順利挺進下一輪。\n\n### 開局：僅差半分的平衡  \n首日（9 月 7 日）雙方交鋒激烈，我方以 55.0 分稍微領先 0.5 分（55.0 : 54.5），為整週奠定緊張的基調。對手的 **Jesus Luzardo** 當天貢獻 41.0 分，成為唯一突破 20 分的大戶。\n\n### 中段：對手狂潮，我方陷入低谷  \n第二天（9 月 8 日）費納寶發動猛烈攻勢，單日拿下 94.0 分，將總差拉至 -39.5 分。第三天（9 月 9 日）我方僅得 49.0 分，差距縮至 -29.5 分。第六天（9 月 12 日）更是出現本週最大落差 52.0 分，我方 50.5 分對手 67.5 分，我方被逼至最深谷。\n\n在此期間，對手的 **Brice Turang**（45.5 分）與 **Jesus Luzardo**（41.0 分）持續提供高分；我方則較為分散，唯一亮點是 **Jackson Merrill** 在第 9 日的 24.0 分，以及 **Zack Wheeler**、**Jared Jones** 在第 10 日分別拿下 24.0 與 28.0 分，卻仍無法彌補整體缺口。\n\n### 轉捩點：第 4 天的短暫反彈  \n第 4 天（9 月 10 日）成為本週唯一的逆轉契機，我方以 52.0 分對陣對手的 21.5 分，一舉將累積差距翻正至 1.0 分。關鍵貢獻來自 **Zack Wheeler**（24.0 分）與 **Jared Jones**（28.0 分），兩人雖在「沒有出賽」的線上狀態卻意外爆發，為我方爭取寶貴的喘息空間。\n\n### 結局：第 7 天的壓哨大逆襲  \n最終日（9 月 13 日），Merrill Madness 以 85.0 分的狂飆領先，對手僅得 30.5 分，將累積差距拉回至正值 2.5 分，奠定最終 403.5 : 401.0 的勝局。此日得分高度集中，**Jackson Jobe**（23.0 分）與 **Cal Quantrill**（16.0 分）在「沒有出賽」的情況下爆發，**Corey Seager** 送出 13.0 分，**Nick Pivetta** 亦添 9.0 分，讓全隊在關鍵時刻完成絕對的得分爆發。\n\n對手方面，最後一天僅有 **Eury Perez** 與 **Jake Irvin** 各自拿下 10.0 分，無法阻止被追分的命運。\n\n### 本週亮點與遺憾  \n- **我方最佳三名**：Jackson Merrill（49.5 分）、Corey Seager（30.0 分）與 Cal Quantrill（30.0 分）。  \n- **對手最佳三名**：Brice Turang（45.5 分）、Jesus Luzardo（41.0 分）與 Cody Bellinger（38.5 分）。  \n- **最低分**：我方的 Kyle Stowers 失分 -7.0，對手的 Foster Griffin 失分 -6.0。  \n- **單日 20 分以上**：我方在第 9、10、12、13 天皆有球員突破 20 分；對手則在第 7 天有一次 20 分以上的得分（Jesus Luzardo 41.0 分），第 10 天的 Cristian Javier 只得到 20.0 分，未達「20 分以上」的門檻。  \n- **板凳貢獻**：9 月 9 日 Michael Soroka 替補上陣拿下 8.0 分，提供了微弱的補強。\n\n四次領先互換與第 7 天 54.5 分的最大單日差距，最終讓 Merrill Madness 以堅韌不拔的精神將季後賽門票緊緊握在手中。期待在接下來的對決中持續發揮這股後勁，為球隊再創佳績！",
+ "final_number_flags": [],
+ "usage": {
+  "calls": 3,
+  "tokens": 10462
+ }
+}

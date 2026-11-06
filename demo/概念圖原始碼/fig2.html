@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{margin:0;background:#fff;font-family:'Noto Sans CJK TC',sans-serif} #d{display:inline-block;padding:24px}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script></head><body>
+<div id="d"><pre class="mermaid">flowchart LR
+    A[&quot;選對戰週&quot;] --&gt; B[&quot;抓 7 天 box score&lt;br/&gt;（ESPN Fantasy API）&quot;]
+    B --&gt; C[&quot;Python 算事實&lt;br/&gt;每日比分、累計分差、領先換手、&lt;br/&gt;最大落後、轉捩點、MVP、板凳分&quot;]
+    C --&gt; D[&quot;寫手 LLM&lt;br/&gt;用記者口吻寫戰報&quot;]
+    D --&gt; E{&quot;Reflection&lt;br/&gt;① 程式：數字都在事實裡嗎？&lt;br/&gt;② 查核 LLM：比分、球員、成績、規則&quot;}
+    E --&gt;|&quot;有問題&quot;| F[&quot;修改稿&quot;]
+    F --&gt; E2[&quot;程式再核對一次&quot;]
+    E --&gt;|&quot;通過&quot;| G[&quot;戰報 ＋ 每日分差圖&quot;]
+    E2 --&gt; G
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true, theme:'default', fontFamily:"'Noto Sans CJK TC', sans-serif", flowchart:{htmlLabels:true, padding:14, useMaxWidth:false}, themeVariables:{fontSize:'18px'}});</script>
+</body></html>

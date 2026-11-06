@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{margin:0;background:#fff;font-family:'Noto Sans CJK TC',sans-serif} #d{display:inline-block;padding:24px}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script></head><body>
+<div id="d"><pre class="mermaid">flowchart LR
+    T[&quot;選一個時間點&lt;br/&gt;（例如 2026 明星賽）&quot;] --&gt; H[&quot;只讓 Agent 看到&lt;br/&gt;這天以前的資料&quot;]
+    H --&gt; R[&quot;Agent 提出建議&lt;br/&gt;趁低買、趁高賣、撿人&quot;]
+    R --&gt; F[&quot;用之後的真實成績對答案&lt;br/&gt;（依聯盟計分規則算分）&quot;]
+    F --&gt; S[&quot;和簡單方法比較&lt;br/&gt;（只看當時成績排序）&quot;]
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true, theme:'default', fontFamily:"'Noto Sans CJK TC', sans-serif", flowchart:{htmlLabels:true, padding:14, useMaxWidth:false, wrappingWidth:380}, themeVariables:{fontSize:'18px'}});</script>
+</body></html>

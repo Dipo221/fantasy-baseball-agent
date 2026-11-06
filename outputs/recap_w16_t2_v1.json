@@ -1,0 +1,278 @@
+{
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。"
+  ],
+  "week": 16,
+  "stage": "例行賽",
+  "dates": "2026-07-20 ~ 2026-07-26",
+  "my_team": "Merrill Madness",
+  "opponent": "富邦總冠軍看來下半季烙賽了",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "16-5-1",
+   "note": "整季最終戰績，不是當週當下的戰績"
+  },
+  "final_score": {
+   "my": 303.5,
+   "opp": 303.5,
+   "margin": 0.0,
+   "result": "平手"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（7/20 週一）",
+    "my_points": 15.0,
+    "opp_points": 45.0,
+    "day_margin": -30.0,
+    "cumulative_margin": -30.0,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Ronel Blanco",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Tanner Bibee",
+     "points": 16.0
+    }
+   },
+   {
+    "day": "第 2 天（7/21 週二）",
+    "my_points": 46.5,
+    "opp_points": 105.5,
+    "day_margin": -59.0,
+    "cumulative_margin": -89.0,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Tatsuya Imai",
+     "points": 20.0
+    }
+   },
+   {
+    "day": "第 3 天（7/22 週三）",
+    "my_points": 40.0,
+    "opp_points": 34.5,
+    "day_margin": 5.5,
+    "cumulative_margin": -83.5,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Martin Perez",
+     "points": 10.0
+    }
+   },
+   {
+    "day": "第 4 天（7/23 週四）",
+    "my_points": 33.5,
+    "opp_points": 12.5,
+    "day_margin": 21.0,
+    "cumulative_margin": -62.5,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Shane Bieber",
+     "points": 22.0
+    },
+    "opp_best_player": {
+     "name": "Alec Burleson",
+     "points": 8.0
+    }
+   },
+   {
+    "day": "第 5 天（7/24 週五）",
+    "my_points": 68.5,
+    "opp_points": 24.0,
+    "day_margin": 44.5,
+    "cumulative_margin": -18.0,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Jared Jones",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Tomoyuki Sugano",
+     "points": 10.0
+    }
+   },
+   {
+    "day": "第 6 天（7/25 週六）",
+    "my_points": 34.0,
+    "opp_points": 45.5,
+    "day_margin": -11.5,
+    "cumulative_margin": -29.5,
+    "leader_after_day": "對手",
+    "my_best_player": {
+     "name": "Rafael Devers",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Nolan McLean",
+     "points": 15.0
+    }
+   },
+   {
+    "day": "第 7 天（7/26 週日）",
+    "my_points": 66.0,
+    "opp_points": 36.5,
+    "day_margin": 29.5,
+    "cumulative_margin": 0.0,
+    "leader_after_day": "平手",
+    "my_best_player": {
+     "name": "Ranger Suarez",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Connor Prielipp",
+     "points": 18.0
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": {
+   "points": 89.0,
+   "after": "第 2 天（7/21 週二）"
+  },
+  "largest_lead": null,
+  "my_top3_week": [
+   {
+    "name": "Rafael Devers",
+    "points": 32.5,
+    "days": 6
+   },
+   {
+    "name": "Jackson Merrill",
+    "points": 32.0,
+    "days": 7
+   },
+   {
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "days": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Tanner Bibee",
+    "points": 27.0,
+    "days": 2
+   },
+   {
+    "name": "Drake Baldwin",
+    "points": 20.5,
+    "days": 7
+   },
+   {
+    "name": "Tatsuya Imai",
+    "points": 20.0,
+    "days": 1
+   }
+  ],
+  "my_lowest_week": {
+   "name": "Joe Ryan",
+   "points": -9.0,
+   "days": 1
+  },
+  "opp_lowest_week": {
+   "name": "Alex Bregman",
+   "points": 0.0,
+   "days": 5
+  },
+  "final_day": {
+   "day": "第 7 天（7/26 週日）",
+   "my_points": 66.0,
+   "opp_points": 36.5,
+   "my_top": [
+    {
+     "name": "Ranger Suarez",
+     "points": 14.0,
+     "line": "4 局、4 安、0 責失、0 保送、6 K"
+    },
+    {
+     "name": "Geraldo Perdomo",
+     "points": 12.0,
+     "line": "2 打數 1 安、1 全壘打、2 得分、1 打點、3 保送"
+    },
+    {
+     "name": "Kyle Stowers",
+     "points": 9.5,
+     "line": "4 打數 2 安、1 全壘打、1 二壘安打、1 得分、1 打點、1 三振"
+    },
+    {
+     "name": "Carson Whisenhunt",
+     "points": 9.0,
+     "line": "5 局、5 安、4 責失、2 保送、7 K、敗投"
+    }
+   ],
+   "my_top_combined_points": 44.5
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 2 天（7/21 週二）",
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "line": "7 局、5 安、2 責失、0 保送、9 K、敗投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（7/21 週二）",
+    "name": "Tatsuya Imai",
+    "points": 20.0,
+    "line": "6 局、4 安、1 責失、3 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（7/23 週四）",
+    "name": "Shane Bieber",
+    "points": 22.0,
+    "line": "7 局、3 安、1 責失、0 保送、3 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（7/24 週五）",
+    "name": "Jared Jones",
+    "points": 20.0,
+    "line": "6 局、2 安、1 責失、1 保送、5 K、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 1 天（7/20 週一）",
+    "name": "Joe Ryan",
+    "points": -9.0,
+    "line": "4 局、10 安、8 責失、0 保送、3 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  }
+ },
+ "final": "**Merrill Madness 逆轉平手　七天激戰終於握手言和**\n\n本週例行賽（2026‑07‑20 ~ 07‑26）我方 Merrill Madness 與「富邦總冠軍看來下半季烙賽了」的對決，最終以 303.5 : 303.5 打成平手，累計分差回到 0，結束了本週唯一的僵局。\n\n開局不利，我方在第 1 天（7/20 週一）僅取得 15.0 分，遠落對手 45.0 分，日差 -30.0，累計落後 -30.0。首發 Ronel Blanco 雖貢獻 11.0 分，仍難抵擋 Tanner Bibee 16.0 分的高光表現。第 2 天（7/21 週二）情況更糟，我方 46.5 分對上對手 105.5 分，日差 -59.0，累計落後擴大至 -89.0，創下本週最大落差。Zack Wheeler 雖有 24.0 分的優質先發，卻仍無法改寫局面。\n\n第 3 天（7/22 週三）我方終於翻盤，拿下 40.0 分對 34.5 分，日差 +5.5，雖暫時縮小差距至 -83.5，領先仍屬對手。Emerson Hancock 以 14.0 分領銜。第 4 天（7/23 週四）Shane Bieber 送出 22.0 分的優質先發，讓我方以 33.5 分壓制對手 12.5 分，日差 +21.0，累計差距縮至 -62.5。第 5 天（7/24 週五）Jared Jones 再度發揮 20.0 分，將日差擴大至 +44.5，累計僅剩 -18.0，形勢逐漸好轉。\n\n第 6 天（7/25 週六）對手回彈，45.5 分對我方 34.0 分，日差 -11.5，累計差距回到 -29.5。Rafael Devers 雖有 16.0 分的亮點，仍未能阻止逆轉。最後的第 7 天（7/26 週日）成為決勝關鍵，我方以 66.0 分壓倒對手 36.5 分，日差 +29.5，最終將累計差距拉回 0，雙方握手言和。\n\n本週沒有領先交換（lead_changes 為 0），也未出現我方領先的情況。最大落後出現在第 2 天的 -89.0 分。我的三大貢獻者分別是 Rafael Devers（32.5 分）、Jackson Merrill（32.0 分）與 Zack Wheeler（24.0 分），而對手的高分者則是 Tanner Bibee（27.0 分）與 Drake Baldwin（20.5 分）。\n\n**板凳上的遺憾**  \n本週板凳沒有任何未計入的分數，無遺憾可言。",
+ "final_number_flags": [],
+ "history": [
+  {
+   "round": 1,
+   "draft": "**Merrill Madness 逆轉平手　七天激戰終於握手言和**\n\n本週例行賽（2026‑07‑20 ~ 07‑26）我方 Merrill Madness 與「富邦總冠軍看來下半季烙賽了」的對決，最終以 303.5 : 303.5 打成平手，累計分差回到 0，結束了本週唯一的僵局。\n\n開局不利，我方在第 1 天（7/20 週一）僅取得 15.0 分，遠落對手 45.0 分，日差 -30.0，累計落後 -30.0。首發 Ronel Blanco 雖貢獻 11.0 分，仍難抵擋 Tanner Bibee 16.0 分的高光表現。第 2 天（7/21 週二）情況更糟，我方 46.5 分對上對手 105.5 分，日差 -59.0，累計落後擴大至 -89.0，創下本週最大落差。Zack Wheeler 雖有 24.0 分的優質先發，卻仍無法改寫局面。\n\n第 3 天（7/22 週三）我方終於翻盤，拿下 40.0 分對 34.5 分，日差 +5.5，雖暫時縮小差距至 -83.5，領先仍屬對手。Emerson Hancock 以 14.0 分領銜。第 4 天（7/23 週四）Shane Bieber 送出 22.0 分的優質先發，讓我方以 33.5 分壓制對手 12.5 分，日差 +21.0，累計差距縮至 -62.5。第 5 天（7/24 週五）Jared Jones 再度發揮 20.0 分，將日差擴大至 +44.5，累計僅剩 -18.0，形勢逐漸好轉。\n\n第 6 天（7/25 週六）對手回彈，45.5 分對我方 34.0 分，日差 -11.5，累計差距回到 -29.5。Rafael Devers 雖有 16.0 分的亮點，仍未能阻止逆轉。最後的第 7 天（7/26 週日）成為決勝關鍵，我方以 66.0 分壓倒對手 36.5 分，日差 +29.5，最終將累計差距拉回 0，雙方握手言和。\n\n本週沒有領先交換（lead_changes 為 0），也未出現我方領先的情況。最大落後出現在第 2 天的 -89.0 分。我的三大貢獻者分別是 Rafael Devers（32.5 分）、Jackson Merrill（32.0 分）與 Zack Wheeler（24.0 分），而對手的高分者則是 Tanner Bibee（27.0 分）與 Drake Baldwin（20.5 分）。\n\n**板凳上的遺憾**  \n本週板凳沒有任何未計入的分數，無遺憾可言。",
+   "number_flags": [],
+   "problems": [],
+   "dropped": []
+  }
+ ],
+ "tokens": 6814
+}

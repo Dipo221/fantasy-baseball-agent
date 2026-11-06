@@ -1,0 +1,235 @@
+{
+ "facts": {
+  "week": 23,
+  "stage": "季後賽首輪",
+  "dates": "2026-09-07 ~ 2026-09-13",
+  "my_team": "Merrill Madness",
+  "opponent": "晉級季後賽的費納寶",
+  "final_score": {
+   "my": 403.5,
+   "opp": 401.0
+  },
+  "daily": [
+   {
+    "day": 1,
+    "label": "第 1 天（9/7 週一）",
+    "date": "2026-09-07",
+    "my_points": 55.0,
+    "opp_points": 54.5,
+    "cumulative_diff": 0.5
+   },
+   {
+    "day": 2,
+    "label": "第 2 天（9/8 週二）",
+    "date": "2026-09-08",
+    "my_points": 54.0,
+    "opp_points": 94.0,
+    "cumulative_diff": -39.5
+   },
+   {
+    "day": 3,
+    "label": "第 3 天（9/9 週三）",
+    "date": "2026-09-09",
+    "my_points": 49.0,
+    "opp_points": 39.0,
+    "cumulative_diff": -29.5
+   },
+   {
+    "day": 4,
+    "label": "第 4 天（9/10 週四）",
+    "date": "2026-09-10",
+    "my_points": 52.0,
+    "opp_points": 21.5,
+    "cumulative_diff": 1.0
+   },
+   {
+    "day": 5,
+    "label": "第 5 天（9/11 週五）",
+    "date": "2026-09-11",
+    "my_points": 58.0,
+    "opp_points": 94.0,
+    "cumulative_diff": -35.0
+   },
+   {
+    "day": 6,
+    "label": "第 6 天（9/12 週六）",
+    "date": "2026-09-12",
+    "my_points": 50.5,
+    "opp_points": 67.5,
+    "cumulative_diff": -52.0
+   },
+   {
+    "day": 7,
+    "label": "第 7 天（9/13 週日）",
+    "date": "2026-09-13",
+    "my_points": 85.0,
+    "opp_points": 30.5,
+    "cumulative_diff": 2.5
+   }
+  ],
+  "lead_changes": 4,
+  "largest_deficit": {
+   "points": 52.0,
+   "after": "第 6 天（9/12 週六）"
+  },
+  "best_day": {
+   "day": "第 7 天（9/13 週日）",
+   "margin": 54.5
+  },
+  "my_top3_week": [
+   {
+    "name": "Jackson Merrill",
+    "points": 49.5
+   },
+   {
+    "name": "Corey Seager",
+    "points": 30.0
+   },
+   {
+    "name": "Cal Quantrill",
+    "points": 30.0
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Brice Turang",
+    "points": 45.5
+   },
+   {
+    "name": "Jesus Luzardo",
+    "points": 41.0
+   },
+   {
+    "name": "Cody Bellinger",
+    "points": 38.5
+   }
+  ],
+  "my_lowest_week": {
+   "name": "Kyle Stowers",
+   "points": -7.0
+  },
+  "opp_lowest_week": {
+   "name": "Foster Griffin",
+   "points": -6.0
+  },
+  "final_day": {
+   "day": "第 7 天（9/13 週日）",
+   "my_points": 85.0,
+   "opp_points": 30.5,
+   "my_top": [
+    {
+     "name": "Jackson Jobe",
+     "points": 23.0,
+     "line": "6.1 局、3 安、1 責失、1 保送、8 K、勝投、優質先發"
+    },
+    {
+     "name": "Cal Quantrill",
+     "points": 16.0,
+     "line": "6 局、5 安、2 責失、0 保送、4 K、勝投、優質先發"
+    },
+    {
+     "name": "Corey Seager",
+     "points": 13.0,
+     "line": "5 打數 3 安、1 全壘打、2 得分、3 打點"
+    },
+    {
+     "name": "Nick Pivetta",
+     "points": 9.0,
+     "line": "4 局、5 安、2 責失、0 保送、5 K"
+    }
+   ],
+   "opp_top": [
+    {
+     "name": "Eury Perez",
+     "points": 10.0,
+     "line": "5 局、4 安、3 責失、2 保送、5 K"
+    },
+    {
+     "name": "Jake Irvin",
+     "points": 10.0,
+     "line": "5 局、2 安、3 責失、4 保送、6 K"
+    }
+   ]
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 1 天（9/7 週一）",
+    "name": "Jesus Luzardo",
+    "points": 41.0,
+    "line": "9 局、2 安、0 責失、1 保送、12 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 3 天（9/9 週三）",
+    "name": "Jackson Merrill",
+    "points": 24.0,
+    "line": "5 打數 4 安、2 全壘打、1 三壘安打、2 得分、6 打點"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（9/10 週四）",
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "line": "7 局、5 安、1 責失、2 保送、9 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（9/10 週四）",
+    "name": "Jared Jones",
+    "points": 28.0,
+    "line": "7 局、1 安、0 責失、2 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（9/10 週四）",
+    "name": "Cristian Javier",
+    "points": 20.0,
+    "line": "6 局、3 安、1 責失、1 保送、5 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（9/12 週六）",
+    "name": "Ranger Suarez",
+    "points": 24.0,
+    "line": "7 局、5 安、1 責失、0 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（9/13 週日）",
+    "name": "Jackson Jobe",
+    "points": 23.0,
+    "line": "6.1 局、3 安、1 責失、1 保送、8 K、勝投、優質先發"
+   }
+  ],
+  "my_bench_points": [
+   {
+    "day": "第 3 天（9/9 週三）",
+    "name": "Michael Soroka",
+    "points": 8.0
+   }
+  ]
+ },
+ "draft": "**Merrill Madness 逆轉晉級季後賽的費納寶，最終以 403.5 : 401.0 險勝！**  \n\n本週季後賽首輪開局，Merrill Madness 於「第 1 天（9/7 週一）」僅以 55.0 : 54.5 的微弱優勢領先 0.5 分，雙方交鋒即呈刀鋒相向。隨著「第 2 天（9/8 週二）」費納寶爆發 94.0 分，對手僅得 54.0 分，我方瞬間被拉回至 -39.5 分的劣勢，領先優勢首次被奪走，賽局進入拉鋸階段。\n\n「第 3 天（9/9 週三）」Merrill Madness 的 Jackson Merrill 單日斬獲 24.0 分，稍稍縮小差距至 -29.5 分；然而費納寶仍以 39.0 分維持領先。到了「第 4 天（9/10 週四）」，Jared Jones（28.0 分）與 Zack Wheeler（24.0 分）雙雙發揮優質先發，讓我方逆轉至僅領先 1.0 分，賽事首次出現我方領先的曙光。\n\n然而好景不長，「第 5 天（9/11 週五）」費納寶再度狂砍 94.0 分，將差距擴大至 -35.0 分；「第 6 天（9/12 週六）」Ranger Suarez 送出 24.0 分的勝投，仍無法抵消對手的 67.5 分，使我方累計落後至最大赤字 52.0 分，形勢一度看似無法翻盤。\n\n關鍵時刻出現在「第 7 天（9/13 週日）」。Jackson Jobe 以 23.0 分的優質先發開局，Cal Quantrill 緊隨其後貢獻 16.0 分，Corey Seager 再添 13.0 分，四位核心球員合計 62.0 分，單日淨勝差高達 54.5 分，直接將累計領先翻轉為 2.5 分。最終全週總分 403.5 : 401.0，Merrill Madness 把握最後關鍵 85.0 分的爆發，以微弱優勢奪下勝利。\n\n本週最佳球員仍是 Jackson Merrill（全週 49.5 分），其次 Corey Seager 與 Cal Quantrill 各 30.0 分。對手費納寶則由 Brice Turang（45.5 分）領銜。雖然 Kyle Stowers 本週出現 -7.0 分的最低表現，但 bench 上的 Michael Soroka 仍提供了 8.0 分的補足。最終，Merrill Madness 在四次領先交換與最大 52.0 分落後的逆境中，靠第七天的關鍵爆發完成逆轉，成功晉級下一輪。",
+ "draft_number_flags": [
+  62.0
+ ],
+ "check": {
+  "ok": false,
+  "problems": [
+   {
+    "quote": "四位核心球員合計 62.0 分，單日淨勝差高達 54.5 分",
+    "issue": "事實中第 7 天的四位核心球員（Jackson Jobe 23.0、Cal Quantrill 16.0、Corey Seager 13.0、Nick Pivetta 9.0）合計 61.0 分，且事實只列出前三名合計 52.0 分，沒有 62.0 分的說法。",
+    "fix": "將「四位核心球員合計 62.0 分」改為「四位核心球員合計 61.0 分」或僅敘述已列出的三位球員合計 52.0 分，避免使用不存在的 62.0 分數字。"
+   }
+  ]
+ },
+ "final": "**Merrill Madness 逆轉晉級季後賽的費納寶，最終以 403.5 : 401.0 險勝！**  \n\n本週季後賽首輪開局，Merrill Madness 在「第 1 天（9/7 週一）」以 55.0 : 54.5 先聲奪人，僅領先 0.5 分，雙方即展開刀鋒相向的激戰。隨著「第 2 天（9/8 週二）」費納寶爆發 94.0 分，我方僅得 54.0 分，分差瞬間擴大至 -39.5 分，領先優勢首次被奪走，賽局進入拉鋸階段。\n\n「第 3 天（9/9 週三）」Jackson Merrill 單日斬獲 24.0 分，將差距縮小至 -29.5 分；但費納寶仍以 39.0 分保持領先。到了「第 4 天（9/10 週四）」，Jared Jones（28.0 分）與 Zack Wheeler（24.0 分）雙雙發揮優質先發，讓我方逆轉至僅領先 1.0 分，首次出現曙光。\n\n好景不長，「第 5 天（9/11 週五）」費納寶再度狂砍 94.0 分，我方僅得 58.0 分，分差回到 -35.0 分；「第 6 天（9/12 週六）」Ranger Suarez 送出 24.0 分的勝投，仍無法抵消對手的 67.5 分，我方累計落後至最大赤字 52.0 分，形勢看似無法翻盤。\n\n關鍵時刻出現在「第 7 天（9/13 週日）」。Jackson Jobe 先發拿下 23.0 分，緊接著 Cal Quantrill 贡献 16.0 分，Corey Seager 再添 13.0 分，Nick Pivetta 也有 9.0 分入帳，四位核心球員合計 61.0 分，單日淨勝差高達 54.5 分，直接將累計領先翻轉為 2.5 分。最終全週總分 403.5 : 401.0，Merrill Madness 把握最後關鍵的 85.0 分爆發，以微弱優勢奪下勝利。\n\n全週最佳球員仍是 Jackson Merrill（49.5 分），其次 Corey Seager 與 Cal Quantrill 各 30.0 分。對手費納寶則由 Brice Turang（45.5 分）領銜。雖然 Kyle Stowers 本週出現 -7.0 分的最低表現，bench 上的 Michael Soroka 仍提供了 8.0 分的補足。經過四次領先交換與最大 52.0 分的落後，Merrill Madness 靠第七天的關鍵爆發完成逆轉，成功晉級下一輪。",
+ "final_number_flags": [
+  61.0
+ ],
+ "usage": {
+  "calls": 3,
+  "tokens": 10154
+ }
+}

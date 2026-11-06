@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{margin:0;background:#fff;font-family:'Noto Sans CJK TC',sans-serif} #d{display:inline-block;padding:24px}</style>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script></head><body>
+<div id="d"><pre class="mermaid">flowchart TD
+    U[&quot;使用者（我和聯盟玩家）&lt;br/&gt;在 Gradio 用中文提問，或選一個對戰週&quot;] --&gt; RT{&quot;Router（LLM）&lt;br/&gt;判斷要做哪件事&quot;}
+    RT --&gt;|&quot;① 球員分析&quot;| PA[&quot;Tool Use&lt;br/&gt;查成績、Statcast 預期數據&lt;br/&gt;RAG：進階數據名詞、聯盟規則&quot;]
+    RT --&gt;|&quot;② 交易／撿人評估&quot;| PL[&quot;Planning&lt;br/&gt;拆成多個查詢與計算步驟&quot;]
+    RT --&gt;|&quot;③ 對戰戰報&quot;| RC[&quot;戰報流程&lt;br/&gt;（見圖 2）&quot;]
+    PA --&gt; PY
+    PL --&gt; PY
+    RC --&gt; PY
+    PY[&quot;&lt;b&gt;Python 工具層（不經過 LLM）&lt;/b&gt;&lt;br/&gt;ESPN Fantasy API：計分規則、陣容、每日得分&lt;br/&gt;MLB Stats API：逐場成績&lt;br/&gt;Baseball Savant：Statcast 預期數據&lt;br/&gt;計分模組：依聯盟規則算 Fantasy 分數&quot;]
+    PY --&gt; W[&quot;LLM 撰寫建議或戰報&lt;br/&gt;（只能用 Python 給的數字）&quot;]
+    W --&gt; RF{&quot;Reflection&lt;br/&gt;程式核對數字 ＋ LLM 查核&quot;}
+    RF --&gt;|&quot;有錯：退回修改&quot;| W
+    RF --&gt;|&quot;通過&quot;| O[&quot;輸出到 Gradio&lt;br/&gt;建議、圖表、戰報&quot;]
+</pre></div>
+<script>mermaid.initialize({startOnLoad:true, theme:'default', fontFamily:"'Noto Sans CJK TC', sans-serif", flowchart:{htmlLabels:true, padding:14, useMaxWidth:false, wrappingWidth:380}, themeVariables:{fontSize:'18px'}});</script>
+</body></html>
