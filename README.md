@@ -22,7 +22,8 @@ Agent 依**聯盟自己的計分規則**查真實數據、用 Python 算分，�
 ## 本機執行
 
 ```bash
-python -m venv .venv && .venv/bin/pip install httpx groq aisuite pandas matplotlib pytest gradio opencc-python-reimplemented
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q                 # 測試（只讀快照）
+GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python scripts/run_recap.py 16   # 產生第 16 週戰報（需要 .groq_key）
 .venv/bin/python scripts/build_snapshot.py    # 重抓快照（需要 .espn_cookies）
 ```
