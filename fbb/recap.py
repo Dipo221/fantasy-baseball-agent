@@ -65,14 +65,30 @@ def situation(prev, cum):
 
 
 def stage_of(season, week, match):
+    """例行賽／季後賽哪一輪。最後一週用雙方最終名次判斷是第幾名決定戰（例如第 3、4 名 → 季軍戰）。"""
     if week <= season.league["regular_season_weeks"]:
         return "例行賽"
     tier = match.get("tier", "NONE")
-    if tier != "WINNERS_BRACKET":
-        return "排名賽（非冠軍路線）"
     rounds = [w for w in season.weeks if w > season.league["regular_season_weeks"]]
-    names = {0: "季後賽首輪", len(rounds) - 1: "冠軍戰"}
-    return names.get(rounds.index(week), "季後賽準決賽")
+    if week == rounds[-1] and match["away"] is not None:
+        ranks = sorted(season.teams[t]["final_rank"] for t in (match["home"], match["away"]))
+        if ranks[1] == ranks[0] + 1 and ranks[0] % 2 == 1:
+            return {1: "冠軍戰", 3: "季軍戰（第 3 名決定戰）"}.get(ranks[0], f"第 {ranks[0]} 名決定戰")
+    if tier == "WINNERS_BRACKET":
+        return {0: "季後賽首輪", len(rounds) - 1: "冠軍戰"}.get(rounds.index(week), "季後賽準決賽")
+    return "季後賽排名賽" if tier == "WINNERS_CONSOLATION_LADDER" else "排名賽（未進季後賽的隊伍）"
+
+
+def previous_meetings(season, week, tid, opp):
+    """本季先前和同一個對手的交手紀錄（ESPN 記分板分數）。"""
+    out = []
+    for m in season.league["schedule"]:
+        if m["week"] < week and {m["home"], m["away"]} == {tid, opp}:
+            me, op = ("home", "away") if m["home"] == tid else ("away", "home")
+            a, b = m[f"{me}_points"], m[f"{op}_points"]
+            out.append({"week": m["week"], "my": a, "opp": b,
+                        "result": "我方勝" if a > b else "我方敗" if a < b else "平手"})
+    return out
 
 
 def build_facts(season, week, tid):
@@ -89,7 +105,7 @@ def build_facts(season, week, tid):
             ros = season.roster(sp, t)
             starters = [r for r in ros if r["starter"]]
             pts[t] = round(sum(r["points"] for r in starters), 1)
-            tops[t] = max(starters, key=lambda r: r["points"], default=None)
+            tops[t] = max((r for r in starters if r["points"] > 0), key=lambda r: r["points"], default=None)  # 0 分不算最佳
             side = "我方" if t == tid else "對手"
             for r in starters:
                 if r["stats"] or r["points"]:
@@ -136,7 +152,11 @@ def build_facts(season, week, tid):
         "week": week, "stage": stage_of(season, week, match),
         "dates": f"{season.weeks[week]['start']} ~ {season.weeks[week]['end']}",
         "my_team": season.team_name(tid), "opponent": season.team_name(opp),
-        "season_records": {"my_team": rec(tid), "opponent": rec(opp), "note": "整季最終戰績，不是當週當下的戰績"},
+        "season_records": {"my_team": rec(tid), "opponent": rec(opp), "note": "整季例行賽最終戰績，不是當週當下的戰績"},
+        "previous_meetings_this_season": previous_meetings(season, week, tid, opp),
+        **({"final_standings": {"my_team": season.teams[tid]["final_rank"], "opponent": season.teams[opp]["final_rank"],
+                                "note": "球季最終名次（季後賽打完後）"}}
+           if week > season.league["regular_season_weeks"] else {}),
         "final_score": {"my": my_total, "opp": opp_total, "margin": round(my_total - opp_total, 1),
                         "result": "我方勝" if my_total > opp_total else "我方敗" if my_total < opp_total else "平手"},
         "official_scoreboard": _official(match, tid, my_total, opp_total),
@@ -234,10 +254,9 @@ def superlative_errors(text, facts):
     anchor += json.dumps([[d["my_best_player"], d["opp_best_player"]] for d in facts["daily"]], ensure_ascii=False)
     anchor_names = {n for n in re.findall(r'"name": "([^"]+)"', anchor)}
     anchor_nums = {float(x) for x in NUMBER_RE.findall(anchor)} - {float(i) for i in range(11)}
-    errors, current = [], []
-    for sent in sentences(text):
-        days = [f"第 {n} 天" for n in DAY_RE.findall(sent)] or current
-        current = days
+    errors = []
+    for sent, nums in sentences_with_days(text):
+        days = [f"第 {n} 天" for n in nums]
         words = SUPERLATIVE_RE.findall(sent)
         if not words or is_heading(sent):
             continue
@@ -303,7 +322,8 @@ def numbers_not_in_facts(text, facts):
     return sorted(flagged)
 
 
-LEAD_WORDS = ("翻盤", "逆轉", "反超", "超前", "取得領先", "拿回領先", "重新領先")
+LEAD_WORDS = ("翻盤", "逆轉", "逆襲", "反超", "超前", "反攻", "拿回領先", "重新領先")
+TREND_WORDS = ("領先擴大", "領先縮小", "落後擴大", "落後縮小")
 DAY_RE = re.compile(r"第\s*(\d+)\s*天")
 
 
@@ -311,20 +331,104 @@ def sentences(text):
     return [x.strip() for x in re.split(r"(?<=[。！？；\n])", text) if x.strip()]
 
 
+def sentences_with_days(text):
+    """逐句回傳 (句子, 提到的第幾天)。句子沒寫第幾天時沿用同一段前面最近提到的那天；換段落就重新開始。"""
+    out = []
+    for para in re.split(r"\n\s*\n", text):
+        current = []
+        for sent in sentences(para):
+            days = [int(n) for n in DAY_RE.findall(sent)] or current
+            current = days
+            out.append((sent, days))
+    return out
+
+
 def lead_claim_errors(text, facts):
     """程式核對「誰領先」：句子裡同時有「翻盤／逆轉／反超…」和「第 N 天」時，那天結束後領先的一方必須真的換人。"""
     leaders = ["平手"] + [d["leader_after_day"] for d in facts["daily"]]
-    errors, current = [], []
-    for sent in sentences(text):
+    errors = []
+    for sent, nums in sentences_with_days(text):          # 句子沒寫第幾天，就沿用同一段前面提到的那天
         words = [w for w in LEAD_WORDS if w in sent]
-        days = [int(n) for n in DAY_RE.findall(sent) if 1 <= int(n) < len(leaders)] or current
-        current = days                            # 句子沒寫第幾天，就沿用前面最近提到的那天
+        days = [n for n in nums if 1 <= n < len(leaders)]
         if not words or not days:
             continue
         n = days[-1]                              # 一句提到好幾天時，以最後提到的那天為準
         before, after = leaders[n - 1], leaders[n]
         if after == before or after == "平手":
             errors.append(f"「{sent}」用了「{words[0]}」，但第 {n} 天結束後領先的是{after}（前一天是{before}），沒有換人領先")
+    # 整週都沒有換人領先：全文（包括標題）都不能出現逆轉類的詞
+    if not any("反超" in d["situation"] for d in facts["daily"]):
+        used = sorted({w for w in LEAD_WORDS if w in text})
+        if used:
+            errors.append(f"本週沒有任何一天換人領先，不能用「{'、'.join(used)}」（標題也一樣）")
+    # 「領先擴大／落後縮小」要和當天的 situation 一致
+    for sent, nums in sentences_with_days(text):
+        days = [n for n in nums if 1 <= n <= len(facts["daily"])]
+        for w in TREND_WORDS:
+            if w in sent and days and not any(facts["daily"][n - 1]["situation"].startswith(w) for n in days):
+                errors.append(f"「{sent}」說「{w}」，但第 {days[-1]} 天的局勢是：{facts['daily'][days[-1] - 1]['situation']}")
+    return errors
+
+
+FROM_TO_RE = re.compile(r"從\D{0,6}?(\d+(?:\.\d+)?)\s*分\D{0,10}?(?:縮|擴|變|推|拉|升|降|追|回)\D{0,8}?(\d+(?:\.\d+)?)\s*分")
+
+
+def from_to_errors(text, facts):
+    """「從 X 分縮小到 Y 分」：X、Y 要是那天開始前和結束後的累計分差（取絕對值）。"""
+    cum = [0.0] + [d["cumulative_margin"] for d in facts["daily"]]
+    errors = []
+    for sent, nums in sentences_with_days(text):
+        days = [n for n in nums if 1 <= n <= len(facts["daily"])]
+        if not days:
+            continue
+        wants = {n: (abs(cum[n - 1]), abs(cum[n])) for n in days}     # 前句同時提到好幾天時，符合其中一天就算對
+        for m in FROM_TO_RE.finditer(sent):
+            got = (float(m.group(1)), float(m.group(2)))
+            if got not in wants.values():
+                n = days[-1]
+                errors.append(f"「{sent}」寫從 {got[0]:g} 分變成 {got[1]:g} 分，但第 {n} 天是從 {wants[n][0]:g} 分變成 {wants[n][1]:g} 分")
+    return errors
+
+
+GROUP_TOTAL_WORDS = re.compile(r"合計|加總|[兩二三四五]人共|[兩二三四五]人合|共同|聯手|一起")   # 多人合計
+SOLO_TOTAL_WORDS = re.compile(r"總計|累計|共計|一共|共吞|共扣")                             # 也可以是一個人的累計
+
+
+def allowed_totals(facts, group_only=False):
+    """Python 已經算好的「總和」。group_only=True 時只算團隊／多人的總和（比分、負分總計、四人合計…），
+    不包括單一球員的累計（例如某人整週三振被扣 13.5 分），避免「兩人合計 13.5」剛好借用到別人的數字。"""
+    vals = {facts["final_score"]["my"], facts["final_score"]["opp"], abs(facts["final_score"]["margin"]),
+            facts["final_day"]["my_top_combined"]["points"], facts["bench_points_not_counted"]["total"]}
+    for d in facts["daily"]:
+        vals |= {d["my_points"], d["opp_points"], abs(d["cumulative_margin"])}   # 單日分差是「差距」不是「合計」，不列入
+    for side in ("我方", "對手"):
+        dr = facts["drag"][side]
+        vals |= {abs(dr["negative_points_total"]), dr["negative_games"]["count"]}
+    if facts["largest_deficit"]:
+        vals.add(facts["largest_deficit"]["points"])
+    if facts["largest_lead"]:
+        vals.add(facts["largest_lead"]["points"])
+    if not group_only:
+        for side in ("我方", "對手"):
+            dr = facts["drag"][side]
+            vals |= {abs(k["points_lost_to_strikeouts"]) for k in dr["strikeout_leaders"]}
+            vals |= {k["strikeouts"] for k in dr["strikeout_leaders"]}
+        for k in ("my_top3_week", "opp_top3_week"):
+            vals |= {p["points"] for p in facts[k]}
+        vals |= {p["points"] for p in facts["highlights"]["week_mvp"].values()}
+    return {round(abs(v), 1) for v in vals}
+
+
+def total_errors(text, facts):
+    """有「合計、累計…」的句子，數字必須是 Python 算好的總和（防止寫手自己加總，或剛好借用事實裡別處的數字）。"""
+    group, solo, errors = allowed_totals(facts, group_only=True), allowed_totals(facts), []
+    for sent in sentences(text):
+        for regex, allowed in ((GROUP_TOTAL_WORDS, group), (SOLO_TOTAL_WORDS, solo)):
+            for m in regex.finditer(sent):
+                tail = sent[m.end():m.end() + 16]              # 只看「合計」後面緊接著的數字
+                num = NUMBER_RE.search(tail)
+                if num and round(abs(float(num.group())), 1) not in allowed:
+                    errors.append(f"「{sent}」的「{m.group()}{tail[:num.end()]}」不是 Python 算好的總和，可能是自己加總；請改用事實裡的合計欄位或刪掉")
     return errors
 
 
@@ -346,10 +450,9 @@ def best_player_errors(text, facts):
     all_names = {p["name"] for d in facts["daily"] for k in ("my_best_player", "opp_best_player") if (p := d[k])}
     all_names |= {p["name"] for k in ("my_top3_week", "opp_top3_week") for p in facts[k]}
     all_names |= set(facts["final_day"]["my_top_combined"]["players"])
-    errors, current = [], []
-    for sent in sentences(text):
-        days = DAY_RE.findall(sent) or current        # 句子沒寫第幾天，就沿用前面最近提到的那天
-        current = days
+    errors = []
+    for sent, nums in sentences_with_days(text):          # 句子沒寫第幾天，就沿用同一段前面提到的那天
+        days = [str(n) for n in nums]
         for m in re.finditer(r"全場最(?:高|佳)", sent):
             if not days:
                 continue
@@ -447,6 +550,8 @@ def program_checks(text, facts):
     notes += superlative_errors(text, facts)
     notes += week_high_errors(text, facts)
     notes += unknown_name_errors(text, facts)
+    notes += from_to_errors(text, facts)
+    notes += total_errors(text, facts)
     notes += coverage_errors(text, facts)
     notes += [f"不要出現程式欄位名稱「{f}」，改用中文描述" for f in field_names_in(text)]
     return notes
@@ -474,7 +579,8 @@ def parse_json(text):
 
 def llm_view(facts):
     """送給 LLM 的精簡版事實：拿掉只有程式核對才用得到的欄位、和別處重複的資料，省 token。"""
-    v = {k: x for k, x in facts.items() if k not in ("single_day_minus_5_or_worse", "roster_names")}
+    v = {k: x for k, x in facts.items()
+         if k not in ("single_day_minus_5_or_worse", "single_day_at_least_20_points", "roster_names")}
     v["daily"] = [{k: x for k, x in d.items() if k not in ("leader_after_day",)} | 
                   {"best_player_both_teams": d["best_player_both_teams"] and d["best_player_both_teams"]["name"]}
                   for d in facts["daily"]]
@@ -482,6 +588,8 @@ def llm_view(facts):
         v.pop("official_scoreboard")
     for side in ("我方", "對手"):
         d = dict(facts["drag"][side])
+        for k in ("worst_single_days", "pitcher_blowups_4_or_more_earned_runs"):   # summary 已經包含成績，line 不重複送
+            d[k] = [{kk: vv for kk, vv in x.items() if kk != "line"} for x in d[k]]
         worst = {x["name"] for x in d["worst_single_days"]}
         if d["lowest_week_total"]["name"] in worst:            # 整週最低常常就是最慘單日那位，重複就不送
             d.pop("lowest_week_total")
@@ -494,6 +602,7 @@ def postprocess(draft, facts):
     draft = clean(draft)
     for d in facts["daily"]:                                       # 局勢標籤被加引號照抄：拿掉引號
         draft = draft.replace(f"「{d['situation']}」", d["situation"])
+    draft = re.sub(r"「(領先擴大|領先縮小|落後擴大|落後縮小|取得領先|開始落後|被反超|反超|追平|平手)」", r"\1", draft)
     draft, _ = fix_names(draft, facts)
     if not facts["bench_points_not_counted"]["items"]:            # 沒有板凳分數：提到板凳的段落整段刪掉
         paras = re.split(r"\n\s*\n", draft)

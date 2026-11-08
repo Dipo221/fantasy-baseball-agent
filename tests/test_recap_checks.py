@@ -149,3 +149,56 @@ def test_bench_paragraph_removed_any_wording(w16):
     assert "板凳" not in out and "期待下週" in out and "扯後腿" in out
     out = postprocess("雙方平手。\n\n**板凳上的遺憾**\n\n本週沒有板凳分數。\n\n期待下週。", w16)
     assert "板凳" not in out and out.endswith("期待下週。")
+
+
+def test_playoff_stage_names():
+    """第 25 週：第 3、4 名打的是季軍戰；冠軍戰是第 1、2 名；第 16 週平手會出現在交手紀錄。"""
+    from fbb.recap import stage_of
+    s = load_season()
+    stage = lambda w, t: stage_of(s, w, s.matchup(w, t)[1])
+    assert stage(25, 2) == "季軍戰（第 3 名決定戰）"
+    yunlin = next(t for t, v in s.teams.items() if v["name"] == "Yunlin Bear")
+    assert stage(25, yunlin) == "冠軍戰"
+    assert stage(24, 2) == "季後賽準決賽" and stage(23, 2) == "季後賽首輪" and stage(16, 2) == "例行賽"
+    f = build_facts(s, 25, 2)
+    assert f["previous_meetings_this_season"][-1] == {"week": 16, "my": 303.5, "opp": 303.5, "result": "平手"}
+    assert f["final_standings"]["my_team"] == 3
+
+
+@pytest.fixture(scope="module")
+def w25():
+    return build_facts(load_season(), 25, 2)          # 季軍戰：第 2 天起一路領先，沒有換人領先過
+
+
+def test_v10_issues(w25):
+    """第 10 版（第 25 週）：一路領先卻在標題寫「逆襲」；第 2 天其實是「取得領先」卻寫「領先擴大」；
+    第 1 天雙方都 0 分卻有「最佳球員」。"""
+    notes = program_checks("**Merrill Madness 逆襲季軍戰　最終 366.5‑310.0 取勝**", w25)
+    assert any("逆襲" in n for n in notes)
+    notes = program_checks("第 2 天（9/22 週二）Jared Jones 拿下 31.0 分，單日領先擴大至 58.5 分。", w25)
+    assert any("取得領先 58.5 分" in n for n in notes)
+    assert w25["daily"][0]["my_best_player"] is None and w25["daily"][0]["best_player_both_teams"] is None
+
+
+def test_v11_issues(w25):
+    """第 11 版（第 25 週）：
+    - 「從 58.5 分縮至 36 分」：第 4 天其實從 45 分縮到 36 分（58.5 剛好是事實裡別處的數字，數字檢查攔不到）
+    - 「兩人合計吞掉 13.5 分」：自己加總（13.5 也剛好在事實裡別處出現）
+    - 最後一句沒寫第幾天，不能沿用上一段的「第 4 天」"""
+    notes = program_checks("第 4 天（9/24 週四）我方 57.0 分對手 66.0 分，累計領先從 58.5 分縮至 36 分。", w25)
+    assert any("從 45 分變成 36 分" in n for n in notes)
+    notes = program_checks("Corey Seager 與 Jake Bauers 兩人合計吞掉 13.5 分的三振罰分。", w25)
+    assert any("13.5" in n and "自己加總" in n for n in notes)
+    text = "第 4 天（9/24 週四）Patrick Sandoval 在板凳上得 3.0 分。\n\n我方以關鍵時刻的領先擴大笑到最後。"
+    assert not any("領先擴大" in n for n in program_checks(text, w25))
+
+
+def test_correct_totals_pass(w25):
+    text = "我方以 366.5 比 310.0 獲勝。我方負分合計 -37.0 分。Jake Bauers 整週被三振 12 次，累計被扣 18 分。"
+    assert not any("自己加總" in n for n in program_checks(text, w25))
+
+
+def test_multi_day_paragraph_no_false_alarm(w25):
+    """第 12 版：前句寫「第 3 天與第 4 天」，下一句講第 3 天的「從 58.5 分縮小至 45 分」是對的，不能誤報。"""
+    text = "第 3 天（9/23 週三）與第 4 天（9/24 週四）出現領先縮小的局面。Sonny Gray 拿 18 分，將我方領先從 58.5 分縮小至 45 分。"
+    assert not any("58.5" in n for n in program_checks(text, w25))

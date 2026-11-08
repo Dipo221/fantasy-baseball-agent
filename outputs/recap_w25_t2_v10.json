@@ -1,0 +1,629 @@
+{
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 25,
+  "stage": "季軍戰（第 3 名決定戰）",
+  "dates": "2026-09-21 ~ 2026-09-27",
+  "my_team": "Merrill Madness",
+  "opponent": "富邦總冠軍看來下半季烙賽了",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "16-5-1",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 5,
+    "my": 341.5,
+    "opp": 285.0,
+    "result": "我方勝"
+   },
+   {
+    "week": 16,
+    "my": 303.5,
+    "opp": 303.5,
+    "result": "平手"
+   }
+  ],
+  "final_standings": {
+   "my_team": 3,
+   "opponent": 4,
+   "note": "球季最終名次（季後賽打完後）"
+  },
+  "final_score": {
+   "my": 366.5,
+   "opp": 310.0,
+   "margin": 56.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（9/21 週一）",
+    "my_points": 0.0,
+    "opp_points": 0.0,
+    "day_margin": 0.0,
+    "cumulative_margin": 0.0,
+    "leader_after_day": "平手",
+    "situation": "平手",
+    "my_best_player": {
+     "name": "Ketel Marte",
+     "points": 0.0
+    },
+    "opp_best_player": {
+     "name": "Junior Caminero",
+     "points": 0.0
+    },
+    "best_player_both_teams": {
+     "name": "Ketel Marte",
+     "points": 0.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（9/22 週二）",
+    "my_points": 107.0,
+    "opp_points": 48.5,
+    "day_margin": 58.5,
+    "cumulative_margin": 58.5,
+    "leader_after_day": "我方",
+    "situation": "取得領先 58.5 分",
+    "my_best_player": {
+     "name": "Jared Jones",
+     "points": 31.0
+    },
+    "opp_best_player": {
+     "name": "Janson Junk",
+     "points": 18.0
+    },
+    "best_player_both_teams": {
+     "name": "Jared Jones",
+     "points": 31.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（9/23 週三）",
+    "my_points": 12.0,
+    "opp_points": 25.5,
+    "day_margin": -13.5,
+    "cumulative_margin": 45.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 58.5 分變成領先 45 分",
+    "my_best_player": {
+     "name": "Kevin Gausman",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Sonny Gray",
+     "points": 18.0
+    },
+    "best_player_both_teams": {
+     "name": "Sonny Gray",
+     "points": 18.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（9/24 週四）",
+    "my_points": 57.0,
+    "opp_points": 66.0,
+    "day_margin": -9.0,
+    "cumulative_margin": 36.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 45 分變成領先 36 分",
+    "my_best_player": {
+     "name": "Nick Pivetta",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Kumar Rocker",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "Nick Pivetta",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（9/25 週五）",
+    "my_points": 61.0,
+    "opp_points": 34.5,
+    "day_margin": 26.5,
+    "cumulative_margin": 62.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 36 分變成領先 62.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Dominic Canzone",
+     "points": 12.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 21.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（9/26 週六）",
+    "my_points": 36.0,
+    "opp_points": 90.0,
+    "day_margin": -54.0,
+    "cumulative_margin": 8.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 62.5 分變成領先 8.5 分",
+    "my_best_player": {
+     "name": "Justin Verlander",
+     "points": 12.0
+    },
+    "opp_best_player": {
+     "name": "Rhett Lowder",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Rhett Lowder",
+     "points": 17.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（9/27 週日）",
+    "my_points": 93.5,
+    "opp_points": 45.5,
+    "day_margin": 48.0,
+    "cumulative_margin": 56.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 8.5 分變成領先 56.5 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Alex Bregman",
+     "points": 24.0
+    },
+    "best_player_both_teams": {
+     "name": "Alex Bregman",
+     "points": 24.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": null,
+  "largest_lead": {
+   "points": 62.5,
+   "after": "第 5 天（9/25 週五）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Jared Jones",
+    "points": 47.0,
+    "games_played": 2
+   },
+   {
+    "name": "Zack Wheeler",
+    "points": 37.0,
+    "games_played": 2
+   },
+   {
+    "name": "Michael Soroka",
+    "points": 36.0,
+    "games_played": 2
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Nolan Arenado",
+    "points": 38.5,
+    "games_played": 6
+   },
+   {
+    "name": "Alex Bregman",
+    "points": 22.5,
+    "games_played": 2
+   },
+   {
+    "name": "Dominic Canzone",
+    "points": 21.5,
+    "games_played": 6
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（9/27 週日）",
+   "my_points": 93.5,
+   "opp_points": 45.5,
+   "my_top": [
+    {
+     "name": "Zack Wheeler",
+     "points": 18.0,
+     "line": "6 局、5 安、1 責失、0 保送、5 K、勝投、優質先發"
+    },
+    {
+     "name": "Jared Jones",
+     "points": 16.0,
+     "line": "4 局、1 安、0 責失、0 保送、5 K"
+    },
+    {
+     "name": "Jo Adell",
+     "points": 10.0,
+     "line": "3 打數 2 安、1 全壘打、1 得分、1 打點、1 保送"
+    },
+    {
+     "name": "Michael Soroka",
+     "points": 9.0,
+     "line": "4.2 局、3 安、3 責失、2 保送、4 K"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Zack Wheeler",
+     "Jared Jones",
+     "Jo Adell",
+     "Michael Soroka"
+    ],
+    "points": 53.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Jared Jones",
+     "points": 47.0,
+     "games_played": 2
+    },
+    "對手": {
+     "name": "Nolan Arenado",
+     "points": 38.5,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 2 天（9/22 週二）",
+    "margin": 58.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 6 天（9/26 週六）",
+    "margin": 54.0
+   },
+   "first_day_my_team_won_the_day": "第 2 天（9/22 週二）",
+   "days_my_team_won": 3,
+   "days_opp_won": 3,
+   "best_single_player_day": {
+    "team": "我方",
+    "day": "第 2 天（9/22 週二）",
+    "name": "Jared Jones",
+    "points": 31.0,
+    "line": "7 局、1 安、0 責失、0 保送、9 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 2 天（9/22 週二）",
+    "name": "Jared Jones",
+    "points": 31.0,
+    "line": "7 局、1 安、0 責失、0 保送、9 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 7 天（9/27 週日）",
+    "name": "Alex Bregman",
+    "points": 24.0,
+    "line": "4 打數 4 安、2 全壘打、1 二壘安打、3 得分、4 打點、1 保送"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -37.0,
+    "negative_games": {
+     "count": 19,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（9/22 週二）",
+      "name": "Corey Seager",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Corey Seager 第 2 天（9/22 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 3 天（9/23 週三）",
+      "name": "Jake Bauers",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jake Bauers 第 3 天（9/23 週三）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 2 天（9/22 週二）",
+      "name": "Jake Bauers",
+      "points": -3.5,
+      "line": "4 打數 1 安、3 三振",
+      "summary": "Jake Bauers 第 2 天（9/22 週二）：4 打數 1 安、3 三振，得 -3.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jake Bauers",
+      "strikeouts": 12,
+      "points_lost_to_strikeouts": -18.0,
+      "summary": "Jake Bauers 整週被三振 12 次，三振被扣 18 分"
+     },
+     {
+      "name": "Corey Seager",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Corey Seager 整週被三振 9 次，三振被扣 13.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（9/27 週日）",
+      "name": "DJ Herz",
+      "earned_runs": 4,
+      "points": -2.0,
+      "line": "3 局、6 安、4 責失、1 保送、2 K",
+      "summary": "DJ Herz 第 7 天（9/27 週日）：3 局、6 安、4 責失、1 保送、2 K，得 -2 分"
+     },
+     {
+      "day": "第 7 天（9/27 週日）",
+      "name": "JR Ritchie",
+      "earned_runs": 4,
+      "points": 5.0,
+      "line": "5.2 局、7 安、4 責失、2 保送、2 K、敗投",
+      "summary": "JR Ritchie 第 7 天（9/27 週日）：5.2 局、7 安、4 責失、2 保送、2 K、敗投，得 5 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Jake Bauers",
+     "points": -7.0,
+     "games_played": 5
+    }
+   },
+   "對手": {
+    "negative_points_total": -33.0,
+    "negative_games": {
+     "count": 18,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 3 天（9/23 週三）",
+      "name": "Sal Stewart",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Sal Stewart 第 3 天（9/23 週三）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 5 天（9/25 週五）",
+      "name": "Jake McCarthy",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jake McCarthy 第 5 天（9/25 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 2 天（9/22 週二）",
+      "name": "Jake McCarthy",
+      "points": -4.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Jake McCarthy 第 2 天（9/22 週二）：4 打數 0 安、2 三振，得 -4 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Sal Stewart",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Sal Stewart 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Alec Burleson",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Alec Burleson 整週被三振 6 次，三振被扣 9 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 3 天（9/23 週三）",
+      "name": "Walbert Urena",
+      "earned_runs": 5,
+      "points": 0.0,
+      "line": "4 局、7 安、5 責失、1 保送、2 K、敗投",
+      "summary": "Walbert Urena 第 3 天（9/23 週三）：4 局、7 安、5 責失、1 保送、2 K、敗投，得 0 分"
+     },
+     {
+      "day": "第 2 天（9/22 週二）",
+      "name": "Michael King",
+      "earned_runs": 5,
+      "points": 4.0,
+      "line": "4 局、6 安、5 責失、2 保送、5 K、敗投",
+      "summary": "Michael King 第 2 天（9/22 週二）：4 局、6 安、5 責失、2 保送、5 K、敗投，得 4 分"
+     },
+     {
+      "day": "第 7 天（9/27 週日）",
+      "name": "Kyle Freeland",
+      "earned_runs": 4,
+      "points": 1.0,
+      "line": "4 局、7 安、4 責失、0 保送、2 K、敗投",
+      "summary": "Kyle Freeland 第 7 天（9/27 週日）：4 局、7 安、4 責失、0 保送、2 K、敗投，得 1 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Sal Stewart",
+     "points": -4.0,
+     "games_played": 6
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 2 天（9/22 週二）",
+    "name": "Michael Soroka",
+    "points": 27.0,
+    "line": "7 局、2 安、1 責失、1 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（9/22 週二）",
+    "name": "Jared Jones",
+    "points": 31.0,
+    "line": "7 局、1 安、0 責失、0 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（9/25 週五）",
+    "name": "Joe Ryan",
+    "points": 21.0,
+    "line": "6 局、4 安、2 責失、1 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（9/27 週日）",
+    "name": "Alex Bregman",
+    "points": 24.0,
+    "line": "4 打數 4 安、2 全壘打、1 二壘安打、3 得分、4 打點、1 保送"
+   }
+  ],
+  "single_day_minus_5_or_worse": [],
+  "bench_points_not_counted": {
+   "total": 3.0,
+   "items": [
+    {
+     "day": "第 4 天（9/24 週四）",
+     "name": "Patrick Sandoval",
+     "points": 3.0,
+     "line": "1 局、1 安、0 責失、0 保送、1 K"
+    }
+   ]
+  },
+  "roster_names": [
+   "Alec Bohm",
+   "Alec Burleson",
+   "Alex Bregman",
+   "Blake Snell",
+   "Brett Baty",
+   "Bryce Harper",
+   "Cade Smith",
+   "Cal Quantrill",
+   "Chase Burns",
+   "Chris Bassitt",
+   "Clay Holmes",
+   "Connelly Early",
+   "Corbin Burnes",
+   "Corey Seager",
+   "DJ Herz",
+   "Dominic Canzone",
+   "Drake Baldwin",
+   "Elmer Rodriguez",
+   "Emerson Hancock",
+   "Francisco Lindor",
+   "Garrett Crochet",
+   "Geraldo Perdomo",
+   "JR Ritchie",
+   "Jac Caglianone",
+   "Jackson Jobe",
+   "Jackson Merrill",
+   "Jacob Latz",
+   "Jake Bauers",
+   "Jake Irvin",
+   "Jake McCarthy",
+   "Janson Junk",
+   "Jared Jones",
+   "Jhoan Duran",
+   "Jo Adell",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Junior Caminero",
+   "Justin Verlander",
+   "Ketel Marte",
+   "Kevin Gausman",
+   "Kumar Rocker",
+   "Kyle Freeland",
+   "Kyle Stowers",
+   "Luis Arraez",
+   "MacKenzie Gore",
+   "Martin Perez",
+   "Michael King",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Nico Hoerner",
+   "Nolan Arenado",
+   "Patrick Sandoval",
+   "Ranger Suarez",
+   "Rhett Lowder",
+   "River Ryan",
+   "Ryan Gusto",
+   "Sal Stewart",
+   "Sonny Gray",
+   "Tanner Bibee",
+   "Walbert Urena",
+   "Zac Thornton",
+   "Zack Wheeler"
+  ]
+ },
+ "final": "**Merrill Madness 逆襲季軍戰　最終 366.5‑310.0 取勝**\n\n本週季軍決定戰，Merrill Madness 以 366.5 分對 310.0 分擊敗富邦總冠軍看來下半季烙賽了，贏下 56.5 分的差距，成功奪下季軍。\n\n**關鍵日一：第 2 天（9/22 週二）**\n我方先發 Jared Jones 爆發，拿下全場最高 31.0 分，單日領先擴大至 58.5 分，成為本週 MVP。對手僅得 48.5 分，局勢一度大幅傾向我方。\n\n**關鍵日二：第 5 天（9/25 週五）**\nJoe Ryan 交出 21.0 分的優質先發表現，讓領先再度擴大至 62.5 分，將優勢推向最高點。\n\n**關鍵日三：第 6 天（9/26 週六）**\n富邦的 Rhett Lowder 逆襲，拿下 17.0 分並把我方領先縮小至僅剩 8.5 分，形勢一度緊張。\n\n**本週 MVP**\nMerrill Madness 的 Jared Jones（47.0 分）與富邦的 Nolan Arenado（38.5 分）分別榮獲雙方 MVP。\n\n**扯後腿**\n我方方面，Corey Seager（-4.5 分）與 Jake Bauers（整週被三振 12 次，三振被扣 18 分）拖累，負分累計 -37.0；投手 DJ Herz（第 7 天（9/27 週日）3 局、6 安、4 責失、1 保送、2 K）亦貢獻 -2 分。對手方面，Sal Stewart（整週被三振 8 次，三振被扣 12 分）與投手 Walbert Urena（第 3 天（9/23 週三）4 局、7 安、5 責失、1 保送、2 K、敗投）分別拖累，負分累計 -33.0。\n\n**板凳上的遺憾**\n第 4 天（9/24 週四）Patrick Sandoval 雖貢獻 3.0 分，卻因在板凳上而未計入總分。\n\nMerrill Madness 以穩定的先發表現與關鍵時刻的持續領先，最終笑到最後，成功摘下季軍。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 逆襲季軍戰　最終 366.5‑310.0 取勝**  \n\n本週季軍決定戰，Merrill Madness 以 366.5 分對 310.0 分擊敗富邦總冠軍看來下半季烙賽了，贏下 56.5 分的差距，成功奪下季軍。  \n\n**關鍵日一：第 2 天（9/22 週二）**  \n我方先發 Jared Jones 爆發，拿下全場最高 31.0 分，單日領先擴大至 58.5 分，成為本週 MVP。對手僅得 48.5 分，局勢一度大幅傾向我方。  \n\n**關鍵日二：第 5 天（9/25 週五）**  \nJoe Ryan 交出 21.0 分的優質先發表現，讓領先再度擴大至 62.5 分，將優勢推向最高點。  \n\n**關鍵日三：第 6 天（9/26 週六）**  \n富邦的 Rhett Lowder 逆襲，拿下 17.0 分並把我方領先縮小至僅剩 8.5 分，形勢一度緊張。  \n\n**本週 MVP**  \nMerrill Madness 的 Jared Jones（47.0 分）與富邦的 Nolan Arenado（38.5 分）分別榮獲雙方 MVP。  \n\n**扯後腿**  \n我方方面，Corey Seager（-4.5 分）與 Jake Bauers（共 -8.0 分）三振過多，累計負分 -37.0；而對手則有 Sal Stewart（-4.5 分）與 Jake McCarthy（-8.5 分）同樣因三振拖累，負分 -33.0。  \n\n**板凳上的遺憾**  \n第 4 天（9/24 週四）Patrick Sandoval 雖貢獻 3.0 分，卻因在板凳上而未計入總分。  \n\nMerrill Madness 以穩定的先發表現與關鍵時刻的逆轉，最終笑到最後，成功摘下季軍。",
+   "program_notes": [
+    "「Merrill Madness 以穩定的先發表現與關鍵時刻的逆轉，最終笑到最後，成功摘下季軍。」用了「逆轉」，但第 4 天結束後領先的是我方（前一天是我方），沒有換人領先",
+    "扯後腿要寫到我方的吞 K 王：Jake Bauers 整週被三振 12 次，三振被扣 18 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到我方的投手大爆炸 DJ Herz（第 7 天（9/27 週日） 3 局、6 安、4 責失、1 保送、2 K）",
+    "扯後腿要寫到對手的吞 K 王：Sal Stewart 整週被三振 8 次，三振被扣 12 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的投手大爆炸 Walbert Urena（第 3 天（9/23 週三） 4 局、7 安、5 責失、1 保送、2 K、敗投）"
+   ],
+   "problems": [
+    {
+     "quote": "Merrill Madness 以穩定的先發表現與關鍵時刻的逆轉，最終笑到最後，成功摘下季軍。",
+     "issue": "事實中沒有任何領先交換或逆轉情況，整週領先始終在我方，使用「逆轉」不符事實。",
+     "fix": "改為「Merrill Madness 以穩定的先發表現與關鍵時刻的持續領先，最終笑到最後，成功摘下季軍。」"
+    }
+   ],
+   "dropped": [
+    {
+     "quote": "扯後腿 我方方面，Corey Seager（-4.5 分）與 Jake Bauers（共 -8.0 分）三振過多，累計負分 -37.0；而對手則有 Sal Stewart（-4.5 分）與 Jake McCarthy（-8.5 分）同樣因三振拖累，負分 -33.0。",
+     "issue": "缺少「三振次數」資訊，根據規則比較時必須在同一句中寫出球員姓名與其全週三振次數。",
+     "fix": "改為「我方方面，Corey Seager（-4.5 分，9 次三振）與 Jake Bauers（共 -8.0 分，12 次三振）三振過多，累計負分 -37.0；而對手則有 Sal Stewart（-4.5 分，8 次三振）與 Jake McCarthy（-8.5 分，7 次三振）同樣因三振拖累，負分 -33.0。」",
+     "dropped_because": "引用不在戰報裡"
+    },
+    {
+     "quote": "扯後腿 我方方面，Corey Seager（-4.5 分）與 Jake Bauers（共 -8.0 分）三振過多，累計負分 -37.0；而對手則有 Sal Stewart（-4.5 分）與 Jake McCarthy（-8.5 分）同樣因三振拖累，負分 -33.0。",
+     "issue": "缺少我方投手 DJ Herz 的大爆炸資訊，根據「扯後腿」必須列出所有符合條件的投手。",
+     "fix": "在同段落加入「DJ Herz（第 7 天，3 局、6 安、4 責失、1 保送、2 K，得 -2 分）」。",
+     "dropped_because": "引用不在戰報裡"
+    },
+    {
+     "quote": "扯後腿 我方方面，Corey Seager（-4.5 分）與 Jake Bauers（共 -8.0 分）三振過多，累計負分 -37.0；而對手則有 Sal Stewart（-4.5 分）與 Jake McCarthy（-8.5 分）同樣因三振拖累，負分 -33.0。",
+     "issue": "缺少對手投手 Walbert Urena 的大爆炸資訊，根據「扯後腿」必須列出所有符合條件的投手。",
+     "fix": "在同段落加入「Walbert Urena（第 3 天，4 局、7 安、5 責失、1 保送、2 K，得 0 分）」。",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 逆襲季軍戰　最終 366.5‑310.0 取勝**  \n\n本週季軍決定戰，Merrill Madness 以 366.5 分對 310.0 分擊敗富邦總冠軍看來下半季烙賽了，贏下 56.5 分的差距，成功奪下季軍。  \n\n**關鍵日一：第 2 天（9/22 週二）**  \n我方先發 Jared Jones 爆發，拿下全場最高 31.0 分，單日領先擴大至 58.5 分，成為本週 MVP。對手僅得 48.5 分，局勢一度大幅傾向我方。  \n\n**關鍵日二：第 5 天（9/25 週五）**  \nJoe Ryan 交出 21.0 分的優質先發表現，讓領先再度擴大至 62.5 分，將優勢推向最高點。  \n\n**關鍵日三：第 6 天（9/26 週六）**  \n富邦的 Rhett Lowder 逆襲，拿下 17.0 分並把我方領先縮小至僅剩 8.5 分，形勢一度緊張。  \n\n**本週 MVP**  \nMerrill Madness 的 Jared Jones（47.0 分）與富邦的 Nolan Arenado（38.5 分）分別榮獲雙方 MVP。  \n\n**扯後腿**  \n我方方面，Corey Seager（-4.5 分）與 Jake Bauers（整週被三振 12 次，三振被扣 18 分）拖累，負分累計 -37.0；投手 DJ Herz（第 7 天（9/27 週日）3 局、6 安、4 責失、1 保送、2 K）亦貢獻 -2 分。對手方面，Sal Stewart（整週被三振 8 次，三振被扣 12 分）與投手 Walbert Urena（第 3 天（9/23 週三）4 局、7 安、5 責失、1 保送、2 K、敗投）分別拖累，負分累計 -33.0。  \n\n**板凳上的遺憾**  \n第 4 天（9/24 週四）Patrick Sandoval 雖貢獻 3.0 分，卻因在板凳上而未計入總分。  \n\nMerrill Madness 以穩定的先發表現與關鍵時刻的持續領先，最終笑到最後，成功摘下季軍。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 16526
+}

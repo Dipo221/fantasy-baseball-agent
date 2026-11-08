@@ -7,7 +7,7 @@ import aisuite as ai
 
 MODEL = "groq:openai/gpt-oss-120b"
 MAX_WAIT_SECONDS = 65      # 每分鐘的限制等一下就好；要等更久（每日額度用完）就直接報錯
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 6          # 每分鐘 8,000 tokens 很容易撞到，多試幾次
 USAGE = {"calls": 0, "tokens": 0}
 _client = None
 
@@ -59,7 +59,8 @@ def rate_limit_wait(error):
     return None
 
 
-def chat(system, user, temperature=0.3, max_tokens=4000):
+def chat(system, user, temperature=0.3, max_tokens=2500):
+    """max_tokens 會被 Groq 算進「每分鐘用量」的預估，設太大很容易撞到 8,000 的上限。"""
     client = _get_client()
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
@@ -67,10 +68,19 @@ def chat(system, user, temperature=0.3, max_tokens=4000):
                 model=MODEL, temperature=temperature, reasoning_effort="low", max_completion_tokens=max_tokens,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
         except Exception as exc:
+            too_big = re.search(r"Request too large.*?Limit (\d+), Requested (\d+)", safe_error(exc))
+            if too_big and attempt < MAX_ATTEMPTS:          # 413：單次請求超過每分鐘上限 → 調低回覆上限再試
+                limit, requested = map(int, too_big.groups())
+                new_max = max_tokens - (requested - limit) - 300
+                if new_max >= 1200:
+                    print(f"（請求太大：{requested} > {limit}，回覆上限從 {max_tokens} 調成 {new_max} 再試）")
+                    max_tokens = new_max
+                    continue
             wait = rate_limit_wait(exc)
             if attempt < MAX_ATTEMPTS and wait is not None and wait <= MAX_WAIT_SECONDS:
+                wait += 2 * attempt                    # 越後面的重試等越久，避免一直剛好撞到
                 print(f"（Groq 每分鐘用量到上限，等 {wait:.0f} 秒後重試）")
-                time.sleep(wait + 1)
+                time.sleep(wait)
                 continue
             raise RuntimeError("Groq 呼叫失敗：\n" + safe_error(exc)) from None
         USAGE["calls"] += 1
