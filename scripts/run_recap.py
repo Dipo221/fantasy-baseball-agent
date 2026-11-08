@@ -20,4 +20,4 @@ stem = f"recap_w{week}_t{tid}"
 (out / f"{stem}.md").write_text(res["final"], encoding="utf-8")
 matchup_chart(res["facts"], out / f"{stem}.png")
 print(res["final"])
-print("\n定稿程式核對：", res["final_program_notes"] or "全部通過", "｜本篇 tokens：", res["tokens"])
+print("\n定稿程式核對：", res["final_program_notes"] or "全部通過", "｜LLM 呼叫", res["calls"], "次、tokens", res["tokens"])

@@ -76,4 +76,76 @@ def test_narrow_space_in_name_is_normalized(w16):
 
 
 def test_missing_strikeout_king_is_caught(w16):
-    assert any("吞 K 王 Jonathan Aranda" in n for n in program_checks("雙方 303.5 : 303.5 平手。", w16))
+    assert any("吞 K 王：Jonathan Aranda" in n for n in program_checks("雙方 303.5 : 303.5 平手。", w16))
+
+
+def test_unsupported_number_sentence_is_dropped(w16):
+    """第 6 版：寫手把兩人的三振扣分自己加總成 -33.0，改兩次都沒改掉 → 程式刪掉那句。"""
+    from fbb.recap import drop_unsupported_sentences
+    text = "我方負分總計 -55.0 分。Aranda 與 Harper 兩人共因 11 次三振損失 -33.0 分。Joe Ryan 失 8 分。"
+    out, removed = drop_unsupported_sentences(text, w16)
+    assert "33.0" not in out and "-55.0" in out and "Joe Ryan" in out
+    assert len(removed) == 1
+
+
+def test_number_note_quotes_the_sentence(w16):
+    notes = program_checks("雙方 303.5 : 303.5 平手。兩人共損失 -33.0 分。", w16)
+    assert any("「兩人共損失 -33.0 分。」" in n for n in notes)
+
+
+def test_games_played_not_days(w16):
+    assert "games_played" in w16["highlights"]["week_mvp"]["我方"]
+    assert "Jonathan Aranda 整週被三振 11 次，三振被扣 16.5 分" in w16["drag"]["我方"]["strikeout_leaders"][0]["summary"]
+
+
+def test_wrong_week_high_is_caught(w16):
+    """第 7 版：說本週我方單日最高是 Jared Jones 20 分，其實是 Zack Wheeler 24 分。"""
+    text = "Emerson Hancock 砍下 14 分，但本週我方單日最高得分仍是第 5 天 Jared Jones 的 20 分。"
+    assert any("本週我方單日最高是 Zack Wheeler" in n for n in program_checks(text, w16))
+
+
+def test_combined_with_other_wording(w16):
+    """第 7 版：用「共同貢獻」而不是「合計」，一樣要列出四個人。"""
+    text = "Ranger Suarez 與 Geraldo Perdomo 及 Kyle Stowers 共同貢獻 44.5 分。"
+    assert any("少寫了 Carson Whisenhunt" in n for n in program_checks(text, w16))
+
+
+def test_strikeout_king_needs_count(w16):
+    """第 7 版：提到 Aranda 但沒寫 11 次三振。"""
+    notes = program_checks("三振災難的 Jonathan Aranda（-4.5 分）。", w16)
+    assert any("吞 K 王：Jonathan Aranda" in n for n in notes)
+
+
+def test_v8_issues(w16):
+    """第 8 版：「根據 highlights」寫出欄位名稱；第 7 天只是追平卻寫「逆轉」（句子本身沒寫第幾天）；只寫姓的 MVP 被誤報。"""
+    notes = program_checks("根據 highlights，雙方 303.5 : 303.5 平手。", w16)
+    assert any("highlights" in n for n in notes)
+    notes = program_checks("第 7 天（7/26 週日）最後一天。Ranger Suarez 砍下 14 分，完成絕佳逆轉。", w16)
+    assert any("逆轉" in n for n in notes)
+    notes = program_checks("本週雙方的 MVP 已如前述，Devers 的穩定輸出與 Bibee 的高分表現各自亮眼。", w16)
+    assert not any("MVP" in n for n in notes)
+
+
+def test_situation_quotes_removed(w16):
+    from fbb.recap import postprocess
+    assert postprocess("我方開局即「開始落後 30 分」。", w16) == "我方開局即開始落後 30 分。"
+
+
+def test_misspelled_name_is_fixed():
+    """第 9 版（第 23 週）：寫手把 Kyle Stowers 拼成 Kyle Stovers → 程式自動改正。"""
+    from fbb.recap import build_facts, fix_names, unknown_name_errors
+    f = build_facts(load_season(), 23, 2)
+    text, fixed = fix_names("Kyle Stovers 整週被三振 10 次。Elly De La Cruz 吞 9 次。", f)
+    assert text.startswith("Kyle Stowers") and fixed == [("Kyle Stovers", "Kyle Stowers")]
+    assert unknown_name_errors("Mike Trout 轟出全壘打。Merrill Madness 獲勝。", f) == \
+        ["「Mike Trout」不是本週雙方名單裡的球員，請確認名字或刪掉"]
+
+
+def test_bench_paragraph_removed_any_wording(w16):
+    """第 9 版（第 1 週）：板凳沒有分數，寫手換了寫法「本週板凳上並無任何白白浪費的分數」→ 整段刪掉。"""
+    from fbb.recap import postprocess
+    text = "雙方平手。\n\n**扯後腿**\nJoe Ryan 失 8 分。\n\n本週板凳上並無任何「白白浪費的分數」可供提及。\n\n期待下週。"
+    out = postprocess(text, w16)
+    assert "板凳" not in out and "期待下週" in out and "扯後腿" in out
+    out = postprocess("雙方平手。\n\n**板凳上的遺憾**\n\n本週沒有板凳分數。\n\n期待下週。", w16)
+    assert "板凳" not in out and out.endswith("期待下週。")

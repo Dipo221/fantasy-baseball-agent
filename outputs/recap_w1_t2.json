@@ -1,0 +1,702 @@
+{
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 1,
+  "stage": "例行賽",
+  "dates": "2026-03-25 ~ 2026-04-05",
+  "my_team": "Merrill Madness",
+  "opponent": "hong",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "8-14-0",
+   "note": "整季最終戰績，不是當週當下的戰績"
+  },
+  "final_score": {
+   "my": 404.0,
+   "opp": 456.5,
+   "margin": -52.5,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（3/25 週三）",
+    "my_points": 4.0,
+    "opp_points": 9.5,
+    "day_margin": -5.5,
+    "cumulative_margin": -5.5,
+    "leader_after_day": "對手",
+    "situation": "開始落後 5.5 分",
+    "my_best_player": {
+     "name": "Austin Wells",
+     "points": 4.0
+    },
+    "opp_best_player": {
+     "name": "Logan Webb",
+     "points": 6.0
+    },
+    "best_player_both_teams": {
+     "name": "Logan Webb",
+     "points": 6.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（3/26 週四）",
+    "my_points": 27.0,
+    "opp_points": 12.5,
+    "day_margin": 14.5,
+    "cumulative_margin": 9.0,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 5.5 分變成領先 9 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Jo Adell",
+     "points": 4.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 20.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（3/27 週五）",
+    "my_points": 37.0,
+    "opp_points": 45.0,
+    "day_margin": -8.0,
+    "cumulative_margin": 1.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 9 分變成領先 1 分",
+    "my_best_player": {
+     "name": "Shea Langeliers",
+     "points": 15.5
+    },
+    "opp_best_player": {
+     "name": "Kevin Gausman",
+     "points": 28.0
+    },
+    "best_player_both_teams": {
+     "name": "Kevin Gausman",
+     "points": 28.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（3/28 週六）",
+    "my_points": 33.5,
+    "opp_points": 70.0,
+    "day_margin": -36.5,
+    "cumulative_margin": -35.5,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 1 分變成落後 35.5 分",
+    "my_best_player": {
+     "name": "Reynaldo Lopez",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Michael Wacha",
+     "points": 23.0
+    },
+    "best_player_both_teams": {
+     "name": "Michael Wacha",
+     "points": 23.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（3/29 週日）",
+    "my_points": 25.5,
+    "opp_points": 26.0,
+    "day_margin": -0.5,
+    "cumulative_margin": -36.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 35.5 分變成落後 36 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Randy Arozarena",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（3/30 週一）",
+    "my_points": 34.5,
+    "opp_points": 49.5,
+    "day_margin": -15.0,
+    "cumulative_margin": -51.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 36 分變成落後 51 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Jose Altuve",
+     "points": 21.0
+    },
+    "best_player_both_teams": {
+     "name": "Jose Altuve",
+     "points": 21.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（3/31 週二）",
+    "my_points": 21.5,
+    "opp_points": 57.0,
+    "day_margin": -35.5,
+    "cumulative_margin": -86.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 51 分變成落後 86.5 分",
+    "my_best_player": {
+     "name": "Zach Eflin",
+     "points": 10.0
+    },
+    "opp_best_player": {
+     "name": "Shohei Ohtani",
+     "points": 22.0
+    },
+    "best_player_both_teams": {
+     "name": "Shohei Ohtani",
+     "points": 22.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 8 天（4/1 週三）",
+    "my_points": 53.5,
+    "opp_points": 57.0,
+    "day_margin": -3.5,
+    "cumulative_margin": -90.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 86.5 分變成落後 90 分",
+    "my_best_player": {
+     "name": "Nick Pivetta",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Kevin Gausman",
+     "points": 28.0
+    },
+    "best_player_both_teams": {
+     "name": "Kevin Gausman",
+     "points": 28.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 9 天（4/2 週四）",
+    "my_points": 25.0,
+    "opp_points": 7.5,
+    "day_margin": 17.5,
+    "cumulative_margin": -72.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 90 分變成落後 72.5 分",
+    "my_best_player": {
+     "name": "Reynaldo Lopez",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Rafael Devers",
+     "points": 7.5
+    },
+    "best_player_both_teams": {
+     "name": "Reynaldo Lopez",
+     "points": 11.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 10 天（4/3 週五）",
+    "my_points": 51.5,
+    "opp_points": 43.0,
+    "day_margin": 8.5,
+    "cumulative_margin": -64.0,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 72.5 分變成落後 64 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Mitch Keller",
+     "points": 12.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 18.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 11 天（4/4 週六）",
+    "my_points": 30.0,
+    "opp_points": 12.5,
+    "day_margin": 17.5,
+    "cumulative_margin": -46.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 64 分變成落後 46.5 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Bryan Reynolds",
+     "points": 6.5
+    },
+    "best_player_both_teams": {
+     "name": "Emerson Hancock",
+     "points": 19.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 12 天（4/5 週日）",
+    "my_points": 61.0,
+    "opp_points": 67.0,
+    "day_margin": -6.0,
+    "cumulative_margin": -52.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 46.5 分變成落後 52.5 分",
+    "my_best_player": {
+     "name": "Brent Rooker",
+     "points": 19.5
+    },
+    "opp_best_player": {
+     "name": "Jack Leiter",
+     "points": 18.0
+    },
+    "best_player_both_teams": {
+     "name": "Brent Rooker",
+     "points": 19.5,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 2 天（3/26 週四）",
+    "第 4 天（3/28 週六）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 90.0,
+   "after": "第 8 天（4/1 週三）"
+  },
+  "largest_lead": {
+   "points": 9.0,
+   "after": "第 2 天（3/26 週四）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Shea Langeliers",
+    "points": 36.0,
+    "games_played": 9
+   },
+   {
+    "name": "MacKenzie Gore",
+    "points": 34.0,
+    "games_played": 2
+   },
+   {
+    "name": "Maikel Garcia",
+    "points": 30.5,
+    "games_played": 8
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Kevin Gausman",
+    "points": 56.0,
+    "games_played": 2
+   },
+   {
+    "name": "Shohei Ohtani",
+    "points": 44.5,
+    "games_played": 9
+   },
+   {
+    "name": "Jose Altuve",
+    "points": 41.5,
+    "games_played": 10
+   }
+  ],
+  "final_day": {
+   "day": "第 12 天（4/5 週日）",
+   "my_points": 61.0,
+   "opp_points": 67.0,
+   "my_top": [
+    {
+     "name": "Brent Rooker",
+     "points": 19.5,
+     "line": "4 打數 2 安、2 全壘打、2 得分、6 打點、1 保送、1 三振"
+    },
+    {
+     "name": "Jackson Merrill",
+     "points": 13.0,
+     "line": "5 打數 3 安、1 全壘打、3 得分、2 打點"
+    },
+    {
+     "name": "Keider Montero",
+     "points": 10.0,
+     "line": "4.1 局、3 安、2 責失、1 保送、3 K、敗投"
+    },
+    {
+     "name": "Maikel Garcia",
+     "points": 9.5,
+     "line": "5 打數 2 安、1 全壘打、1 得分、3 打點、1 三振"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Brent Rooker",
+     "Jackson Merrill",
+     "Keider Montero",
+     "Maikel Garcia"
+    ],
+    "points": 52.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Shea Langeliers",
+     "points": 36.0,
+     "games_played": 9
+    },
+    "對手": {
+     "name": "Kevin Gausman",
+     "points": 56.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 9 天（4/2 週四）",
+    "margin": 17.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 4 天（3/28 週六）",
+    "margin": 36.5
+   },
+   "first_day_my_team_won_the_day": "第 2 天（3/26 週四）",
+   "days_my_team_won": 4,
+   "days_opp_won": 8,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 3 天（3/27 週五）",
+    "name": "Kevin Gausman",
+    "points": 28.0,
+    "line": "6 局、1 安、1 責失、0 保送、11 K、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 2 天（3/26 週四）",
+    "name": "Joe Ryan",
+    "points": 20.0,
+    "line": "5.1 局、1 安、0 責失、2 保送、7 K"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（3/27 週五）",
+    "name": "Kevin Gausman",
+    "points": 28.0,
+    "line": "6 局、1 安、1 責失、0 保送、11 K、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -80.0,
+    "negative_games": {
+     "count": 34,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 8 天（4/1 週三）",
+      "name": "Shane Smith",
+      "points": -8.0,
+      "line": "3 局、8 安、7 責失、2 保送、1 K、敗投",
+      "summary": "Shane Smith 第 8 天（4/1 週三）：3 局、8 安、7 責失、2 保送、1 K、敗投，得 -8 分"
+     },
+     {
+      "day": "第 12 天（4/5 週日）",
+      "name": "Bryan Abreu",
+      "points": -5.0,
+      "line": "0.1 局、2 安、2 責失、1 保送、0 K、敗投",
+      "summary": "Bryan Abreu 第 12 天（4/5 週日）：0.1 局、2 安、2 責失、1 保送、0 K、敗投，得 -5 分"
+     },
+     {
+      "day": "第 2 天（3/26 週四）",
+      "name": "Jackson Merrill",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jackson Merrill 第 2 天（3/26 週四）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Brent Rooker",
+      "strikeouts": 15,
+      "points_lost_to_strikeouts": -22.5,
+      "summary": "Brent Rooker 整週被三振 15 次，三振被扣 22.5 分"
+     },
+     {
+      "name": "Shea Langeliers",
+      "strikeouts": 12,
+      "points_lost_to_strikeouts": -18.0,
+      "summary": "Shea Langeliers 整週被三振 12 次，三振被扣 18 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 8 天（4/1 週三）",
+      "name": "Shane Smith",
+      "earned_runs": 7,
+      "points": -8.0,
+      "line": "3 局、8 安、7 責失、2 保送、1 K、敗投",
+      "summary": "Shane Smith 第 8 天（4/1 週三）：3 局、8 安、7 責失、2 保送、1 K、敗投，得 -8 分"
+     },
+     {
+      "day": "第 2 天（3/26 週四）",
+      "name": "Nick Pivetta",
+      "earned_runs": 6,
+      "points": -3.0,
+      "line": "3 局、7 安、6 責失、3 保送、4 K、敗投",
+      "summary": "Nick Pivetta 第 2 天（3/26 週四）：3 局、7 安、6 責失、3 保送、4 K、敗投，得 -3 分"
+     },
+     {
+      "day": "第 7 天（3/31 週二）",
+      "name": "Brayan Bello",
+      "earned_runs": 5,
+      "points": -1.0,
+      "line": "4.2 局、8 安、5 責失、3 保送、2 K、敗投",
+      "summary": "Brayan Bello 第 7 天（3/31 週二）：4.2 局、8 安、5 責失、3 保送、2 K、敗投，得 -1 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Shane Smith",
+     "points": -9.0,
+     "games_played": 2
+    }
+   },
+   "對手": {
+    "negative_points_total": -49.5,
+    "negative_games": {
+     "count": 27,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 3 天（3/27 週五）",
+      "name": "Rafael Devers",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Rafael Devers 第 3 天（3/27 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 10 天（4/3 週五）",
+      "name": "Rafael Devers",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Rafael Devers 第 10 天（4/3 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 5 天（3/29 週日）",
+      "name": "Bryan Reynolds",
+      "points": -3.5,
+      "line": "5 打數 0 安、1 得分、3 三振",
+      "summary": "Bryan Reynolds 第 5 天（3/29 週日）：5 打數 0 安、1 得分、3 三振，得 -3.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Rafael Devers",
+      "strikeouts": 12,
+      "points_lost_to_strikeouts": -18.0,
+      "summary": "Rafael Devers 整週被三振 12 次，三振被扣 18 分"
+     },
+     {
+      "name": "Shohei Ohtani",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Shohei Ohtani 整週被三振 9 次，三振被扣 13.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 1 天（3/25 週三）",
+      "name": "Logan Webb",
+      "earned_runs": 6,
+      "points": 6.0,
+      "line": "5 局、9 安、6 責失、1 保送、7 K、敗投",
+      "summary": "Logan Webb 第 1 天（3/25 週三）：5 局、9 安、6 責失、1 保送、7 K、敗投，得 6 分"
+     },
+     {
+      "day": "第 8 天（4/1 週三）",
+      "name": "Emilio Pagan",
+      "earned_runs": 4,
+      "points": -3.0,
+      "line": "1 局、3 安、4 責失、0 保送、2 K",
+      "summary": "Emilio Pagan 第 8 天（4/1 週三）：1 局、3 安、4 責失、0 保送、2 K，得 -3 分"
+     },
+     {
+      "day": "第 2 天（3/26 週四）",
+      "name": "Zac Gallen",
+      "earned_runs": 4,
+      "points": 2.0,
+      "line": "4 局、5 安、4 責失、2 保送、2 K、敗投",
+      "summary": "Zac Gallen 第 2 天（3/26 週四）：4 局、5 安、4 責失、2 保送、2 K、敗投，得 2 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Joey Wiemer",
+     "points": -2.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 2 天（3/26 週四）",
+    "name": "Joe Ryan",
+    "points": 20.0,
+    "line": "5.1 局、1 安、0 責失、2 保送、7 K"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（3/27 週五）",
+    "name": "Kevin Gausman",
+    "points": 28.0,
+    "line": "6 局、1 安、1 責失、0 保送、11 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（3/28 週六）",
+    "name": "Michael Wacha",
+    "points": 23.0,
+    "line": "6 局、3 安、0 責失、1 保送、7 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（3/28 週六）",
+    "name": "Mitch Keller",
+    "points": 20.0,
+    "line": "6 局、3 安、0 責失、0 保送、3 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（3/30 週一）",
+    "name": "Michael Soroka",
+    "points": 20.0,
+    "line": "5 局、4 安、0 責失、1 保送、10 K、勝投"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（3/30 週一）",
+    "name": "Jose Altuve",
+    "points": 21.0,
+    "line": "4 打數 4 安、2 全壘打、4 得分、2 打點、1 保送"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（3/31 週二）",
+    "name": "Shohei Ohtani",
+    "points": 22.0,
+    "line": "6 局、1 安、0 責失、3 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 8 天（4/1 週三）",
+    "name": "Nick Pivetta",
+    "points": 20.0,
+    "line": "5 局、1 安、0 責失、2 保送、8 K、勝投"
+   },
+   {
+    "team": "對手",
+    "day": "第 8 天（4/1 週三）",
+    "name": "Kevin Gausman",
+    "points": 28.0,
+    "line": "6 局、2 安、0 責失、0 保送、10 K、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 8 天（4/1 週三）",
+    "name": "Shane Smith",
+    "points": -8.0,
+    "line": "3 局、8 安、7 責失、2 保送、1 K、敗投"
+   },
+   {
+    "team": "我方",
+    "day": "第 12 天（4/5 週日）",
+    "name": "Bryan Abreu",
+    "points": -5.0,
+    "line": "0.1 局、2 安、2 責失、1 保送、0 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  }
+ },
+ "final": "**Merrill Madness 失守 456.5 比 404 分，慘敗給 hong**\n\n本週最終比分為 **Merrill Madness 404 分** 對 **hong 456.5 分**，以 **-52.5 分** 的差距落敗。雙方 MVP 分別是我方的 **Shea Langeliers（36 分）** 與對手的 **Kevin Gausman（56 分）**，兩位先發皆在關鍵時刻發光發熱。\n\n**第 2 天（3/26 週四）** 成為本週的轉捩點，我方在開始落後 5.5 分的情況下靠 **Joe Ryan** 的 20 分大爆發，單日淨勝 14.5 分，將累計差距反超至領先 9 分，創下全週最大的領先。**第 4 天（3/28 週六）** 的逆轉更為劇烈，對手的 **Michael Wacha** 斬獲 23 分，導致我方從領先 1 分被反超至落後 35.5 分，之後的連續失分把差距一路拉大。\n\n在 **第 8 天（4/1 週三）** 我方仍在苦苦掙扎，儘管 **Nick Pivetta** 交出 20 分，但對手的 **Kevin Gausman** 再次送出 28 分，使我方的落後從 86.5 分擴大至 90 分，創下本週最大的落後。**第 9 天（4/2 週四）** 我方終於止住頹勢，**Reynaldo Lopez** 斬獲 11 分，單日縮小差距 17.5 分，將累計落後縮小至 72.5 分，稍稍緩解了頹勢。\n\n本週的 **扯後腿** 不僅來自我方投手與打者的負分表現，亦有對手的問題。\n我方負分總計 **-80.0**，其中 **Shane Smith（第 8 天）** 只投了 3 局卻送出 7 責失，拿下全週最慘的 **-8 分**；**Bryan Abreu（第 12 天）** 只出 0.1 局即負 **-5 分**，兩人皆是投手大爆炸的典型。打線方面，**Brent Rooker** 本週被三振 15 次，扣掉 **-22.5 分**，而 **Shea Langeliers** 亦因 12 次三振失去 **-18 分**。對手方面，**Rafael Devers** 本週被三振 12 次，扣除 **-18 分**，成為本週的吞 K 王；此外，對手投手 **Logan Webb** 在第 1 天投了 5 局、送出 6 責失，得到 **6 分**，亦屬於投手大爆炸的案例。\n\n本週板凳上並無任何「白白浪費的分數」可供提及，板凳未貢獻任何得分。\n\n雖然最後仍以 52.5 分之差敗北，但 **Shea Langeliers** 的穩定輸出與 **Joe Ryan** 的單日爆發仍值得稱道。期待下週能在投手陣容上做出調整，減少負分與大爆炸，讓 Merrill Madness 重回勝利軌道。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 失守 456.5 比 404 分，慘敗給 hong**  \n\n本週最終比分為 **Merrill Madness 404 分** 對 **hong 456.5 分**，以 **-52.5 分** 的差距落敗。雙方 MVP 分別是我方的 **Shea Langeliers（36 分）** 與對手的 **Kevin Gausman（56 分）**，兩位先發皆在關鍵時刻發光發熱。\n\n**第 2 天（3/26 週四）** 成為本週的轉捩點，我方在落後 5.5 分的情況下靠 **Joe Ryan** 的 20 分大爆發，單日淨勝 14.5 分，將累計差距反超至領先 9 分，創下全週最大的領先（9 分）。然而 **第 4 天（3/28 週六）** 的逆轉更為劇烈，對手的 **Michael Wacha** 斬獲 23 分，導致我方從領先 1 分被反超至落後 35.5 分，之後的連續失分把差距一路拉大。\n\n隨後 **第 8 天（4/1 週三）** 我方仍在苦苦掙扎，儘管 **Nick Pivetta** 交出 20 分，但對手的 **Kevin Gausman** 再次送出 28 分，使我方的落後從 86.5 分擴大至 90 分，創下本週最大的落後。**第 9 天（4/2 週四）** 我方終於止住頹勢，**Reynaldo Lopez** 斬獲 11 分，單日縮小差距 17.5 分，將累計落後縮小至 72.5 分，稍稍緩解了頹勢。\n\n本週的 **扯後腿** 主要來自我方投手與打者的負分表現。負分總計 **-80.0**，其中 **Shane Smith（第 8 天）** 只投了 3 局卻送出 7 責失，拿下全週最慘的 **-8 分**；**Bryan Abreu（第 12 天）** 只出 0.1 局即負 **-5 分**，兩人皆是投手大爆炸的典型。打線方面，**Brent Rooker** 本週被三振 15 次，扣掉 **-22.5 分**，而 **Shea Langeliers** 亦因 12 次三振失去 **-18 分**，讓本應高產的得分被大幅削減。\n\n本週板凳上並無任何「白白浪費的分數」可供提及，**bench_points_not_counted** 為零。  \n\n雖然最後仍以 52.5 分之差敗北，但 **Shea Langeliers** 的穩定輸出與 **Joe Ryan** 的單日爆發仍值得稱道。期待下週能在投手陣容上做出調整，減少負分與大爆炸，讓 Merrill Madness 重回勝利軌道。",
+   "program_notes": [
+    "扯後腿要寫到對手的吞 K 王：Rafael Devers 整週被三振 12 次，三振被扣 18 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的投手大爆炸 Logan Webb（第 1 天（3/25 週三） 5 局、9 安、6 責失、1 保送、7 K、敗投）",
+    "不要出現程式欄位名稱「bench_points_not_counted」，改用中文描述"
+   ],
+   "problems": [
+    {
+     "quote": "本週的 **扯後腿** 主要來自我方投手與打者的負分表現。負分總計 **-80.0**，其中 **Shane Smith（第 8 天）** 只投了 3 層卻送出 7 責失，拿下全週最慘的 **-8 分**；**Bryan Abreu（第 12 天）** 只出 0.1 層即負 **-5 分**，兩人皆是投手大爆炸的典型。打線方面，**Brent Rooker** 本週被三振 15 次，扣掉 **-22.5 分**，而 **Shea Langeliers** 亦因 12 次三振失去 **-18 分**，讓本應高產的得分被大幅削減。",
+     "issue": "未提及對手的吞 K 王 Rafael Devers（全週 12 次三振，扣除 -18 分），違反「扯後腿」必須寫到對手的吞 K 王的規則。",
+     "fix": "在「扯後腿」段落加入對手的吞 K 王資訊，例如：對手方面，Rafael Devers 本週被三振 12 次，扣除 **-18 分**。"
+    },
+    {
+     "quote": "本週的 **扯後腿** 主要來自我方投手與打者的負分表現……",
+     "issue": "未提及對手的投手大爆炸 Logan Webb（第 1 天 5 局、9 安、6 責失、1 保送、7 K、敗投），違反「扯後腿」必須寫到對手的投手大爆炸的規則。",
+     "fix": "在「扯後腿」段落加入對手投手大爆炸資訊，例如：對手投手 Logan Webb 在第 1 天投了 5 局、送出 6 責失，得到 **6 分**，屬於投手大爆炸。"
+    },
+    {
+     "quote": "本週板凳上並無任何「白白浪費的分數」可供提及，**bench_points_not_counted** 為零。",
+     "issue": "直接使用了程式欄位名稱「bench_points_not_counted」，應改為中文描述。",
+     "fix": "將該句改為：本週板凳上並無任何「白白浪費的分數」可供提及，板凳未貢獻任何得分。"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 失守 456.5 比 404 分，慘敗給 hong**  \n\n本週最終比分為 **Merrill Madness 404 分** 對 **hong 456.5 分**，以 **-52.5 分** 的差距落敗。雙方 MVP 分別是我方的 **Shea Langeliers（36 分）** 與對手的 **Kevin Gausman（56 分）**，兩位先發皆在關鍵時刻發光發熱。\n\n**第 2 天（3/26 週四）** 成為本週的轉捩點，我方在開始落後 5.5 分的情況下靠 **Joe Ryan** 的 20 分大爆發，單日淨勝 14.5 分，將累計差距反超至領先 9 分，創下全週最大的領先。**第 4 天（3/28 週六）** 的逆轉更為劇烈，對手的 **Michael Wacha** 斬獲 23 分，導致我方從領先 1 分被反超至落後 35.5 分，之後的連續失分把差距一路拉大。\n\n在 **第 8 天（4/1 週三）** 我方仍在苦苦掙扎，儘管 **Nick Pivetta** 交出 20 分，但對手的 **Kevin Gausman** 再次送出 28 分，使我方的落後從 86.5 分擴大至 90 分，創下本週最大的落後。**第 9 天（4/2 週四）** 我方終於止住頹勢，**Reynaldo Lopez** 斬獲 11 分，單日縮小差距 17.5 分，將累計落後縮小至 72.5 分，稍稍緩解了頹勢。\n\n本週的 **扯後腿** 不僅來自我方投手與打者的負分表現，亦有對手的問題。  \n我方負分總計 **-80.0**，其中 **Shane Smith（第 8 天）** 只投了 3 局卻送出 7 責失，拿下全週最慘的 **-8 分**；**Bryan Abreu（第 12 天）** 只出 0.1 局即負 **-5 分**，兩人皆是投手大爆炸的典型。打線方面，**Brent Rooker** 本週被三振 15 次，扣掉 **-22.5 分**，而 **Shea Langeliers** 亦因 12 次三振失去 **-18 分**。對手方面，**Rafael Devers** 本週被三振 12 次，扣除 **-18 分**，成為本週的吞 K 王；此外，對手投手 **Logan Webb** 在第 1 天投了 5 局、送出 6 責失，得到 **6 分**，亦屬於投手大爆炸的案例。\n\n本週板凳上並無任何「白白浪費的分數」可供提及，板凳未貢獻任何得分。\n\n雖然最後仍以 52.5 分之差敗北，但 **Shea Langeliers** 的穩定輸出與 **Joe Ryan** 的單日爆發仍值得稱道。期待下週能在投手陣容上做出調整，減少負分與大爆炸，讓 Merrill Madness 重回勝利軌道。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 20030
+}

@@ -7,6 +7,7 @@
 4. 偶爾冒出簡體字 → 定稿一律用 OpenCC 轉成台灣繁體（程式保證，不靠 prompt）。
 """
 import datetime as dt
+import difflib
 import json
 import re
 
@@ -94,9 +95,9 @@ def build_facts(season, week, tid):
                 if r["stats"] or r["points"]:
                     player_days.append({"team": side, "day": label, "name": r["name"], "points": r["points"],
                                         "stats": r["stats"]})
-                acc = per_player[t].setdefault(r["name"], {"name": r["name"], "points": 0.0, "days": 0})
+                acc = per_player[t].setdefault(r["name"], {"name": r["name"], "points": 0.0, "games_played": 0})
                 acc["points"] = round(acc["points"] + r["points"], 1)
-                acc["days"] += bool(r["stats"])
+                acc["games_played"] += bool(r["stats"])           # 出賽天數，不是「第幾天」
                 if r["points"] >= 20:
                     big.append({"team": side, "day": label, "name": r["name"], "points": r["points"],
                                 "line": stat_line(r["stats"])})
@@ -156,6 +157,7 @@ def build_facts(season, week, tid):
         "single_day_at_least_20_points": big,
         "single_day_minus_5_or_worse": negative,
         "bench_points_not_counted": {"total": round(sum(b["points"] for b in bench), 1), "items": bench},
+        "roster_names": sorted({r["name"] for sp in sps for t in (tid, opp) for r in season.roster(sp, t)}),
     }
 
 
@@ -173,7 +175,14 @@ def highlights(rows, weekly, tid, opp, player_days):
         "first_day_my_team_won_the_day": wins[0]["day"] if wins else None,
         "days_my_team_won": len(wins), "days_opp_won": sum(r["day_margin"] < 0 for r in rows),
         "best_single_player_day": {k: top[k] for k in ("team", "day", "name", "points")} | {"line": stat_line(top["stats"])},
+        "my_best_single_player_day": _best_day(player_days, "我方"),
+        "opp_best_single_player_day": _best_day(player_days, "對手"),
     }
+
+
+def _best_day(player_days, side):
+    p = max((p for p in player_days if p["team"] == side), key=lambda p: p["points"])
+    return {"day": p["day"], "name": p["name"], "points": p["points"], "line": stat_line(p["stats"])}
 
 
 def drag(player_days, side, weekly_side, scoring):
@@ -190,14 +199,17 @@ def drag(player_days, side, weekly_side, scoring):
                      key=lambda p: (-p["stats"].get(45, 0), p["points"]))
     return {
         "negative_points_total": round(sum(p["points"] for p in neg), 1),
-        "negative_player_days": len(neg),
-        "worst_single_days": [{"day": p["day"], "name": p["name"], "points": p["points"], "line": stat_line(p["stats"])}
+        "negative_games": {"count": len(neg), "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"},
+        "worst_single_days": [{"day": p["day"], "name": p["name"], "points": p["points"], "line": stat_line(p["stats"]),
+                               "summary": f"{p['name']} {p['day']}：{stat_line(p['stats'])}，得 {p['points']:g} 分"}
                               for p in neg[:3]],
-        "strikeout_leaders": [{"name": n, "strikeouts": k, "points_lost_to_strikeouts": round(k * k_pts, 1)}
+        "strikeout_leaders": [{"name": n, "strikeouts": k, "points_lost_to_strikeouts": round(k * k_pts, 1),
+                               "summary": f"{n} 整週被三振 {k} 次，三振被扣 {abs(round(k * k_pts, 1)):g} 分"}
                               for n, k in sorted(ks.items(), key=lambda x: -x[1])[:2] if k >= 4],
         "pitcher_blowups_4_or_more_earned_runs": [
             {"day": p["day"], "name": p["name"], "earned_runs": int(p["stats"][45]), "points": p["points"],
-             "line": stat_line(p["stats"])} for p in blowups[:3]],
+             "line": stat_line(p["stats"]),
+             "summary": f"{p['name']} {p['day']}：{stat_line(p['stats'])}，得 {p['points']:g} 分"} for p in blowups[:3]],
         "lowest_week_total": weekly_side[-1],
     }
 
@@ -230,7 +242,8 @@ def superlative_errors(text, facts):
         if not words or is_heading(sent):
             continue
         nums = {float(x) for x in NUMBER_RE.findall(sent)}
-        if any(n in sent for n in anchor_names) or set(days) & anchor_days or nums & anchor_nums:
+        if any(n in sent or (len(n.split()[-1]) >= 4 and n.split()[-1] in sent) for n in anchor_names) \
+                or set(days) & anchor_days or nums & anchor_nums:           # 只寫姓（例如 Devers）也算
             continue
         errors.append(f"「{sent}」用了「{words[0]}」，但事實的 highlights／drag 裡沒有這個比較，請刪掉或改用事實裡的")
     return errors
@@ -301,10 +314,11 @@ def sentences(text):
 def lead_claim_errors(text, facts):
     """程式核對「誰領先」：句子裡同時有「翻盤／逆轉／反超…」和「第 N 天」時，那天結束後領先的一方必須真的換人。"""
     leaders = ["平手"] + [d["leader_after_day"] for d in facts["daily"]]
-    errors = []
+    errors, current = [], []
     for sent in sentences(text):
         words = [w for w in LEAD_WORDS if w in sent]
-        days = [int(n) for n in DAY_RE.findall(sent) if 1 <= int(n) < len(leaders)]
+        days = [int(n) for n in DAY_RE.findall(sent) if 1 <= int(n) < len(leaders)] or current
+        current = days                            # 句子沒寫第幾天，就沿用前面最近提到的那天
         if not words or not days:
             continue
         n = days[-1]                              # 一句提到好幾天時，以最後提到的那天為準
@@ -316,7 +330,13 @@ def lead_claim_errors(text, facts):
 
 def field_names_in(text):
     """程式核對：戰報裡不能出現程式的英文欄位名稱（例如 lead_changes）。"""
-    return sorted(set(re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", text)))
+    snake = set(re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", text))
+    plain = {w for w in re.findall(r"[A-Za-z]+", text) if w.lower() in FIELD_WORDS}
+    return sorted(snake | plain)
+
+
+# 事實 JSON 的英文欄位名（不含底線的），出現在戰報裡就是把欄位名稱寫出來了
+FIELD_WORDS = {"highlights", "drag", "situation", "facts", "json", "rules", "daily", "summary", "note", "stage"}
 
 
 def best_player_errors(text, facts):
@@ -341,6 +361,23 @@ def best_player_errors(text, facts):
     return errors
 
 
+def week_high_errors(text, facts):
+    """「本週單日最高」只能是 highlights 裡雙方各自的單日最高球員。"""
+    h = facts["highlights"]
+    ok = {h["my_best_single_player_day"]["name"], h["opp_best_single_player_day"]["name"]}
+    names = {p["name"] for p in [h["my_best_single_player_day"], h["opp_best_single_player_day"]]}
+    names |= {d[k]["name"] for d in facts["daily"] for k in ("my_best_player", "opp_best_player") if d[k]}
+    errors = []
+    for sent in sentences(text):
+        if "本週" in sent and re.search(r"單日最高|最高單日", sent):
+            named = [n for n in names if n in sent]
+            if named and not set(named) & ok:
+                errors.append(f"「{sent}」：本週我方單日最高是 {h['my_best_single_player_day']['name']}"
+                              f"（{h['my_best_single_player_day']['points']:g} 分），對手是 {h['opp_best_single_player_day']['name']}"
+                              f"（{h['opp_best_single_player_day']['points']:g} 分）")
+    return errors
+
+
 def coverage_errors(text, facts):
     """必寫的內容：最終比分；提到前幾名合計時，要把那幾位都寫出來。"""
     fs, errors = facts["final_score"], []
@@ -350,16 +387,17 @@ def coverage_errors(text, facts):
             break
     for side in ("我方", "對手"):
         d = facts["drag"][side]
-        if d["strikeout_leaders"] and d["strikeout_leaders"][0]["name"] not in text:
+        if d["strikeout_leaders"]:
             k = d["strikeout_leaders"][0]
-            errors.append(f"扯後腿要寫到{side}的吞 K 王 {k['name']}（整週 {k['strikeouts']} 次三振，扣 {abs(k['points_lost_to_strikeouts']):g} 分）")
+            if not any(k["name"] in sn and re.search(rf"(?<!\d){k['strikeouts']}\s*次", sn) for sn in sentences(text)):
+                errors.append(f"扯後腿要寫到{side}的吞 K 王：{k['summary']}（名字和三振次數寫在同一句）")
         if d["pitcher_blowups_4_or_more_earned_runs"]:
             b = d["pitcher_blowups_4_or_more_earned_runs"][0]
             if b["name"] not in text:
                 errors.append(f"扯後腿要寫到{side}的投手大爆炸 {b['name']}（{b['day']} {b['line']}）")
     combo = facts["final_day"]["my_top_combined"]
     for sent in sentences(text):
-        if re.search(rf"(?<![\d.]){combo['points']:g}(?:\.0)?\s*分", sent) and "合計" in sent:
+        if re.search(rf"(?<![\d.]){combo['points']:g}(?:\.0)?\s*分", sent) and re.search(r"合計|共同|共|聯手|加起來|總計", sent):
             missing = [n for n in combo["players"] if n not in sent]
             if missing:
                 errors.append(f"「{sent}」的合計 {combo['points']:g} 分是 {'、'.join(combo['players'])} 的合計，少寫了 {'、'.join(missing)}")
@@ -372,12 +410,43 @@ def clean(text):
     return re.sub(r"[\u200b-\u200f\u2060\ufeff]", "", text)
 
 
+NAME_RE = re.compile(r"[A-Z][A-Za-z.'\-]+(?:\s+(?:[A-Z][A-Za-z.'\-]+|de|del|la|van|von))+")
+
+
+def known_names(facts):
+    return set(facts["roster_names"]) | {facts["my_team"], facts["opponent"]}
+
+
+def fix_names(text, facts):
+    """球員名字拼錯（例如 Kyle Stovers）：和本週雙方名單比對，很接近就由程式改成正確的寫法。"""
+    known, fixed = known_names(facts), []
+    for cand in sorted(set(NAME_RE.findall(text)), key=len, reverse=True):
+        if cand in known or any(cand in k for k in known):
+            continue
+        match = difflib.get_close_matches(cand, known, n=1, cutoff=0.85)
+        if match:
+            text = re.sub(rf"(?<![A-Za-z]){re.escape(cand)}(?![A-Za-z])", match[0], text)
+            fixed.append((cand, match[0]))
+    return text, fixed
+
+
+def unknown_name_errors(text, facts):
+    known = known_names(facts)
+    return [f"「{c}」不是本週雙方名單裡的球員，請確認名字或刪掉" for c in sorted(set(NAME_RE.findall(text)))
+            if c not in known and not any(c in k for k in known)]
+
+
 def program_checks(text, facts):
     text = clean(text)
-    notes = [f"數字 {x} 不在事實裡，請改用事實裡的數字或刪掉" for x in numbers_not_in_facts(text, facts)]
+    notes = []
+    for x in numbers_not_in_facts(text, facts):
+        where = next((sn for sn in sentences(text) if x in numbers_not_in_facts(sn, facts)), "")
+        notes.append(f"「{where}」裡的數字 {x:g} 不在事實裡（可能是自己加總或配錯人），請改用事實裡的數字或刪掉這句")
     notes += lead_claim_errors(text, facts)
     notes += best_player_errors(text, facts)
     notes += superlative_errors(text, facts)
+    notes += week_high_errors(text, facts)
+    notes += unknown_name_errors(text, facts)
     notes += coverage_errors(text, facts)
     notes += [f"不要出現程式欄位名稱「{f}」，改用中文描述" for f in field_names_in(text)]
     return notes
@@ -403,26 +472,84 @@ def parse_json(text):
         return None
 
 
-def write_recap(season, week, tid, max_rounds=2, log=print):
+def llm_view(facts):
+    """送給 LLM 的精簡版事實：拿掉只有程式核對才用得到的欄位、和別處重複的資料，省 token。"""
+    v = {k: x for k, x in facts.items() if k not in ("single_day_minus_5_or_worse", "roster_names")}
+    v["daily"] = [{k: x for k, x in d.items() if k not in ("leader_after_day",)} | 
+                  {"best_player_both_teams": d["best_player_both_teams"] and d["best_player_both_teams"]["name"]}
+                  for d in facts["daily"]]
+    if facts["official_scoreboard"].get("same_as_final_score"):
+        v.pop("official_scoreboard")
+    for side in ("我方", "對手"):
+        d = dict(facts["drag"][side])
+        worst = {x["name"] for x in d["worst_single_days"]}
+        if d["lowest_week_total"]["name"] in worst:            # 整週最低常常就是最慘單日那位，重複就不送
+            d.pop("lowest_week_total")
+        v["drag"] = {**v["drag"], side: d}
+    return v
+
+
+def postprocess(draft, facts):
+    """每次 LLM 寫完都先做的程式處理：清特殊空白、沒有板凳分數就刪掉板凳段落。"""
+    draft = clean(draft)
+    for d in facts["daily"]:                                       # 局勢標籤被加引號照抄：拿掉引號
+        draft = draft.replace(f"「{d['situation']}」", d["situation"])
+    draft, _ = fix_names(draft, facts)
+    if not facts["bench_points_not_counted"]["items"]:            # 沒有板凳分數：提到板凳的段落整段刪掉
+        paras = re.split(r"\n\s*\n", draft)
+        keep = []
+        for i, para in enumerate(paras):
+            if "板凳" in para:
+                if keep and re.fullmatch(r"[#*\s]*[^\n]{0,12}[*\s]*", keep[-1]) and "板凳" in keep[-1]:
+                    keep.pop()
+                continue
+            keep.append(para)
+        draft = "\n\n".join(keep).strip()
+    return draft
+
+
+REVISE = WRITER + "\n8. 這是修改稿：只改正下面列出的問題，其餘保持原樣。"
+
+
+def drop_unsupported_sentences(text, facts):
+    """最後防線：LLM 改了還是有「事實裡沒有的數字」，就由程式把那幾句刪掉，保證定稿不會有編造的數字。"""
+    removed = []
+    for sent in sentences(text):
+        if numbers_not_in_facts(sent, facts):
+            removed.append(sent)
+    for sent in removed:
+        text = text.replace(sent, "", 1)
+    return re.sub(r"[ \t]+\n", "\n", text).strip(), removed
+
+
+def write_recap(season, week, tid, max_program_fixes=2, log=print):
+    """寫手 → 程式核對＋LLM 查核（只做一次）→ 修改 → 之後只用程式核對（不花 token），還有問題才再改。"""
     facts = build_facts(season, week, tid)
-    facts_json = json.dumps(facts, ensure_ascii=False, separators=(",", ":"))
-    start_tokens = llm.USAGE["tokens"]
+    facts_json = json.dumps(llm_view(facts), ensure_ascii=False, separators=(",", ":"))
+    start = dict(llm.USAGE)
     history = []
-    draft = llm.chat(WRITER, facts_json, temperature=0.7)
-    for rnd in range(1, max_rounds + 1):
-        py_notes = program_checks(draft, facts)
-        raw = llm.chat(CHECKER, f"事實：\n{facts_json}\n\n戰報：\n{draft}\n\n程式核對已發現的問題：{py_notes or '無'}", 0.0)
-        check = parse_json(raw) or {"ok": False, "problems": []}
-        kept, dropped = verify_checker(check, draft, facts)
-        history.append({"round": rnd, "draft": draft, "program_notes": py_notes, "problems": kept, "dropped": dropped})
-        log(f"第 {rnd} 輪 Reflection：程式核對 {len(py_notes)} 條｜LLM 查核 {len(kept)} 條（丟掉 {len(dropped)} 條）")
-        if not py_notes and not kept:
-            break
-        notes = py_notes + [f"「{p.get('quote', '')}」：{p.get('issue', '')} → {p.get('fix', '')}" for p in kept]
-        draft = llm.chat(WRITER + "\n8. 這是修改稿：只改正下面列出的問題，其餘保持原樣。",
-                         f"事實：\n{facts_json}\n\n原稿：\n{draft}\n\n要改的地方：\n" + "\n".join(notes), temperature=0.3)
-    if not facts["bench_points_not_counted"]["items"]:            # 板凳沒有浪費分數：程式直接拿掉這段
-        draft = re.sub(r"\n[#*\s]*板凳上的遺憾[\s\S]*?(?=\n\s*\n(?![^\n]*板凳)|\Z)", "\n", draft).strip()
+    revise = lambda draft, notes: postprocess(llm.chat(
+        REVISE, f"事實：\n{facts_json}\n\n原稿：\n{draft}\n\n要改的地方：\n" + "\n".join(notes), temperature=0.3), facts)
+
+    draft = postprocess(llm.chat(WRITER, facts_json, temperature=0.7), facts)
+    py_notes = program_checks(draft, facts)
+    raw = llm.chat(CHECKER, f"事實：\n{facts_json}\n\n戰報：\n{draft}\n\n程式核對已發現的問題：{py_notes or '無'}", 0.0)
+    kept, dropped = verify_checker(parse_json(raw) or {"ok": False, "problems": []}, draft, facts)
+    history.append({"step": "程式核對＋LLM 查核", "draft": draft, "program_notes": py_notes, "problems": kept, "dropped": dropped})
+    log(f"Reflection：程式核對 {len(py_notes)} 條｜LLM 查核 {len(kept)} 條（程式驗證後丟掉 {len(dropped)} 條）")
+    if py_notes or kept:
+        draft = revise(draft, py_notes + [f"「{p.get('quote', '')}」：{p.get('issue', '')} → {p.get('fix', '')}" for p in kept])
+        for n in range(1, max_program_fixes + 1):
+            py_notes = program_checks(draft, facts)
+            history.append({"step": f"修改後程式核對 {n}", "draft": draft, "program_notes": py_notes})
+            log(f"修改後程式核對 {n}：{len(py_notes)} 條")
+            if not py_notes or n == max_program_fixes:
+                break
+            draft = revise(draft, py_notes)
+    draft, removed = drop_unsupported_sentences(draft, facts)
+    if removed:
+        history.append({"step": "最後防線：程式刪掉含有編造數字的句子", "removed": removed})
+        log(f"最後防線：程式刪掉 {len(removed)} 句含有事實外數字的句子")
     final = clean(_s2tw.convert(draft))                              # 簡轉繁、統一特殊空白
-    return {"facts": facts, "final": final, "final_program_notes": program_checks(final, facts),
-            "history": history, "tokens": llm.USAGE["tokens"] - start_tokens}
+    return {"facts": facts, "final": final, "final_program_notes": program_checks(final, facts), "history": history,
+            "calls": llm.USAGE["calls"] - start["calls"], "tokens": llm.USAGE["tokens"] - start["tokens"]}
