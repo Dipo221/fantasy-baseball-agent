@@ -230,3 +230,18 @@ def test_traditional_conversion_char_by_char():
 def test_chart_name_without_emoji():
     from fbb.charts import no_emoji
     assert no_emoji("🚧in TSGH") == "in TSGH"
+
+
+def test_v14_issues():
+    """第 14 版（全季批次）：
+    - 第 7 週「Zack Wheeler 爆發，單日斬獲 101.0 分」：101 是全隊當天得分
+    - 第 5 週對手隊名被拆開改寫成「富邦總冠軍 看似下半季烙賽的對決」"""
+    S = load_season()
+    w7 = build_facts(S, 7, 2)
+    text = "隨後在第 7 天（5/17 週日），Zack Wheeler 爆發，單日斬獲 101.0 分，對手僅得 24.5 分。"
+    assert any("Zack Wheeler 頭上" in n for n in program_checks(text, w7))
+    ok = "第 7 天（5/17 週日）我方單日拿下 101 分，Zack Wheeler 貢獻 26 分。"
+    assert not any("頭上" in n for n in program_checks(ok, w7))
+    w5 = build_facts(S, 5, 2)
+    assert any("隊名" in n for n in program_checks("Merrill Madness 逆轉富邦總冠軍 看似下半季烙賽的對決", w5))
+    assert not any("隊名" in n for n in program_checks("Merrill Madness 擊敗富邦總冠軍看來下半季烙賽了", w5))

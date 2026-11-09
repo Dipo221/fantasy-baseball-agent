@@ -1,0 +1,695 @@
+{
+ "version": "v14",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 5,
+  "stage": "例行賽",
+  "dates": "2026-04-27 ~ 2026-05-03",
+  "my_team": "Merrill Madness",
+  "opponent": "富邦總冠軍看來下半季烙賽了",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "16-5-1",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 341.5,
+   "opp": 285.0,
+   "margin": 56.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（4/27 週一）",
+    "my_points": 42.5,
+    "opp_points": 23.0,
+    "day_margin": 19.5,
+    "cumulative_margin": 19.5,
+    "leader_after_day": "我方",
+    "situation": "取得領先 19.5 分",
+    "day_summary": "我方單日得 42.5 分、對手單日得 23 分，我方單日淨勝 19.5 分",
+    "my_best_player": {
+     "name": "Ranger Suarez",
+     "points": 34.0
+    },
+    "opp_best_player": {
+     "name": "Steven Matz",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Ranger Suarez",
+     "points": 34.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（4/28 週二）",
+    "my_points": 30.5,
+    "opp_points": 95.0,
+    "day_margin": -64.5,
+    "cumulative_margin": -45.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 19.5 分變成落後 45 分",
+    "day_summary": "我方單日得 30.5 分、對手單日得 95 分，對手單日淨勝 64.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Janson Junk",
+     "points": 20.0
+    },
+    "best_player_both_teams": {
+     "name": "Janson Junk",
+     "points": 20.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 3 天（4/29 週三）",
+    "my_points": 27.0,
+    "opp_points": 20.5,
+    "day_margin": 6.5,
+    "cumulative_margin": -38.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 45 分變成落後 38.5 分",
+    "day_summary": "我方單日得 27 分、對手單日得 20.5 分，我方單日淨勝 6.5 分",
+    "my_best_player": {
+     "name": "Cade Cavalli",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Alec Burleson",
+     "points": 10.0
+    },
+    "best_player_both_teams": {
+     "name": "Cade Cavalli",
+     "points": 17.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（4/30 週四）",
+    "my_points": 15.0,
+    "opp_points": 37.5,
+    "day_margin": -22.5,
+    "cumulative_margin": -61.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 38.5 分變成落後 61 分",
+    "day_summary": "我方單日得 15 分、對手單日得 37.5 分，對手單日淨勝 22.5 分",
+    "my_best_player": {
+     "name": "Maikel Garcia",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Andrew Abbott",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Maikel Garcia",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（5/1 週五）",
+    "my_points": 79.5,
+    "opp_points": 38.5,
+    "day_margin": 41.0,
+    "cumulative_margin": -20.0,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 61 分變成落後 20 分",
+    "day_summary": "我方單日得 79.5 分、對手單日得 38.5 分，我方單日淨勝 41 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 22.0
+    },
+    "opp_best_player": {
+     "name": "Patrick Corbin",
+     "points": 10.0
+    },
+    "best_player_both_teams": {
+     "name": "Zack Wheeler",
+     "points": 22.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（5/2 週六）",
+    "my_points": 74.5,
+    "opp_points": 26.0,
+    "day_margin": 48.5,
+    "cumulative_margin": 28.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 20 分變成領先 28.5 分",
+    "day_summary": "我方單日得 74.5 分、對手單日得 26 分，我方單日淨勝 48.5 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 30.0
+    },
+    "opp_best_player": {
+     "name": "Drake Baldwin",
+     "points": 14.5
+    },
+    "best_player_both_teams": {
+     "name": "Emerson Hancock",
+     "points": 30.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（5/3 週日）",
+    "my_points": 72.5,
+    "opp_points": 44.5,
+    "day_margin": 28.0,
+    "cumulative_margin": 56.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 28.5 分變成領先 56.5 分",
+    "day_summary": "我方單日得 72.5 分、對手單日得 44.5 分，我方單日淨勝 28 分",
+    "my_best_player": {
+     "name": "Aaron Civale",
+     "points": 12.0
+    },
+    "opp_best_player": {
+     "name": "Chase Burns",
+     "points": 26.0
+    },
+    "best_player_both_teams": {
+     "name": "Chase Burns",
+     "points": 26.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 2 天（4/28 週二）",
+    "第 6 天（5/2 週六）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 61.0,
+   "after": "第 4 天（4/30 週四）"
+  },
+  "largest_lead": {
+   "points": 56.5,
+   "after": "第 7 天（5/3 週日）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Ranger Suarez",
+    "points": 45.0,
+    "games_played": 2
+   },
+   {
+    "name": "Shea Langeliers",
+    "points": 38.5,
+    "games_played": 5
+   },
+   {
+    "name": "Emerson Hancock",
+    "points": 30.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Chase Burns",
+    "points": 44.0,
+    "games_played": 2
+   },
+   {
+    "name": "Alec Burleson",
+    "points": 42.5,
+    "games_played": 7
+   },
+   {
+    "name": "Steven Matz",
+    "points": 31.0,
+    "games_played": 2
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（5/3 週日）",
+   "my_points": 72.5,
+   "opp_points": 44.5,
+   "my_top": [
+    {
+     "name": "Aaron Civale",
+     "points": 12.0,
+     "line": "6 局、7 安、1 責失、2 保送、3 K、勝投、優質先發"
+    },
+    {
+     "name": "Ranger Suarez",
+     "points": 11.0,
+     "line": "4 局、3 安、0 責失、1 保送、3 K"
+    },
+    {
+     "name": "Dustin May",
+     "points": 11.0,
+     "line": "6 局、7 安、3 責失、2 保送、3 K、敗投、優質先發"
+    },
+    {
+     "name": "Anthony Kay",
+     "points": 8.0,
+     "line": "5 局、7 安、2 責失、1 保送、5 K"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Aaron Civale",
+     "Ranger Suarez",
+     "Dustin May",
+     "Anthony Kay"
+    ],
+    "points": 42.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Ranger Suarez",
+     "points": 45.0,
+     "games_played": 2
+    },
+    "對手": {
+     "name": "Chase Burns",
+     "points": 44.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 6 天（5/2 週六）",
+    "margin": 48.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 2 天（4/28 週二）",
+    "margin": 64.5
+   },
+   "first_day_my_team_won_the_day": "第 1 天（4/27 週一）",
+   "days_my_team_won": 5,
+   "days_opp_won": 2,
+   "best_single_player_day": {
+    "team": "我方",
+    "day": "第 1 天（4/27 週一）",
+    "name": "Ranger Suarez",
+    "points": 34.0,
+    "line": "8 局、1 安、0 責失、1 保送、10 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 1 天（4/27 週一）",
+    "name": "Ranger Suarez",
+    "points": 34.0,
+    "line": "8 局、1 安、0 責失、1 保送、10 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 7 天（5/3 週日）",
+    "name": "Chase Burns",
+    "points": 26.0,
+    "line": "7 局、3 安、0 責失、1 保送、7 K、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -53.0,
+    "negative_games": {
+     "count": 20,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 4 天（4/30 週四）",
+      "name": "Michael Soroka",
+      "points": -10.0,
+      "line": "3 局、10 安、8 責失、2 保送、2 K、敗投",
+      "summary": "Michael Soroka 第 4 天（4/30 週四）：3 局、10 安、8 責失、2 保送、2 K、敗投，得 -10 分"
+     },
+     {
+      "day": "第 3 天（4/29 週三）",
+      "name": "Jonathan Aranda",
+      "points": -5.5,
+      "line": "4 打數 0 安、3 三振、1 守備失誤",
+      "summary": "Jonathan Aranda 第 3 天（4/29 週三）：4 打數 0 安、3 三振、1 守備失誤，得 -5.5 分"
+     },
+     {
+      "day": "第 6 天（5/2 週六）",
+      "name": "Kumar Rocker",
+      "points": -5.0,
+      "line": "2 局、7 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Kumar Rocker 第 6 天（5/2 週六）：2 局、7 安、5 責失、0 保送、2 K、敗投，得 -5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Ketel Marte",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Ketel Marte 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Jonathan Aranda",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Jonathan Aranda 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 4 天（4/30 週四）",
+      "name": "Michael Soroka",
+      "earned_runs": 8,
+      "points": -10.0,
+      "line": "3 局、10 安、8 責失、2 保送、2 K、敗投",
+      "summary": "Michael Soroka 第 4 天（4/30 週四）：3 局、10 安、8 責失、2 保送、2 K、敗投，得 -10 分"
+     },
+     {
+      "day": "第 6 天（5/2 週六）",
+      "name": "Kumar Rocker",
+      "earned_runs": 5,
+      "points": -5.0,
+      "line": "2 局、7 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Kumar Rocker 第 6 天（5/2 週六）：2 局、7 安、5 責失、0 保送、2 K、敗投，得 -5 分"
+     },
+     {
+      "day": "第 5 天（5/1 週五）",
+      "name": "Grant Holmes",
+      "earned_runs": 5,
+      "points": 3.0,
+      "line": "5 局、7 安、5 責失、3 保送、4 K",
+      "summary": "Grant Holmes 第 5 天（5/1 週五）：5 局、7 安、5 責失、3 保送、4 K，得 3 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Michael Soroka",
+     "points": -10.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -46.0,
+    "negative_games": {
+     "count": 19,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 6 天（5/2 週六）",
+      "name": "Rhett Lowder",
+      "points": -12.0,
+      "line": "1.1 局、5 安、8 責失、4 保送、1 K、敗投",
+      "summary": "Rhett Lowder 第 6 天（5/2 週六）：1.1 局、5 安、8 責失、4 保送、1 K、敗投，得 -12 分"
+     },
+     {
+      "day": "第 7 天（5/3 週日）",
+      "name": "Chris Paddack",
+      "points": -8.0,
+      "line": "2.2 局、6 安、7 責失、3 保送、1 K、敗投",
+      "summary": "Chris Paddack 第 7 天（5/3 週日）：2.2 局、6 安、7 責失、3 保送、1 K、敗投，得 -8 分"
+     },
+     {
+      "day": "第 3 天（4/29 週三）",
+      "name": "Josh Bell",
+      "points": -3.0,
+      "line": "5 打數 0 安、2 三振",
+      "summary": "Josh Bell 第 3 天（4/29 週三）：5 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Junior Caminero",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Junior Caminero 整週被三振 7 次，三振被扣 10.5 分"
+     },
+     {
+      "name": "Drake Baldwin",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Drake Baldwin 整週被三振 6 次，三振被扣 9 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（5/2 週六）",
+      "name": "Rhett Lowder",
+      "earned_runs": 8,
+      "points": -12.0,
+      "line": "1.1 局、5 安、8 責失、4 保送、1 K、敗投",
+      "summary": "Rhett Lowder 第 6 天（5/2 週六）：1.1 局、5 安、8 責失、4 保送、1 K、敗投，得 -12 分"
+     },
+     {
+      "day": "第 7 天（5/3 週日）",
+      "name": "Chris Paddack",
+      "earned_runs": 7,
+      "points": -8.0,
+      "line": "2.2 局、6 安、7 責失、3 保送、1 K、敗投",
+      "summary": "Chris Paddack 第 7 天（5/3 週日）：2.2 局、6 安、7 責失、3 保送、1 K、敗投，得 -8 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Rhett Lowder",
+     "points": -12.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 1 天（4/27 週一）",
+    "name": "Ranger Suarez",
+    "points": 34.0,
+    "line": "8 局、1 安、0 責失、1 保送、10 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（4/28 週二）",
+    "name": "Janson Junk",
+    "points": 20.0,
+    "line": "6 局、3 安、0 責失、1 保送、4 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（5/1 週五）",
+    "name": "Zack Wheeler",
+    "points": 22.0,
+    "line": "6 局、3 安、1 責失、2 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（5/2 週六）",
+    "name": "Emerson Hancock",
+    "points": 30.0,
+    "line": "7 局、6 安、1 責失、0 保送、14 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/3 週日）",
+    "name": "Chase Burns",
+    "points": 26.0,
+    "line": "7 局、3 安、0 責失、1 保送、7 K、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 3 天（4/29 週三）",
+    "name": "Jonathan Aranda",
+    "points": -5.5,
+    "line": "4 打數 0 安、3 三振、1 守備失誤"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（4/30 週四）",
+    "name": "Michael Soroka",
+    "points": -10.0,
+    "line": "3 局、10 安、8 責失、2 保送、2 K、敗投"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（5/2 週六）",
+    "name": "Kumar Rocker",
+    "points": -5.0,
+    "line": "2 局、7 安、5 責失、0 保送、2 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（5/2 週六）",
+    "name": "Rhett Lowder",
+    "points": -12.0,
+    "line": "1.1 局、5 安、8 責失、4 保送、1 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/3 週日）",
+    "name": "Chris Paddack",
+    "points": -8.0,
+    "line": "2.2 局、6 安、7 責失、3 保送、1 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Aaron Civale",
+   "Alec Burleson",
+   "Alex Bregman",
+   "Andres Gimenez",
+   "Andrew Abbott",
+   "Anthony Kay",
+   "Brady Singer",
+   "Brandon Young",
+   "Brent Rooker",
+   "Bryce Harper",
+   "Cade Cavalli",
+   "Cade Smith",
+   "Carlos Estevez",
+   "Chandler Simpson",
+   "Chase Burns",
+   "Chris Paddack",
+   "Christian Yelich",
+   "Connor Prielipp",
+   "Dean Kremer",
+   "Drake Baldwin",
+   "Dustin May",
+   "Emerson Hancock",
+   "Francisco Lindor",
+   "Garrett Crochet",
+   "Geraldo Perdomo",
+   "Graham Ashcraft",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Jackson Merrill",
+   "Jacob Latz",
+   "Janson Junk",
+   "Jarren Duran",
+   "Jeff Hoffman",
+   "Jeffrey Springs",
+   "Jeremiah Jackson",
+   "Jesse Scholtens",
+   "Jhoan Duran",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Josh Bell",
+   "Junior Caminero",
+   "Ketel Marte",
+   "Kumar Rocker",
+   "Luis Arraez",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Martin Perez",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Nico Hoerner",
+   "Nolan McLean",
+   "Patrick Corbin",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Reynaldo Lopez",
+   "Rhett Lowder",
+   "Ryan Pepiot",
+   "Ryne Nelson",
+   "Shea Langeliers",
+   "Sonny Gray",
+   "Steven Matz",
+   "Tanner Bibee",
+   "Walbert Urena",
+   "Zack Wheeler"
+  ],
+  "player_week_points": {
+   "Ranger Suarez": 45.0,
+   "Shea Langeliers": 38.5,
+   "Emerson Hancock": 30.0,
+   "Maikel Garcia": 24.0,
+   "Zack Wheeler": 22.0,
+   "Joe Ryan": 18.0,
+   "Cade Cavalli": 17.0,
+   "Geraldo Perdomo": 16.0,
+   "Bryce Harper": 15.0,
+   "Jarren Duran": 14.5,
+   "Gregory Soto": 14.0,
+   "Ryne Nelson": 13.0,
+   "Walbert Urena": 13.0,
+   "Reynaldo Lopez": 12.0,
+   "Aaron Civale": 12.0,
+   "Dustin May": 11.0,
+   "Anthony Kay": 8.0,
+   "Jonathan Aranda": 7.5,
+   "Brent Rooker": 7.0,
+   "Jeff Hoffman": 7.0,
+   "Jesse Scholtens": 7.0,
+   "MacKenzie Gore": 4.0,
+   "Grant Holmes": 3.0,
+   "Rafael Devers": 2.5,
+   "Jackson Merrill": 0.5,
+   "Ketel Marte": -2.0,
+   "Brandon Young": -3.0,
+   "Kumar Rocker": -5.0,
+   "Michael Soroka": -10.0,
+   "Chase Burns": 44.0,
+   "Alec Burleson": 42.5,
+   "Steven Matz": 31.0,
+   "Janson Junk": 20.0,
+   "Nico Hoerner": 15.5,
+   "Drake Baldwin": 15.0,
+   "Cade Smith": 15.0,
+   "Andrew Abbott": 15.0,
+   "Luis Arraez": 14.0,
+   "Martin Perez": 14.0,
+   "Tanner Bibee": 13.0,
+   "Alex Bregman": 10.0,
+   "Patrick Corbin": 10.0,
+   "Connor Prielipp": 10.0,
+   "Jeremiah Jackson": 9.0,
+   "Nolan McLean": 8.0,
+   "Junior Caminero": 6.5,
+   "Chandler Simpson": 6.0,
+   "Jeffrey Springs": 4.0,
+   "Graham Ashcraft": 3.0,
+   "Josh Bell": 0.5,
+   "Jhoan Duran": 0.0,
+   "Jacob Latz": 0.0,
+   "Andres Gimenez": -1.0,
+   "Chris Paddack": -8.0,
+   "Rhett Lowder": -12.0
+  }
+ },
+ "final": "**Merrill Madness 逆轉富邦總冠軍 看來下半季烙賽了　最終 341.5 : 285.0 取得 56.5 分領先，成功翻盤！**\n\n本週開局我方在「第 1 天（4/27 週一）」即取得 19.5 分的領先，Ranger Suarez 單日狂砍 34 分，成為全場最高得分者，為後續的起伏奠定基礎。然而第 2 天（4/28 週二）對手發威，Janson Junk 斬獲 20 分，讓富邦總冠軍在單日淨勝 64.5 分後將比分反超，我方累計落後 45 分，形勢急轉直下。\n\n在第 3 天（4/29 週三）Merrill Madness 逐步縮小差距，Cade Cavalli 以 17 分領銜，我方單日淨勝 6.5 分，累計落後縮至 38.5 分。第 4 天（4/30 週四）卻因 Michael Soroka 只投 3 局、10 安、8 責失而讓落差擴大至 61 分，成為本週最大失分日。\n\n轉捩點出現在第 5 天（5/1 週五），Zack Wheeler 交出 22 分的優秀先發表現，單日淨勝 41 分，將落差縮至僅剩 20 分。緊接著第 6 天（5/2 週六）更是關鍵一役：Emerson Hancock 轟下 30 分，Merrill Madness 以 48.5 分的單日優勢完成反超，累計領先 28.5 分。最終第 7 天（5/3 週日）Aaron Civale、Ranger Suarez、Dustin May、Anthony Kay 四位先發合計 42 分，將領先擴大至 56.5 分，鎖定勝局。\n\n本週雙方 MVP 分別是我方的 Ranger Suarez（45 分，出賽 2 場）以及對手的 Chase Burns（44 分，出賽 2 場），兩人皆在本週展現出色的先發能力。\n\n**扯後腿**\n我方方面，負分總計 -53 分，其中 Michael Soroka（-10 分）在第 4 天「10 安、8 責失」最為致命；Jonathan Aranda（-5.5 分）與 Kumar Rocker（-5 分）亦各有失誤。三振損失方面，Ketel Marte 被三振 8 次扣除 12 分，Jonathan Aranda 亦因 7 次三振失去 10.5 分。\n\n富邦總冠軍方面，Rhett Lowder（-12 分）在第 6 天僅投 1.1 局卻失 8 分，Chris Paddack（-8 分）在第 7 天更是「2.2 局、7 責失」成為致命短板。三振損失則由 Junior Caminero（7 次三振扣 10.5 分）與 Drake Baldwin（6 次三振扣 9 分）拖累。\n\nMerrill Madness 以絕佳的後半段表現逆轉局勢，證明即使在落後 61 分的谷底，也能靠關鍵先發與穩定的得分回擊，為下半季奠定強勢基調。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 逆轉富邦總冠軍 看來下半季烙賽了　最終 341.5 : 285.0 取得 56.5 分領先，成功翻盤！**  \n\n本週開局我方在「第 1 天（4/27 週一）」即取得 19.5 分的領先，Ranger Suarez 單日狂砍 34 分，成為全場最高得分者，為後續的起伏奠定基礎。然而第 2 天（4/28 週二）對手發威，Janson Junk 斬獲 20 分，讓富邦總冠軍在單日淨勝 64.5 分後將比分反超，我方累計落後 45 分，形勢急轉直下。  \n\n在第 3 天（4/29 週三）Merrill Madness 逐步縮小差距，Cade Cavalli 以 17 分領銜，我方單日淨勝 6.5 分，累計落後縮至 38.5 分。第 4 天（4/30 週四）卻因 Michael Soroka 只投 3 局、失 8 分而讓落差擴大至 61 分，成為本週最大失分日。  \n\n轉捩點出現在第 5 天（5/1 週五），Zack Wheeler 交出 22 分的優秀先發表現，單日淨勝 41 分，將落差縮至僅剩 20 分。緊接著第 6 天（5/2 週六）更是關鍵一役：Emerson Hancock 轟下 30 分，Merrill Madness 以 48.5 分的單日優勢完成反超，累計領先 28.5 分。最終第 7 天（5/3 週日）Aaron Civale、Ranger Suarez、Dustin May、Anthony Kay 四位先發合計 42 分，將領先擴大至 56.5 分，鎖定勝局。  \n\n本週雙方 MVP 分別是我方的 Ranger Suarez（45 分，出賽 2 場）以及對手的 Chase Burns（44 分，出賽 2 場），兩人皆在本週展現出色的先發能力。  \n\n**扯後腿**  \n我方方面，負分總計 -53 分，其中 Michael Soroka（-10 分）在第 4 天「8 安、8 責失」最為致命；Jonathan Aranda（-5.5 分）與 Kumar Rocker（-5 分）亦各有失誤。三振損失方面，Ketel Marte 被三振 8 次扣除 12 分，Jonathan Aranda 亦因 7 次三振失去 10.5 分。  \n\n富邦總冠軍方面，Rhett Lowder（-12 分）在第 6 天僅投 1.1 局卻失 8 分，Chris Paddack（-8 分）在第 7 天更是「2.2 局、7 責失」成為致命短板。三振損失則由 Junior Caminero（7 次三振扣 10.5 分）與 Drake Baldwin（6 次三振扣 9 分）拖累。  \n\nMerrill Madness 以絕佳的後半段表現逆轉局勢，證明即使在落後 61 分的谷底，也能靠關鍵先發與穩定的得分回擊，為下半季奠定強勢基調。",
+   "program_notes": [],
+   "problems": [
+    {
+     "quote": "Michael Soroka（-10 分）在第 4 天「8 安、8 責失」最為致命；",
+     "issue": "走人次（安）數字與事實不符，事實中為 10 安、8 責失。",
+     "fix": "Michael Soroka（-10 分）在第 4 天「10 安、8 責失」最為致命；"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 逆轉富邦總冠軍 看來下半季烙賽了　最終 341.5 : 285.0 取得 56.5 分領先，成功翻盤！**  \n\n本週開局我方在「第 1 天（4/27 週一）」即取得 19.5 分的領先，Ranger Suarez 單日狂砍 34 分，成為全場最高得分者，為後續的起伏奠定基礎。然而第 2 天（4/28 週二）對手發威，Janson Junk 斬獲 20 分，讓富邦總冠軍在單日淨勝 64.5 分後將比分反超，我方累計落後 45 分，形勢急轉直下。  \n\n在第 3 天（4/29 週三）Merrill Madness 逐步縮小差距，Cade Cavalli 以 17 分領銜，我方單日淨勝 6.5 分，累計落後縮至 38.5 分。第 4 天（4/30 週四）卻因 Michael Soroka 只投 3 局、10 安、8 責失而讓落差擴大至 61 分，成為本週最大失分日。  \n\n轉捩點出現在第 5 天（5/1 週五），Zack Wheeler 交出 22 分的優秀先發表現，單日淨勝 41 分，將落差縮至僅剩 20 分。緊接著第 6 天（5/2 週六）更是關鍵一役：Emerson Hancock 轟下 30 分，Merrill Madness 以 48.5 分的單日優勢完成反超，累計領先 28.5 分。最終第 7 天（5/3 週日）Aaron Civale、Ranger Suarez、Dustin May、Anthony Kay 四位先發合計 42 分，將領先擴大至 56.5 分，鎖定勝局。  \n\n本週雙方 MVP 分別是我方的 Ranger Suarez（45 分，出賽 2 場）以及對手的 Chase Burns（44 分，出賽 2 場），兩人皆在本週展現出色的先發能力。  \n\n**扯後腿**  \n我方方面，負分總計 -53 分，其中 Michael Soroka（-10 分）在第 4 天「10 安、8 責失」最為致命；Jonathan Aranda（-5.5 分）與 Kumar Rocker（-5 分）亦各有失誤。三振損失方面，Ketel Marte 被三振 8 次扣除 12 分，Jonathan Aranda 亦因 7 次三振失去 10.5 分。  \n\n富邦總冠軍方面，Rhett Lowder（-12 分）在第 6 天僅投 1.1 局卻失 8 分，Chris Paddack（-8 分）在第 7 天更是「2.2 局、7 責失」成為致命短板。三振損失則由 Junior Caminero（7 次三振扣 10.5 分）與 Drake Baldwin（6 次三振扣 9 分）拖累。  \n\nMerrill Madness 以絕佳的後半段表現逆轉局勢，證明即使在落後 61 分的谷底，也能靠關鍵先發與穩定的得分回擊，為下半季奠定強勢基調。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 16026
+}

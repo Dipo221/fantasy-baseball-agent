@@ -1,0 +1,642 @@
+{
+ "version": "v13",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 4,
+  "stage": "例行賽",
+  "dates": "2026-04-20 ~ 2026-04-26",
+  "my_team": "Merrill Madness",
+  "opponent": "🚧in TSGH",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "17-5-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 194.5,
+   "opp": 321.0,
+   "margin": -126.5,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（4/20 週一）",
+    "my_points": 14.5,
+    "opp_points": 42.5,
+    "day_margin": -28.0,
+    "cumulative_margin": -28.0,
+    "leader_after_day": "對手",
+    "situation": "開始落後 28 分",
+    "day_summary": "我方單日得 14.5 分、對手單日得 42.5 分，對手單日淨勝 28 分",
+    "my_best_player": {
+     "name": "Jeff Hoffman",
+     "points": 8.0
+    },
+    "opp_best_player": {
+     "name": "Bryce Elder",
+     "points": 19.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Elder",
+     "points": 19.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（4/21 週二）",
+    "my_points": 31.0,
+    "opp_points": 56.5,
+    "day_margin": -25.5,
+    "cumulative_margin": -53.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 28 分變成落後 53.5 分",
+    "day_summary": "我方單日得 31 分、對手單日得 56.5 分，對手單日淨勝 25.5 分",
+    "my_best_player": {
+     "name": "Luis Gil",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Chase Dollander",
+     "points": 22.0
+    },
+    "best_player_both_teams": {
+     "name": "Chase Dollander",
+     "points": 22.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 3 天（4/22 週三）",
+    "my_points": 29.5,
+    "opp_points": 21.5,
+    "day_margin": 8.0,
+    "cumulative_margin": -45.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 53.5 分變成落後 45.5 分",
+    "day_summary": "我方單日得 29.5 分、對手單日得 21.5 分，我方單日淨勝 8 分",
+    "my_best_player": {
+     "name": "Geraldo Perdomo",
+     "points": 8.5
+    },
+    "opp_best_player": {
+     "name": "Michael Harris II",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Michael Harris II",
+     "points": 17.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（4/23 週四）",
+    "my_points": 12.5,
+    "opp_points": 29.5,
+    "day_margin": -17.0,
+    "cumulative_margin": -62.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 45.5 分變成落後 62.5 分",
+    "day_summary": "我方單日得 12.5 分、對手單日得 29.5 分，對手單日淨勝 17 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 12.0
+    },
+    "opp_best_player": {
+     "name": "Seiya Suzuki",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "Seiya Suzuki",
+     "points": 13.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（4/24 週五）",
+    "my_points": 37.0,
+    "opp_points": 107.0,
+    "day_margin": -70.0,
+    "cumulative_margin": -132.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 62.5 分變成落後 132.5 分",
+    "day_summary": "我方單日得 37 分、對手單日得 107 分，對手單日淨勝 70 分",
+    "my_best_player": {
+     "name": "Jonathan Aranda",
+     "points": 14.5
+    },
+    "opp_best_player": {
+     "name": "Adley Rutschman",
+     "points": 21.0
+    },
+    "best_player_both_teams": {
+     "name": "Adley Rutschman",
+     "points": 21.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（4/25 週六）",
+    "my_points": 36.5,
+    "opp_points": 49.5,
+    "day_margin": -13.0,
+    "cumulative_margin": -145.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 132.5 分變成落後 145.5 分",
+    "day_summary": "我方單日得 36.5 分、對手單日得 49.5 分，對手單日淨勝 13 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Bryce Elder",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Elder",
+     "points": 15.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（4/26 週日）",
+    "my_points": 33.5,
+    "opp_points": 14.5,
+    "day_margin": 19.0,
+    "cumulative_margin": -126.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 145.5 分變成落後 126.5 分",
+    "day_summary": "我方單日得 33.5 分、對手單日得 14.5 分，我方單日淨勝 19 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Chase Dollander",
+     "points": 23.0
+    },
+    "best_player_both_teams": {
+     "name": "Chase Dollander",
+     "points": 23.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": {
+   "points": 145.5,
+   "after": "第 6 天（4/25 週六）"
+  },
+  "largest_lead": null,
+  "my_top3_week": [
+   {
+    "name": "Bryce Harper",
+    "points": 20.5,
+    "games_played": 7
+   },
+   {
+    "name": "Shea Langeliers",
+    "points": 19.5,
+    "games_played": 6
+   },
+   {
+    "name": "Luis Gil",
+    "points": 18.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Chase Dollander",
+    "points": 45.0,
+    "games_played": 2
+   },
+   {
+    "name": "Michael Harris II",
+    "points": 37.0,
+    "games_played": 7
+   },
+   {
+    "name": "Bryce Elder",
+    "points": 34.0,
+    "games_played": 2
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（4/26 週日）",
+   "my_points": 33.5,
+   "opp_points": 14.5,
+   "my_top": [
+    {
+     "name": "Emerson Hancock",
+     "points": 11.0,
+     "line": "6 局、7 安、2 責失、2 保送、4 K、優質先發"
+    },
+    {
+     "name": "Rafael Devers",
+     "points": 6.0,
+     "line": "3 打數 1 安、1 二壘安打、1 得分、1 打點、1 保送"
+    },
+    {
+     "name": "Jeff Hoffman",
+     "points": 5.0,
+     "line": "1 局、0 安、0 責失、1 保送、1 K、中繼成功"
+    },
+    {
+     "name": "Shea Langeliers",
+     "points": 4.0,
+     "line": "5 打數 2 安、1 二壘安打"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Emerson Hancock",
+     "Rafael Devers",
+     "Jeff Hoffman",
+     "Shea Langeliers"
+    ],
+    "points": 26.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Bryce Harper",
+     "points": 20.5,
+     "games_played": 7
+    },
+    "對手": {
+     "name": "Chase Dollander",
+     "points": 45.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 7 天（4/26 週日）",
+    "margin": 19.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 5 天（4/24 週五）",
+    "margin": 70.0
+   },
+   "first_day_my_team_won_the_day": "第 3 天（4/22 週三）",
+   "days_my_team_won": 2,
+   "days_opp_won": 5,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 7 天（4/26 週日）",
+    "name": "Chase Dollander",
+    "points": 23.0,
+    "line": "7 局、5 安、0 責失、2 保送、7 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 2 天（4/21 週二）",
+    "name": "Luis Gil",
+    "points": 18.0,
+    "line": "6.1 局、2 安、0 責失、3 保送、2 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 7 天（4/26 週日）",
+    "name": "Chase Dollander",
+    "points": 23.0,
+    "line": "7 局、5 安、0 責失、2 保送、7 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -63.0,
+    "negative_games": {
+     "count": 25,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Reynaldo Lopez",
+      "points": -9.0,
+      "line": "1 局、5 安、4 責失、3 保送、1 K、敗投",
+      "summary": "Reynaldo Lopez 第 2 天（4/21 週二）：1 局、5 安、4 責失、3 保送、1 K、敗投，得 -9 分"
+     },
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Jackson Merrill",
+      "points": -4.5,
+      "line": "3 打數 0 安、3 三振",
+      "summary": "Jackson Merrill 第 2 天（4/21 週二）：3 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 4 天（4/23 週四）",
+      "name": "Rafael Devers",
+      "points": -4.5,
+      "line": "3 打數 0 安、3 三振",
+      "summary": "Rafael Devers 第 4 天（4/23 週四）：3 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Rafael Devers",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Rafael Devers 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Jackson Merrill 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（4/26 週日）",
+      "name": "Ryne Nelson",
+      "earned_runs": 6,
+      "points": 2.0,
+      "line": "5 局、7 安、6 責失、2 保送、4 K",
+      "summary": "Ryne Nelson 第 7 天（4/26 週日）：5 局、7 安、6 責失、2 保送、4 K，得 2 分"
+     },
+     {
+      "day": "第 5 天（4/24 週五）",
+      "name": "Andrew Abbott",
+      "earned_runs": 5,
+      "points": 1.0,
+      "line": "4 局、6 安、5 責失、2 保送、4 K",
+      "summary": "Andrew Abbott 第 5 天（4/24 週五）：4 局、6 安、5 責失、2 保送、4 K，得 1 分"
+     },
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Reynaldo Lopez",
+      "earned_runs": 4,
+      "points": -9.0,
+      "line": "1 局、5 安、4 責失、3 保送、1 K、敗投",
+      "summary": "Reynaldo Lopez 第 2 天（4/21 週二）：1 局、5 安、4 責失、3 保送、1 K、敗投，得 -9 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Reynaldo Lopez",
+     "points": -9.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -42.0,
+    "negative_games": {
+     "count": 21,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Ben Rice",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Ben Rice 第 2 天（4/21 週二）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 7 天（4/26 週日）",
+      "name": "Seiya Suzuki",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Seiya Suzuki 第 7 天（4/26 週日）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Dillon Dingler",
+      "points": -3.0,
+      "line": "5 打數 0 安、2 三振",
+      "summary": "Dillon Dingler 第 2 天（4/21 週二）：5 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Ben Rice",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Ben Rice 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Konnor Griffin",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Konnor Griffin 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 4 天（4/23 週四）",
+      "name": "Bubba Chandler",
+      "earned_runs": 6,
+      "points": -2.0,
+      "line": "4 局、7 安、6 責失、3 保送、4 K、敗投",
+      "summary": "Bubba Chandler 第 4 天（4/23 週四）：4 局、7 安、6 責失、3 保送、4 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 2 天（4/21 週二）",
+      "name": "Shane Baz",
+      "earned_runs": 4,
+      "points": 9.0,
+      "line": "6.1 局、8 安、4 責失、2 保送、4 K",
+      "summary": "Shane Baz 第 2 天（4/21 週二）：6.1 局、8 安、4 責失、2 保送、4 K，得 9 分"
+     },
+     {
+      "day": "第 4 天（4/23 週四）",
+      "name": "Tarik Skubal",
+      "earned_runs": 4,
+      "points": 12.0,
+      "line": "6 局、7 安、4 責失、0 保送、5 K",
+      "summary": "Tarik Skubal 第 4 天（4/23 週四）：6 局、7 安、4 責失、0 保送、5 K，得 12 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Bubba Chandler",
+     "points": -2.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 2 天（4/21 週二）",
+    "name": "Chase Dollander",
+    "points": 22.0,
+    "line": "6 局、3 安、1 責失、1 保送、9 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（4/24 週五）",
+    "name": "Adley Rutschman",
+    "points": 21.0,
+    "line": "5 打數 3 安、2 全壘打、2 得分、6 打點"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（4/26 週日）",
+    "name": "Chase Dollander",
+    "points": 23.0,
+    "line": "7 局、5 安、0 責失、2 保送、7 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 2 天（4/21 週二）",
+    "name": "Reynaldo Lopez",
+    "points": -9.0,
+    "line": "1 局、5 安、4 責失、3 保送、1 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（4/21 週二）",
+    "name": "Ben Rice",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Adley Rutschman",
+   "Andrew Abbott",
+   "Antonio Senzatela",
+   "Austin Riley",
+   "Ben Joyce",
+   "Ben Rice",
+   "Brady Singer",
+   "Brandon Woodruff",
+   "Brandon Young",
+   "Brent Rooker",
+   "Bryce Elder",
+   "Bryce Harper",
+   "Bubba Chandler",
+   "Chase Dollander",
+   "Christian Scott",
+   "Colt Keith",
+   "Daylen Lile",
+   "Dean Kremer",
+   "Dillon Dingler",
+   "Drew Rasmussen",
+   "Dustin May",
+   "Dylan Cease",
+   "Emerson Hancock",
+   "Erik Sabrowski",
+   "Freddie Freeman",
+   "George Springer",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "JJ Wetherholt",
+   "Jack Kochanowicz",
+   "Jackson Merrill",
+   "Jarren Duran",
+   "Javier Assad",
+   "Jeff Hoffman",
+   "Jeremy Pena",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Jose Ramirez",
+   "Ketel Marte",
+   "Kodai Senga",
+   "Konnor Griffin",
+   "Kris Bubic",
+   "Kyle Leahy",
+   "Luis Gil",
+   "Luke Keaschall",
+   "Luke Raley",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Michael Harris II",
+   "Michael Soroka",
+   "Mick Abel",
+   "Nick Pivetta",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Reynaldo Lopez",
+   "Ryne Nelson",
+   "Sandy Alcantara",
+   "Seiya Suzuki",
+   "Shane Baz",
+   "Shane Bieber",
+   "Shea Langeliers",
+   "Tarik Skubal",
+   "Wilyer Abreu",
+   "Wyatt Langford",
+   "Zack Wheeler"
+  ]
+ },
+ "final": "**Merrill Madness 失守 321‑194.5，週日縮小差距仍難阻敗局**\n\n本週例行賽第 4 週，Merrill Madness 以 194.5 分慘敗給 🚧in TSGH 的 321 分，最終以 126.5 分的差距落敗。雙方 MVP 分別是我方的 Bryce Harper（20.5 分）與對手的 Chase Dollander（45 分），後者在第 7 天單日拿下 23 分，成為全場最高。\n\n**開局慘淡：第 1 天（4/20 週一）**\n比賽伊始，我方即陷入開始落後 28 分的局面，單日僅得 14.5 分，對手靠 Bryce Elder 的 19 分狂取 42.5 分，差距迅速擴大。\n\n**落後擴大與首次縮小：第 2、3 天（4/21‑4/22 週二、週三）**\n第 2 天情勢更為不利，落後擴大至 53.5 分，Luis Gil 雖然拿下 18 分的亮眼先發，仍無法阻止對手以 56.5 分拉開差距。第 3 天成為唯一的轉折點，我方以 29.5 分縮小差距，單日淨勝 8 分，情勢落後縮小至 45.5 分，對手的 Michael Harris II 仍以 17 分領銜全場最佳單日表現。\n\n**災難性第 5 天（4/24 週五）**\n本週最大的分差出現在第 5 天，落後擴大至 132.5 分，對手靠 Adley Rutschman 的 21 分與全隊 107 分的得分，將差距推向最高點。\n\n**末日縮小：第 7 天（4/26 週日）**\n最後一天，我方以 33.5 分贏下單日，淨勝 19 分，情勢仍落後 126.5 分。對手的 Chase Dollander 再次發威，拿下 23 分的優質先發，確保勝局。\n\n**本週 MVP**\n我方的 Bryce Harper 以 20.5 分領銜全隊得分，對手則由 Chase Dollander 以 45 分稱霸。\n\n**扯後腿**\n本週我方負分總計 -63，最糟糕的兩天皆出現在第 2 天：Reynaldo Lopez 失投 4 責失、Jackson Merrill 三振 3 次，各自扣掉 -9.0 與 -4.5 分。三振次數最高的 Rafael Devers（8 次）與 Jackson Merrill（7 次）分別被扣除 12 分與 10.5 分。投手方面，Ryne Nelson 在第 7 天雖拿到 2 分，卻因 6 責失成為「投手大爆炸」之一。\n\n對手方面，負分總計 -42，Ben Rice（第 2 天 -6 分）與 Seiya Suzuki（第 7 天 -4.5 分）為主要拖累。Ben Rice 本週被三振 9 次，扣除 13.5 分。投手大爆炸方面，Bubba Chandler 在第 4 天投出 6 責失，僅得 -2 分。\n\n儘管第 7 天的表現略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中縮小差距。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 失守 321‑194.5，週日逆襲難阻敗局**\n\n本週例行賽第 4 週，Merrill Madness 以 194.5 分慘敗給 🚧in TSGH 的 321 分，最終以 126.5 分的差距落敗。雙方 MVP 分別是我方的 Bryce Harper（20.5 分）與對手的 Chase Dollander（45 分），後者的單日 23 分表現更是全場最高。\n\n**開局慘淡：第 1 天（4/20 週一）**  \n比賽伊始，我方即陷入開始落後 28 分的局面，單日僅得 14.5 分，對手則靠 Bryce Elder 的 19 分狂取 42.5 分，差距迅速擴大。  \n\n**落後擴大與首次縮小：第 2、3 天（4/21‑4/22 週二、週三）**  \n第 2 天情勢更為不利，落後擴大至 53.5 分，Luis Gil 雖然拿下 18 分的亮眼先發，但仍無法阻止對手以 56.5 分拉開差距。第 3 天成為唯一的轉折點，我方以 29.5 分逆轉取得單日淨勝 8 分，情勢落後縮小至 45.5 分，Michael Harris II 為對手奪下 17 分，仍是全場最佳單日表現。\n\n**災難性第 5 天（4/24 週五）**  \n本週最大的分差出現在第 5 天，落後擴大至 132.5 分，對手靠 Adley Rutschman 的 21 分與整體 107 分的得分，將差距推向最高點。  \n\n**末日翻盤：第 7 天（4/26 週日）**  \n最後一天，我方雖然以 33.5 分贏下單日，淨勝 19 分，情勢落後縮小至 126.5 分，但已無力回天。對手的 Chase Dollander 再次發威，拿下 23 分的優質先發，確保勝局。\n\n**本週 MVP**  \n我方的 Bryce Harper 以 20.5 分領銜全隊得分，對手則由 Chase Dollander 以 45 分稱霸。\n\n**扯後腿**  \n本週我方負分總計 -63，最糟糕的兩天皆出現在第 2 天：Reynaldo Lopez 失投 4 責失、Jackson Merrill 三振 3 次，各自扣掉 -9.0 與 -4.5 分。全週三振次數最高的 Rafael Devers（8 次）與 Jackson Merrill（7 次）共損失 22.5 分。投手方面，Ryne Nelson 在第 7 天雖拿到 2 分，但因 6 責失亦成為「投手大爆炸」之一。  \n\n對手方面，負分總計 -42，Ben Rice（第 2 天 -6 分）與 Seiya Suzuki（第 7 天 -4.5 分）為主要拖累，且 Ben Rice 本週被三振 9 次，扣除 13.5 分。  \n\n儘管第 7 天的逆襲略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中扭轉頹勢。",
+   "program_notes": [
+    "「全週三振次數最高的 Rafael Devers（8 次）與 Jackson Merrill（7 次）共損失 22.5 分。」裡的數字 22.5 不在事實裡（可能是自己加總或配錯人），請改用事實裡的數字或刪掉這句",
+    "「第 3 天成為唯一的轉折點，我方以 29.5 分逆轉取得單日淨勝 8 分，情勢落後縮小至 45.5 分，Michael Harris II 為對手奪下 17 分，仍是全場最佳單日表現。」用了「逆轉」，但第 3 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "「**末日翻盤：第 7 天（4/26 週日）**」用了「翻盤」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "「儘管第 7 天的逆襲略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中扭轉頹勢。」用了「逆襲」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "本週沒有任何一天換人領先，不能用「翻盤、逆襲、逆轉」（標題也一樣）",
+    "扯後腿要寫到對手的投手大爆炸 Bubba Chandler（第 4 天（4/23 週四） 4 局、7 安、6 責失、3 保送、4 K、敗投）"
+   ],
+   "problems": [
+    {
+     "quote": "第 3 天成為唯一的轉折點，我方以 29.5 分逆轉取得單日淨勝 8 分，情勢落後縮小至 45.5 分，Michael Harris II 為對手奪下 17 分，仍是全場最佳單日表現。",
+     "issue": "第 3 天我方雖然單日淨勝 8 分，但仍落後對手，不能使用「逆轉」描述。",
+     "fix": "改為「第 3 天成為唯一的轉折點，我方以 29.5 分縮小差距，單日淨勝 8 分，情勢落後縮小至 45.5 分」"
+    },
+    {
+     "quote": "**末日翻盤：第 7 天（4/26 週日）**",
+     "issue": "第 7 天結束後仍落後對手，不能使用「翻盤」。",
+     "fix": "改為「末日縮小：第 7 天（4/26 週日）」或類似描述"
+    },
+    {
+     "quote": "最後一天，我方雖然以 33.5 分贏下單日，淨勝 19 分，情勢落後縮小至 126.5 分，但已無力回天。對手的 Chase Dollander 再次發威，拿下 23 分的優質先發，確保勝局。",
+     "issue": "使用「回天」暗示逆襲，實際上仍落後，違反規則不得使用「逆襲」等詞。",
+     "fix": "改為「最後一天，我方以 33.5 分贏下單日，淨勝 19 分，情勢仍落後 126.5 分」"
+    },
+    {
+     "quote": "儘管第 7 天的逆襲略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中扭轉頹勢。",
+     "issue": "使用「逆襲」與「扭轉」暗示領先，事實上第 7 天仍落後。",
+     "fix": "改為「儘管第 7 天的表現略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中縮小差距」"
+    }
+   ],
+   "dropped": [
+    {
+     "quote": "「全週三振次數最高的 Rafael Devers（8 次）與 Jackson Merrill（7 次）共損失 22.5 分。」裡的數字 22.5 不在事實裡（可能是自己加總或配錯人），請改用事實裡的數字或刪掉這句",
+     "issue": "事實中只給出各自的扣分（-12.0 與 -10.5），沒有提供兩者合計 22.5 分的數字。",
+     "fix": "刪除「共損失 22.5 分」的說法，或改為「Rafael Devers 被三振 8 次扣 12 分，Jackson Merrill 被三振 7 次扣 10.5 分」",
+     "dropped_because": "引用不在戰報裡"
+    },
+    {
+     "quote": "扯後腿要寫到對手的投手大爆炸 Bubba Chandler（第 4 天（4/23 週四） 4 局、7 安、6 責失、3 保送、4 K、敗投）",
+     "issue": "報告未提及對手的投手大爆炸 Bubba Chandler。",
+     "fix": "在「扯後腿」段落加入「對手方面，投手 Bubba Chandler 在第 4 天投出 4 局 7 安 6 責失，僅得 -2 分」",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 失守 321‑194.5，週日縮小差距仍難阻敗局**\n\n本週例行賽第 4 週，Merrill Madness 以 194.5 分慘敗給 🚧in TSGH 的 321 分，最終以 126.5 分的差距落敗。雙方 MVP 分別是我方的 Bryce Harper（20.5 分）與對手的 Chase Dollander（45 分），後者在第 7 天單日拿下 23 分，成為全場最高。\n\n**開局慘淡：第 1 天（4/20 週一）**  \n比賽伊始，我方即陷入開始落後 28 分的局面，單日僅得 14.5 分，對手靠 Bryce Elder 的 19 分狂取 42.5 分，差距迅速擴大。\n\n**落後擴大與首次縮小：第 2、3 天（4/21‑4/22 週二、週三）**  \n第 2 天情勢更為不利，落後擴大至 53.5 分，Luis Gil 雖然拿下 18 分的亮眼先發，仍無法阻止對手以 56.5 分拉開差距。第 3 天成為唯一的轉折點，我方以 29.5 分縮小差距，單日淨勝 8 分，情勢落後縮小至 45.5 分，對手的 Michael Harris II 仍以 17 分領銜全場最佳單日表現。\n\n**災難性第 5 天（4/24 週五）**  \n本週最大的分差出現在第 5 天，落後擴大至 132.5 分，對手靠 Adley Rutschman 的 21 分與全隊 107 分的得分，將差距推向最高點。\n\n**末日縮小：第 7 天（4/26 週日）**  \n最後一天，我方以 33.5 分贏下單日，淨勝 19 分，情勢仍落後 126.5 分。對手的 Chase Dollander 再次發威，拿下 23 分的優質先發，確保勝局。\n\n**本週 MVP**  \n我方的 Bryce Harper 以 20.5 分領銜全隊得分，對手則由 Chase Dollander 以 45 分稱霸。\n\n**扯後腿**  \n本週我方負分總計 -63，最糟糕的兩天皆出現在第 2 天：Reynaldo Lopez 失投 4 責失、Jackson Merrill 三振 3 次，各自扣掉 -9.0 與 -4.5 分。三振次數最高的 Rafael Devers（8 次）與 Jackson Merrill（7 次）分別被扣除 12 分與 10.5 分。投手方面，Ryne Nelson 在第 7 天雖拿到 2 分，卻因 6 責失成為「投手大爆炸」之一。\n\n對手方面，負分總計 -42，Ben Rice（第 2 天 -6 分）與 Seiya Suzuki（第 7 天 -4.5 分）為主要拖累。Ben Rice 本週被三振 9 次，扣除 13.5 分。投手大爆炸方面，Bubba Chandler 在第 4 天投出 6 責失，僅得 -2 分。\n\n儘管第 7 天的表現略顯光彩，Merrill Madness 仍需在投手穩定度與擊球三振控制上下功夫，方能在未來的對決中縮小差距。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 17710
+}

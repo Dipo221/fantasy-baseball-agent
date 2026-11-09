@@ -16,6 +16,7 @@ from opencc import OpenCC
 from . import llm
 from .constants import GAMES
 
+RECAP_VERSION = "v14"          # 改了戰報流程或檢查就加一號；批次程式會重跑舊版本產生的週
 WEEKDAY = "一二三四五六日"
 _s2tw = OpenCC("s2tw")
 
@@ -38,7 +39,10 @@ def _stat_line(s):
     if g(16):                                            # 打者：有打席
         parts = [f"{g(0)} 打數 {g(1)} 安"]
         parts += [f"{g(k)} {label}" for k, label in ((5, "全壘打"), (4, "三壘安打"), (3, "二壘安打"), (20, "得分"),
-                                                     (21, "打點"), (10, "保送"), (23, "盜壘"), (27, "三振")) if g(k)]
+                                                     (21, "打點"), (10, "保送"), (23, "盜壘"), (24, "盜壘失敗"),
+                                                     (27, "三振"), (72, "守備失誤")) if g(k)]
+        if g(30):
+            parts.append("完全打擊")
         return "、".join(parts)
     return "沒有出賽"
 
@@ -191,6 +195,7 @@ def build_facts(season, week, tid):
         "single_day_minus_5_or_worse": negative,
         "bench_points_not_counted": {"total": round(sum(b["points"] for b in bench), 1), "items": bench},
         "roster_names": sorted({r["name"] for sp in sps for t in (tid, opp) for r in season.roster(sp, t)}),
+        "player_week_points": {p["name"]: p["points"] for t in (tid, opp) for p in weekly[t]},
     }
 
 
@@ -469,6 +474,45 @@ def margin_as_score_errors(text, facts):
     return errors
 
 
+TEAM_WORDS_RE = re.compile(r"我方|對手|全隊|全場|雙方|兩隊|球隊|隊伍|打線|投手群|先發群")
+
+
+def player_team_total_errors(text, facts):
+    """把團隊得分算到球員頭上（例如「Zack Wheeler 爆發，單日斬獲 101.0 分」，101 是全隊當天的得分）：
+    數字比本週任何一位球員的單日最高分還大，而且前面最近提到的是某位球員（不是我方／對手／隊名），就是錯的。"""
+    cap = max(facts["highlights"]["my_best_single_player_day"]["points"],
+              facts["highlights"]["opp_best_single_player_day"]["points"])
+    names = set(facts["roster_names"])
+    teams = {facts["my_team"], facts["opponent"]}
+    errors = []
+    for sent in sentences(text):
+        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*分", sent):
+            x = float(m.group(1))
+            if x <= cap:
+                continue
+            before = sent[:m.start()]
+            last_player = max((before.rfind(n), n) for n in names if n in before) if any(n in before for n in names) else (-1, None)
+            last_team = max([before.rfind(t) for t in teams] + [mm.start() for mm in TEAM_WORDS_RE.finditer(before)] + [-1])
+            if not last_player[1] or last_player[0] < last_team:
+                continue
+            between = sent[last_player[0] + len(last_player[1]):m.start()]
+            if NUMBER_RE.search(between) or re.search(r"淨勝|領先|落後|差距|分差|合計|累計|共", between):
+                continue                                  # 球員自己的分數已經寫過了，後面的數字是在講球隊或分差
+            if abs(x - facts["player_week_points"].get(last_player[1], -1)) < 0.05:
+                continue                                  # 整週總分（例如 MVP 47 分）
+            if True:
+                errors.append(f"「{sent}」把 {x:g} 分算到 {last_player[1]} 頭上，但本週球員單日最高只有 {cap:g} 分；{x:g} 應該是全隊的分數")
+    return errors
+
+
+def team_name_errors(text, facts):
+    """對手的完整隊名至少要出現一次（表情符號可以省略），不能拆開或改寫。"""
+    strip = lambda t: re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F\s]", "", t)
+    if strip(facts["opponent"]) not in strip(text):
+        return [f"對手隊名要完整寫出「{facts['opponent']}」至少一次，不要拆開或改寫"]
+    return []
+
+
 def field_names_in(text):
     """程式核對：戰報裡不能出現程式的英文欄位名稱（例如 lead_changes）。"""
     snake = set(re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", text))
@@ -590,6 +634,8 @@ def program_checks(text, facts):
     notes += from_to_errors(text, facts)
     notes += total_errors(text, facts)
     notes += margin_as_score_errors(text, facts)
+    notes += player_team_total_errors(text, facts)
+    notes += team_name_errors(text, facts)
     notes += coverage_errors(text, facts)
     notes += [f"不要出現程式欄位名稱「{f}」，改用中文描述" for f in field_names_in(text)]
     return notes
@@ -618,7 +664,8 @@ def parse_json(text):
 def llm_view(facts):
     """送給 LLM 的精簡版事實：拿掉只有程式核對才用得到的欄位、和別處重複的資料，省 token。"""
     v = {k: x for k, x in facts.items()
-         if k not in ("single_day_minus_5_or_worse", "single_day_at_least_20_points", "roster_names")}
+         if k not in ("single_day_minus_5_or_worse", "single_day_at_least_20_points", "roster_names",
+                       "player_week_points")}
     v["daily"] = [{k: x for k, x in d.items() if k not in ("leader_after_day",)} | 
                   {"best_player_both_teams": d["best_player_both_teams"] and d["best_player_both_teams"]["name"]}
                   for d in facts["daily"]]
@@ -698,5 +745,6 @@ def write_recap(season, week, tid, max_program_fixes=2, log=print):
         history.append({"step": "最後防線：程式刪掉含有編造數字的句子", "removed": removed})
         log(f"最後防線：程式刪掉 {len(removed)} 句含有事實外數字的句子")
     final = clean(to_traditional(draft))                             # 簡轉繁、統一特殊空白
-    return {"facts": facts, "final": final, "final_program_notes": program_checks(final, facts), "history": history,
+    return {"version": RECAP_VERSION, "facts": facts, "final": final,
+            "final_program_notes": program_checks(final, facts), "history": history,
             "calls": llm.USAGE["calls"] - start["calls"], "tokens": llm.USAGE["tokens"] - start["tokens"]}

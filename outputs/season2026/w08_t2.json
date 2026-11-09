@@ -1,0 +1,604 @@
+{
+ "version": "v13",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 8,
+  "stage": "例行賽",
+  "dates": "2026-05-18 ~ 2026-05-24",
+  "my_team": "Merrill Madness",
+  "opponent": "陳韻文三分球",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "9-13-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 396.5,
+   "opp": 287.0,
+   "margin": 109.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（5/18 週一）",
+    "my_points": 11.0,
+    "opp_points": 17.5,
+    "day_margin": -6.5,
+    "cumulative_margin": -6.5,
+    "leader_after_day": "對手",
+    "situation": "開始落後 6.5 分",
+    "day_summary": "我方單日得 11 分、對手單日得 17.5 分，對手單日淨勝 6.5 分",
+    "my_best_player": {
+     "name": "Ketel Marte",
+     "points": 6.0
+    },
+    "opp_best_player": {
+     "name": "Shane McClanahan",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "Shane McClanahan",
+     "points": 8.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（5/19 週二）",
+    "my_points": 94.5,
+    "opp_points": 69.5,
+    "day_margin": 25.0,
+    "cumulative_margin": 18.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 6.5 分變成領先 18.5 分",
+    "day_summary": "我方單日得 94.5 分、對手單日得 69.5 分，我方單日淨勝 25 分",
+    "my_best_player": {
+     "name": "Zebby Matthews",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Landen Roupp",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Zebby Matthews",
+     "points": 18.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（5/20 週三）",
+    "my_points": 69.5,
+    "opp_points": 88.0,
+    "day_margin": -18.5,
+    "cumulative_margin": 0.0,
+    "leader_after_day": "平手",
+    "situation": "追平",
+    "day_summary": "我方單日得 69.5 分、對手單日得 88 分，對手單日淨勝 18.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Kyle Harrison",
+     "points": 31.0
+    },
+    "best_player_both_teams": {
+     "name": "Kyle Harrison",
+     "points": 31.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（5/21 週四）",
+    "my_points": 35.5,
+    "opp_points": -4.0,
+    "day_margin": 39.5,
+    "cumulative_margin": 39.5,
+    "leader_after_day": "我方",
+    "situation": "取得領先 39.5 分",
+    "day_summary": "我方單日得 35.5 分、對手單日得 -4 分，我方單日淨勝 39.5 分",
+    "my_best_player": {
+     "name": "Luis Severino",
+     "points": 27.0
+    },
+    "opp_best_player": {
+     "name": "Ivan Herrera",
+     "points": 7.0
+    },
+    "best_player_both_teams": {
+     "name": "Luis Severino",
+     "points": 27.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（5/22 週五）",
+    "my_points": 28.5,
+    "opp_points": 34.5,
+    "day_margin": -6.0,
+    "cumulative_margin": 33.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 39.5 分變成領先 33.5 分",
+    "day_summary": "我方單日得 28.5 分、對手單日得 34.5 分，對手單日淨勝 6 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Logan Henderson",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Michael Soroka",
+     "points": 17.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（5/23 週六）",
+    "my_points": 82.5,
+    "opp_points": 55.5,
+    "day_margin": 27.0,
+    "cumulative_margin": 60.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 33.5 分變成領先 60.5 分",
+    "day_summary": "我方單日得 82.5 分、對手單日得 55.5 分，我方單日淨勝 27 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Teoscar Hernandez",
+     "points": 15.5
+    },
+    "best_player_both_teams": {
+     "name": "Zack Wheeler",
+     "points": 23.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（5/24 週日）",
+    "my_points": 75.0,
+    "opp_points": 26.0,
+    "day_margin": 49.0,
+    "cumulative_margin": 109.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 60.5 分變成領先 109.5 分",
+    "day_summary": "我方單日得 75 分、對手單日得 26 分，我方單日淨勝 49 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Casey Schmitt",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 23.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 1,
+   "days": [
+    "第 2 天（5/19 週二）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 6.5,
+   "after": "第 1 天（5/18 週一）"
+  },
+  "largest_lead": {
+   "points": 109.5,
+   "after": "第 7 天（5/24 週日）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Ketel Marte",
+    "points": 62.5,
+    "games_played": 7
+   },
+   {
+    "name": "Ryne Nelson",
+    "points": 30.0,
+    "games_played": 2
+   },
+   {
+    "name": "Luis Severino",
+    "points": 27.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Casey Schmitt",
+    "points": 33.5,
+    "games_played": 6
+   },
+   {
+    "name": "Kyle Harrison",
+    "points": 31.0,
+    "games_played": 1
+   },
+   {
+    "name": "Teoscar Hernandez",
+    "points": 29.0,
+    "games_played": 4
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（5/24 週日）",
+   "my_points": 75.0,
+   "opp_points": 26.0,
+   "my_top": [
+    {
+     "name": "MacKenzie Gore",
+     "points": 23.0,
+     "line": "6 局、1 安、1 責失、2 保送、7 K、優質先發"
+    },
+    {
+     "name": "Ryne Nelson",
+     "points": 19.0,
+     "line": "8 局、6 安、1 責失、3 保送、3 K、勝投、優質先發"
+    },
+    {
+     "name": "Rafael Devers",
+     "points": 13.5,
+     "line": "4 打數 2 安、1 全壘打、1 二壘安打、1 得分、5 打點、1 三振"
+    },
+    {
+     "name": "Ketel Marte",
+     "points": 11.5,
+     "line": "4 打數 3 安、2 二壘安打、3 得分、3 打點、1 三振"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "MacKenzie Gore",
+     "Ryne Nelson",
+     "Rafael Devers",
+     "Ketel Marte"
+    ],
+    "points": 67.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Ketel Marte",
+     "points": 62.5,
+     "games_played": 7
+    },
+    "對手": {
+     "name": "Casey Schmitt",
+     "points": 33.5,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 7 天（5/24 週日）",
+    "margin": 49.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 3 天（5/20 週三）",
+    "margin": 18.5
+   },
+   "first_day_my_team_won_the_day": "第 2 天（5/19 週二）",
+   "days_my_team_won": 4,
+   "days_opp_won": 3,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 3 天（5/20 週三）",
+    "name": "Kyle Harrison",
+    "points": 31.0,
+    "line": "7 局、2 安、0 責失、1 保送、11 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 4 天（5/21 週四）",
+    "name": "Luis Severino",
+    "points": 27.0,
+    "line": "7 局、3 安、2 責失、0 保送、10 K、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（5/20 週三）",
+    "name": "Kyle Harrison",
+    "points": 31.0,
+    "line": "7 局、2 安、0 責失、1 保送、11 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -31.0,
+    "negative_games": {
+     "count": 16,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（5/22 週五）",
+      "name": "Rafael Devers",
+      "points": -5.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Rafael Devers 第 5 天（5/22 週五）：4 打數 0 安、3 三振，得 -5.5 分"
+     },
+     {
+      "day": "第 2 天（5/19 週二）",
+      "name": "Bryce Harper",
+      "points": -4.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Bryce Harper 第 2 天（5/19 週二）：4 打數 0 安、2 三振，得 -4 分"
+     },
+     {
+      "day": "第 6 天（5/23 週六）",
+      "name": "Jarren Duran",
+      "points": -3.5,
+      "line": "5 打數 1 安、3 三振",
+      "summary": "Jarren Duran 第 6 天（5/23 週六）：5 打數 1 安、3 三振，得 -3.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jarren Duran",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Jarren Duran 整週被三振 10 次，三振被扣 15 分"
+     },
+     {
+      "name": "Brent Rooker",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Brent Rooker 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [],
+    "lowest_week_total": {
+     "name": "Shane Baz",
+     "points": 0.0,
+     "games_played": 0
+    }
+   },
+   "對手": {
+    "negative_points_total": -53.5,
+    "negative_games": {
+     "count": 22,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 4 天（5/21 週四）",
+      "name": "Jazz Chisholm Jr.",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Jazz Chisholm Jr. 第 4 天（5/21 週四）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 7 天（5/24 週日）",
+      "name": "Zach Neto",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Zach Neto 第 7 天（5/24 週日）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 2 天（5/19 週二）",
+      "name": "Jac Caglianone",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jac Caglianone 第 2 天（5/19 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Oneil Cruz",
+      "strikeouts": 12,
+      "points_lost_to_strikeouts": -18.0,
+      "summary": "Oneil Cruz 整週被三振 12 次，三振被扣 18 分"
+     },
+     {
+      "name": "Zach Neto",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Zach Neto 整週被三振 10 次，三振被扣 15 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 2 天（5/19 週二）",
+      "name": "Emmet Sheehan",
+      "earned_runs": 4,
+      "points": 2.0,
+      "line": "4 局、5 安、4 責失、1 保送、2 K",
+      "summary": "Emmet Sheehan 第 2 天（5/19 週二）：4 局、5 安、4 責失、1 保送、2 K，得 2 分"
+     },
+     {
+      "day": "第 1 天（5/18 週一）",
+      "name": "Shane McClanahan",
+      "earned_runs": 4,
+      "points": 8.0,
+      "line": "5 局、6 安、4 責失、2 保送、6 K、勝投",
+      "summary": "Shane McClanahan 第 1 天（5/18 週一）：5 局、6 安、4 責失、2 保送、6 K、勝投，得 8 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Vinnie Pasquantino",
+     "points": -5.0,
+     "games_played": 2
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 3 天（5/20 週三）",
+    "name": "Joe Ryan",
+    "points": 24.0,
+    "line": "6 局、4 安、1 責失、0 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（5/20 週三）",
+    "name": "Trey Yesavage",
+    "points": 26.0,
+    "line": "6 局、2 安、0 責失、0 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（5/20 週三）",
+    "name": "Kyle Harrison",
+    "points": 31.0,
+    "line": "7 局、2 安、0 責失、1 保送、11 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（5/21 週四）",
+    "name": "Luis Severino",
+    "points": 27.0,
+    "line": "7 局、3 安、2 責失、0 保送、10 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（5/23 週六）",
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "line": "6 局、2 安、0 責失、1 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（5/24 週日）",
+    "name": "MacKenzie Gore",
+    "points": 23.0,
+    "line": "6 局、1 安、1 責失、2 保送、7 K、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "對手",
+    "day": "第 4 天（5/21 週四）",
+    "name": "Jazz Chisholm Jr.",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（5/22 週五）",
+    "name": "Rafael Devers",
+    "points": -5.5,
+    "line": "4 打數 0 安、3 三振"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/24 週日）",
+    "name": "Zach Neto",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Bobby Witt Jr.",
+   "Brayan Bello",
+   "Brendan Donovan",
+   "Brent Rooker",
+   "Bryce Harper",
+   "Casey Schmitt",
+   "Cole Ragans",
+   "Connelly Early",
+   "Dean Kremer",
+   "Elmer Rodriguez",
+   "Emerson Hancock",
+   "Emmet Sheehan",
+   "Erik Sabrowski",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Griffin Jax",
+   "Ivan Herrera",
+   "Jac Caglianone",
+   "Jack Flaherty",
+   "Jackson Merrill",
+   "Jared Jones",
+   "Jarren Duran",
+   "Jazz Chisholm Jr.",
+   "Jeremiah Estrada",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Ketel Marte",
+   "Kyle Bradish",
+   "Kyle Harrison",
+   "Landen Roupp",
+   "Logan Henderson",
+   "Lucas Giolito",
+   "Luis Severino",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Manny Machado",
+   "Matt Olson",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Oneil Cruz",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "River Ryan",
+   "Roman Anthony",
+   "Ryne Nelson",
+   "Shane Baz",
+   "Shane McClanahan",
+   "Shea Langeliers",
+   "Slade Cecconi",
+   "Spencer Schwellenbach",
+   "Tanner Scott",
+   "Teoscar Hernandez",
+   "Trey Yesavage",
+   "Vinnie Pasquantino",
+   "Walker Buehler",
+   "Yordan Alvarez",
+   "Zach Neto",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ]
+ },
+ "final": "**Merrill Madness 以 396.5 : 287.0 大勝 陳韻文三分球，贏下第 8 週**\n\n本週最終比分為 **396.5 比 287.0**，Merrill Madness 以 **109.5 分** 的巨大差距擊敗陳韻文三分球，奪得本週勝利。\n\n### 逆轉的關鍵：第 2 天（5/19 週二）\n開局第 1 天（5/18 週一）我方以 11 分落後對手 17.5 分，累計落後 6.5 分。然而第 2 天的先發陣容爆發，Merrill Madness 單日斬獲 94.5 分，對手僅得 69.5 分，單日淨勝 25 分，成功**反超**，累計領先 18.5 分。Zebby Matthews 以 18 分成為當日最佳先發，奠定了全週的節奏。\n\n### 失衡與追平：第 3 天（5/20 週三）\n第 3 天出現短暫的波折，我方僅得 69.5 分，對手回彈至 88 分，單日淨勝 18.5 分，使兩隊的累計分差回到 **0**，形成追平局面。Kyle Harrison 當日拿下 31 分，成為全場最高單日得分者，讓陣營瞬間燃起希望。\n\n### 奪回領先與擴大優勢：第 4–7 天（5/21–5/24）\n第 4 天（5/21 週四）我方以 35.5 分對陣對手的 -4 分，單日淨勝 39.5 分，累計領先 39.5 分。Luis Severino 砍下 27 分，成為本週最佳單日先發。之後第 5 天雖然對手以 34.5 分稍微縮小差距，但我方仍保持 33.5 分的領先。第 6 天（5/23 週六）Zack Wheeler 送出 23 分，讓領先擴大至 60.5 分。最後在第 7 天（5/24 週日）MacKenzie Gore 交出 23 分，單日淨勝 49 分，將領先推至 **109.5 分**，鎖定勝局。\n\n### 本週 MVP\n- **我方 MVP**：Ketel Marte（62.5 分，出賽 7 場）\n- **對手 MVP**：Casey Schmitt（33.5 分，出賽 6 場）\n\n### 扯後腿的「拖油瓶」\nMerrill Madness 本週負分總計 **-31.0**，其中 Rafael Devers 在第 5 天因 3 次三振僅得 -5.5 分，Bryce Harper 第 2 天被三振 2 次扣 -4 分，Jarren Duran 第 6 天三振 3 次失去 -3.5 分。對手方面，負分更嚴重，累計 **-53.5**，Jazz Chisholm Jr. 第 4 天四次三振吃到 -6 分，Zach Neto 第 7 天同樣四次三振扣 -6 分，Jac Caglianone 第 2 天三振 3 次失去 -4.5 分。更糟的是，對手投手 Emmet Sheehan 在第 2 天（5/19 週二）投出 4 局、5 安、4 責失、1 保送、2 K，只拿到 2 分，屬於本週的投手大爆炸。兩隊的三振領袖分別是 Jarren Duran（10 次，扣 15 分）與 Oneil Cruz（12 次，扣 18 分），顯示擊球手的三振仍是拖累分數的主要因素。\n\nMerrill Madness 在第 8 週展現出強大的先發深度與關鍵時刻的逆轉能力，從開局落後到最終大幅擴大領先，成功把握住每一次先發機會，為球季爭奪戰奠定了堅實的基礎。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 396.5 : 287.0 大勝 陳韻文三分球，贏下第 8 週**\n\n本週最終比分為 **396.5 比 287.0**，Merrill Madness 以 **109.5 分** 的巨大差距擊敗陳韻文三分球，奪得本週勝利。  \n\n### 逆轉的關鍵：第 2 天（5/19 週二）  \n開局第 1 天（5/18 週一）我方以 11 分落後對手 17.5 分，累計落後 6.5 分。然而第 2 天的先發陣容爆發，Merrill Madness 單日斬獲 94.5 分，對手僅得 69.5 分，單日淨勝 25 分，成功**反超**，累計領先 18.5 分。Zebby Matthews 以 18 分成為當日最佳先發，奠定了全週的節奏。\n\n### 失衡與追平：第 3 天（5/20 週三）  \n第 3 天出現短暫的波折，我方僅得 69.5 分，對手回彈至 88 分，單日淨勝 18.5 分，使兩隊的累計分差回到 **0**，形成追平局面。Kyle Harrison 當日拿下 31 分，成為全場最高單日得分者，讓陣營瞬間燃起希望。\n\n### 奪回領先與擴大優勢：第 4–7 天（5/21–5/24）  \n第 4 天（5/21 週四）我方以 35.5 分對陣對手的 -4 分，單日淨勝 39.5 分，累計領先 39.5 分。Luis Severino 砍下 27 分，成為本週最佳單日先發。之後第 5 天雖然對手以 34.5 分稍微縮小差距，但我方仍保持 33.5 分的領先。第 6 天（5/23 週六）Zack Wheeler 送出 23 分，讓領先擴大至 60.5 分。最後在第 7 天（5/24 週日）MacKenzie Gore 交出 23 分，單日淨勝 49 分，將領先推至 **109.5 分**，鎖定勝局。\n\n### 本週 MVP  \n- **我方 MVP**：Ketel Marte（62.5 分，出賽 7 場）  \n- **對手 MVP**：Casey Schmitt（33.5 分，出賽 6 場）  \n\n### 扯後腿的「拖油瓶」  \nMerrill Madness 本週負分總計 **-31.0**，其中 Rafael Devers 在第 5 天因 3 次三振僅得 -5.5 分，Bryce Harper 第 2 天被三振 2 次扣 -4 分，Jarren Duran 第 6 天三振 3 次失去 -3.5 分。對手方面，負分更嚴重，累計 **-53.5**，Jazz Chisholm Jr. 第 4 天四次三振吃到 -6 分，Zach Neto 第 7 天同樣四次三振扣 -6 分，Jac Caglianone 第 2 天三振 3 次失去 -4.5 分。兩隊的三振領袖分別是 Jarren Duran（10 次，扣 15 分）與 Oneil Cruz（12 次，扣 18 分），顯示擊球手的三振仍是拖累分數的主要因素。\n\nMerrill Madness 在第 8 週展現出強大的先發深度與關鍵時刻的逆轉能力，從開局落後到最終大幅擴大領先，成功把握住每一次先發機會，為球季爭奪戰奠定了堅實的基礎。",
+   "program_notes": [
+    "扯後腿要寫到對手的投手大爆炸 Emmet Sheehan（第 2 天（5/19 週二） 4 局、5 安、4 責失、1 保送、2 K）"
+   ],
+   "problems": [],
+   "dropped": [
+    {
+     "quote": "程式核對已發現的問題：['扯後腿要寫到對手的投手大爆炸 Emmet Sheehan（第 2 天（5/19 週二） 4 局、5 安、4 責失、1 保送、2 K）']",
+     "issue": "戰報未提及對手投手 Emmet Sheehan 的大爆炸情況，違反了事實中「扯後腿」應包含此資訊的規則。",
+     "fix": "在「扯後腿的「拖油瓶」」段落加入對手投手 Emmet Sheehan 的大爆炸描述，例如：\"對手投手 Emmet Sheehan 第 2 天出賽 4 局、5 安、4 責失、1 保送、2 K，僅得 2 分，屬於本週的投手大爆炸。\"",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 396.5 : 287.0 大勝 陳韻文三分球，贏下第 8 週**\n\n本週最終比分為 **396.5 比 287.0**，Merrill Madness 以 **109.5 分** 的巨大差距擊敗陳韻文三分球，奪得本週勝利。  \n\n### 逆轉的關鍵：第 2 天（5/19 週二）  \n開局第 1 天（5/18 週一）我方以 11 分落後對手 17.5 分，累計落後 6.5 分。然而第 2 天的先發陣容爆發，Merrill Madness 單日斬獲 94.5 分，對手僅得 69.5 分，單日淨勝 25 分，成功**反超**，累計領先 18.5 分。Zebby Matthews 以 18 分成為當日最佳先發，奠定了全週的節奏。\n\n### 失衡與追平：第 3 天（5/20 週三）  \n第 3 天出現短暫的波折，我方僅得 69.5 分，對手回彈至 88 分，單日淨勝 18.5 分，使兩隊的累計分差回到 **0**，形成追平局面。Kyle Harrison 當日拿下 31 分，成為全場最高單日得分者，讓陣營瞬間燃起希望。\n\n### 奪回領先與擴大優勢：第 4–7 天（5/21–5/24）  \n第 4 天（5/21 週四）我方以 35.5 分對陣對手的 -4 分，單日淨勝 39.5 分，累計領先 39.5 分。Luis Severino 砍下 27 分，成為本週最佳單日先發。之後第 5 天雖然對手以 34.5 分稍微縮小差距，但我方仍保持 33.5 分的領先。第 6 天（5/23 週六）Zack Wheeler 送出 23 分，讓領先擴大至 60.5 分。最後在第 7 天（5/24 週日）MacKenzie Gore 交出 23 分，單日淨勝 49 分，將領先推至 **109.5 分**，鎖定勝局。\n\n### 本週 MVP  \n- **我方 MVP**：Ketel Marte（62.5 分，出賽 7 場）  \n- **對手 MVP**：Casey Schmitt（33.5 分，出賽 6 場）  \n\n### 扯後腿的「拖油瓶」  \nMerrill Madness 本週負分總計 **-31.0**，其中 Rafael Devers 在第 5 天因 3 次三振僅得 -5.5 分，Bryce Harper 第 2 天被三振 2 次扣 -4 分，Jarren Duran 第 6 天三振 3 次失去 -3.5 分。對手方面，負分更嚴重，累計 **-53.5**，Jazz Chisholm Jr. 第 4 天四次三振吃到 -6 分，Zach Neto 第 7 天同樣四次三振扣 -6 分，Jac Caglianone 第 2 天三振 3 次失去 -4.5 分。更糟的是，對手投手 Emmet Sheehan 在第 2 天（5/19 週二）投出 4 局、5 安、4 責失、1 保送、2 K，只拿到 2 分，屬於本週的投手大爆炸。兩隊的三振領袖分別是 Jarren Duran（10 次，扣 15 分）與 Oneil Cruz（12 次，扣 18 分），顯示擊球手的三振仍是拖累分數的主要因素。\n\nMerrill Madness 在第 8 週展現出強大的先發深度與關鍵時刻的逆轉能力，從開局落後到最終大幅擴大領先，成功把握住每一次先發機會，為球季爭奪戰奠定了堅實的基礎。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 15463
+}

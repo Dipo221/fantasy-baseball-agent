@@ -1,0 +1,644 @@
+{
+ "version": "v13",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 6,
+  "stage": "例行賽",
+  "dates": "2026-05-04 ~ 2026-05-10",
+  "my_team": "Merrill Madness",
+  "opponent": "成功遞補本屆賽會",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "8-14-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 354.5,
+   "opp": 312.5,
+   "margin": 42.0,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（5/4 週一）",
+    "my_points": 36.0,
+    "opp_points": 7.0,
+    "day_margin": 29.0,
+    "cumulative_margin": 29.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 29 分",
+    "day_summary": "我方單日得 36 分、對手單日得 7 分，我方單日淨勝 29 分",
+    "my_best_player": {
+     "name": "Bryce Harper",
+     "points": 12.0
+    },
+    "opp_best_player": {
+     "name": "Randy Vasquez",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Harper",
+     "points": 12.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（5/5 週二）",
+    "my_points": 41.0,
+    "opp_points": 39.5,
+    "day_margin": 1.5,
+    "cumulative_margin": 30.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 29 分變成領先 30.5 分",
+    "day_summary": "我方單日得 41 分、對手單日得 39.5 分，我方單日淨勝 1.5 分",
+    "my_best_player": {
+     "name": "Bryce Harper",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "George Kirby",
+     "points": 20.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Harper",
+     "points": 20.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（5/6 週三）",
+    "my_points": 66.0,
+    "opp_points": 58.0,
+    "day_margin": 8.0,
+    "cumulative_margin": 38.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 30.5 分變成領先 38.5 分",
+    "day_summary": "我方單日得 66 分、對手單日得 58 分，我方單日淨勝 8 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Andy Pages",
+     "points": 27.0
+    },
+    "best_player_both_teams": {
+     "name": "Andy Pages",
+     "points": 27.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（5/7 週四）",
+    "my_points": 45.0,
+    "opp_points": 49.0,
+    "day_margin": -4.0,
+    "cumulative_margin": 34.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 38.5 分變成領先 34.5 分",
+    "day_summary": "我方單日得 45 分、對手單日得 49 分，對手單日淨勝 4 分",
+    "my_best_player": {
+     "name": "Shea Langeliers",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Ryan Jeffers",
+     "points": 15.5
+    },
+    "best_player_both_teams": {
+     "name": "Ryan Jeffers",
+     "points": 15.5,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（5/8 週五）",
+    "my_points": 38.0,
+    "opp_points": -6.0,
+    "day_margin": 44.0,
+    "cumulative_margin": 78.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 34.5 分變成領先 78.5 分",
+    "day_summary": "我方單日得 38 分、對手單日得 -6 分，我方單日淨勝 44 分",
+    "my_best_player": {
+     "name": "Ryne Nelson",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Corbin Carroll",
+     "points": 3.0
+    },
+    "best_player_both_teams": {
+     "name": "Ryne Nelson",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（5/9 週六）",
+    "my_points": 63.5,
+    "opp_points": 73.0,
+    "day_margin": -9.5,
+    "cumulative_margin": 69.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 78.5 分變成領先 69 分",
+    "day_summary": "我方單日得 63.5 分、對手單日得 73 分，對手單日淨勝 9.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Braxton Ashcraft",
+     "points": 21.0
+    },
+    "best_player_both_teams": {
+     "name": "Braxton Ashcraft",
+     "points": 21.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（5/10 週日）",
+    "my_points": 65.0,
+    "opp_points": 92.0,
+    "day_margin": -27.0,
+    "cumulative_margin": 42.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 69 分變成領先 42 分",
+    "day_summary": "我方單日得 65 分、對手單日得 92 分，對手單日淨勝 27 分",
+    "my_best_player": {
+     "name": "Cade Cavalli",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Jose Soriano",
+     "points": 25.0
+    },
+    "best_player_both_teams": {
+     "name": "Jose Soriano",
+     "points": 25.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": null,
+  "largest_lead": {
+   "points": 78.5,
+   "after": "第 5 天（5/8 週五）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Bryce Harper",
+    "points": 45.5,
+    "games_played": 6
+   },
+   {
+    "name": "Ryne Nelson",
+    "points": 24.0,
+    "games_played": 1
+   },
+   {
+    "name": "Rafael Devers",
+    "points": 22.0,
+    "games_played": 6
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Andy Pages",
+    "points": 42.0,
+    "games_played": 6
+   },
+   {
+    "name": "Andrew Abbott",
+    "points": 34.0,
+    "games_played": 2
+   },
+   {
+    "name": "Kyle Schwarber",
+    "points": 32.5,
+    "games_played": 7
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（5/10 週日）",
+   "my_points": 65.0,
+   "opp_points": 92.0,
+   "my_top": [
+    {
+     "name": "Cade Cavalli",
+     "points": 14.0,
+     "line": "5.2 局、4 安、2 責失、1 保送、4 K"
+    },
+    {
+     "name": "Kyle Leahy",
+     "points": 14.0,
+     "line": "5 局、2 安、0 責失、4 保送、5 K"
+    },
+    {
+     "name": "Rafael Devers",
+     "points": 8.0,
+     "line": "4 打數 2 安、2 二壘安打、1 得分、1 保送"
+    },
+    {
+     "name": "Maikel Garcia",
+     "points": 7.0,
+     "line": "3 打數 3 安、1 二壘安打、1 得分、1 打點、1 保送"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Cade Cavalli",
+     "Kyle Leahy",
+     "Rafael Devers",
+     "Maikel Garcia"
+    ],
+    "points": 43.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Bryce Harper",
+     "points": 45.5,
+     "games_played": 6
+    },
+    "對手": {
+     "name": "Andy Pages",
+     "points": 42.0,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 5 天（5/8 週五）",
+    "margin": 44.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 7 天（5/10 週日）",
+    "margin": 27.0
+   },
+   "first_day_my_team_won_the_day": "第 1 天（5/4 週一）",
+   "days_my_team_won": 4,
+   "days_opp_won": 3,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 3 天（5/6 週三）",
+    "name": "Andy Pages",
+    "points": 27.0,
+    "line": "5 打數 3 安、3 全壘打、3 得分、6 打點"
+   },
+   "my_best_single_player_day": {
+    "day": "第 5 天（5/8 週五）",
+    "name": "Ryne Nelson",
+    "points": 24.0,
+    "line": "6.2 局、2 安、1 責失、1 保送、7 K、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（5/6 週三）",
+    "name": "Andy Pages",
+    "points": 27.0,
+    "line": "5 打數 3 安、3 全壘打、3 得分、6 打點"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -31.0,
+    "negative_games": {
+     "count": 16,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（5/5 週二）",
+      "name": "Jarren Duran",
+      "points": -4.5,
+      "line": "5 打數 0 安、3 三振",
+      "summary": "Jarren Duran 第 2 天（5/5 週二）：5 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 5 天（5/8 週五）",
+      "name": "Shea Langeliers",
+      "points": -3.5,
+      "line": "5 打數 1 安、3 三振",
+      "summary": "Shea Langeliers 第 5 天（5/8 週五）：5 打數 1 安、3 三振，得 -3.5 分"
+     },
+     {
+      "day": "第 2 天（5/5 週二）",
+      "name": "Brent Rooker",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Brent Rooker 第 2 天（5/5 週二）：4 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Brent Rooker",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Brent Rooker 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Jarren Duran",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Jarren Duran 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 3 天（5/6 週三）",
+      "name": "Andre Pallante",
+      "earned_runs": 5,
+      "points": 5.0,
+      "line": "6 局、8 安、5 責失、2 保送、3 K、敗投",
+      "summary": "Andre Pallante 第 3 天（5/6 週三）：6 局、8 安、5 責失、2 保送、3 K、敗投，得 5 分"
+     },
+     {
+      "day": "第 4 天（5/7 週四）",
+      "name": "MacKenzie Gore",
+      "earned_runs": 5,
+      "points": 5.0,
+      "line": "5.1 局、6 安、5 責失、3 保送、3 K、敗投",
+      "summary": "MacKenzie Gore 第 4 天（5/7 週四）：5.1 局、6 安、5 責失、3 保送、3 K、敗投，得 5 分"
+     },
+     {
+      "day": "第 5 天（5/8 週五）",
+      "name": "Emerson Hancock",
+      "earned_runs": 5,
+      "points": 8.0,
+      "line": "6 局、5 安、5 責失、3 保送、4 K、勝投",
+      "summary": "Emerson Hancock 第 5 天（5/8 週五）：6 局、5 安、5 責失、3 保送、4 K、勝投，得 8 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Reynaldo Lopez",
+     "points": -1.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -59.0,
+    "negative_games": {
+     "count": 26,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（5/8 週五）",
+      "name": "Tony Santillan",
+      "points": -10.0,
+      "line": "0 局、4 安、4 責失、0 保送、0 K",
+      "summary": "Tony Santillan 第 5 天（5/8 週五）：0 局、4 安、4 責失、0 保送、0 K，得 -10 分"
+     },
+     {
+      "day": "第 2 天（5/5 週二）",
+      "name": "Tyler Rogers",
+      "points": -8.0,
+      "line": "0.1 局、4 安、2 責失、0 保送、0 K、敗投、救援失敗",
+      "summary": "Tyler Rogers 第 2 天（5/5 週二）：0.1 局、4 安、2 責失、0 保送、0 K、敗投、救援失敗，得 -8 分"
+     },
+     {
+      "day": "第 6 天（5/9 週六）",
+      "name": "Corey Seager",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Corey Seager 第 6 天（5/9 週六）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Kyle Schwarber",
+      "strikeouts": 11,
+      "points_lost_to_strikeouts": -16.5,
+      "summary": "Kyle Schwarber 整週被三振 11 次，三振被扣 16.5 分"
+     },
+     {
+      "name": "Corey Seager",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Corey Seager 整週被三振 10 次，三振被扣 15 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（5/10 週日）",
+      "name": "Eric Lauer",
+      "earned_runs": 6,
+      "points": 0.0,
+      "line": "5 局、5 安、6 責失、2 保送、4 K、敗投、救援失敗",
+      "summary": "Eric Lauer 第 7 天（5/10 週日）：5 局、5 安、6 責失、2 保送、4 K、敗投、救援失敗，得 0 分"
+     },
+     {
+      "day": "第 1 天（5/4 週一）",
+      "name": "Jose Soriano",
+      "earned_runs": 5,
+      "points": -1.0,
+      "line": "4 局、8 安、5 責失、3 保送、5 K、敗投",
+      "summary": "Jose Soriano 第 1 天（5/4 週一）：4 局、8 安、5 責失、3 保送、5 K、敗投，得 -1 分"
+     },
+     {
+      "day": "第 5 天（5/8 週五）",
+      "name": "Tony Santillan",
+      "earned_runs": 4,
+      "points": -10.0,
+      "line": "0 局、4 安、4 責失、0 保送、0 K",
+      "summary": "Tony Santillan 第 5 天（5/8 週五）：0 局、4 安、4 責失、0 保送、0 K，得 -10 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Tony Santillan",
+     "points": -12.0,
+     "games_played": 2
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 2 天（5/5 週二）",
+    "name": "Bryce Harper",
+    "points": 20.0,
+    "line": "4 打數 3 安、2 全壘打、3 得分、3 打點、1 保送"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（5/5 週二）",
+    "name": "George Kirby",
+    "points": 20.0,
+    "line": "7 局、5 安、2 責失、1 保送、5 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（5/6 週三）",
+    "name": "Andy Pages",
+    "points": 27.0,
+    "line": "5 打數 3 安、3 全壘打、3 得分、6 打點"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（5/8 週五）",
+    "name": "Ryne Nelson",
+    "points": 24.0,
+    "line": "6.2 局、2 安、1 責失、1 保送、7 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（5/9 週六）",
+    "name": "Braxton Ashcraft",
+    "points": 21.0,
+    "line": "7 局、6 安、1 責失、0 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/10 週日）",
+    "name": "Jose Soriano",
+    "points": 25.0,
+    "line": "7.2 局、5 安、1 責失、1 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/10 週日）",
+    "name": "Andrew Abbott",
+    "points": 21.0,
+    "line": "6 局、3 安、0 責失、1 保送、5 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "對手",
+    "day": "第 2 天（5/5 週二）",
+    "name": "Tyler Rogers",
+    "points": -8.0,
+    "line": "0.1 局、4 安、2 責失、0 保送、0 K、敗投、救援失敗"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（5/8 週五）",
+    "name": "Tony Santillan",
+    "points": -10.0,
+    "line": "0 局、4 安、4 責失、0 保送、0 K"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Andre Pallante",
+   "Andrew Abbott",
+   "Andy Pages",
+   "Angel Martinez",
+   "Blake Snell",
+   "Brady Singer",
+   "Braxton Ashcraft",
+   "Braydon Fisher",
+   "Brent Rooker",
+   "Brooks Lee",
+   "Bryce Harper",
+   "Cade Cavalli",
+   "Cade Povich",
+   "Cal Raleigh",
+   "Chris Bassitt",
+   "Christian Walker",
+   "Corbin Carroll",
+   "Corey Seager",
+   "Dean Kremer",
+   "Dustin May",
+   "Dylan Lee",
+   "Edwin Diaz",
+   "Emerson Hancock",
+   "Eric Lauer",
+   "Erik Sabrowski",
+   "George Kirby",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Jackson Merrill",
+   "Jared Jones",
+   "Jarren Duran",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Jose Soriano",
+   "Jung Hoo Lee",
+   "Ketel Marte",
+   "Kyle Leahy",
+   "Kyle Schwarber",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Mason Miller",
+   "Matt Chapman",
+   "Matthew Liberatore",
+   "Mauricio Dubon",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Rafael Devers",
+   "Randy Vasquez",
+   "Ranger Suarez",
+   "Reynaldo Lopez",
+   "Ryan Jeffers",
+   "Ryne Nelson",
+   "Sal Stewart",
+   "Shea Langeliers",
+   "Spencer Arrighetti",
+   "Tony Santillan",
+   "Travis Bazzana",
+   "Tyler Rogers",
+   "Zack Wheeler"
+  ]
+ },
+ "final": "**Merrill Madness 以 354.5 比 312.5 大勝 成功遞補本屆賽會**\n\n本週對決最終以我方 354.5 分領先對手 312.5 分，贏下 42 分差距，Merrill Madness 再次展現例行賽的攻防平衡。\n\n開局第 1 天（5/4 週一）我方即以 36 比 7 的單日淨勝 29 分奪下先機，Bryce Harper 斬獲 12 分成為全場最高得分者，奠定領先基礎。第 2 天（5/5 週二）雙方激戰，我方以 41 比 39.5 再次擴大領先至 30.5 分，Harper 再度發威拿下 20 分，雖然日差僅 1.5 分，仍保持領先。\n\n第 5 天（5/8 週五）是本週最大的轉捩點，我方單日淨勝 44 分，累積領先瞬間躍升至 78.5 分，Ryne Nelson 以 24 分的優質先發成為本週最佳單日表現；同時對手的 Corbin Carroll 只拿到 3 分，雙方差距被大幅拉開。第 6 天（5/9 週六）與第 7 天（5/10 週日）對手分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但我方仍保持最終 42 分的領先，最終保住勝局。\n\n本週雙方 MVP 分別是 Bryce Harper（45.5 分）與 Andy Pages（42 分），Harper 以全週最高得分領銜，我方攻擊火力持續穩定；Pages 則在第 3 天（5/6 週三）砍下 27 分的全場最佳單日表現，成為對手的關鍵砲手。\n\n**扯後腿**\n我方方面，負分總計 -31 點，其中 Jarren Duran（-4.5）與 Brent Rooker（-3.0，9 次三振）在第 2 天成為最大拖累；Rooker 本週被三振 9 次，扣除 13.5 分；此外先發投手 Andre Pallante（5 分）與 MacKenzie Gore（5 分）各自被炸出 5 分失分。\n對手方面，負分總計 -59 點，Tony Santillan（-10）在第 5 天全失 4 分，Tyler Rogers（-8）在第 2 天僅投 0.1 局即被炸；Kyle Schwarber（11 次三振，扣除 16.5 分）整週被三振 11 次，三振被扣 16.5 分；投手 Eric Lauer 第 7 天被炸 6 分，直接歸零。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 354.5 比 312.5 大勝 成功遞補本屆賽會**  \n\n本週對戰最終以我方 354.5 分領先對手 312.5 分，贏下 42 分差距，Merrill Madness 再次證明本季的攻防平衡。  \n\n開局第 1 天（5/4 週一）我方即以 36 比 7 的單日淨勝 29 分奪下先機，Bryce Harper 斬獲 12 分成為全場最高得分者，奠定領先基礎。第 2 天（5/5 週二）雙方激戰，Merrill Madness 以 41 比 39.5 再次擴大領先至 30.5 分，Harper 再度發威拿下 20 分，兩隊差距僅剩 1.5 分的微幅變化卻仍保持領先。  \n\n第 5 天（5/8 週五）是本週最大的轉捩點，我方單日淨勝 44 分，累積領先瞬間跳至 78.5 分，Ryne Nelson 以 24 分的優質先發成為本週最佳單日表現；同時對手的 Corbin Carroll 只拿到 3 分，雙方差距瞬間拉開。雖然第 6 天（5/9 週六）與第 7 天（5/10 週日）對手連續逆襲，分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但累積領先仍維持在 42 分，最終保住勝局。  \n\n本週雙方 MVP 分別是 Bryce Harper（45.5 分）與 Andy Pages（42 分），Harper 以全週最高得分領銜，我方攻擊火力持續穩定；Pages 則在第 3 天（5/6 週三）砍下 27 分的全場最佳單日表現，成為對手的關鍵砲手。  \n\n**扯後腿**  \n我方方面，負分總計 -31 點，其中 Jarren Duran（-4.5）與 Brent Rooker（-3.0）在第 2 天成為最大拖累；Rooker 本週被三振 9 次，扣除 13.5 分；此外先發投手 Andre Pallante（5 分）與 MacKenzie Gore（5 分）各自被炸出 5 分失分。  \n對手方面，負分總計 -59 點，Tony Santillan（-10）在第 5 天全失 4 分全失分，Tyler Rogers（-8）在第 2 天僅投 0.1 局即被炸；投手 Eric Lauer 第 7 天被炸 6 分，直接歸零。  \n\nMerrill Madness 以穩健的先發陣容與關鍵時刻的爆發，成功抵禦對手的後期衝擊，為本季例行賽奠定更堅實的領先基礎。",
+   "program_notes": [
+    "「雖然第 6 天（5/9 週六）與第 7 天（5/10 週日）對手連續逆襲，分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但累積領先仍維持在 42 分，最終保住勝局。」用了「逆襲」，但第 7 天結束後領先的是我方（前一天是我方），沒有換人領先",
+    "本週沒有任何一天換人領先，不能用「逆襲」（標題也一樣）",
+    "扯後腿要寫到我方的吞 K 王：Brent Rooker 整週被三振 9 次，三振被扣 13.5 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的吞 K 王：Kyle Schwarber 整週被三振 11 次，三振被扣 16.5 分（名字和三振次數寫在同一句）"
+   ],
+   "problems": [
+    {
+     "quote": "雖然第 6 天（5/9 週六）與第 7 天（5/10 週日）對手連續逆襲，分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但累積領先仍維持在 42 分，最終保住勝局。",
+     "issue": "使用「逆襲」暗示領先權易手，但本週沒有任何一天換人領先，最終仍由我方保持領先。",
+     "fix": "雖然第 6 天（5/9 週六）與第 7 天（5/10 週日）對手分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但我方仍保持最終 42 分的領先，最終保住勝局。"
+    },
+    {
+     "quote": "我方方面，負分總計 -31 點，其中 Jarren Duran（-4.5）與 Brent Rooker（-3.0）在第 2 天成為最大拖累；Rooker 本週被三振 9 次，扣除 13.5 分；此外先發投手 Andre Pallante（5 分）與 MacKenzie Gore（5 分）各自被炸出 5 分失分。",
+     "issue": "未在同一句中同時寫出 Brent Rooker 的名字與其全週三振次數 9 次。",
+     "fix": "我方方面，負分總計 -31 點，其中 Jarren Duran（-4.5）與 Brent Rooker（-3.0，9 次三振）在第 2 天成為最大拖累；Rooker 本週被三振 9 次，扣除 13.5 分；此外先發投手 Andre Pallante（5 分）與 MacKenzie Gore（5 分）各自被炸出 5 分失分。"
+    },
+    {
+     "quote": "對手方面，負分總計 -59 點，Tony Santillan（-10）在第 5 天全失 4 分全失分，Tyler Rogers（-8）在第 2 天僅投 0.1 局即被炸；投手 Eric Lauer 第 7 天被炸 6 分，直接歸零。",
+     "issue": "未在同一句中同時寫出 Kyle Schwarber 的名字與其全週三振次數 11 次。",
+     "fix": "對手方面，負分總計 -59 點，Tony Santillan（-10）在第 5 天全失 4 分全失分，Tyler Rogers（-8）在第 2 天僅投 0.1 局即被炸；Kyle Schwarber（11 次三振，扣除 16.5 分）整週被三振 11 次，三振被扣 16.5 分；投手 Eric Lauer 第 7 天被炸 6 分，直接歸零。"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 354.5 比 312.5 大勝 成功遞補本屆賽會**  \n\n本週對決最終以我方 354.5 分領先對手 312.5 分，贏下 42 分差距，Merrill Madness 再次展現例行賽的攻防平衡。  \n\n開局第 1 天（5/4 週一）我方即以 36 比 7 的單日淨勝 29 分奪下先機，Bryce Harper 斬獲 12 分成為全場最高得分者，奠定領先基礎。第 2 天（5/5 週二）雙方激戰，我方以 41 比 39.5 再次擴大領先至 30.5 分，Harper 再度發威拿下 20 分，雖然日差僅 1.5 分，仍保持領先。  \n\n第 5 天（5/8 週五）是本週最大的轉捩點，我方單日淨勝 44 分，累積領先瞬間躍升至 78.5 分，Ryne Nelson 以 24 分的優質先發成為本週最佳單日表現；同時對手的 Corbin Carroll 只拿到 3 分，雙方差距被大幅拉開。第 6 天（5/9 週六）與第 7 天（5/10 週日）對手分別以 73 比 63.5、92 比 65 的單日得分取得日勝，但我方仍保持最終 42 分的領先，最終保住勝局。  \n\n本週雙方 MVP 分別是 Bryce Harper（45.5 分）與 Andy Pages（42 分），Harper 以全週最高得分領銜，我方攻擊火力持續穩定；Pages 則在第 3 天（5/6 週三）砍下 27 分的全場最佳單日表現，成為對手的關鍵砲手。  \n\n**扯後腿**  \n我方方面，負分總計 -31 點，其中 Jarren Duran（-4.5）與 Brent Rooker（-3.0，9 次三振）在第 2 天成為最大拖累；Rooker 本週被三振 9 次，扣除 13.5 分；此外先發投手 Andre Pallante（5 分）與 MacKenzie Gore（5 分）各自被炸出 5 分失分。  \n對手方面，負分總計 -59 點，Tony Santillan（-10）在第 5 天全失 4 分，Tyler Rogers（-8）在第 2 天僅投 0.1 局即被炸；Kyle Schwarber（11 次三振，扣除 16.5 分）整週被三振 11 次，三振被扣 16.5 分；投手 Eric Lauer 第 7 天被炸 6 分，直接歸零。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 17055
+}

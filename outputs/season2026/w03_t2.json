@@ -1,0 +1,655 @@
+{
+ "version": "v13",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 3,
+  "stage": "例行賽",
+  "dates": "2026-04-13 ~ 2026-04-19",
+  "my_team": "Merrill Madness",
+  "opponent": "Yunlin Bear",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "12-10-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 281.5,
+   "opp": 359.5,
+   "margin": -78.0,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（4/13 週一）",
+    "my_points": 60.5,
+    "opp_points": 27.5,
+    "day_margin": 33.0,
+    "cumulative_margin": 33.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 33 分",
+    "day_summary": "我方單日得 60.5 分、對手單日得 27.5 分，我方單日淨勝 33 分",
+    "my_best_player": {
+     "name": "Ryne Nelson",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Pete Alonso",
+     "points": 14.0
+    },
+    "best_player_both_teams": {
+     "name": "Ryne Nelson",
+     "points": 17.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（4/14 週二）",
+    "my_points": 25.0,
+    "opp_points": 64.0,
+    "day_margin": -39.0,
+    "cumulative_margin": -6.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 33 分變成落後 6 分",
+    "day_summary": "我方單日得 25 分、對手單日得 64 分，對手單日淨勝 39 分",
+    "my_best_player": {
+     "name": "Brady Singer",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Colin Rea",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Colin Rea",
+     "points": 15.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 3 天（4/15 週三）",
+    "my_points": 58.0,
+    "opp_points": 33.5,
+    "day_margin": 24.5,
+    "cumulative_margin": 18.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 6 分變成領先 18.5 分",
+    "day_summary": "我方單日得 58 分、對手單日得 33.5 分，我方單日淨勝 24.5 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Chad Patrick",
+     "points": 18.0
+    },
+    "best_player_both_teams": {
+     "name": "Emerson Hancock",
+     "points": 18.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（4/16 週四）",
+    "my_points": 10.5,
+    "opp_points": 21.5,
+    "day_margin": -11.0,
+    "cumulative_margin": 7.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 18.5 分變成領先 7.5 分",
+    "day_summary": "我方單日得 10.5 分、對手單日得 21.5 分，對手單日淨勝 11 分",
+    "my_best_player": {
+     "name": "Shea Langeliers",
+     "points": 7.0
+    },
+    "opp_best_player": {
+     "name": "Hunter Goodman",
+     "points": 10.5
+    },
+    "best_player_both_teams": {
+     "name": "Hunter Goodman",
+     "points": 10.5,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（4/17 週五）",
+    "my_points": 86.0,
+    "opp_points": 68.0,
+    "day_margin": 18.0,
+    "cumulative_margin": 25.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 7.5 分變成領先 25.5 分",
+    "day_summary": "我方單日得 86 分、對手單日得 68 分，我方單日淨勝 18 分",
+    "my_best_player": {
+     "name": "Ranger Suarez",
+     "points": 27.0
+    },
+    "opp_best_player": {
+     "name": "Max Muncy",
+     "points": 18.5
+    },
+    "best_player_both_teams": {
+     "name": "Ranger Suarez",
+     "points": 27.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（4/18 週六）",
+    "my_points": 22.5,
+    "opp_points": 82.5,
+    "day_margin": -60.0,
+    "cumulative_margin": -34.5,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 25.5 分變成落後 34.5 分",
+    "day_summary": "我方單日得 22.5 分、對手單日得 82.5 分，對手單日淨勝 60 分",
+    "my_best_player": {
+     "name": "Luke Raley",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Gavin Williams",
+     "points": 28.0
+    },
+    "best_player_both_teams": {
+     "name": "Gavin Williams",
+     "points": 28.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（4/19 週日）",
+    "my_points": 19.0,
+    "opp_points": 62.5,
+    "day_margin": -43.5,
+    "cumulative_margin": -78.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 34.5 分變成落後 78 分",
+    "day_summary": "我方單日得 19 分、對手單日得 62.5 分，對手單日淨勝 43.5 分",
+    "my_best_player": {
+     "name": "Javier Assad",
+     "points": 15.0
+    },
+    "opp_best_player": {
+     "name": "Bailey Ober",
+     "points": 24.0
+    },
+    "best_player_both_teams": {
+     "name": "Bailey Ober",
+     "points": 24.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 3,
+   "days": [
+    "第 2 天（4/14 週二）",
+    "第 3 天（4/15 週三）",
+    "第 6 天（4/18 週六）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 78.0,
+   "after": "第 7 天（4/19 週日）"
+  },
+  "largest_lead": {
+   "points": 33.0,
+   "after": "第 1 天（4/13 週一）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Ranger Suarez",
+    "points": 27.0,
+    "games_played": 1
+   },
+   {
+    "name": "Brady Singer",
+    "points": 23.0,
+    "games_played": 2
+   },
+   {
+    "name": "Joe Ryan",
+    "points": 22.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Gavin Williams",
+    "points": 37.0,
+    "games_played": 2
+   },
+   {
+    "name": "Kyle Tucker",
+    "points": 25.0,
+    "games_played": 6
+   },
+   {
+    "name": "Bailey Ober",
+    "points": 24.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（4/19 週日）",
+   "my_points": 19.0,
+   "opp_points": 62.5,
+   "my_top": [
+    {
+     "name": "Javier Assad",
+     "points": 15.0,
+     "line": "5.2 局、3 安、1 責失、0 保送、3 K"
+    },
+    {
+     "name": "Grant Holmes",
+     "points": 10.0,
+     "line": "4.2 局、4 安、2 責失、1 保送、4 K"
+    },
+    {
+     "name": "Brady Singer",
+     "points": 10.0,
+     "line": "6 局、5 安、3 責失、4 保送、2 K、優質先發"
+    },
+    {
+     "name": "MacKenzie Gore",
+     "points": 4.0,
+     "line": "5 局、7 安、5 責失、1 保送、5 K、敗投"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Javier Assad",
+     "Grant Holmes",
+     "Brady Singer",
+     "MacKenzie Gore"
+    ],
+    "points": 39.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Ranger Suarez",
+     "points": 27.0,
+     "games_played": 1
+    },
+    "對手": {
+     "name": "Gavin Williams",
+     "points": 37.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 1 天（4/13 週一）",
+    "margin": 33.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 6 天（4/18 週六）",
+    "margin": 60.0
+   },
+   "first_day_my_team_won_the_day": "第 1 天（4/13 週一）",
+   "days_my_team_won": 3,
+   "days_opp_won": 4,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 6 天（4/18 週六）",
+    "name": "Gavin Williams",
+    "points": 28.0,
+    "line": "7 局、3 安、1 責失、1 保送、11 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 5 天（4/17 週五）",
+    "name": "Ranger Suarez",
+    "points": 27.0,
+    "line": "8 局、2 安、0 責失、1 保送、4 K、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 6 天（4/18 週六）",
+    "name": "Gavin Williams",
+    "points": 28.0,
+    "line": "7 局、3 安、1 責失、1 保送、11 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -82.5,
+    "negative_games": {
+     "count": 24,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 7 天（4/19 週日）",
+      "name": "Ryne Nelson",
+      "points": -15.0,
+      "line": "0.1 局、8 安、8 責失、1 保送、1 K、敗投",
+      "summary": "Ryne Nelson 第 7 天（4/19 週日）：0.1 局、8 安、8 責失、1 保送、1 K、敗投，得 -15 分"
+     },
+     {
+      "day": "第 2 天（4/14 週二）",
+      "name": "Jeff Hoffman",
+      "points": -7.0,
+      "line": "0.2 局、2 安、2 責失、3 保送、1 K、救援失敗",
+      "summary": "Jeff Hoffman 第 2 天（4/14 週二）：0.2 局、2 安、2 責失、3 保送、1 K、救援失敗，得 -7 分"
+     },
+     {
+      "day": "第 2 天（4/14 週二）",
+      "name": "Owen Caissie",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Owen Caissie 第 2 天（4/14 週二）：4 打數 0 安、4 三振，得 -6 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Shea Langeliers",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Shea Langeliers 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（4/19 週日）",
+      "name": "Ryne Nelson",
+      "earned_runs": 8,
+      "points": -15.0,
+      "line": "0.1 局、8 安、8 責失、1 保送、1 K、敗投",
+      "summary": "Ryne Nelson 第 7 天（4/19 週日）：0.1 局、8 安、8 責失、1 保送、1 K、敗投，得 -15 分"
+     },
+     {
+      "day": "第 5 天（4/17 週五）",
+      "name": "Zack Littell",
+      "earned_runs": 8,
+      "points": -6.0,
+      "line": "4 局、11 安、8 責失、1 保送、4 K、敗投",
+      "summary": "Zack Littell 第 5 天（4/17 週五）：4 局、11 安、8 責失、1 保送、4 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 7 天（4/19 週日）",
+      "name": "MacKenzie Gore",
+      "earned_runs": 5,
+      "points": 4.0,
+      "line": "5 局、7 安、5 責失、1 保送、5 K、敗投",
+      "summary": "MacKenzie Gore 第 7 天（4/19 週日）：5 局、7 安、5 責失、1 保送、5 K、敗投，得 4 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Jeff Hoffman",
+     "points": -11.0,
+     "games_played": 2
+    }
+   },
+   "對手": {
+    "negative_points_total": -39.5,
+    "negative_games": {
+     "count": 16,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 1 天（4/13 週一）",
+      "name": "Max Muncy",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Max Muncy 第 1 天（4/13 週一）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 6 天（4/18 週六）",
+      "name": "Pete Alonso",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Pete Alonso 第 6 天（4/18 週六）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 2 天（4/14 週二）",
+      "name": "Pete Fairbanks",
+      "points": -5.0,
+      "line": "1 局、3 安、3 責失、0 保送、1 K、敗投、救援失敗",
+      "summary": "Pete Fairbanks 第 2 天（4/14 週二）：1 局、3 安、3 責失、0 保送、1 K、敗投、救援失敗，得 -5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Hunter Goodman",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Hunter Goodman 整週被三振 10 次，三振被扣 15 分"
+     },
+     {
+      "name": "Pete Alonso",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Pete Alonso 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（4/19 週日）",
+      "name": "Mike Burrows",
+      "earned_runs": 4,
+      "points": 12.0,
+      "line": "4.2 局、3 安、4 責失、2 保送、7 K",
+      "summary": "Mike Burrows 第 7 天（4/19 週日）：4.2 局、3 安、4 責失、2 保送、7 K，得 12 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Pete Fairbanks",
+     "points": -5.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 5 天（4/17 週五）",
+    "name": "Joe Ryan",
+    "points": 22.0,
+    "line": "6 局、3 安、1 責失、0 保送、6 K、敗投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（4/17 週五）",
+    "name": "Ranger Suarez",
+    "points": 27.0,
+    "line": "8 局、2 安、0 責失、1 保送、4 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（4/17 週五）",
+    "name": "Michael Soroka",
+    "points": 20.0,
+    "line": "7 局、5 安、2 責失、0 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（4/18 週六）",
+    "name": "Chris Sale",
+    "points": 22.0,
+    "line": "7 局、5 安、1 責失、1 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（4/18 週六）",
+    "name": "Gavin Williams",
+    "points": 28.0,
+    "line": "7 局、3 安、1 責失、1 保送、11 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（4/19 週日）",
+    "name": "Bailey Ober",
+    "points": 24.0,
+    "line": "6.1 局、3 安、0 責失、4 保送、10 K、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "對手",
+    "day": "第 1 天（4/13 週一）",
+    "name": "Max Muncy",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（4/14 週二）",
+    "name": "Jeff Hoffman",
+    "points": -7.0,
+    "line": "0.2 局、2 安、2 責失、3 保送、1 K、救援失敗"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（4/14 週二）",
+    "name": "Owen Caissie",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（4/14 週二）",
+    "name": "Pete Fairbanks",
+    "points": -5.0,
+    "line": "1 局、3 安、3 責失、0 保送、1 K、敗投、救援失敗"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（4/17 週五）",
+    "name": "Zack Littell",
+    "points": -6.0,
+    "line": "4 局、11 安、8 責失、1 保送、4 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（4/18 週六）",
+    "name": "Pete Alonso",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（4/19 週日）",
+    "name": "Ryne Nelson",
+    "points": -15.0,
+    "line": "0.1 局、8 安、8 責失、1 保送、1 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Abner Uribe",
+   "Bailey Ober",
+   "Brady Singer",
+   "Brent Rooker",
+   "Bryce Harper",
+   "Bryce Miller",
+   "Bryson Stott",
+   "Cade Povich",
+   "Chad Patrick",
+   "Chris Sale",
+   "Colin Rea",
+   "Colt Keith",
+   "Emerson Hancock",
+   "Erick Fedde",
+   "Freddie Freeman",
+   "Gavin Williams",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Heliot Ramos",
+   "Hunter Goodman",
+   "JJ Wetherholt",
+   "Jackson Merrill",
+   "Jacob deGrom",
+   "Jameson Taillon",
+   "Jarren Duran",
+   "Jason Adam",
+   "Javier Assad",
+   "Jeff Hoffman",
+   "Joe Musgrove",
+   "Joe Ryan",
+   "Jorge Soler",
+   "Julio Rodriguez",
+   "Justin Steele",
+   "Ketel Marte",
+   "Kevin McGonigle",
+   "Kyle Tucker",
+   "Logan Gilbert",
+   "Luis Severino",
+   "Luke Raley",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matthew Liberatore",
+   "Max Muncy",
+   "Michael Soroka",
+   "Mike Burrows",
+   "Nick Pivetta",
+   "Otto Lopez",
+   "Owen Caissie",
+   "Paul Sewald",
+   "Pete Alonso",
+   "Pete Fairbanks",
+   "Ramon Laureano",
+   "Ranger Suarez",
+   "Reynaldo Lopez",
+   "Rhett Lowder",
+   "Ryne Nelson",
+   "Sal Frelick",
+   "Shea Langeliers",
+   "Tony Santillan",
+   "Trevor Megill",
+   "Vladimir Guerrero Jr.",
+   "Zack Littell"
+  ]
+ },
+ "final": "**Merrill Madness 失守七日戰，Yunlin Bear 以 359.5‑281.5 逆襲取勝**\n\n本週最終比分為 281.5 對 359.5，我方以 78 分之差敗於 Yunlin Bear。儘管開局先贏一局奪得 33 分領先，最終仍被對手連續反超，無緣本週勝利。\n\n**第 1 天（4/13 週一）** 我方單日拿下 60.5 分，對手僅得 27.5 分，取得 33 分領先，Ryne Nelson 砍下全場最高 17 分，成為當日最佳先發。此役讓我方在週初佔據絕對優勢，彷彿已奠定勝局。\n\n**第 2 天（4/14 週二）** 情勢急轉直下，對手以 64 分狂砍，我方僅得 25 分，瞬間被反超成為落後 6 分。Colin Rea 為 Yunlin Bear 送出 15 分，成為全週最佳先發之一。此日的失分開始侵蝕我方的領先優勢。\n\n**第 3 天（4/15 週三）** 我方以 58 分回敬，對手只得 33.5 分，成功反超成為領先 18.5 分。Emerson Hancock 以 18 分再度成為全場最佳先發，讓局勢暫時回暖。\n\n**第 5 天（4/17 週五）** 我方再度擴大領先至 25.5 分，Ranger Suarez 砍下全週最高 27 分，成為本週 MVP。此役看似奠定勝局，卻成為最後的幻影。\n\n**第 6 天（4/18 週六）** Yunlin Bear 以 82.5 分轟炸，我方僅得 22.5 分，單日淨勝 60 分，對手在此日完成反超，Gavin Williams 以 28 分、11 次三振的優質先發領銜全場最高單日得分。\n\n**第 7 天（4/19 週日）** 對手持續擴大優勢至 78 分，我方僅得 19 分，最終落幕。Bailey Ober 為對手送出 24 分，成為本週對手 MVP。\n\n**本週 MVP**：我方的 Ranger Suarez（27 分）與對手的 Gavin Williams（37 分）分別領銜兩隊最佳表現。\n\n**扯後腿**：\n- 我方負分總計 -82.5，最糟糕的單日表現來自第 7 天的 Ryne Nelson（-15 分）以及第 2 天的 Jeff Hoffman（-7 分）和 Owen Caissie（-6 分）。Jackson Merrill 整週被三振 9 次，扣除 13.5 分；Shea Langeliers 也因 7 次三振損失 10.5 分。投手方面，Ryne Nelson（第 7 天）與 Zack Littell（第 5 天）分別送出 8 分自責分，讓我方分數更受侵蝕。\n- 對手方面，Hunter Goodman 整週被三振 10 次，三振被扣 15 分；Mike Burrows 在第 7 天（4/19 週日）投出 4.2 局、3 安、4 責失、2 保送、7 K，雖得 12 分卻仍屬於投手大爆炸的案例。\n\n雖然本週曾有多次領先與反超，但最終仍被 Yunlin Bear 的強勢投手與關鍵打線逆轉。Merrill Madness 必須在未來的比賽中減少負分與三振，才能避免類似慘敗再度上演。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 失守七日戰，Yunlin Bear 以 359.5‑281.5 逆襲取勝**  \n\n本週最終比分為 281.5 對 359.5，我方以 78 分之差敗於 Yunlin Bear。儘管開局先贏一局奪得 33 分領先，最終仍被對手連續反超，無緣本週勝利。\n\n**第 1 天（4/13 週一）** 我方單日拿下 60.5 分，對手僅得 27.5 分，取得 33 分領先，Ryne Nelson 砍下全場最高 17 分，成為當日最佳先發。此役讓我方在週初佔據絕對優勢，彷彿已奠定勝局。\n\n**第 2 天（4/14 週二）** 情勢急轉直下，對手以 64 分狂砍，我方僅得 25 分，瞬間被反超成為落後 6 分。Colin Rea 為 Yunlin Bear 送出 15 分，成為全週最佳先發之一。此日的失分開始侵蝕我方的領先優勢。\n\n**第 3 天（4/15 週三）** 我方以 58 分回敬，對手只得 33.5 分，成功反超成為領先 18.5 分。Emerson Hancock 以 18 分再度成為全場最佳先發，讓局勢暫時回暖。\n\n**第 5 天（4/17 週五）** 我方再度擴大領先至 25.5 分，Ranger Suarez 砍下全週最高 27 分，成為本週 MVP。此役看似奠定勝局，卻成為最後的幻影。\n\n**第 6 天（4/18 週六）** Yunlin Bear 以 82.5 分轟炸，我方僅得 22.5 分，單日淨勝 60 分，對手在此日完成反超，Gavin Williams 以 28 分、11 次三振的優質先發領銜全場最高單日得分。  \n\n**第 7 天（4/19 週日）** 對手持續擴大優勢至 78 分，我方僅得 19 分，最終落幕。Bailey Ober 為對手送出 24 分，成為本週對手 MVP。\n\n**本週 MVP**：我方的 Ranger Suarez（27 分）與對手的 Gavin Williams（37 分）分別領銜兩隊最佳表現。  \n\n**扯後腿**：我方負分總計 -82.5，最糟糕的單日表現來自第 7 天的 Ryne Nelson（-15 分）以及第 2 天的 Jeff Hoffman（-7 分）和 Owen Caissie（-6 分）。此外，Jackson Merrill 全週被三振 9 次，扣除 13.5 分；Shea Langeliers 也因 7 次三振損失 10.5 分。投手方面，Ryne Nelson（第 7 天）與 Zack Littell（第 5 天）分別送出 8 分自責分，讓我方分數更受侵蝕。  \n\n雖然本週曾有多次領先與反超，但最終仍被 Yunlin Bear 的強勢投手與關鍵打線逆轉。Merrill Madness 必須在未來的比賽中減少負分與三振，才能避免類似慘敗再度上演。",
+   "program_notes": [
+    "扯後腿要寫到對手的吞 K 王：Hunter Goodman 整週被三振 10 次，三振被扣 15 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的投手大爆炸 Mike Burrows（第 7 天（4/19 週日） 4.2 局、3 安、4 責失、2 保送、7 K）"
+   ],
+   "problems": [],
+   "dropped": [
+    {
+     "quote": "程式核對已發現的問題：['扯後腿要寫到對手的吞 K 王：Hunter Goodman 整週被三振 10 次，三振被扣 15 分（名字和三振次數寫在同一句）', '扯後腿要寫到對手的投手大爆炸 Mike Burrows（第 7 天（4/19 週日） 4.2 局、3 安、4 責失、2 保送、7 K）']",
+     "issue": "戰報未提及對手的三振領袖 Hunter Goodman（10 次三振，扣 15 分）以及對手投手 Mike Burrows 的大爆炸表現，違反了必須在「扯後腿」段落中寫到的內容。",
+     "fix": "在「扯後腿」段落加入：\"對手方面，Hunter Goodman 整週被三振 10 次，因三振被扣 15 分。投手方面，Mike Burrows 在第 7 天（4/19 週日）投出 4.2 局、3 安、4 責失、2 保送、7 K，取得 12 分，屬於本週投手大爆炸。\"",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 失守七日戰，Yunlin Bear 以 359.5‑281.5 逆襲取勝**  \n\n本週最終比分為 281.5 對 359.5，我方以 78 分之差敗於 Yunlin Bear。儘管開局先贏一局奪得 33 分領先，最終仍被對手連續反超，無緣本週勝利。\n\n**第 1 天（4/13 週一）** 我方單日拿下 60.5 分，對手僅得 27.5 分，取得 33 分領先，Ryne Nelson 砍下全場最高 17 分，成為當日最佳先發。此役讓我方在週初佔據絕對優勢，彷彿已奠定勝局。\n\n**第 2 天（4/14 週二）** 情勢急轉直下，對手以 64 分狂砍，我方僅得 25 分，瞬間被反超成為落後 6 分。Colin Rea 為 Yunlin Bear 送出 15 分，成為全週最佳先發之一。此日的失分開始侵蝕我方的領先優勢。\n\n**第 3 天（4/15 週三）** 我方以 58 分回敬，對手只得 33.5 分，成功反超成為領先 18.5 分。Emerson Hancock 以 18 分再度成為全場最佳先發，讓局勢暫時回暖。\n\n**第 5 天（4/17 週五）** 我方再度擴大領先至 25.5 分，Ranger Suarez 砍下全週最高 27 分，成為本週 MVP。此役看似奠定勝局，卻成為最後的幻影。\n\n**第 6 天（4/18 週六）** Yunlin Bear 以 82.5 分轟炸，我方僅得 22.5 分，單日淨勝 60 分，對手在此日完成反超，Gavin Williams 以 28 分、11 次三振的優質先發領銜全場最高單日得分。\n\n**第 7 天（4/19 週日）** 對手持續擴大優勢至 78 分，我方僅得 19 分，最終落幕。Bailey Ober 為對手送出 24 分，成為本週對手 MVP。\n\n**本週 MVP**：我方的 Ranger Suarez（27 分）與對手的 Gavin Williams（37 分）分別領銜兩隊最佳表現。\n\n**扯後腿**：  \n- 我方負分總計 -82.5，最糟糕的單日表現來自第 7 天的 Ryne Nelson（-15 分）以及第 2 天的 Jeff Hoffman（-7 分）和 Owen Caissie（-6 分）。Jackson Merrill 整週被三振 9 次，扣除 13.5 分；Shea Langeliers 也因 7 次三振損失 10.5 分。投手方面，Ryne Nelson（第 7 天）與 Zack Littell（第 5 天）分別送出 8 分自責分，讓我方分數更受侵蝕。  \n- 對手方面，Hunter Goodman 整週被三振 10 次，三振被扣 15 分；Mike Burrows 在第 7 天（4/19 週日）投出 4.2 局、3 安、4 責失、2 保送、7 K，雖得 12 分卻仍屬於投手大爆炸的案例。\n\n雖然本週曾有多次領先與反超，但最終仍被 Yunlin Bear 的強勢投手與關鍵打線逆轉。Merrill Madness 必須在未來的比賽中減少負分與三振，才能避免類似慘敗再度上演。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 15779
+}

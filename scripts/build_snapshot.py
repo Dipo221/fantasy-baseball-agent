@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from fbb.constants import BATTING, GAMES, PITCHING, SEASON  # noqa: E402
+from fbb.constants import BATTING, FIELDING, GAMES, PITCHING, SEASON  # noqa: E402
 from fbb.espn import GAME, PROJ, Espn  # noqa: E402
 
 OUT = PROJ / "data" / f"season{SEASON}"
@@ -20,7 +20,7 @@ espn = Espn()
 ov = espn.get(["mSettings", "mTeam", "mMatchupScore", "mStatus"], cache_name="league_overview")
 s = ov["settings"]
 scoring = {it["statId"]: it["points"] for it in s["scoringSettings"]["scoringItems"]}
-KEEP = set(BATTING) | set(PITCHING) | set(scoring)
+KEEP = set(BATTING) | set(PITCHING) | set(FIELDING) | set(scoring)
 teams = [{"id": t["id"], "name": (t.get("name") or "").strip(), "abbrev": t.get("abbrev"),
           "playoff_seed": t.get("playoffSeed"), "final_rank": t.get("rankCalculatedFinal"),
           "wins": t["record"]["overall"]["wins"], "losses": t["record"]["overall"]["losses"],

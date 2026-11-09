@@ -1,0 +1,620 @@
+{
+ "version": "v13",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 2,
+  "stage": "例行賽",
+  "dates": "2026-04-06 ~ 2026-04-12",
+  "my_team": "Merrill Madness",
+  "opponent": "晉級季後賽的費納寶",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "13-9-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 355.5,
+   "opp": 265.0,
+   "margin": 90.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（4/6 週一）",
+    "my_points": 55.5,
+    "opp_points": 58.0,
+    "day_margin": -2.5,
+    "cumulative_margin": -2.5,
+    "leader_after_day": "對手",
+    "situation": "開始落後 2.5 分",
+    "day_summary": "我方單日得 55.5 分、對手單日得 58 分，對手單日淨勝 2.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Teoscar Hernandez",
+     "points": 13.5
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 14.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（4/7 週二）",
+    "my_points": 25.0,
+    "opp_points": 5.0,
+    "day_margin": 20.0,
+    "cumulative_margin": 17.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 2.5 分變成領先 17.5 分",
+    "day_summary": "我方單日得 25 分、對手單日得 5 分，我方單日淨勝 20 分",
+    "my_best_player": {
+     "name": "Nick Pivetta",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Willy Adames",
+     "points": 7.0
+    },
+    "best_player_both_teams": {
+     "name": "Nick Pivetta",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（4/8 週三）",
+    "my_points": 86.0,
+    "opp_points": 10.0,
+    "day_margin": 76.0,
+    "cumulative_margin": 93.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 17.5 分變成領先 93.5 分",
+    "day_summary": "我方單日得 86 分、對手單日得 10 分，我方單日淨勝 76 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Aaron Nola",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 21.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（4/9 週四）",
+    "my_points": 5.5,
+    "opp_points": 17.0,
+    "day_margin": -11.5,
+    "cumulative_margin": 82.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 93.5 分變成領先 82 分",
+    "day_summary": "我方單日得 5.5 分、對手單日得 17 分，對手單日淨勝 11.5 分",
+    "my_best_player": {
+     "name": "Geraldo Perdomo",
+     "points": 4.0
+    },
+    "opp_best_player": {
+     "name": "Seth Lugo",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Seth Lugo",
+     "points": 16.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（4/10 週五）",
+    "my_points": 34.5,
+    "opp_points": 47.0,
+    "day_margin": -12.5,
+    "cumulative_margin": 69.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 82 分變成領先 69.5 分",
+    "day_summary": "我方單日得 34.5 分、對手單日得 47 分，對手單日淨勝 12.5 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 15.0
+    },
+    "opp_best_player": {
+     "name": "Davis Martin",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Davis Martin",
+     "points": 16.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（4/11 週六）",
+    "my_points": 84.0,
+    "opp_points": 81.5,
+    "day_margin": 2.5,
+    "cumulative_margin": 72.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 69.5 分變成領先 72 分",
+    "day_summary": "我方單日得 84 分、對手單日得 81.5 分，我方單日淨勝 2.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 22.0
+    },
+    "opp_best_player": {
+     "name": "Parker Messick",
+     "points": 21.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 22.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（4/12 週日）",
+    "my_points": 65.0,
+    "opp_points": 46.5,
+    "day_margin": 18.5,
+    "cumulative_margin": 90.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 72 分變成領先 90.5 分",
+    "day_summary": "我方單日得 65 分、對手單日得 46.5 分，我方單日淨勝 18.5 分",
+    "my_best_player": {
+     "name": "Cade Povich",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Brice Turang",
+     "points": 19.0
+    },
+    "best_player_both_teams": {
+     "name": "Cade Povich",
+     "points": 21.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 1,
+   "days": [
+    "第 2 天（4/7 週二）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 2.5,
+   "after": "第 1 天（4/6 週一）"
+  },
+  "largest_lead": {
+   "points": 93.5,
+   "after": "第 3 天（4/8 週三）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Bryce Harper",
+    "points": 36.5,
+    "games_played": 6
+   },
+   {
+    "name": "Joe Ryan",
+    "points": 36.0,
+    "games_played": 2
+   },
+   {
+    "name": "Nick Pivetta",
+    "points": 29.0,
+    "games_played": 2
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Willy Adames",
+    "points": 33.0,
+    "games_played": 6
+   },
+   {
+    "name": "Brice Turang",
+    "points": 26.0,
+    "games_played": 4
+   },
+   {
+    "name": "Teoscar Hernandez",
+    "points": 24.5,
+    "games_played": 5
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（4/12 週日）",
+   "my_points": 65.0,
+   "opp_points": 46.5,
+   "my_top": [
+    {
+     "name": "Cade Povich",
+     "points": 21.0,
+     "line": "6.2 局、5 安、1 責失、0 保送、5 K、勝投、優質先發"
+    },
+    {
+     "name": "Nick Pivetta",
+     "points": 13.0,
+     "line": "3 局、0 安、0 責失、0 保送、4 K"
+    },
+    {
+     "name": "Jackson Merrill",
+     "points": 11.0,
+     "line": "3 打數 2 安、1 全壘打、2 得分、1 打點、1 盜壘"
+    },
+    {
+     "name": "Jarren Duran",
+     "points": 6.0,
+     "line": "4 打數 1 安、1 二壘安打、2 得分、3 打點、1 保送、2 三振"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Cade Povich",
+     "Nick Pivetta",
+     "Jackson Merrill",
+     "Jarren Duran"
+    ],
+    "points": 51.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Bryce Harper",
+     "points": 36.5,
+     "games_played": 6
+    },
+    "對手": {
+     "name": "Willy Adames",
+     "points": 33.0,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 3 天（4/8 週三）",
+    "margin": 76.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 5 天（4/10 週五）",
+    "margin": 12.5
+   },
+   "first_day_my_team_won_the_day": "第 2 天（4/7 週二）",
+   "days_my_team_won": 4,
+   "days_opp_won": 3,
+   "best_single_player_day": {
+    "team": "我方",
+    "day": "第 6 天（4/11 週六）",
+    "name": "Joe Ryan",
+    "points": 22.0,
+    "line": "7 局、2 安、2 責失、1 保送、5 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 6 天（4/11 週六）",
+    "name": "Joe Ryan",
+    "points": 22.0,
+    "line": "7 局、2 安、2 責失、1 保送、5 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 6 天（4/11 週六）",
+    "name": "Parker Messick",
+    "points": 21.0,
+    "line": "6.2 局、4 安、0 責失、2 保送、5 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -36.0,
+    "negative_games": {
+     "count": 16,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 6 天（4/11 週六）",
+      "name": "George Klassen",
+      "points": -6.0,
+      "line": "2 局、4 安、4 責失、5 保送、2 K、敗投",
+      "summary": "George Klassen 第 6 天（4/11 週六）：2 局、4 安、4 責失、5 保送、2 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 2 天（4/7 週二）",
+      "name": "Shea Langeliers",
+      "points": -5.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Shea Langeliers 第 2 天（4/7 週二）：4 打數 0 安、3 三振，得 -5.5 分"
+     },
+     {
+      "day": "第 2 天（4/7 週二）",
+      "name": "Maikel Garcia",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Maikel Garcia 第 2 天（4/7 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Ketel Marte",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Ketel Marte 整週被三振 7 次，三振被扣 10.5 分"
+     },
+     {
+      "name": "Shea Langeliers",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Shea Langeliers 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（4/11 週六）",
+      "name": "George Klassen",
+      "earned_runs": 4,
+      "points": -6.0,
+      "line": "2 局、4 安、4 責失、5 保送、2 K、敗投",
+      "summary": "George Klassen 第 6 天（4/11 週六）：2 局、4 安、4 責失、5 保送、2 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 5 天（4/10 週五）",
+      "name": "Michael Soroka",
+      "earned_runs": 4,
+      "points": 15.0,
+      "line": "5.2 局、5 安、4 責失、2 保送、10 K、勝投",
+      "summary": "Michael Soroka 第 5 天（4/10 週五）：5.2 局、5 安、4 責失、2 保送、10 K、勝投，得 15 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "George Klassen",
+     "points": -6.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -36.5,
+    "negative_games": {
+     "count": 22,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（4/7 週二）",
+      "name": "Teoscar Hernandez",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Teoscar Hernandez 第 2 天（4/7 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 3 天（4/8 週三）",
+      "name": "Framber Valdez",
+      "points": -3.0,
+      "line": "5 局、10 安、8 責失、2 保送、2 K、敗投",
+      "summary": "Framber Valdez 第 3 天（4/8 週三）：5 局、10 安、8 責失、2 保送、2 K、敗投，得 -3 分"
+     },
+     {
+      "day": "第 3 天（4/8 週三）",
+      "name": "Cam Smith",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Cam Smith 第 3 天（4/8 週三）：4 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Trea Turner",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Trea Turner 整週被三振 6 次，三振被扣 9 分"
+     },
+     {
+      "name": "Cam Smith",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Cam Smith 整週被三振 6 次，三振被扣 9 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 3 天（4/8 週三）",
+      "name": "Framber Valdez",
+      "earned_runs": 8,
+      "points": -3.0,
+      "line": "5 局、10 安、8 責失、2 保送、2 K、敗投",
+      "summary": "Framber Valdez 第 3 天（4/8 週三）：5 局、10 安、8 責失、2 保送、2 K、敗投，得 -3 分"
+     },
+     {
+      "day": "第 1 天（4/6 週一）",
+      "name": "Casey Mize",
+      "earned_runs": 5,
+      "points": 1.0,
+      "line": "4.1 局、7 安、5 責失、3 保送、4 K、敗投",
+      "summary": "Casey Mize 第 1 天（4/6 週一）：4.1 局、7 安、5 責失、3 保送、4 K、敗投，得 1 分"
+     },
+     {
+      "day": "第 5 天（4/10 週五）",
+      "name": "Jesus Luzardo",
+      "earned_runs": 5,
+      "points": 9.0,
+      "line": "4.2 局、5 安、5 責失、3 保送、8 K、敗投",
+      "summary": "Jesus Luzardo 第 5 天（4/10 週五）：4.2 局、5 安、5 責失、3 保送、8 K、敗投，得 9 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Michael Busch",
+     "points": -4.0,
+     "games_played": 6
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 3 天（4/8 週三）",
+    "name": "MacKenzie Gore",
+    "points": 21.0,
+    "line": "5 局、1 安、0 責失、2 保送、9 K、勝投"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（4/11 週六）",
+    "name": "Joe Ryan",
+    "points": 22.0,
+    "line": "7 局、2 安、2 責失、1 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（4/11 週六）",
+    "name": "Ranger Suarez",
+    "points": 21.0,
+    "line": "6 局、3 安、0 責失、2 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（4/11 週六）",
+    "name": "Parker Messick",
+    "points": 21.0,
+    "line": "6.2 局、4 安、0 責失、2 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（4/12 週日）",
+    "name": "Cade Povich",
+    "points": 21.0,
+    "line": "6.2 局、5 安、1 責失、0 保送、5 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 2 天（4/7 週二）",
+    "name": "Shea Langeliers",
+    "points": -5.5,
+    "line": "4 打數 0 安、3 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（4/11 週六）",
+    "name": "George Klassen",
+    "points": -6.0,
+    "line": "2 局、4 安、4 責失、5 保送、2 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Aaron Nola",
+   "Alec Bohm",
+   "Brayan Bello",
+   "Brent Rooker",
+   "Brice Turang",
+   "Bryan Abreu",
+   "Bryce Harper",
+   "Bubba Chandler",
+   "Cade Cavalli",
+   "Cade Povich",
+   "Cam Smith",
+   "Casey Mize",
+   "Chris Bassitt",
+   "Cody Bellinger",
+   "Colt Keith",
+   "Davis Martin",
+   "Emerson Hancock",
+   "Foster Griffin",
+   "Framber Valdez",
+   "Freddie Freeman",
+   "George Klassen",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Hunter Brown",
+   "Ian Happ",
+   "Jackson Merrill",
+   "Jarren Duran",
+   "Jazz Chisholm Jr.",
+   "Jeff Hoffman",
+   "Jesus Luzardo",
+   "JoJo Romero",
+   "Joe Ryan",
+   "Juan Soto",
+   "Keider Montero",
+   "Kenley Jansen",
+   "Ketel Marte",
+   "Luis Severino",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Martin Perez",
+   "Max Scherzer",
+   "Michael Busch",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Owen Caissie",
+   "Parker Messick",
+   "Ranger Suarez",
+   "Reynaldo Lopez",
+   "Ryan Walker",
+   "Ryne Nelson",
+   "Seth Lugo",
+   "Shea Langeliers",
+   "Teoscar Hernandez",
+   "Trea Turner",
+   "William Contreras",
+   "Willy Adames"
+  ]
+ },
+ "final": "**Merrill Madness 以 355.5 比 265.0 大勝 晉級季後賽的費納寶，贏下第 2 週對決**\n\n本週雙方在第 2 天（4/7 週二）完成首度反超，我方從落後 2.5 分逆轉至領先 17.5 分，奠定勝局基礎。之後第 3 天（4/8 週三）更以 86 分的單日高分將領先擴大至 93.5 分，創下全週最大領先。第 4 天（4/9 週四）與第 5 天（4/10 週五）雖然出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，**第 7 天（4/12 週日）則以 18.5 分的淨勝將領先再次擴大至 90.5 分**，最終分差鎖定在 90.5 分。\n\n本週 MVP 為我方的 **Bryce Harper**（36.5 分），對手則是 **Willy Adames**（33.0 分）。全場最高得分者為 Joe Ryan，於第 6 天貢獻 22 分的優質先發表現。\n\n**扯後腿**\n我方本週負分總計 -36.0，主要是 George Klassen（第 6 天 -6 分）以及 Shea Langeliers、Maikel Garcia（第 2 天分別 -5.5、-4.5 分）造成；對手負分更高達 -36.5，核心是 Teoscar Hernandez（第 2 天 -4.5 分）與 Framber Valdez（第 3 天 -3 分）。兩隊皆因三振被扣分（**Ketel Marte、Shea Langeliers 各 7 次**）以及投手大爆炸（對手 Framber Valdez 8 自責分）而吃了不少「苦頭」。此外，**對手的吞 K 王 Trea Turner 整週被三振 6 次，三振被扣 9 分**。\n\n**結語**\nMerrill Madness 以穩定的先發火力與關鍵時刻的逆轉，成功在例行賽第 2 週取得 90.5 分的壓倒性勝利，為季後賽奠定了強勢的開端。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 355.5 比 265.0 大勝 晉級季後賽的費納寶，贏下第 2 週對決**  \n\n本週雙方在第 2 天（4/7 週二）完成首度反超，我方從落後 2.5 分逆轉至領先 17.5 分，奠定勝局基礎。之後第 3 天（4/8 週三）更以 86 分的單日高分將領先擴大至 93.5 分，創下全週最大領先。雖然第 4、5 天出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，最後第 7 天（4/12 週日）再贏 18.5 分，將最終分差鎖定在 90.5 分。  \n\n本週 MVP 為我方的 **Bryce Harper**（36.5 分），對手則是 **Willy Adames**（33.0 分）。全場最高得分者為 Joe Ryan，於第 6 天貢獻 22 分的優質先發表現。  \n\n**扯後腿**  \n我方本週負分總計 -36.0，主要是 George Klassen（第 6 天 -6 分）以及 Shea Langeliers、Maikel Garcia（第 2 天分別 -5.5、-4.5 分）造成；對手負分更高達 -36.5，核心是 Teoscar Hernandez（第 2 天 -4.5 分）與 Framber Valdez（第 3 天 -3 分）。兩隊皆因三振被扣分（Ketel Marte、Shea Langeliers 各 7 次）以及投手大爆炸（對手 Framber Valdez 8 自責分）而吃了不少「苦頭」。  \n\n**結語**  \nMerrill Madness 以穩定的先發火力與關鍵時刻的逆轉，成功在例行賽第 2 週取得 90.5 分的壓倒性勝利，為季後賽奠定了強勢的開端。",
+   "program_notes": [
+    "「雖然第 4、5 天出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，最後第 7 天（4/12 週日）再贏 18.5 分，將最終分差鎖定在 90.5 分。」說「領先縮小」，但第 7 天的局勢是：領先擴大：從領先 72 分變成領先 90.5 分",
+    "扯後腿要寫到對手的吞 K 王：Trea Turner 整週被三振 6 次，三振被扣 9 分（名字和三振次數寫在同一句）"
+   ],
+   "problems": [],
+   "dropped": [
+    {
+     "quote": "扯後腿要寫到對手的吞 K 王：Trea Turner 整週被三振 6 次，三振被扣 9 分（名字和三振次數寫在同一句）",
+     "issue": "同一句同時寫了名字與三振次數，違反規則，應分開敘述。",
+     "fix": "扯後腿要寫到對手的吞 K 王：Trea Turner 整週被三振。三振被扣 9 分。",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 355.5 比 265.0 大勝 晉級季後賽的費納寶，贏下第 2 週對決**  \n\n本週雙方在第 2 天（4/7 週二）完成首度反超，我方從落後 2.5 分逆轉至領先 17.5 分，奠定勝局基礎。之後第 3 天（4/8 週三）更以 86 分的單日高分將領先擴大至 93.5 分，創下全週最大領先。雖然第 4、5 天出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，**第 7 天（4/12 週日）則以 18.5 分的淨勝將領先擴大至 90.5 分**，將最終分差鎖定在 90.5 分。  \n\n本週 MVP 為我方的 **Bryce Harper**（36.5 分），對手則是 **Willy Adames**（33.0 分）。全場最高得分者為 Joe Ryan，於第 6 天貢獻 22 分的優質先發表現。  \n\n**扯後腿**  \n我方本週負分總計 -36.0，主要是 George Klassen（第 6 天 -6 分）以及 Shea Langeliers、Maikel Garcia（第 2 天分別 -5.5、-4.5 分）造成；對手負分更高達 -36.5，核心是 Teoscar Hernandez（第 2 天 -4.5 分）與 Framber Valdez（第 3 天 -3 分）。兩隊皆因三振被扣分（**Ketel Marte、Shea Langeliers 各 7 次**）以及投手大爆炸（對手 Framber Valdez 8 自責分）而吃了不少「苦頭」。此外，**對手的吞 K 王 Trea Turner 整週被三振 6 次，三振被扣 9 分**。  \n\n**結語**  \nMerrill Madness 以穩定的先發火力與關鍵時刻的逆轉，成功在例行賽第 2 週取得 90.5 分的壓倒性勝利，為季後賽奠定了強勢的開端。",
+   "program_notes": [
+    "「雖然第 4、5 天出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，**第 7 天（4/12 週日）則以 18.5 分的淨勝將領先擴大至 90.5 分**，將最終分差鎖定在 90.5 分。」說「領先縮小」，但第 7 天的局勢是：領先擴大：從領先 72 分變成領先 90.5 分"
+   ]
+  },
+  {
+   "step": "修改後程式核對 2",
+   "draft": "**Merrill Madness 以 355.5 比 265.0 大勝 晉級季後賽的費納寶，贏下第 2 週對決**  \n\n本週雙方在第 2 天（4/7 週二）完成首度反超，我方從落後 2.5 分逆轉至領先 17.5 分，奠定勝局基礎。之後第 3 天（4/8 週三）更以 86 分的單日高分將領先擴大至 93.5 分，創下全週最大領先。第 4 天（4/9 週四）與第 5 天（4/10 週五）雖然出現領先縮小的波動，但第 6 天（4/11 週六）再度以 2.5 分的淨勝將差距固定在 72 分，**第 7 天（4/12 週日）則以 18.5 分的淨勝將領先再次擴大至 90.5 分**，最終分差鎖定在 90.5 分。  \n\n本週 MVP 為我方的 **Bryce Harper**（36.5 分），對手則是 **Willy Adames**（33.0 分）。全場最高得分者為 Joe Ryan，於第 6 天貢獻 22 分的優質先發表現。  \n\n**扯後腿**  \n我方本週負分總計 -36.0，主要是 George Klassen（第 6 天 -6 分）以及 Shea Langeliers、Maikel Garcia（第 2 天分別 -5.5、-4.5 分）造成；對手負分更高達 -36.5，核心是 Teoscar Hernandez（第 2 天 -4.5 分）與 Framber Valdez（第 3 天 -3 分）。兩隊皆因三振被扣分（**Ketel Marte、Shea Langeliers 各 7 次**）以及投手大爆炸（對手 Framber Valdez 8 自責分）而吃了不少「苦頭」。此外，**對手的吞 K 王 Trea Turner 整週被三振 6 次，三振被扣 9 分**。  \n\n**結語**  \nMerrill Madness 以穩定的先發火力與關鍵時刻的逆轉，成功在例行賽第 2 週取得 90.5 分的壓倒性勝利，為季後賽奠定了強勢的開端。",
+   "program_notes": []
+  }
+ ],
+ "calls": 4,
+ "tokens": 20266
+}
