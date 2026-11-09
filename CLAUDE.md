@@ -135,6 +135,5 @@ python -m venv .venv
 1. 戰報已測過：逆轉勝、平手、大敗、季軍戰、大勝、整週落後、開季 12 天、有明星賽空檔的 14 天週。批次已寫好，每天跑 8 篇把第 9～25 週補完，抽查幾篇。
 2. 開始 ① 球員分析 agent：工具（找球員、聯盟分數趨勢、Statcast 實際 vs 預期、名詞解釋 RAG）＋ Gradio。基礎 `fbb/mlb.py`、`fbb/statcast.py` 已完成。
    也可以做「其他隊伍視角」的戰報（例如冠軍戰 Yunlin Bear vs 🚧in TSGH），目前「我方」的稱呼是寫死給 teamId 那隊的。
-2. 全季每週都能產生戰報：寫批次腳本，跳過已產生的週、每篇之間休息，結果存 `outputs/`（Groq 每日約 20 萬 tokens，一天最多約 8 篇）。
 3. 依時程：12/08 起做 ① 球員分析（Tool Use＋RAG）、② 交易／撿人評估（Planning）；12/22 起回測與 Gradio；最後做 Colab notebook（讀快照、全部執行）、測試集、簡報。
 4. 使用者想到的戰報點子要加進 `drag` 或 `highlights`（例如 0 安天數、救援失敗）。
