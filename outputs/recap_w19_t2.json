@@ -1,0 +1,599 @@
+{
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 19,
+  "stage": "例行賽",
+  "dates": "2026-08-10 ~ 2026-08-16",
+  "my_team": "Merrill Madness",
+  "opponent": "陳韻文三分球",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "9-13-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 8,
+    "my": 396.5,
+    "opp": 287.0,
+    "result": "我方勝"
+   }
+  ],
+  "final_score": {
+   "my": 362.5,
+   "opp": 206.5,
+   "margin": 156.0,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（8/10 週一）",
+    "my_points": 50.0,
+    "opp_points": 40.0,
+    "day_margin": 10.0,
+    "cumulative_margin": 10.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 10 分",
+    "day_summary": "我方單日得 50 分、對手單日得 40 分，我方單日淨勝 10 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Hunter Dobbins",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 17.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（8/11 週二）",
+    "my_points": 70.5,
+    "opp_points": 23.0,
+    "day_margin": 47.5,
+    "cumulative_margin": 57.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 10 分變成領先 57.5 分",
+    "day_summary": "我方單日得 70.5 分、對手單日得 23 分，我方單日淨勝 47.5 分",
+    "my_best_player": {
+     "name": "Blake Snell",
+     "points": 25.0
+    },
+    "opp_best_player": {
+     "name": "Matt Olson",
+     "points": 11.0
+    },
+    "best_player_both_teams": {
+     "name": "Blake Snell",
+     "points": 25.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（8/12 週三）",
+    "my_points": 60.0,
+    "opp_points": 39.0,
+    "day_margin": 21.0,
+    "cumulative_margin": 78.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 57.5 分變成領先 78.5 分",
+    "day_summary": "我方單日得 60 分、對手單日得 39 分，我方單日淨勝 21 分",
+    "my_best_player": {
+     "name": "Cal Quantrill",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Tyler Mahle",
+     "points": 21.0
+    },
+    "best_player_both_teams": {
+     "name": "Tyler Mahle",
+     "points": 21.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（8/13 週四）",
+    "my_points": 26.0,
+    "opp_points": 7.5,
+    "day_margin": 18.5,
+    "cumulative_margin": 97.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 78.5 分變成領先 97 分",
+    "day_summary": "我方單日得 26 分、對手單日得 7.5 分，我方單日淨勝 18.5 分",
+    "my_best_player": {
+     "name": "Caleb Durbin",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Roki Sasaki",
+     "points": 11.0
+    },
+    "best_player_both_teams": {
+     "name": "Caleb Durbin",
+     "points": 14.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（8/14 週五）",
+    "my_points": 55.0,
+    "opp_points": 45.0,
+    "day_margin": 10.0,
+    "cumulative_margin": 107.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 97 分變成領先 107 分",
+    "day_summary": "我方單日得 55 分、對手單日得 45 分，我方單日淨勝 10 分",
+    "my_best_player": {
+     "name": "Shane Bieber",
+     "points": 18.0
+    },
+    "opp_best_player": {
+     "name": "Bubba Chandler",
+     "points": 12.0
+    },
+    "best_player_both_teams": {
+     "name": "Shane Bieber",
+     "points": 18.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（8/15 週六）",
+    "my_points": 70.5,
+    "opp_points": 20.5,
+    "day_margin": 50.0,
+    "cumulative_margin": 157.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 107 分變成領先 157 分",
+    "day_summary": "我方單日得 70.5 分、對手單日得 20.5 分，我方單日淨勝 50 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Kyle Bradish",
+     "points": 10.0
+    },
+    "best_player_both_teams": {
+     "name": "Emerson Hancock",
+     "points": 21.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（8/16 週日）",
+    "my_points": 30.5,
+    "opp_points": 31.5,
+    "day_margin": -1.0,
+    "cumulative_margin": 156.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 157 分變成領先 156 分",
+    "day_summary": "我方單日得 30.5 分、對手單日得 31.5 分，對手單日淨勝 1 分",
+    "my_best_player": {
+     "name": "Rafael Devers",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Hunter Dobbins",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "Rafael Devers",
+     "points": 14.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": null,
+  "largest_lead": {
+   "points": 157.0,
+   "after": "第 6 天（8/15 週六）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Jac Caglianone",
+    "points": 31.0,
+    "games_played": 6
+   },
+   {
+    "name": "MacKenzie Gore",
+    "points": 25.0,
+    "games_played": 2
+   },
+   {
+    "name": "Blake Snell",
+    "points": 25.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Hunter Dobbins",
+    "points": 26.0,
+    "games_played": 2
+   },
+   {
+    "name": "Tyler Mahle",
+    "points": 21.0,
+    "games_played": 1
+   },
+   {
+    "name": "Matt Olson",
+    "points": 19.5,
+    "games_played": 6
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（8/16 週日）",
+   "my_points": 30.5,
+   "opp_points": 31.5,
+   "my_top": [
+    {
+     "name": "Rafael Devers",
+     "points": 14.0,
+     "line": "5 打數 2 安、1 全壘打、1 二壘安打、2 得分、3 打點"
+    },
+    {
+     "name": "Michael Soroka",
+     "points": 13.0,
+     "line": "5.2 局、6 安、2 責失、1 保送、5 K"
+    },
+    {
+     "name": "Bryce Harper",
+     "points": 4.0,
+     "line": "4 打數 1 安、2 得分、1 保送"
+    },
+    {
+     "name": "Sam Antonacci",
+     "points": 3.0,
+     "line": "4 打數 0 安、1 得分、1 打點、1 保送"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Rafael Devers",
+     "Michael Soroka",
+     "Bryce Harper",
+     "Sam Antonacci"
+    ],
+    "points": 34.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Jac Caglianone",
+     "points": 31.0,
+     "games_played": 6
+    },
+    "對手": {
+     "name": "Hunter Dobbins",
+     "points": 26.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 6 天（8/15 週六）",
+    "margin": 50.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 7 天（8/16 週日）",
+    "margin": 1.0
+   },
+   "first_day_my_team_won_the_day": "第 1 天（8/10 週一）",
+   "days_my_team_won": 6,
+   "days_opp_won": 1,
+   "best_single_player_day": {
+    "team": "我方",
+    "day": "第 2 天（8/11 週二）",
+    "name": "Blake Snell",
+    "points": 25.0,
+    "line": "6 局、3 安、1 責失、1 保送、10 K、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 2 天（8/11 週二）",
+    "name": "Blake Snell",
+    "points": 25.0,
+    "line": "6 局、3 安、1 責失、1 保送、10 K、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（8/12 週三）",
+    "name": "Tyler Mahle",
+    "points": 21.0,
+    "line": "6 局、4 安、1 責失、0 保送、7 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -20.0,
+    "negative_games": {
+     "count": 11,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（8/11 週二）",
+      "name": "Caleb Durbin",
+      "points": -4.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Caleb Durbin 第 2 天（8/11 週二）：4 打數 0 安、2 三振，得 -4 分"
+     },
+     {
+      "day": "第 1 天（8/10 週一）",
+      "name": "Caleb Durbin",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Caleb Durbin 第 1 天（8/10 週一）：4 打數 0 安、2 三振，得 -3 分"
+     },
+     {
+      "day": "第 6 天（8/15 週六）",
+      "name": "Jackson Merrill",
+      "points": -3.0,
+      "line": "3 打數 0 安、2 三振",
+      "summary": "Jackson Merrill 第 6 天（8/15 週六）：3 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Caleb Durbin",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Caleb Durbin 整週被三振 6 次，三振被扣 9 分"
+     },
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Jackson Merrill 整週被三振 6 次，三振被扣 9 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 2 天（8/11 週二）",
+      "name": "Jake Irvin",
+      "earned_runs": 5,
+      "points": 2.0,
+      "line": "3.1 局、4 安、5 責失、2 保送、4 K、敗投",
+      "summary": "Jake Irvin 第 2 天（8/11 週二）：3.1 局、4 安、5 責失、2 保送、4 K、敗投，得 2 分"
+     },
+     {
+      "day": "第 6 天（8/15 週六）",
+      "name": "Randy Vasquez",
+      "earned_runs": 4,
+      "points": 8.0,
+      "line": "5 局、7 安、4 責失、1 保送、5 K",
+      "summary": "Randy Vasquez 第 6 天（8/15 週六）：5 局、7 安、4 責失、1 保送、5 K，得 8 分"
+     },
+     {
+      "day": "第 3 天（8/12 週三）",
+      "name": "Zack Wheeler",
+      "earned_runs": 4,
+      "points": 9.0,
+      "line": "5 局、6 安、4 責失、1 保送、5 K、敗投",
+      "summary": "Zack Wheeler 第 3 天（8/12 週三）：5 局、6 安、4 責失、1 保送、5 K、敗投，得 9 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Cristian Javier",
+     "points": 0.0,
+     "games_played": 0
+    }
+   },
+   "對手": {
+    "negative_points_total": -38.5,
+    "negative_games": {
+     "count": 21,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 4 天（8/13 週四）",
+      "name": "Jazz Chisholm Jr.",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jazz Chisholm Jr. 第 4 天（8/13 週四）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 7 天（8/16 週日）",
+      "name": "Joshua Baez",
+      "points": -4.5,
+      "line": "5 打數 0 安、3 三振",
+      "summary": "Joshua Baez 第 7 天（8/16 週日）：5 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 2 天（8/11 週二）",
+      "name": "Ivan Herrera",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Ivan Herrera 第 2 天（8/11 週二）：4 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Bobby Witt Jr.",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Bobby Witt Jr. 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Matt Olson",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Matt Olson 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（8/15 週六）",
+      "name": "Michael Lorenzen",
+      "earned_runs": 6,
+      "points": -2.0,
+      "line": "3.2 局、4 安、6 責失、3 保送、1 K、敗投",
+      "summary": "Michael Lorenzen 第 6 天（8/15 週六）：3.2 局、4 安、6 責失、3 保送、1 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 5 天（8/14 週五）",
+      "name": "Landen Roupp",
+      "earned_runs": 4,
+      "points": 9.0,
+      "line": "5.2 局、5 安、4 責失、3 保送、5 K、敗投",
+      "summary": "Landen Roupp 第 5 天（8/14 週五）：5.2 局、5 安、4 責失、3 保送、5 K、敗投，得 9 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Joshua Baez",
+     "points": -4.5,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 2 天（8/11 週二）",
+    "name": "Blake Snell",
+    "points": 25.0,
+    "line": "6 局、3 安、1 責失、1 保送、10 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（8/12 週三）",
+    "name": "Tyler Mahle",
+    "points": 21.0,
+    "line": "6 局、4 安、1 責失、0 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（8/15 週六）",
+    "name": "Emerson Hancock",
+    "points": 21.0,
+    "line": "7 局、5 安、2 責失、2 保送、8 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Blake Snell",
+   "Bo Bichette",
+   "Bobby Witt Jr.",
+   "Bryce Harper",
+   "Bubba Chandler",
+   "Cal Quantrill",
+   "Caleb Durbin",
+   "Carson Benge",
+   "Cristian Javier",
+   "David Peterson",
+   "Emerson Hancock",
+   "Emilio Pagan",
+   "Garrett Whitlock",
+   "Geraldo Perdomo",
+   "Gregory Soto",
+   "Griffin Jax",
+   "Hao-Yu Lee",
+   "Hunter Dobbins",
+   "Ivan Herrera",
+   "Jac Caglianone",
+   "Jackson Merrill",
+   "Jake Irvin",
+   "Jared Jones",
+   "Jazz Chisholm Jr.",
+   "Joe Ryan",
+   "Joshua Baez",
+   "Jung Hoo Lee",
+   "Kade Anderson",
+   "Ketel Marte",
+   "Kyle Bradish",
+   "Kyle Harrison",
+   "Kyle Stowers",
+   "Landen Roupp",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matt Olson",
+   "Max Clark",
+   "Michael Lorenzen",
+   "Michael Soroka",
+   "Mitch Bratt",
+   "Nick Pivetta",
+   "Pete Fairbanks",
+   "Rafael Devers",
+   "Randy Vasquez",
+   "Ranger Suarez",
+   "Roki Sasaki",
+   "Roman Anthony",
+   "Sam Antonacci",
+   "Shane Bieber",
+   "Shane McClanahan",
+   "Tanner Scott",
+   "Teoscar Hernandez",
+   "Trey Yesavage",
+   "Tyler Mahle",
+   "Tyler Phillips",
+   "Yordan Alvarez",
+   "Zach Neto",
+   "Zack Wheeler"
+  ]
+ },
+ "final": "**Merrill Madness 以 362.5 比 206.5 大勝 陳韻文三分球，贏下第 19 週的 H2H 積分制對決**\n\n本週開局即奪先機，第 1 天（8/10 週一）我方先發拿下 50 分，領先 10 分；MacKenzie Gore 砍下全場最高 17 分，奠定基礎。第 2 天（8/11 週二）更是火力全開，先發 Blake Snell 送出 10 K 及 25 分，讓我方單日淨勝 47.5 分，累計領先擴大至 57.5 分。第 3、4、5 天雖然對手有零星亮點（Tyler Mahle 於第 3 天拿下 21 分），但我方仍持續擴大優勢，最終在第 6 天（8/15 週六）以 70.5 比 20.5 再添 50 分，將領先推至 157 分的最高點。第 7 天（8/16 週日）對手略有回彈，僅以 31.5 比 30.5 縮小 1 分差距，仍未能改寫敗局。\n\n本週 MVP 當屬我方的 Jac Caglianone（31 分）與對手的 Hunter Dobbins（26 分）。\n\n**扯後腿**：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3，整週被三振 6 次，三振被扣 9 分）與 Jackson Merrill（-3）的三振失誤，此外投手 Jake Irvin（第 2 天（8/11 週二）3.1 局、4 安、5 責失、2 保送、4 K、敗投）亦貢獻了低分；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分，投手 Michael Lorenzen（第 6 天（8/15 週六）3.2 局、4 安、6 責失、3 保送、1 K、敗投）更是本週的投手大爆炸。\n\nMerrill Madness 以穩定的先發表現與關鍵日的爆發，成功將領先差距擴大至全週最高 157 分，順利將勝利收入囊中。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 362.5 比 206.5 大勝 陳韻文三分球，贏下第 19 週的 H2H 積分制對決**  \n\n本週開局即奪先機，第 1 天（8/10 週一）我方先發拿下 50 分，領先 10 分；MacKenzie Gore 砍下全場最高 17 分，奠定基礎。第 2 天（8/11 週二）更是火力全開，先發 Blake Snell 送出 10 K 及 25 分，讓我方單日淨勝 47.5 分，累計領先擴大至 57.5 分。此後的第 3、4、5 天雖然對手有零星亮點（Tyler Mahle 於第 3 天拿下 21 分），但我方仍持續擴大優勢，最終在第 6 天（8/15 週六）以 70.5 比 20.5 再添 50 分，將領先推至 157 分的最高點。第 7 天（8/16 週日）對手略有回彈，僅以 31.5 比 30.5 縮小 1 分差距，仍未能改寫敗局。  \n\n本週 MVP 當屬我方的 Jac Caglianone（31 分）與對手的 Hunter Dobbins（26 分）。  \n\n**扯後腿**：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3）與 Jackson Merrill（-3）的三振失誤；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。  \n\nMerrill Madness 以穩定的先發表現與關鍵日的爆發，成功將領先差距擴大至全週最高 157 分，順利將勝利收入囊中。",
+   "program_notes": [
+    "扯後腿要寫到我方的吞 K 王：Caleb Durbin 整週被三振 6 次，三振被扣 9 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到我方的投手大爆炸 Jake Irvin（第 2 天（8/11 週二） 3.1 局、4 安、5 責失、2 保送、4 K、敗投）",
+    "扯後腿要寫到對手的投手大爆炸 Michael Lorenzen（第 6 天（8/15 週六） 3.2 局、4 安、6 責失、3 保送、1 K、敗投）"
+   ],
+   "problems": [
+    {
+     "quote": "主要來自 Caleb Durbin（-4、-3）與 Jackson Merrill（-3）的三振失誤；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。",
+     "issue": "未在同一句中寫出我方吞 K 王 Caleb Durbin 整週被三振 6 次、被扣 9 分的資訊。",
+     "fix": "主要來自 Caleb Durbin（-4、-3，整週被三振 6 次，三振被扣 9 分）與 Jackson Merrill（-3）的三振失誤；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。"
+    }
+   ],
+   "dropped": [
+    {
+     "quote": "扯後腿：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3）與 Jackson Merrill（-3）的三振失誤；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。",
+     "issue": "未提及我方投手 Jake Irvin 在第 2 天（8/11 週二）的大爆炸（3.1 局、4 安、5 責失、2 保送、4 K、敗投，得 2 分）。",
+     "fix": "扯後腿：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3，整週被三振 6 次，三振被扣 9 分）與 Jackson Merrill（-3）的三振失誤；此外，Jake Irvin 在第 2 天（8/11 週二）出現大爆炸（3.1 局、4 安、5 責失、2 保送、4 K、敗投），僅得 2 分；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。",
+     "dropped_because": "引用不在戰報裡"
+    },
+    {
+     "quote": "扯後腿：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3）與 Jackson Merrill（-3）的三振失誤；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分。",
+     "issue": "未提及對手投手 Michael Lorenzen 在第 6 天（8/15 週六）的大爆炸（3.2 局、4 安、6 責失、3 保送、1 K、敗投，得 -2 分）。",
+     "fix": "扯後腿：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3，整週被三振 6 次，三振被扣 9 分）與 Jackson Merrill（-3）的三振失誤；此外，Jake Irvin 在第 2 天（8/11 週二）出現大爆炸（3.1 局、4 安、5 責失、2 保送、4 K、敗投），僅得 2 分；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分；同時，Michael Lorenzen 在第 6 天（8/15 週六）出現大爆炸（3.2 局、4 安、6 責失、3 保送、1 K、敗投），得 -2 分。",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 362.5 比 206.5 大勝 陳韻文三分球，贏下第 19 週的 H2H 積分制對決**  \n\n本週開局即奪先機，第 1 天（8/10 週一）我方先發拿下 50 分，領先 10 分；MacKenzie Gore 砍下全場最高 17 分，奠定基礎。第 2 天（8/11 週二）更是火力全開，先發 Blake Snell 送出 10 K 及 25 分，讓我方單日淨勝 47.5 分，累計領先擴大至 57.5 分。第 3、4、5 天雖然對手有零星亮點（Tyler Mahle 於第 3 天拿下 21 分），但我方仍持續擴大優勢，最終在第 6 天（8/15 週六）以 70.5 比 20.5 再添 50 分，將領先推至 157 分的最高點。第 7 天（8/16 週日）對手略有回彈，僅以 31.5 比 30.5 縮小 1 分差距，仍未能改寫敗局。  \n\n本週 MVP 當屬我方的 Jac Caglianone（31 分）與對手的 Hunter Dobbins（26 分）。  \n\n**扯後腿**：我方本週負分總計 -20，主要來自 Caleb Durbin（-4、-3，整週被三振 6 次，三振被扣 9 分）與 Jackson Merrill（-3）的三振失誤，此外投手 Jake Irvin（第 2 天（8/11 週二）3.1 局、4 安、5 責失、2 保送、4 K、敗投）亦貢獻了低分；對手則因負分 -38.5，Jazz Chisholm Jr.（-4.5）與 Joshua Baez（-4.5）成為最大拖累，且 Bobby Witt Jr. 被三振 8 次扣掉 12 分，投手 Michael Lorenzen（第 6 天（8/15 週六）3.2 局、4 安、6 責失、3 保送、1 K、敗投）更是本週的投手大爆炸。  \n\nMerrill Madness 以穩定的先發表現與關鍵日的爆發，成功將領先差距擴大至全週最高 157 分，順利將勝利收入囊中。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 15581
+}

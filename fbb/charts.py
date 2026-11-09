@@ -1,4 +1,6 @@
 """圖表：對戰週每日得分與累計分差。數字全部來自 Python 事實，不經過 LLM。"""
+import re
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -20,8 +22,14 @@ def fmt(x):
     return f"{x:g}"
 
 
+def no_emoji(name):
+    """圖表字型沒有表情符號（例如隊名「🚧in TSGH」），圖上先拿掉；戰報文字保留原名。"""
+    return re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]", "", name).strip()
+
+
 def matchup_chart(facts, path=None):
     use_cjk_font()
+    facts = {**facts, "my_team": no_emoji(facts["my_team"]), "opponent": no_emoji(facts["opponent"])}
     rows = facts["daily"]
     x = range(len(rows))
     labels = [r["day"].replace("（", "\n").replace("）", "").replace("第 ", "第").replace(" 天", "天") for r in rows]

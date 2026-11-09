@@ -43,9 +43,21 @@ def _stat_line(s):
     return "沒有出賽"
 
 
+def to_traditional(text):
+    """簡轉繁：逐字轉換。OpenCC 整段轉換會用詞組比對，把已經是繁體的「投手表現」裡的「手表」改成「手錶」。"""
+    return "".join(_s2tw.convert(c) for c in text)
+
+
 def day_label(i, date):
     d = dt.date.fromisoformat(date)
     return f"第 {i} 天（{d.month}/{d.day} 週{WEEKDAY[d.weekday()]}）"
+
+
+def day_summary(mine, theirs):
+    """寫好的事實句，分清楚「得分」和「淨勝」，避免寫手把淨勝分寫成得分。"""
+    diff = round(mine - theirs, 1)
+    tail = f"我方單日淨勝 {diff:g} 分" if diff > 0 else f"對手單日淨勝 {-diff:g} 分" if diff < 0 else "單日打平"
+    return f"我方單日得 {mine:g} 分、對手單日得 {theirs:g} 分，{tail}"
 
 
 def situation(prev, cum):
@@ -129,6 +141,7 @@ def build_facts(season, week, tid):
                      "day_margin": round(pts[tid] - pts[opp], 1), "cumulative_margin": cum,
                      "leader_after_day": "我方" if cum > 0 else "對手" if cum < 0 else "平手",
                      "situation": situation(prev, cum),
+                     "day_summary": day_summary(pts[tid], pts[opp]),
                      "my_best_player": tops[tid] and {"name": tops[tid]["name"], "points": tops[tid]["points"]},
                      "opp_best_player": tops[opp] and {"name": tops[opp]["name"], "points": tops[opp]["points"]},
                      "best_player_both_teams": best_both and {"name": best_both["name"], "points": best_both["points"],
@@ -287,7 +300,8 @@ WRITER = """你是台灣的運動記者，替一個 Fantasy Baseball（H2H 積�
    寫出本週雙方 MVP（highlights.week_mvp）；倒數第二段寫「扯後腿」：用 drag 寫雙方誰在扯後腿（負分、吞三振、投手大爆炸），語氣可以幽默吐槽，但數字照事實；
    最後一段寫「板凳上的遺憾」，bench_points_not_counted 沒有內容就不要寫這段。對手隊名照 opponent 完整寫出。
    「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用 highlights 和 drag 裡已經算好的。
-5. 描述每天局勢時依 daily 裡的 situation（擴大／縮小／反超），用自然的句子改寫，不要加引號照抄；「翻盤、逆轉、反超」只能用在 situation 寫「反超」的那天。
+5. 描述每天局勢時依 daily 裡的 situation（擴大／縮小／反超）和 day_summary（得分與淨勝分），用自然的句子改寫，不要加引號照抄；
+   「得分」和「淨勝分」不要混用；「翻盤、逆轉、反超」只能用在 situation 寫「反超」的那天。
    說「全場最高」只能用 best_player_both_teams。
 6. 不要寫出 JSON 的英文欄位名稱；不要加入事實沒有的評論（例如「本週唯一」）。用第三人稱的記者口吻。
 7. 使用台灣繁體中文。不用表格、不用 LaTeX。"""
@@ -432,6 +446,29 @@ def total_errors(text, facts):
     return errors
 
 
+SCORED_RE = re.compile(r"(?:單日|當天|當日|全隊|我方|對手)\D{0,4}?(?:貢獻|得到|拿下|拿到|狂砍|攻下|砍下|進帳|得分|得)\D{0,3}?(\d+(?:\.\d+)?)\s*分")
+
+
+def margin_as_score_errors(text, facts):
+    """「單日貢獻 48 分」：48 是淨勝分，不是得分。數字等於當天淨勝、卻不等於任何一隊或球員當天的得分 → 錯。"""
+    errors = []
+    for sent, nums in sentences_with_days(text):
+        days = [n for n in nums if 1 <= n <= len(facts["daily"])]
+        if not days:
+            continue
+        d = facts["daily"][days[-1] - 1]
+        scores = {d["my_points"], d["opp_points"]} | {p["points"] for k in ("my_best_player", "opp_best_player")
+                                                      if (p := d[k])}
+        for m in SCORED_RE.finditer(sent):
+            x = float(m.group(1))
+            after = sent[m.end():m.end() + 8]                 # 「30.5 分的領先」「54.5 分的差距」本來就是在講淨勝，不算錯
+            if re.match(r"的?[^，。；、]{0,4}?(?:領先|差距|分差|優勢)", after) or "淨勝" in sent[max(0, m.start() - 4):m.end()]:
+                continue
+            if x == abs(d["day_margin"]) and x not in scores:
+                errors.append(f"「{sent}」的 {x:g} 分是當天的淨勝分，不是得分（{d['day_summary']}）")
+    return errors
+
+
 def field_names_in(text):
     """程式核對：戰報裡不能出現程式的英文欄位名稱（例如 lead_changes）。"""
     snake = set(re.findall(r"\b[a-z]+(?:_[a-z0-9]+)+\b", text))
@@ -552,6 +589,7 @@ def program_checks(text, facts):
     notes += unknown_name_errors(text, facts)
     notes += from_to_errors(text, facts)
     notes += total_errors(text, facts)
+    notes += margin_as_score_errors(text, facts)
     notes += coverage_errors(text, facts)
     notes += [f"不要出現程式欄位名稱「{f}」，改用中文描述" for f in field_names_in(text)]
     return notes
@@ -659,6 +697,6 @@ def write_recap(season, week, tid, max_program_fixes=2, log=print):
     if removed:
         history.append({"step": "最後防線：程式刪掉含有編造數字的句子", "removed": removed})
         log(f"最後防線：程式刪掉 {len(removed)} 句含有事實外數字的句子")
-    final = clean(_s2tw.convert(draft))                              # 簡轉繁、統一特殊空白
+    final = clean(to_traditional(draft))                             # 簡轉繁、統一特殊空白
     return {"facts": facts, "final": final, "final_program_notes": program_checks(final, facts), "history": history,
             "calls": llm.USAGE["calls"] - start["calls"], "tokens": llm.USAGE["tokens"] - start["tokens"]}

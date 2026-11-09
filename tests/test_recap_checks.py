@@ -202,3 +202,31 @@ def test_multi_day_paragraph_no_false_alarm(w25):
     """第 12 版：前句寫「第 3 天與第 4 天」，下一句講第 3 天的「從 58.5 分縮小至 45 分」是對的，不能誤報。"""
     text = "第 3 天（9/23 週三）與第 4 天（9/24 週四）出現領先縮小的局面。Sonny Gray 拿 18 分，將我方領先從 58.5 分縮小至 45 分。"
     assert not any("58.5" in n for n in program_checks(text, w25))
+
+
+def test_margin_written_as_score(w25):
+    """第 12 版（第 25 週）：第 7 天我方得 93.5 分、淨勝 48 分，卻寫「單日貢獻 48 分」。"""
+    text = "第 7 天（9/27 週日）Zack Wheeler 以 18 分領銜，單日貢獻 48 分，將領先擴大至 56.5 分。"
+    assert any("淨勝分" in n for n in program_checks(text, w25))
+    ok = "第 7 天（9/27 週日）我方單日拿下 93.5 分，淨勝 48 分，Zack Wheeler 得 18 分。"
+    assert not any("淨勝分" in n for n in program_checks(ok, w25))
+    assert w25["daily"][6]["day_summary"] == "我方單日得 93.5 分、對手單日得 45.5 分，我方單日淨勝 48 分"
+
+
+def test_margin_with_lead_word_is_ok():
+    """第 23 週：「單日取得 30.5 分的領先」「單日拿下 54.5 分的最大單日差距」是在講淨勝，不能誤報。"""
+    f = build_facts(load_season(), 23, 2)
+    text = ("第 4 天（9/10 週四）Jared Jones 貢獻 28 分，單日取得 30.5 分的領先。"
+            "第 7 天（9/13 週日）單日拿下 54.5 分的最大單日差距。")
+    assert not any("淨勝分" in n for n in program_checks(text, f))
+
+
+def test_traditional_conversion_char_by_char():
+    """第 15 週：OpenCC 整段轉換把「投手表現」改成「投手錶現」；逐字轉換只改真正的簡體字。"""
+    from fbb.recap import to_traditional
+    assert to_traditional("投手表現与发挥") == "投手表現與發揮"
+
+
+def test_chart_name_without_emoji():
+    from fbb.charts import no_emoji
+    assert no_emoji("🚧in TSGH") == "in TSGH"
