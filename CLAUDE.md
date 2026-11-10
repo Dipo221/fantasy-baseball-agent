@@ -1,6 +1,6 @@
 # 交接說明（給 Claude Code 讀的；每次開這個資料夾都會自動載入）
 
-> 最後更新：2026-11-09（實驗室電腦，使用者遠端操作）。使用者週末改在自己的電腦繼續做，這份檔案是交接紀錄。
+> 最後更新：2026-11-10（實驗室電腦，使用者遠端操作）。使用者週末改在自己的電腦繼續做，這份檔案是交接紀錄。
 > 每次做完一段工作，請更新最下面的「目前進度」與「下一步」。
 
 ## 使用者與課程
@@ -62,6 +62,7 @@ python -m venv .venv
 | `fbb/statcast.py` | Baseball Savant 實際 vs 預期數據，CSV 存在 `data/` |
 | `fbb/mlb.py` | MLB Stats API 逐場紀錄 → ESPN statId → 可用聯盟規則算任何球員（含自由球員）的分數；和 ESPN 快照比對一致率 99.9% |
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
+| `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
@@ -127,7 +128,9 @@ python -m venv .venv
 - ✅ 發想作業已繳交（2026-11-06，`期末專案發想.md`，動機是使用者自己寫的）。
 - ✅ 資料層：整季快照、算分、Statcast CSV；`fbb/mlb.py` 可算任何球員（含自由球員）的聯盟分數。
 - ✅ 戰報 v15：讀得懂「第 5、6 天」「第 5 至 7 天」、否定句「雖未翻盤」不算逆轉、提到多天時符合任一天就算對。
-- ✅ ① 球員分析的資料與 RAG：`fbb/mlb.py`、`fbb/rag.py`、名詞表與聯盟規則文件。測試共 46 項全過。
+- ✅ ① 球員分析的資料、工具與 RAG：`data/season2026/mlb_logs.json.gz`（722 位球員；聯盟名單 568 位全部對到正確的人）、
+  `fbb/players.py`、`fbb/rag.py`、球員趨勢圖（沒出賽的週標「未出賽」）。測試共 51 項全過。
+  例：Witt 整季 393.5 分（= ESPN），被三振共扣 163.5 分；運氣倒數第 3（wOBA .345 vs xwOBA .378）。
 - ✅ 全季批次 `outputs/season2026/`：第 1～17 週完成（README.md 是總覽表），只有第 15 週有一條真錯（「各 22.5 分合計扣除 45 分」自己加總），批次下次會自動重跑。
   **第 18～25 週還沒跑**：`python scripts/run_season.py --max 9`，一天約 8～9 篇。
   `run_season.py` 只重跑「不符合目前檢查」的週，程式改版不必整批重跑。
@@ -142,7 +145,7 @@ python -m venv .venv
 ## 下一步
 
 1. 戰報已測過：逆轉勝、平手、大敗、季軍戰、大勝、整週落後、開季 12 天、有明星賽空檔的 14 天週。批次已寫好，每天跑 8 篇把第 9～25 週補完，抽查幾篇。
-2. 開始 ① 球員分析 agent：工具（找球員、聯盟分數趨勢、Statcast 實際 vs 預期、名詞解釋 RAG）＋ Gradio。基礎 `fbb/mlb.py`、`fbb/statcast.py` 已完成。
+2. ① 球員分析 agent：工具都好了，下一步是 agent 迴圈（沿用 HW08 的 JSON 選工具＋Python 守門＋數字核對）和 Gradio 介面。
    也可以做「其他隊伍視角」的戰報（例如冠軍戰 Yunlin Bear vs 🚧in TSGH），目前「我方」的稱呼是寫死給 teamId 那隊的。
 3. 依時程：12/08 起做 ① 球員分析（Tool Use＋RAG）、② 交易／撿人評估（Planning）；12/22 起回測與 Gradio；最後做 Colab notebook（讀快照、全部執行）、測試集、簡報。
 4. 使用者想到的戰報點子要加進 `drag` 或 `highlights`（例如 0 安天數、救援失敗）。

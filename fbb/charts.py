@@ -66,3 +66,43 @@ def matchup_chart(facts, path=None):
     if path:
         fig.savefig(path, dpi=130)
     return fig
+
+
+def player_trend_chart(name, weekly, path=None):
+    """球員每週 Fantasy 分數（長條）＋ 近 4 個有出賽週的平均（折線）。沒出賽的週也留位置並標「未出賽」，
+    不然受傷缺陣的那幾週會被擠掉，看起來像連續出賽。weekly：[(週一日期, 分數)]。"""
+    import datetime as dt
+    use_cjk_font()
+    if not weekly:
+        return None
+    got = dict(weekly)
+    first, last = dt.date.fromisoformat(weekly[0][0]), dt.date.fromisoformat(weekly[-1][0])
+    mondays = [str(first + dt.timedelta(weeks=i)) for i in range((last - first).days // 7 + 1)]
+    labels = [f"{int(d[5:7])}/{int(d[8:])}" for d in mondays]
+    pts = [got.get(d) for d in mondays]
+    played = [v for v in pts if v is not None]
+    avg, seen = [], []
+    for v in pts:
+        if v is not None:
+            seen.append(v)
+        avg.append(sum(seen[-4:]) / len(seen[-4:]) if seen and v is not None else None)
+    fig, ax = plt.subplots(figsize=(11, 4.2))
+    xs = [i for i, v in enumerate(pts) if v is not None]
+    ax.bar(xs, [pts[i] for i in xs], color=[ME if pts[i] >= 0 else OPP for i in xs], alpha=0.85, label="單週分數")
+    ax.plot(xs, [avg[i] for i in xs], color="#222", lw=2, label="近 4 個出賽週平均")
+    top = max(played) if played else 1
+    for i, v in enumerate(pts):
+        if v is None:
+            ax.text(i, top * 0.04, "未出賽", ha="center", va="bottom", rotation=90, fontsize=8, color="#999")
+    ax.axhline(0, color="#555", lw=0.8)
+    step = max(1, len(labels) // 13)
+    ax.set_xticks(range(0, len(labels), step), labels[::step], fontsize=9)
+    ax.set_ylabel("Fantasy 分數（聯盟規則）")
+    ax.set_title(f"{no_emoji(name)}：每週 Fantasy 分數（週一開始的那週）", fontsize=13)
+    ax.legend(frameon=False, loc="upper left")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.text(0.99, 0.01, "資料：MLB Stats API 逐場紀錄，依聯盟計分規則以 Python 計算", ha="right", fontsize=8, color="#777")
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig
