@@ -62,6 +62,9 @@ python -m venv .venv
 | `fbb/statcast.py` | Baseball Savant 實際 vs 預期數據，CSV 存在 `data/` |
 | `fbb/mlb.py` | MLB Stats API 逐場紀錄 → ESPN statId → 可用聯盟規則算任何球員（含自由球員）的分數；和 ESPN 快照比對一致率 99.9% |
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
+| `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
+| `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
+| `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
 | `fbb/names.py` | 球員名字正規化（ESPN／MLB／Statcast 寫法不同）|
 | `fbb/recap.py` | ③ 戰報：`build_facts` → 寫手 → Reflection（`program_checks` 程式核對＋LLM 查核＋`verify_checker` 驗證查核意見）→ 修改 → 簡轉繁、清特殊空白 |
 | `fbb/charts.py` | 每日得分與累計分差圖 |
@@ -81,6 +84,9 @@ python -m venv .venv
 - **聯盟計分 22 項的意義**（2026-11-09 用 MLB 官方紀錄驗證）：6 = 長打數、30 = 完全打擊、62 = 完投、**72 = 打者守備失誤**（-1；投手的失誤 ESPN 不扣）、24 = 盜壘失敗。之前在 constants.py 誤標 72 為投手觸身球，已更正。
 - MLB 逐場紀錄沒有「優質先發」欄位：用「先發、出局數 ≥ 18、自責分 ≤ 3」自己算，和 ESPN 一致。
 - Statcast 排行榜的 `est_woba_minus_woba_diff` 數值其實是「實際 − 預期」，跟名稱相反，所以一律自己用 `woba − est_woba` 算。投手的 luck 正負意義和打者相反（投手實際被打得比預期好 = 運氣好）。
+- **RAG 資料**：`data/glossary/mlb_glossary.json` 是 MLB.com 官方 Glossary 68 個名詞的定義原文＋網址（2026-11-10 抓），
+  `zh_names`、`zh_tags` 是 AI 協助整理的中文名稱與概念標籤（要在 AI 使用說明揭露）。
+- EmbeddingGemma-2 在 CPU 上**一定要用 float32**（bfloat16 在 CPU 慢 30 倍）；需要 torchvision。英文縮寫比對要整個單字相符（不然 ERA 會命中 E、ER）。
 - Groq 免費額度：每分鐘 8,000 tokens（很容易撞到，程式會自動等）、每天約 20 萬 tokens（滾動回補）。一篇戰報約 1.6～2.5 萬 tokens（3～4 次呼叫）。
 
 ## 戰報改良紀錄（用第 16 週 303.5 : 303.5 平手測試，檔案在 `outputs/recap_w16_t2_v*.json`）
@@ -104,6 +110,7 @@ python -m venv .venv
 
 | v13 | 「單日貢獻 48 分」把淨勝分寫成得分；換週測試（第 19 週大勝 156 分、第 15 週整週落後 220 分）內容全對，但程式自己出錯：OpenCC 整段轉換把「投手表現」改成「投手錶現」，隊名表情符號讓圖表缺字 | daily 加 Python 寫好的 `day_summary`（得分 vs 淨勝）＋`margin_as_score_errors`（「30.5 分的領先」這種寫法不算錯）；`to_traditional` 逐字轉換；圖表隊名去掉表情符號 |
 
+| v15 | 全季批次第 9～17 週：3 週被標記，其中 2 週是誤報（「第 5、6 天」看不懂、「第 4 天被反超……第 6 天」只看最後一天、「雖未翻盤」否定句）；第 15 週「各 22.5 分，合計扣除 45 分」是真錯 | `days_in` 讀列舉與範圍；提到多天時符合任一天即可；`lead_words_in` 排除否定說法 |
 | v14 | 全季批次（第 1～8 週）抽查：第 7 週「Zack Wheeler 爆發，單日斬獲 101.0 分」（101 是全隊得分）；第 5 週對手隊名被拆開改寫 | `player_team_total_errors`（球員後面接的數字超過本週球員單日最高、又不是他的整週總分 → 錯；中間已有別的數字或「淨勝、領先」就不查）；`team_name_errors`（完整隊名至少一次）。初版誤報很多（MVP 整週總分、「Soroka 的 22 分帶領，單日拿下 53 分」），調整後 14 篇只抓到這 2 個真錯 |
 
 流程（v6 起）：寫手 → 程式核對＋LLM 查核（**LLM 查核只做一次**）→ 修改 → 之後只用程式核對（不花 token），還有問題最多再改 2 次 → 最後防線刪句 → 簡轉繁。一篇約 3～4 次 LLM 呼叫、1.6～2.5 萬 tokens。
@@ -119,8 +126,10 @@ python -m venv .venv
 
 - ✅ 發想作業已繳交（2026-11-06，`期末專案發想.md`，動機是使用者自己寫的）。
 - ✅ 資料層：整季快照、算分、Statcast CSV；`fbb/mlb.py` 可算任何球員（含自由球員）的聯盟分數。
-- ✅ 戰報 v14：36 項測試全過（含需要網路的 test_mlb.py）。
-- ✅ 全季批次 `outputs/season2026/`：第 1～8 週完成、程式核對全過（README.md 是總覽表）。**第 9～25 週還沒跑**：`python scripts/run_season.py --max 8`，一天約 8 篇。
+- ✅ 戰報 v15：讀得懂「第 5、6 天」「第 5 至 7 天」、否定句「雖未翻盤」不算逆轉、提到多天時符合任一天就算對。
+- ✅ ① 球員分析的資料與 RAG：`fbb/mlb.py`、`fbb/rag.py`、名詞表與聯盟規則文件。測試共 46 項全過。
+- ✅ 全季批次 `outputs/season2026/`：第 1～17 週完成（README.md 是總覽表），只有第 15 週有一條真錯（「各 22.5 分合計扣除 45 分」自己加總），批次下次會自動重跑。
+  **第 18～25 週還沒跑**：`python scripts/run_season.py --max 9`，一天約 8～9 篇。
   `run_season.py` 只重跑「不符合目前檢查」的週，程式改版不必整批重跑。
 - 開發期的測試版本在 `outputs/recap_w{週}_t2*.json`（第 1、15、16、19、23、25 週），保留當作改良紀錄。
   第 15、19 週（v13 前的程式）人工逐句對照全部正確；第 15 週定稿裡的「錶現」是當時 OpenCC 的錯，v13 已修。

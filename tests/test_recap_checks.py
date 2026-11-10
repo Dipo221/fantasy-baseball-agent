@@ -245,3 +245,21 @@ def test_v14_issues():
     w5 = build_facts(S, 5, 2)
     assert any("隊名" in n for n in program_checks("Merrill Madness 逆轉富邦總冠軍 看似下半季烙賽的對決", w5))
     assert not any("隊名" in n for n in program_checks("Merrill Madness 擊敗富邦總冠軍看來下半季烙賽了", w5))
+
+
+def test_v15_false_alarms():
+    """第 15 版（第 10、14 週）：
+    - 「第 5、6 天雖有領先縮小，但第 7 天再度擴大領先」：要看得懂「第 5、6 天」
+    - 「第 4 天被反超之後……第 5 天與第 6 天持續擴大劣勢」：反超講的是第 4 天
+    - 「雖未翻盤」：否定說法不算"""
+    from fbb.recap import days_in
+    assert days_in("第 5、6 天雖有領先縮小") == [5, 6]
+    assert days_in("第 5 至 7 天") == [5, 6, 7]
+    assert days_in("第 5 天與第 6 天") == [5, 6]
+    S = load_season()
+    w10, w14 = build_facts(S, 10, 2), build_facts(S, 14, 2)
+    t10 = "第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分。"
+    assert not any("領先縮小" in n for n in program_checks(t10, w10))
+    t14 = ("局勢的關鍵轉折點出現在第 4 天被反超之後，隨後第 5 天與第 6 天持續擴大劣勢。"
+           "第 7 天 Joe Ryan 與 Emerson Hancock 聯手追分，雖未翻盤，仍留下亮點。")
+    assert not any("反超" in n or "翻盤" in n for n in program_checks(t14, w14))

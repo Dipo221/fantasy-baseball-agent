@@ -1,0 +1,723 @@
+{
+ "version": "v14",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 12,
+  "stage": "例行賽",
+  "dates": "2026-06-15 ~ 2026-06-21",
+  "my_team": "Merrill Madness",
+  "opponent": "hong",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "8-14-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 1,
+    "my": 404.0,
+    "opp": 456.5,
+    "result": "我方敗"
+   }
+  ],
+  "final_score": {
+   "my": 413.0,
+   "opp": 307.5,
+   "margin": 105.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（6/15 週一）",
+    "my_points": 75.0,
+    "opp_points": 33.0,
+    "day_margin": 42.0,
+    "cumulative_margin": 42.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 42 分",
+    "day_summary": "我方單日得 75 分、對手單日得 33 分，我方單日淨勝 42 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Isaac Paredes",
+     "points": 11.0
+    },
+    "best_player_both_teams": {
+     "name": "Zack Wheeler",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（6/16 週二）",
+    "my_points": 47.0,
+    "opp_points": 101.5,
+    "day_margin": -54.5,
+    "cumulative_margin": -12.5,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 42 分變成落後 12.5 分",
+    "day_summary": "我方單日得 47 分、對手單日得 101.5 分，對手單日淨勝 54.5 分",
+    "my_best_player": {
+     "name": "Zebby Matthews",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Bryan Reynolds",
+     "points": 20.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryan Reynolds",
+     "points": 20.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 3 天（6/17 週三）",
+    "my_points": 47.5,
+    "opp_points": 46.5,
+    "day_margin": 1.0,
+    "cumulative_margin": -11.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 12.5 分變成落後 11.5 分",
+    "day_summary": "我方單日得 47.5 分、對手單日得 46.5 分，我方單日淨勝 1 分",
+    "my_best_player": {
+     "name": "Jake Bennett",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Kyle Leahy",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Jake Bennett",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（6/18 週四）",
+    "my_points": 24.0,
+    "opp_points": 16.5,
+    "day_margin": 7.5,
+    "cumulative_margin": -4.0,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 11.5 分變成落後 4 分",
+    "day_summary": "我方單日得 24 分、對手單日得 16.5 分，我方單日淨勝 7.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Shane Baz",
+     "points": 22.0
+    },
+    "best_player_both_teams": {
+     "name": "Shane Baz",
+     "points": 22.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（6/19 週五）",
+    "my_points": 82.5,
+    "opp_points": 66.0,
+    "day_margin": 16.5,
+    "cumulative_margin": 12.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 4 分變成領先 12.5 分",
+    "day_summary": "我方單日得 82.5 分、對手單日得 66 分，我方單日淨勝 16.5 分",
+    "my_best_player": {
+     "name": "Ranger Suarez",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Kyle Freeland",
+     "points": 26.0
+    },
+    "best_player_both_teams": {
+     "name": "Kyle Freeland",
+     "points": 26.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（6/20 週六）",
+    "my_points": 58.5,
+    "opp_points": -3.5,
+    "day_margin": 62.0,
+    "cumulative_margin": 74.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 12.5 分變成領先 74.5 分",
+    "day_summary": "我方單日得 58.5 分、對手單日得 -3.5 分，我方單日淨勝 62 分",
+    "my_best_player": {
+     "name": "Bryce Harper",
+     "points": 22.0
+    },
+    "opp_best_player": {
+     "name": "Shohei Ohtani",
+     "points": 6.5
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Harper",
+     "points": 22.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（6/21 週日）",
+    "my_points": 78.5,
+    "opp_points": 47.5,
+    "day_margin": 31.0,
+    "cumulative_margin": 105.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 74.5 分變成領先 105.5 分",
+    "day_summary": "我方單日得 78.5 分、對手單日得 47.5 分，我方單日淨勝 31 分",
+    "my_best_player": {
+     "name": "Robert Gasser",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Logan Webb",
+     "points": 25.0
+    },
+    "best_player_both_teams": {
+     "name": "Logan Webb",
+     "points": 25.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 2 天（6/16 週二）",
+    "第 5 天（6/19 週五）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 12.5,
+   "after": "第 2 天（6/16 週二）"
+  },
+  "largest_lead": {
+   "points": 105.5,
+   "after": "第 7 天（6/21 週日）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Zack Wheeler",
+    "points": 38.0,
+    "games_played": 2
+   },
+   {
+    "name": "MacKenzie Gore",
+    "points": 37.0,
+    "games_played": 2
+   },
+   {
+    "name": "Jac Caglianone",
+    "points": 35.5,
+    "games_played": 6
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Bryan Reynolds",
+    "points": 38.5,
+    "games_played": 6
+   },
+   {
+    "name": "Kyle Freeland",
+    "points": 26.0,
+    "games_played": 1
+   },
+   {
+    "name": "Logan Webb",
+    "points": 25.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（6/21 週日）",
+   "my_points": 78.5,
+   "opp_points": 47.5,
+   "my_top": [
+    {
+     "name": "Robert Gasser",
+     "points": 20.0,
+     "line": "6 局、4 安、2 責失、1 保送、7 K、勝投、優質先發"
+    },
+    {
+     "name": "Jac Caglianone",
+     "points": 18.5,
+     "line": "3 打數 2 安、2 全壘打、3 得分、3 打點、2 保送、1 三振"
+    },
+    {
+     "name": "Zack Wheeler",
+     "points": 14.0,
+     "line": "5.2 局、4 安、2 責失、3 保送、7 K、勝投"
+    },
+    {
+     "name": "Bryce Harper",
+     "points": 10.5,
+     "line": "4 打數 3 安、1 全壘打、1 二壘安打、1 得分、1 打點、1 三振"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Robert Gasser",
+     "Jac Caglianone",
+     "Zack Wheeler",
+     "Bryce Harper"
+    ],
+    "points": 63.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Zack Wheeler",
+     "points": 38.0,
+     "games_played": 2
+    },
+    "對手": {
+     "name": "Bryan Reynolds",
+     "points": 38.5,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 6 天（6/20 週六）",
+    "margin": 62.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 2 天（6/16 週二）",
+    "margin": 54.5
+   },
+   "first_day_my_team_won_the_day": "第 1 天（6/15 週一）",
+   "days_my_team_won": 6,
+   "days_opp_won": 1,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 5 天（6/19 週五）",
+    "name": "Kyle Freeland",
+    "points": 26.0,
+    "line": "7.1 局、4 安、2 責失、0 保送、8 K、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 1 天（6/15 週一）",
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "line": "6 局、2 安、0 責失、3 保送、9 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 5 天（6/19 週五）",
+    "name": "Kyle Freeland",
+    "points": 26.0,
+    "line": "7.1 局、4 安、2 責失、0 保送、8 K、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -38.0,
+    "negative_games": {
+     "count": 17,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 4 天（6/18 週四）",
+      "name": "Matthew Liberatore",
+      "points": -6.0,
+      "line": "1.2 局、7 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Matthew Liberatore 第 4 天（6/18 週四）：1.2 局、7 安、5 責失、0 保送、2 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 5 天（6/19 週五）",
+      "name": "Jackson Merrill",
+      "points": -4.5,
+      "line": "5 打數 0 安、3 三振",
+      "summary": "Jackson Merrill 第 5 天（6/19 週五）：5 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 7 天（6/21 週日）",
+      "name": "Jarren Duran",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jarren Duran 第 7 天（6/21 週日）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jarren Duran",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Jarren Duran 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Jackson Merrill 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 4 天（6/18 週四）",
+      "name": "Matthew Liberatore",
+      "earned_runs": 5,
+      "points": -6.0,
+      "line": "1.2 局、7 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Matthew Liberatore 第 4 天（6/18 週四）：1.2 局、7 安、5 責失、0 保送、2 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 1 天（6/15 週一）",
+      "name": "Jared Jones",
+      "earned_runs": 5,
+      "points": 0.0,
+      "line": "4 局、8 安、5 責失、1 保送、4 K、敗投",
+      "summary": "Jared Jones 第 1 天（6/15 週一）：4 局、8 安、5 責失、1 保送、4 K、敗投，得 0 分"
+     },
+     {
+      "day": "第 6 天（6/20 週六）",
+      "name": "Emerson Hancock",
+      "earned_runs": 5,
+      "points": 10.0,
+      "line": "5.1 局、4 安、5 責失、2 保送、6 K、敗投",
+      "summary": "Emerson Hancock 第 6 天（6/20 週六）：5.1 局、4 安、5 責失、2 保送、6 K、敗投，得 10 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Matthew Liberatore",
+     "points": -6.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -59.0,
+    "negative_games": {
+     "count": 21,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（6/19 週五）",
+      "name": "Kevin Gausman",
+      "points": -10.0,
+      "line": "2 局、7 安、7 責失、4 保送、3 K、敗投",
+      "summary": "Kevin Gausman 第 5 天（6/19 週五）：2 局、7 安、7 責失、4 保送、3 K、敗投，得 -10 分"
+     },
+     {
+      "day": "第 6 天（6/20 週六）",
+      "name": "Zac Gallen",
+      "points": -9.0,
+      "line": "4 局、12 安、9 責失、2 保送、2 K、敗投",
+      "summary": "Zac Gallen 第 6 天（6/20 週六）：4 局、12 安、9 責失、2 保送、2 K、敗投，得 -9 分"
+     },
+     {
+      "day": "第 4 天（6/18 週四）",
+      "name": "Brandon Marsh",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Brandon Marsh 第 4 天（6/18 週四）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Brandon Marsh",
+      "strikeouts": 11,
+      "points_lost_to_strikeouts": -16.5,
+      "summary": "Brandon Marsh 整週被三振 11 次，三振被扣 16.5 分"
+     },
+     {
+      "name": "Jose Altuve",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Jose Altuve 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（6/20 週六）",
+      "name": "Zac Gallen",
+      "earned_runs": 9,
+      "points": -9.0,
+      "line": "4 局、12 安、9 責失、2 保送、2 K、敗投",
+      "summary": "Zac Gallen 第 6 天（6/20 週六）：4 局、12 安、9 責失、2 保送、2 K、敗投，得 -9 分"
+     },
+     {
+      "day": "第 5 天（6/19 週五）",
+      "name": "Kevin Gausman",
+      "earned_runs": 7,
+      "points": -10.0,
+      "line": "2 局、7 安、7 責失、4 保送、3 K、敗投",
+      "summary": "Kevin Gausman 第 5 天（6/19 週五）：2 局、7 安、7 責失、4 保送、3 K、敗投，得 -10 分"
+     },
+     {
+      "day": "第 3 天（6/17 週三）",
+      "name": "Nick Lodolo",
+      "earned_runs": 7,
+      "points": -4.0,
+      "line": "4.2 局、11 安、7 責失、2 保送、2 K、敗投",
+      "summary": "Nick Lodolo 第 3 天（6/17 週三）：4.2 局、11 安、7 責失、2 保送、2 K、敗投，得 -4 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Kevin Gausman",
+     "points": -10.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 1 天（6/15 週一）",
+    "name": "Zack Wheeler",
+    "points": 24.0,
+    "line": "6 局、2 安、0 責失、3 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（6/16 週二）",
+    "name": "Bryan Reynolds",
+    "points": 20.0,
+    "line": "5 打數 4 安、2 全壘打、3 得分、3 打點"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（6/18 週四）",
+    "name": "Shane Baz",
+    "points": 22.0,
+    "line": "7 局、5 安、3 責失、2 保送、9 K、敗投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（6/19 週五）",
+    "name": "Ranger Suarez",
+    "points": 23.0,
+    "line": "6.2 局、1 安、0 責失、3 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（6/19 週五）",
+    "name": "Tatsuya Imai",
+    "points": 21.0,
+    "line": "6 局、6 安、3 責失、0 保送、11 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（6/19 週五）",
+    "name": "Kyle Freeland",
+    "points": 26.0,
+    "line": "7.1 局、4 安、2 責失、0 保送、8 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（6/20 週六）",
+    "name": "Bryce Harper",
+    "points": 22.0,
+    "line": "5 打數 4 安、1 全壘打、1 三壘安打、1 二壘安打、2 得分、3 打點、完全打擊"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（6/21 週日）",
+    "name": "Robert Gasser",
+    "points": 20.0,
+    "line": "6 局、4 安、2 責失、1 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（6/21 週日）",
+    "name": "Logan Webb",
+    "points": 25.0,
+    "line": "8 局、5 安、2 責失、1 保送、5 K、敗投、優質先發、完投"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 4 天（6/18 週四）",
+    "name": "Matthew Liberatore",
+    "points": -6.0,
+    "line": "1.2 局、7 安、5 責失、0 保送、2 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（6/19 週五）",
+    "name": "Kevin Gausman",
+    "points": -10.0,
+    "line": "2 局、7 安、7 責失、4 保送、3 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（6/20 週六）",
+    "name": "Zac Gallen",
+    "points": -9.0,
+    "line": "4 局、12 安、9 責失、2 保送、2 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Ben Brown",
+   "Brady Singer",
+   "Brandon Marsh",
+   "Brent Rooker",
+   "Bryan Reynolds",
+   "Bryce Harper",
+   "Dean Kremer",
+   "Emerson Hancock",
+   "Emilio Pagan",
+   "Erik Sabrowski",
+   "Freddie Freeman",
+   "Geraldo Perdomo",
+   "Gerrit Cole",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Ildemaro Vargas",
+   "Isaac Paredes",
+   "Jac Caglianone",
+   "Jack Leiter",
+   "Jackson Merrill",
+   "Jake Bennett",
+   "Jared Jones",
+   "Jarren Duran",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Jose Altuve",
+   "Josh Hader",
+   "Ketel Marte",
+   "Kevin Gausman",
+   "Kodai Senga",
+   "Kyle Freeland",
+   "Kyle Leahy",
+   "Liam Hicks",
+   "Logan Webb",
+   "Lucas Giolito",
+   "Luis Garcia Jr.",
+   "Luis Severino",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matt Chapman",
+   "Matthew Liberatore",
+   "Max Scherzer",
+   "Michael Soroka",
+   "Michael Wacha",
+   "Mitch Keller",
+   "Mookie Betts",
+   "Nick Lodolo",
+   "Nick Pivetta",
+   "Rafael Devers",
+   "Raisel Iglesias",
+   "Randy Arozarena",
+   "Ranger Suarez",
+   "Rhett Lowder",
+   "Robert Gasser",
+   "Ryne Nelson",
+   "Shane Baz",
+   "Shea Langeliers",
+   "Shohei Ohtani",
+   "Spencer Strider",
+   "Tatsuya Imai",
+   "Trevor Rogers",
+   "Zac Gallen",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ],
+  "player_week_points": {
+   "Zack Wheeler": 38.0,
+   "MacKenzie Gore": 37.0,
+   "Jac Caglianone": 35.5,
+   "Bryce Harper": 35.0,
+   "Ketel Marte": 24.5,
+   "Ranger Suarez": 23.0,
+   "Rafael Devers": 21.0,
+   "Tatsuya Imai": 21.0,
+   "Robert Gasser": 18.0,
+   "Zebby Matthews": 17.0,
+   "Joe Ryan": 17.0,
+   "Jackson Merrill": 16.5,
+   "Ryne Nelson": 16.0,
+   "Jake Bennett": 16.0,
+   "Shea Langeliers": 13.0,
+   "Jonathan Aranda": 13.0,
+   "Brady Singer": 13.0,
+   "Geraldo Perdomo": 12.0,
+   "Emerson Hancock": 10.0,
+   "Jared Jones": 8.0,
+   "Gregory Soto": 6.0,
+   "Rhett Lowder": 6.0,
+   "Maikel Garcia": 1.0,
+   "Michael Soroka": 1.0,
+   "Jarren Duran": 0.5,
+   "Trevor Rogers": 0.0,
+   "Max Scherzer": 0.0,
+   "Erik Sabrowski": 0.0,
+   "Grant Holmes": -2.0,
+   "Matthew Liberatore": -6.0,
+   "Bryan Reynolds": 38.5,
+   "Kyle Freeland": 26.0,
+   "Logan Webb": 25.0,
+   "Isaac Paredes": 23.5,
+   "Shohei Ohtani": 22.5,
+   "Shane Baz": 22.0,
+   "Josh Hader": 20.0,
+   "Gerrit Cole": 18.0,
+   "Mookie Betts": 17.0,
+   "Ben Brown": 17.0,
+   "Freddie Freeman": 16.0,
+   "Kyle Leahy": 16.0,
+   "Mitch Keller": 13.0,
+   "Jose Altuve": 12.0,
+   "Michael Wacha": 12.0,
+   "Luis Garcia Jr.": 8.0,
+   "Brandon Marsh": 4.5,
+   "Lucas Giolito": 4.0,
+   "Raisel Iglesias": 3.0,
+   "Liam Hicks": 3.0,
+   "Ildemaro Vargas": 2.0,
+   "Randy Arozarena": 0.0,
+   "Jack Leiter": -1.0,
+   "Nick Lodolo": -4.0,
+   "Zac Gallen": -9.0,
+   "Matt Chapman": -9.5,
+   "Kevin Gausman": -10.0
+  }
+ },
+ "final": "**Merrill Madness 逆轉豪取 105.5 分大勝 hong，Zack Wheeler 續寫本週 MVP 佳績**\n\n本週最終比分為我方 413.0 分、對手 307.5 分，我方以 105.5 分的領先優勢取得勝利。開局第 1 天（6/15 週一）我方先發 Zack Wheeler 砍下 24 分，單日淨勝 42 分，奠定先機。第 2 天（6/16 週二）對手 Bryan Reynolds 斬獲 20 分，單日淨勝 54.5 分，局勢被反超，我方累計落後 12.5 分。第 5 天（6/19 週五）Ranger Suarez 送出 23 分，單日淨勝 16.5 分，成功反超至領先 12.5 分，成為本週轉捩點。隨後第 6 天（6/20 週六）Bryce Harper 以 22 分再度擴大領先，單日淨勝高達 62 分，將差距推至 74.5 分，最終在第 7 天（6/21 週日）Robert Gasser 送出 20 分，單日再贏 31 分，將領先擴大至全週最高的 105.5 分。\n\n本週雙方 MVP 分別是我方的 Zack Wheeler（38 分、出賽 2 場）與對手的 Bryan Reynolds（38.5 分、出賽 6 場），兩位先發皆在關鍵時刻為球隊貢獻最高分數。\n\n**扯後腿**\n我方方面，負分總計 -38.0，最糟糕的日子出現在第 4 天（6/18 週四）Matthew Liberatore 失投 5 責失僅得 -6 分，此外 Jackson Merrill（-4.5 分）與 Jarren Duran（-4.5 分）分別在第 5 天與第 7 天因三振吃分。Jarren Duran 整週被三振 9 次，三振被扣 13.5 分。對手方面，負分總計 -59.0，Kevin Gausman（-10 分）在第 5 天投出 7 責失成最大災難，Zac Gallen（-9 分）於第 6 天再添 9 分負分，且 Brandon Marsh（-4.5 分）在第 4 天三振全失。Brandon Marsh 整週被三振 11 次，三振被扣 16.5 分。\n\n本週雖然雙方皆有負分球員拖累，但我方在關鍵時刻的先發表現與連續擴大領先，最終在例行賽第 12 週寫下壓倒性勝利。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 逆轉豪取 105.5 分大勝 hong，Zack Wheeler 續寫本週 MVP 佳績**\n\n本週最終比分為我方 413.0 分、對手 307.5 分，我方以 105.5 分的領先優勢取得勝利。開局第 1 天（6/15 週一）我方先發 Zack Wheeler 砍下 24 分，單日淨勝 42 分，奠定先機。第 2 天（6/16 週二）對手 Bryan Reynolds 斬獲 20 分，單日淨勝 54.5 分，局勢被反超，我方累計落後 12.5 分。第 5 天（6/19 週五）Ranger Suarez 送出 23 分，單日淨勝 16.5 分，成功反超至領先 12.5 分，成為本週轉捩點。隨後第 6 天（6/20 週六）Bryce Harper 以 22 分再度擴大領先，單日淨勝高達 62 分，將差距推至 74.5 分，最終在第 7 天（6/21 週日）Robert Gasser 送出 20 分，單日再贏 31 分，將領先擴大至全週最高的 105.5 分。\n\n本週雙方 MVP 分別是我方的 Zack Wheeler（38 分、出賽 2 場）與對手的 Bryan Reynolds（38.5 分、出賽 6 場），兩位先發皆在關鍵時刻為球隊貢獻最高分數。\n\n**扯後腿**  \n我方方面，負分總計 -38.0，最糟糕的日子出現在第 4 天（6/18 週四）Matthew Liberatore 失投 5 責失僅得 -6 分，此外 Jackson Merrill（-4.5 分）與 Jarren Duran（-4.5 分）分別在第 5 天與第 7 天因三振吃分。對手方面，負分總計 -59.0，Kevin Gausman（-10 分）在第 5 天投出 7 責失成最大災難，Zac Gallen（-9 分）於第 6 天再添 9 分負分，且 Brandon Marsh（-4.5 分）在第 4 天三振全失。\n\n本週雖然雙方皆有負分球員拖累，但我方在關鍵時刻的先發表現與連續擴大領先，最終在例行賽第 12 週寫下壓倒性勝利。",
+   "program_notes": [
+    "扯後腿要寫到我方的吞 K 王：Jarren Duran 整週被三振 9 次，三振被扣 13.5 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的吞 K 王：Brandon Marsh 整週被三振 11 次，三振被扣 16.5 分（名字和三振次數寫在同一句）"
+   ],
+   "problems": [],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 逆轉豪取 105.5 分大勝 hong，Zack Wheeler 續寫本週 MVP 佳績**\n\n本週最終比分為我方 413.0 分、對手 307.5 分，我方以 105.5 分的領先優勢取得勝利。開局第 1 天（6/15 週一）我方先發 Zack Wheeler 砍下 24 分，單日淨勝 42 分，奠定先機。第 2 天（6/16 週二）對手 Bryan Reynolds 斬獲 20 分，單日淨勝 54.5 分，局勢被反超，我方累計落後 12.5 分。第 5 天（6/19 週五）Ranger Suarez 送出 23 分，單日淨勝 16.5 分，成功反超至領先 12.5 分，成為本週轉捩點。隨後第 6 天（6/20 週六）Bryce Harper 以 22 分再度擴大領先，單日淨勝高達 62 分，將差距推至 74.5 分，最終在第 7 天（6/21 週日）Robert Gasser 送出 20 分，單日再贏 31 分，將領先擴大至全週最高的 105.5 分。\n\n本週雙方 MVP 分別是我方的 Zack Wheeler（38 分、出賽 2 場）與對手的 Bryan Reynolds（38.5 分、出賽 6 場），兩位先發皆在關鍵時刻為球隊貢獻最高分數。\n\n**扯後腿**  \n我方方面，負分總計 -38.0，最糟糕的日子出現在第 4 天（6/18 週四）Matthew Liberatore 失投 5 責失僅得 -6 分，此外 Jackson Merrill（-4.5 分）與 Jarren Duran（-4.5 分）分別在第 5 天與第 7 天因三振吃分。Jarren Duran 整週被三振 9 次，三振被扣 13.5 分。對手方面，負分總計 -59.0，Kevin Gausman（-10 分）在第 5 天投出 7 責失成最大災難，Zac Gallen（-9 分）於第 6 天再添 9 分負分，且 Brandon Marsh（-4.5 分）在第 4 天三振全失。Brandon Marsh 整週被三振 11 次，三振被扣 16.5 分。\n\n本週雖然雙方皆有負分球員拖累，但我方在關鍵時刻的先發表現與連續擴大領先，最終在例行賽第 12 週寫下壓倒性勝利。",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 15543
+}

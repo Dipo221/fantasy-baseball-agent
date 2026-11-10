@@ -1,0 +1,698 @@
+{
+ "version": "v14",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 10,
+  "stage": "例行賽",
+  "dates": "2026-06-01 ~ 2026-06-07",
+  "my_team": "Merrill Madness",
+  "opponent": "Linling Team",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "11-11-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 300.5,
+   "opp": 241.0,
+   "margin": 59.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（6/1 週一）",
+    "my_points": 37.5,
+    "opp_points": 16.5,
+    "day_margin": 21.0,
+    "cumulative_margin": 21.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 21 分",
+    "day_summary": "我方單日得 37.5 分、對手單日得 16.5 分，我方單日淨勝 21 分",
+    "my_best_player": {
+     "name": "Emerson Hancock",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Riley Greene",
+     "points": 13.5
+    },
+    "best_player_both_teams": {
+     "name": "Emerson Hancock",
+     "points": 21.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（6/2 週二）",
+    "my_points": 30.5,
+    "opp_points": 54.5,
+    "day_margin": -24.0,
+    "cumulative_margin": -3.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 21 分變成落後 3 分",
+    "day_summary": "我方單日得 30.5 分、對手單日得 54.5 分，對手單日淨勝 24 分",
+    "my_best_player": {
+     "name": "Aaron Nola",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Dustin May",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Aaron Nola",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（6/3 週三）",
+    "my_points": 29.0,
+    "opp_points": 48.0,
+    "day_margin": -19.0,
+    "cumulative_margin": -22.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 3 分變成落後 22 分",
+    "day_summary": "我方單日得 29 分、對手單日得 48 分，對手單日淨勝 19 分",
+    "my_best_player": {
+     "name": "Walker Buehler",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Cristopher Sanchez",
+     "points": 25.0
+    },
+    "best_player_both_teams": {
+     "name": "Cristopher Sanchez",
+     "points": 25.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（6/4 週四）",
+    "my_points": 91.0,
+    "opp_points": 33.5,
+    "day_margin": 57.5,
+    "cumulative_margin": 35.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 22 分變成領先 35.5 分",
+    "day_summary": "我方單日得 91 分、對手單日得 33.5 分，我方單日淨勝 57.5 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Louis Varland",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "Zack Wheeler",
+     "points": 23.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（6/5 週五）",
+    "my_points": 40.5,
+    "opp_points": 46.5,
+    "day_margin": -6.0,
+    "cumulative_margin": 29.5,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 35.5 分變成領先 29.5 分",
+    "day_summary": "我方單日得 40.5 分、對手單日得 46.5 分，對手單日淨勝 6 分",
+    "my_best_player": {
+     "name": "Zebby Matthews",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Reid Detmers",
+     "points": 22.0
+    },
+    "best_player_both_teams": {
+     "name": "Reid Detmers",
+     "points": 22.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（6/6 週六）",
+    "my_points": 8.0,
+    "opp_points": 16.5,
+    "day_margin": -8.5,
+    "cumulative_margin": 21.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 29.5 分變成領先 21 分",
+    "day_summary": "我方單日得 8 分、對手單日得 16.5 分，對手單日淨勝 8.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 15.0
+    },
+    "opp_best_player": {
+     "name": "Ernie Clement",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 15.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（6/7 週日）",
+    "my_points": 64.0,
+    "opp_points": 25.5,
+    "day_margin": 38.5,
+    "cumulative_margin": 59.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 21 分變成領先 59.5 分",
+    "day_summary": "我方單日得 64 分、對手單日得 25.5 分，我方單日淨勝 38.5 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 22.0
+    },
+    "opp_best_player": {
+     "name": "Louis Varland",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "Michael Soroka",
+     "points": 22.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 2 天（6/2 週二）",
+    "第 4 天（6/4 週四）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 22.0,
+   "after": "第 3 天（6/3 週三）"
+  },
+  "largest_lead": {
+   "points": 59.5,
+   "after": "第 7 天（6/7 週日）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Michael Soroka",
+    "points": 34.0,
+    "games_played": 2
+   },
+   {
+    "name": "Joe Ryan",
+    "points": 28.0,
+    "games_played": 2
+   },
+   {
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Cristopher Sanchez",
+    "points": 25.0,
+    "games_played": 1
+   },
+   {
+    "name": "Louis Varland",
+    "points": 22.0,
+    "games_played": 3
+   },
+   {
+    "name": "Reid Detmers",
+    "points": 22.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（6/7 週日）",
+   "my_points": 64.0,
+   "opp_points": 25.5,
+   "my_top": [
+    {
+     "name": "Michael Soroka",
+     "points": 22.0,
+     "line": "7 局、3 安、1 責失、2 保送、6 K、勝投、優質先發"
+    },
+    {
+     "name": "Ranger Suarez",
+     "points": 20.0,
+     "line": "6.1 局、6 安、1 責失、0 保送、6 K、優質先發"
+    },
+    {
+     "name": "Brent Rooker",
+     "points": 13.0,
+     "line": "3 打數 2 安、1 全壘打、1 二壘安打、1 得分、2 打點、1 保送"
+    },
+    {
+     "name": "Bryce Harper",
+     "points": 8.0,
+     "line": "4 打數 2 安、1 二壘安打、2 得分、1 打點、1 保送"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Michael Soroka",
+     "Ranger Suarez",
+     "Brent Rooker",
+     "Bryce Harper"
+    ],
+    "points": 63.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Michael Soroka",
+     "points": 34.0,
+     "games_played": 2
+    },
+    "對手": {
+     "name": "Cristopher Sanchez",
+     "points": 25.0,
+     "games_played": 1
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 4 天（6/4 週四）",
+    "margin": 57.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 2 天（6/2 週二）",
+    "margin": 24.0
+   },
+   "first_day_my_team_won_the_day": "第 1 天（6/1 週一）",
+   "days_my_team_won": 3,
+   "days_opp_won": 4,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 3 天（6/3 週三）",
+    "name": "Cristopher Sanchez",
+    "points": 25.0,
+    "line": "7 局、4 安、1 責失、1 保送、8 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 4 天（6/4 週四）",
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "line": "7 局、2 安、2 責失、3 保送、8 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（6/3 週三）",
+    "name": "Cristopher Sanchez",
+    "points": 25.0,
+    "line": "7 局、4 安、1 責失、1 保送、8 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -62.0,
+    "negative_games": {
+     "count": 24,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 3 天（6/3 週三）",
+      "name": "Gregory Soto",
+      "points": -10.0,
+      "line": "0 局、3 安、3 責失、1 保送、0 K、敗投、救援失敗",
+      "summary": "Gregory Soto 第 3 天（6/3 週三）：0 局、3 安、3 責失、1 保送、0 K、敗投、救援失敗，得 -10 分"
+     },
+     {
+      "day": "第 2 天（6/2 週二）",
+      "name": "Rafael Devers",
+      "points": -6.0,
+      "line": "5 打數 0 安、4 三振",
+      "summary": "Rafael Devers 第 2 天（6/2 週二）：5 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 2 天（6/2 週二）",
+      "name": "Steven Matz",
+      "points": -6.0,
+      "line": "1.2 局、6 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Steven Matz 第 2 天（6/2 週二）：1.2 局、6 安、5 責失、0 保送、2 K、敗投，得 -6 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Rafael Devers",
+      "strikeouts": 14,
+      "points_lost_to_strikeouts": -21.0,
+      "summary": "Rafael Devers 整週被三振 14 次，三振被扣 21 分"
+     },
+     {
+      "name": "Jonathan Aranda",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Jonathan Aranda 整週被三振 10 次，三振被扣 15 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 2 天（6/2 週二）",
+      "name": "Steven Matz",
+      "earned_runs": 5,
+      "points": -6.0,
+      "line": "1.2 局、6 安、5 責失、0 保送、2 K、敗投",
+      "summary": "Steven Matz 第 2 天（6/2 週二）：1.2 局、6 安、5 責失、0 保送、2 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 3 天（6/3 週三）",
+      "name": "MacKenzie Gore",
+      "earned_runs": 4,
+      "points": 3.0,
+      "line": "4.2 局、9 安、4 責失、3 保送、5 K、敗投",
+      "summary": "MacKenzie Gore 第 3 天（6/3 週三）：4.2 局、9 安、4 責失、3 保送、5 K、敗投，得 3 分"
+     },
+     {
+      "day": "第 2 天（6/2 週二）",
+      "name": "Michael Soroka",
+      "earned_runs": 4,
+      "points": 12.0,
+      "line": "6 局、6 安、4 責失、1 保送、6 K、敗投",
+      "summary": "Michael Soroka 第 2 天（6/2 週二）：6 局、6 安、4 責失、1 保送、6 K、敗投，得 12 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Jonathan Aranda",
+     "points": -7.0,
+     "games_played": 6
+    }
+   },
+   "對手": {
+    "negative_points_total": -52.5,
+    "negative_games": {
+     "count": 24,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 7 天（6/7 週日）",
+      "name": "Ronald Acuna Jr.",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Ronald Acuna Jr. 第 7 天（6/7 週日）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 3 天（6/3 週三）",
+      "name": "James Wood",
+      "points": -3.5,
+      "line": "3 打數 0 安、1 保送、3 三振",
+      "summary": "James Wood 第 3 天（6/3 週三）：3 打數 0 安、1 保送、3 三振，得 -3.5 分"
+     },
+     {
+      "day": "第 6 天（6/6 週六）",
+      "name": "Brandon Lowe",
+      "points": -3.5,
+      "line": "4 打數 0 安、1 打點、3 三振",
+      "summary": "Brandon Lowe 第 6 天（6/6 週六）：4 打數 0 安、1 打點、3 三振，得 -3.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "James Wood",
+      "strikeouts": 11,
+      "points_lost_to_strikeouts": -16.5,
+      "summary": "James Wood 整週被三振 11 次，三振被扣 16.5 分"
+     },
+     {
+      "name": "Brandon Lowe",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Brandon Lowe 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 5 天（6/5 週五）",
+      "name": "Edward Cabrera",
+      "earned_runs": 8,
+      "points": -3.0,
+      "line": "3.2 局、8 安、8 責失、1 保送、6 K、敗投",
+      "summary": "Edward Cabrera 第 5 天（6/5 週五）：3.2 局、8 安、8 責失、1 保送、6 K、敗投，得 -3 分"
+     },
+     {
+      "day": "第 7 天（6/7 週日）",
+      "name": "Joey Cantillo",
+      "earned_runs": 7,
+      "points": 1.0,
+      "line": "5 局、9 安、7 責失、2 保送、7 K、敗投",
+      "summary": "Joey Cantillo 第 7 天（6/7 週日）：5 局、9 安、7 責失、2 保送、7 K、敗投，得 1 分"
+     },
+     {
+      "day": "第 2 天（6/2 週二）",
+      "name": "Joey Cantillo",
+      "earned_runs": 4,
+      "points": 2.0,
+      "line": "4 局、6 安、4 責失、3 保送、4 K",
+      "summary": "Joey Cantillo 第 2 天（6/2 週二）：4 局、6 安、4 責失、3 保送、4 K，得 2 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Edward Cabrera",
+     "points": -3.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 1 天（6/1 週一）",
+    "name": "Emerson Hancock",
+    "points": 21.0,
+    "line": "6 局、2 安、2 責失、0 保送、7 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（6/3 週三）",
+    "name": "Cristopher Sanchez",
+    "points": 25.0,
+    "line": "7 局、4 安、1 責失、1 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（6/4 週四）",
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "line": "7 局、2 安、2 責失、3 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（6/5 週五）",
+    "name": "Reid Detmers",
+    "points": 22.0,
+    "line": "6 局、2 安、0 責失、2 保送、6 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（6/7 週日）",
+    "name": "Ranger Suarez",
+    "points": 20.0,
+    "line": "6.1 局、6 安、1 責失、0 保送、6 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（6/7 週日）",
+    "name": "Michael Soroka",
+    "points": 22.0,
+    "line": "7 局、3 安、1 責失、2 保送、6 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 2 天（6/2 週二）",
+    "name": "Rafael Devers",
+    "points": -6.0,
+    "line": "5 打數 0 安、4 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（6/2 週二）",
+    "name": "Steven Matz",
+    "points": -6.0,
+    "line": "1.2 局、6 安、5 責失、0 保送、2 K、敗投"
+   },
+   {
+    "team": "我方",
+    "day": "第 3 天（6/3 週三）",
+    "name": "Gregory Soto",
+    "points": -10.0,
+    "line": "0 局、3 安、3 責失、1 保送、0 K、敗投、救援失敗"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Aaron Nola",
+   "Andre Pallante",
+   "Brandon Lowe",
+   "Brent Rooker",
+   "Bryce Harper",
+   "CJ Abrams",
+   "Chris Bassitt",
+   "Cristopher Sanchez",
+   "Dansby Swanson",
+   "Dean Kremer",
+   "Dustin May",
+   "Edward Cabrera",
+   "Emerson Hancock",
+   "Eric Lauer",
+   "Erik Sabrowski",
+   "Ernie Clement",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Jackson Merrill",
+   "James Wood",
+   "Jared Jones",
+   "Jarren Duran",
+   "Jason Adam",
+   "Joe Ryan",
+   "Joey Cantillo",
+   "Jonathan Aranda",
+   "Ketel Marte",
+   "Kumar Rocker",
+   "Louis Varland",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matthew Boyd",
+   "Michael Harris II",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Nolan Arenado",
+   "Paul Skenes",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Reid Detmers",
+   "Riley Greene",
+   "Ronald Acuna Jr.",
+   "Ryne Nelson",
+   "Shea Langeliers",
+   "Spencer Torkelson",
+   "Steven Matz",
+   "Taj Bradley",
+   "Trevor Rogers",
+   "Tyler Glasnow",
+   "Walker Buehler",
+   "Will Smith",
+   "Willson Contreras",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ],
+  "player_week_points": {
+   "Michael Soroka": 34.0,
+   "Joe Ryan": 28.0,
+   "Zack Wheeler": 23.0,
+   "Bryce Harper": 21.0,
+   "Emerson Hancock": 21.0,
+   "Shea Langeliers": 20.5,
+   "Ranger Suarez": 20.0,
+   "Walker Buehler": 19.0,
+   "Brent Rooker": 17.0,
+   "Ryne Nelson": 17.0,
+   "Aaron Nola": 16.0,
+   "Zebby Matthews": 14.0,
+   "Grant Holmes": 14.0,
+   "Jared Jones": 13.0,
+   "Ketel Marte": 12.5,
+   "Kumar Rocker": 10.0,
+   "Geraldo Perdomo": 6.5,
+   "Jackson Merrill": 3.5,
+   "Maikel Garcia": 3.0,
+   "MacKenzie Gore": 3.0,
+   "Rafael Devers": 2.0,
+   "Trevor Rogers": 0.0,
+   "Jarren Duran": -1.5,
+   "Gregory Soto": -3.0,
+   "Steven Matz": -6.0,
+   "Jonathan Aranda": -7.0,
+   "Cristopher Sanchez": 25.0,
+   "Louis Varland": 22.0,
+   "Reid Detmers": 22.0,
+   "Riley Greene": 21.0,
+   "Willson Contreras": 18.5,
+   "Ernie Clement": 16.5,
+   "Andre Pallante": 16.0,
+   "Dustin May": 16.0,
+   "CJ Abrams": 14.0,
+   "Michael Harris II": 13.5,
+   "Paul Skenes": 13.0,
+   "Brandon Lowe": 12.0,
+   "Nolan Arenado": 10.0,
+   "Ronald Acuna Jr.": 6.5,
+   "Eric Lauer": 6.0,
+   "Will Smith": 3.5,
+   "James Wood": 3.5,
+   "Taj Bradley": 3.0,
+   "Joey Cantillo": 3.0,
+   "Spencer Torkelson": 1.0,
+   "Jason Adam": 0.0,
+   "Dansby Swanson": 0.0,
+   "Chris Bassitt": -2.0,
+   "Edward Cabrera": -3.0
+  }
+ },
+ "final": "**Merrill Madness 逆襲 Linling Team 300.5‑241.0　第 10 週戰報**\n\n本週最終比分 300.5 比 241.0，Merrill Madness 以 59.5 分的領先優勢擊敗 Linling Team，奪得第 10 週勝利。\n\n開局第 1 天（6/1 週一）我方即取得領先 21 分，Emerson Hancock 單日狂砍 21 分奠定基礎。第 2 天（6/2 週二）局勢急轉直下，對手以 54.5 分逆襲，我方僅得 30.5 分，累計落後 3 分；同日 Steven Matz、Rafael Devers 各送出 -6 分，成為首波「扯後腿」的火力。第 4 天（6/4 週四）是本週的關鍵轉捩點，我方單日狂拿 91 分，Zack Wheeler 斬獲 23 分，單日凈勝 57.5 分，成功反超成為領先 35.5 分的局面。第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。\n\n本週 MVP 由 Michael Soroka 斬獲（34 分、出賽 2 場），對手則由 Cristopher Sanchez（單日 25 分）奪得。\n\n**扯後腿**：Merrill Madness 本週負分總計 -62，主要來源是第 3 天 Gregory Soto 的 -10 分與第 2 天 Rafael Devers、Steven Matz 各 -6 分；Rafael Devers 整週被三振 14 次，三振被扣 21 分；Jonathan Aranda 亦因 10 次三振扣走 15 分。Linling Team 方面負分 -52.5，Ronald Acuna Jr.（第 7 天 -4.5 分）與 James Wood（第 3 天 -3.5 分）最為致命，James Wood 的 11 次三振扣掉 16.5 分；此外，投手 Edward Cabrera 在第 5 天（6/5 週五）投出 3.2 局、8 安、8 責失、1 保送、6 K，導致 -3 分的負分。\n\nMerrill Madness 以第 4 天的爆發與第 7 天的持續擴大領先，成功將早期的落後化為穩固的優勢，為本季例行賽再添一筆亮眼戰績。",
+ "final_program_notes": [
+  "「第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。」說「領先縮小」，但第 7 天的局勢是：領先擴大：從領先 21 分變成領先 59.5 分"
+ ],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 逆轉 Linling Team 300.5‑241.0　第 10 週戰報**\n\n本週最終比分 300.5 比 241.0，Merrill Madness 以 59.5 分的領先優勢擊敗 Linling Team，奪得第 10 週勝利。  \n\n開局第 1 天（6/1 週一）我方即取得領先 21 分，Emerson Hancock 單日狂砍 21 分奠定基礎。第 2 天（6/2 週二）局勢急轉直下，對手以 54.5 分逆襲，我方僅得 30.5 分，累計落後 3 分；同日 Steven Matz、Rafael Devers 分別送出 -6 分，成為首波「扯後腿」的火力。第 4 天（6/4 週四）是本週的關鍵轉捩點，我方單日狂拿 91 分，Zack Wheeler 斬獲 23 分，單日凈勝 57.5 分，成功反超成為領先 35.5 分的局面。此後第 5、6 天雖有縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。\n\n本週 MVP 由 Michael Soroka 斬獲（34 分、出賽 2 場），對手則由 Cristopher Sanchez（單日 25 分）奪得。  \n\n**扯後腿**：Merrill Madness 本週負分總計 -62，主要來源是第 3 天 Gregory Soto 的 -10 分與第 2 天 Rafael Devers、Steven Matz 各 -6 分；同時全週被三振 14 次的 Devers 失去 21 分，Aranda 亦因 10 次三振扣走 15 分。Linling Team 方面負分 -52.5，Ronald Acuna Jr.（第 7 天 -4.5 分）與 James Wood（第 3 天 -3.5 分）最為致命，且 Wood 的 11 次三振扣掉 16.5 分。  \n\nMerrill Madness 以強勢的第 4 天爆發與第 7 天的持續擴大領先，成功逆轉早期的失勢，為本季例行賽再添一筆亮眼戰績。",
+   "program_notes": [
+    "「Merrill Madness 以強勢的第 4 天爆發與第 7 天的持續擴大領先，成功逆轉早期的失勢，為本季例行賽再添一筆亮眼戰績。」用了「逆轉」，但第 7 天結束後領先的是我方（前一天是我方），沒有換人領先",
+    "扯後腿要寫到我方的吞 K 王：Rafael Devers 整週被三振 14 次，三振被扣 21 分（名字和三振次數寫在同一句）",
+    "扯後腿要寫到對手的投手大爆炸 Edward Cabrera（第 5 天（6/5 週五） 3.2 局、8 安、8 責失、1 保送、6 K、敗投）"
+   ],
+   "problems": [
+    {
+     "quote": "Linling Team 方面負分 -52.5，Ronald Acuna Jr.（第 7 天 -4.5 分）與 James Wood（第 3 天 -3.5 分）最為致命，且 Wood 的 11 次三振扣掉 16.5 分。",
+     "issue": "缺少對手「扯後腿」中投手大爆炸 Edward Cabrera 的描述，雖然資料中有其第 5 天 8 分自責的資訊。",
+     "fix": "在此句後加入：\"此外，投手 Edward Cabrera 在第 5 天（6/5 週五）投出 3.2 局、8 安、8 責失、1 保送、6 K，導致 -3 分的負分。\""
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 逆襲 Linling Team 300.5‑241.0　第 10 週戰報**\n\n本週最終比分 300.5 比 241.0，Merrill Madness 以 59.5 分的領先優勢擊敗 Linling Team，奪得第 10 週勝利。  \n\n開局第 1 天（6/1 週一）我方即取得領先 21 分，Emerson Hancock 單日狂砍 21 分奠定基礎。第 2 天（6/2 週二）局勢急轉直下，對手以 54.5 分逆襲，我方僅得 30.5 分，累計落後 3 分；同日 Steven Matz、Rafael Devers 各送出 -6 分，成為首波「扯後腿」的火力。第 4 天（6/4 週四）是本週的關鍵轉捩點，我方單日狂拿 91 分，Zack Wheeler 斬獲 23 分，單日凈勝 57.5 分，成功反超成為領先 35.5 分的局面。第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。  \n\n本週 MVP 由 Michael Soroka 斬獲（34 分、出賽 2 場），對手則由 Cristopher Sanchez（單日 25 分）奪得。  \n\n**扯後腿**：Merrill Madness 本週負分總計 -62，主要來源是第 3 天 Gregory Soto 的 -10 分與第 2 天 Rafael Devers、Steven Matz 各 -6 分；Rafael Devers 整週被三振 14 次，三振被扣 21 分；Jonathan Aranda 亦因 10 次三振扣走 15 分。Linling Team 方面負分 -52.5，Ronald Acuna Jr.（第 7 天 -4.5 分）與 James Wood（第 3 天 -3.5 分）最為致命，James Wood 的 11 次三振扣掉 16.5 分；此外，投手 Edward Cabrera 在第 5 天（6/5 週五）投出 3.2 局、8 安、8 責失、1 保送、6 K，導致 -3 分的負分。  \n\nMerrill Madness 以第 4 天的爆發與第 7 天的持續擴大領先，成功翻盤早期的失勢，為本季例行賽再添一筆亮眼戰績。",
+   "program_notes": [
+    "「Merrill Madness 以第 4 天的爆發與第 7 天的持續擴大領先，成功翻盤早期的失勢，為本季例行賽再添一筆亮眼戰績。」用了「翻盤」，但第 7 天結束後領先的是我方（前一天是我方），沒有換人領先",
+    "「第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。」說「領先縮小」，但第 7 天的局勢是：領先擴大：從領先 21 分變成領先 59.5 分"
+   ]
+  },
+  {
+   "step": "修改後程式核對 2",
+   "draft": "**Merrill Madness 逆襲 Linling Team 300.5‑241.0　第 10 週戰報**\n\n本週最終比分 300.5 比 241.0，Merrill Madness 以 59.5 分的領先優勢擊敗 Linling Team，奪得第 10 週勝利。  \n\n開局第 1 天（6/1 週一）我方即取得領先 21 分，Emerson Hancock 單日狂砍 21 分奠定基礎。第 2 天（6/2 週二）局勢急轉直下，對手以 54.5 分逆襲，我方僅得 30.5 分，累計落後 3 分；同日 Steven Matz、Rafael Devers 各送出 -6 分，成為首波「扯後腿」的火力。第 4 天（6/4 週四）是本週的關鍵轉捩點，我方單日狂拿 91 分，Zack Wheeler 斬獲 23 分，單日凈勝 57.5 分，成功反超成為領先 35.5 分的局面。第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。  \n\n本週 MVP 由 Michael Soroka 斬獲（34 分、出賽 2 場），對手則由 Cristopher Sanchez（單日 25 分）奪得。  \n\n**扯後腿**：Merrill Madness 本週負分總計 -62，主要來源是第 3 天 Gregory Soto 的 -10 分與第 2 天 Rafael Devers、Steven Matz 各 -6 分；Rafael Devers 整週被三振 14 次，三振被扣 21 分；Jonathan Aranda 亦因 10 次三振扣走 15 分。Linling Team 方面負分 -52.5，Ronald Acuna Jr.（第 7 天 -4.5 分）與 James Wood（第 3 天 -3.5 分）最為致命，James Wood 的 11 次三振扣掉 16.5 分；此外，投手 Edward Cabrera 在第 5 天（6/5 週五）投出 3.2 局、8 安、8 責失、1 保送、6 K，導致 -3 分的負分。  \n\nMerrill Madness 以第 4 天的爆發與第 7 天的持續擴大領先，成功將早期的落後化為穩固的優勢，為本季例行賽再添一筆亮眼戰績。",
+   "program_notes": [
+    "「第 5、6 天雖有領先縮小，但第 7 天（6/7 週日）再度擴大領先至 59.5 分，Michael Soroka 交出全場最高 22 分，確保勝局。」說「領先縮小」，但第 7 天的局勢是：領先擴大：從領先 21 分變成領先 59.5 分"
+   ]
+  }
+ ],
+ "calls": 4,
+ "tokens": 21580
+}

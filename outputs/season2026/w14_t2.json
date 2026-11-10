@@ -1,0 +1,719 @@
+{
+ "version": "v14",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 14,
+  "stage": "例行賽",
+  "dates": "2026-06-29 ~ 2026-07-05",
+  "my_team": "Merrill Madness",
+  "opponent": "Yunlin Bear",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "12-10-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 3,
+    "my": 281.5,
+    "opp": 359.5,
+    "result": "我方敗"
+   }
+  ],
+  "final_score": {
+   "my": 381.0,
+   "opp": 397.5,
+   "margin": -16.5,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（6/29 週一）",
+    "my_points": 60.0,
+    "opp_points": 59.5,
+    "day_margin": 0.5,
+    "cumulative_margin": 0.5,
+    "leader_after_day": "我方",
+    "situation": "取得領先 0.5 分",
+    "day_summary": "我方單日得 60 分、對手單日得 59.5 分，我方單日淨勝 0.5 分",
+    "my_best_player": {
+     "name": "Zebby Matthews",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Sean Burke",
+     "points": 15.0
+    },
+    "best_player_both_teams": {
+     "name": "Zebby Matthews",
+     "points": 23.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 2 天（6/30 週二）",
+    "my_points": 44.0,
+    "opp_points": 28.0,
+    "day_margin": 16.0,
+    "cumulative_margin": 16.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 0.5 分變成領先 16.5 分",
+    "day_summary": "我方單日得 44 分、對手單日得 28 分，我方單日淨勝 16 分",
+    "my_best_player": {
+     "name": "Ketel Marte",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Jacob deGrom",
+     "points": 25.0
+    },
+    "best_player_both_teams": {
+     "name": "Jacob deGrom",
+     "points": 25.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 3 天（7/1 週三）",
+    "my_points": 56.5,
+    "opp_points": 59.0,
+    "day_margin": -2.5,
+    "cumulative_margin": 14.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 16.5 分變成領先 14 分",
+    "day_summary": "我方單日得 56.5 分、對手單日得 59 分，對手單日淨勝 2.5 分",
+    "my_best_player": {
+     "name": "Trevor McDonald",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Max Meyer",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Trevor McDonald",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（7/2 週四）",
+    "my_points": 34.5,
+    "opp_points": 58.5,
+    "day_margin": -24.0,
+    "cumulative_margin": -10.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 14 分變成落後 10 分",
+    "day_summary": "我方單日得 34.5 分、對手單日得 58.5 分，對手單日淨勝 24 分",
+    "my_best_player": {
+     "name": "Jared Jones",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Bryce Miller",
+     "points": 29.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Miller",
+     "points": 29.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（7/3 週五）",
+    "my_points": 47.5,
+    "opp_points": 48.5,
+    "day_margin": -1.0,
+    "cumulative_margin": -11.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 10 分變成落後 11 分",
+    "day_summary": "我方單日得 47.5 分、對手單日得 48.5 分，對手單日淨勝 1 分",
+    "my_best_player": {
+     "name": "Kyle Stowers",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Luis Castillo",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Kyle Stowers",
+     "points": 20.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（7/4 週六）",
+    "my_points": 30.5,
+    "opp_points": 111.5,
+    "day_margin": -81.0,
+    "cumulative_margin": -92.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 11 分變成落後 92 分",
+    "day_summary": "我方單日得 30.5 分、對手單日得 111.5 分，對手單日淨勝 81 分",
+    "my_best_player": {
+     "name": "Jack Flaherty",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Logan Gilbert",
+     "points": 30.0
+    },
+    "best_player_both_teams": {
+     "name": "Logan Gilbert",
+     "points": 30.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（7/5 週日）",
+    "my_points": 108.0,
+    "opp_points": 32.5,
+    "day_margin": 75.5,
+    "cumulative_margin": -16.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 92 分變成落後 16.5 分",
+    "day_summary": "我方單日得 108 分、對手單日得 32.5 分，我方單日淨勝 75.5 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 28.0
+    },
+    "opp_best_player": {
+     "name": "Otto Lopez",
+     "points": 16.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 28.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 1,
+   "days": [
+    "第 4 天（7/2 週四）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 92.0,
+   "after": "第 6 天（7/4 週六）"
+  },
+  "largest_lead": {
+   "points": 16.5,
+   "after": "第 2 天（6/30 週二）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Kyle Stowers",
+    "points": 40.0,
+    "games_played": 6
+   },
+   {
+    "name": "Rafael Devers",
+    "points": 36.5,
+    "games_played": 6
+   },
+   {
+    "name": "Ketel Marte",
+    "points": 34.5,
+    "games_played": 6
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Otto Lopez",
+    "points": 52.5,
+    "games_played": 6
+   },
+   {
+    "name": "Sean Burke",
+    "points": 37.0,
+    "games_played": 2
+   },
+   {
+    "name": "Logan Gilbert",
+    "points": 30.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（7/5 週日）",
+   "my_points": 108.0,
+   "opp_points": 32.5,
+   "my_top": [
+    {
+     "name": "Joe Ryan",
+     "points": 28.0,
+     "line": "7 局、3 安、0 責失、1 保送、9 K、勝投、優質先發"
+    },
+    {
+     "name": "Emerson Hancock",
+     "points": 24.0,
+     "line": "7 局、2 安、0 責失、2 保送、5 K、勝投、優質先發"
+    },
+    {
+     "name": "Aaron Nola",
+     "points": 20.0,
+     "line": "7 局、7 安、3 責失、0 保送、7 K、敗投、優質先發"
+    },
+    {
+     "name": "Rafael Devers",
+     "points": 13.0,
+     "line": "5 打數 2 安、2 全壘打、2 得分、2 打點、2 三振"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Joe Ryan",
+     "Emerson Hancock",
+     "Aaron Nola",
+     "Rafael Devers"
+    ],
+    "points": 85.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Kyle Stowers",
+     "points": 40.0,
+     "games_played": 6
+    },
+    "對手": {
+     "name": "Otto Lopez",
+     "points": 52.5,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 7 天（7/5 週日）",
+    "margin": 75.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 6 天（7/4 週六）",
+    "margin": 81.0
+   },
+   "first_day_my_team_won_the_day": "第 1 天（6/29 週一）",
+   "days_my_team_won": 3,
+   "days_opp_won": 4,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 6 天（7/4 週六）",
+    "name": "Logan Gilbert",
+    "points": 30.0,
+    "line": "7.1 局、1 安、0 責失、0 保送、7 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 7 天（7/5 週日）",
+    "name": "Joe Ryan",
+    "points": 28.0,
+    "line": "7 局、3 安、0 責失、1 保送、9 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 6 天（7/4 週六）",
+    "name": "Logan Gilbert",
+    "points": 30.0,
+    "line": "7.1 局、1 安、0 責失、0 保送、7 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -55.5,
+    "negative_games": {
+     "count": 21,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 3 天（7/1 週三）",
+      "name": "Tatsuya Imai",
+      "points": -10.0,
+      "line": "1.1 局、4 安、5 責失、5 保送、2 K、敗投",
+      "summary": "Tatsuya Imai 第 3 天（7/1 週三）：1.1 局、4 安、5 責失、5 保送、2 K、敗投，得 -10 分"
+     },
+     {
+      "day": "第 3 天（7/1 週三）",
+      "name": "Kyle Stowers",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Kyle Stowers 第 3 天（7/1 週三）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 7 天（7/5 週日）",
+      "name": "Bryce Harper",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Bryce Harper 第 7 天（7/5 週日）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Bryce Harper",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Bryce Harper 整週被三振 10 次，三振被扣 15 分"
+     },
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 2 天（6/30 週二）",
+      "name": "Jeffrey Springs",
+      "earned_runs": 6,
+      "points": -2.0,
+      "line": "5.1 局、8 安、6 責失、4 保送、2 K、敗投",
+      "summary": "Jeffrey Springs 第 2 天（6/30 週二）：5.1 局、8 安、6 責失、4 保送、2 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 2 天（6/30 週二）",
+      "name": "Joe Ryan",
+      "earned_runs": 6,
+      "points": 1.0,
+      "line": "4 局、6 安、6 責失、3 保送、5 K、敗投",
+      "summary": "Joe Ryan 第 2 天（6/30 週二）：4 局、6 安、6 責失、3 保送、5 K、敗投，得 1 分"
+     },
+     {
+      "day": "第 2 天（6/30 週二）",
+      "name": "Rhett Lowder",
+      "earned_runs": 6,
+      "points": 3.0,
+      "line": "4.2 局、11 安、6 責失、1 保送、8 K、敗投",
+      "summary": "Rhett Lowder 第 2 天（6/30 週二）：4.2 局、11 安、6 責失、1 保送、8 K、敗投，得 3 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Tatsuya Imai",
+     "points": -10.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -24.5,
+    "negative_games": {
+     "count": 12,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 1 天（6/29 週一）",
+      "name": "Pete Alonso",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Pete Alonso 第 1 天（6/29 週一）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 1 天（6/29 週一）",
+      "name": "Paul Goldschmidt",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Paul Goldschmidt 第 1 天（6/29 週一）：4 打數 0 安、2 三振，得 -3 分"
+     },
+     {
+      "day": "第 2 天（6/30 週二）",
+      "name": "Hunter Goodman",
+      "points": -3.0,
+      "line": "3 打數 0 安、2 三振",
+      "summary": "Hunter Goodman 第 2 天（6/30 週二）：3 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Pete Alonso",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Pete Alonso 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Hunter Goodman",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Hunter Goodman 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [],
+    "lowest_week_total": {
+     "name": "Paul Goldschmidt",
+     "points": -6.0,
+     "games_played": 4
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "我方",
+    "day": "第 1 天（6/29 週一）",
+    "name": "Zebby Matthews",
+    "points": 23.0,
+    "line": "7 局、4 安、1 責失、1 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（6/30 週二）",
+    "name": "Jacob deGrom",
+    "points": 25.0,
+    "line": "7 局、4 安、2 責失、0 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 3 天（7/1 週三）",
+    "name": "Trevor McDonald",
+    "points": 24.0,
+    "line": "6 局、1 安、0 責失、0 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（7/2 週四）",
+    "name": "Bryce Miller",
+    "points": 29.0,
+    "line": "7 局、2 安、0 責失、0 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（7/3 週五）",
+    "name": "Kyle Stowers",
+    "points": 20.0,
+    "line": "5 打數 4 安、2 全壘打、3 得分、3 打點"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（7/4 週六）",
+    "name": "Logan Gilbert",
+    "points": 30.0,
+    "line": "7.1 局、1 安、0 責失、0 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（7/4 週六）",
+    "name": "Sean Burke",
+    "points": 22.0,
+    "line": "6 局、7 安、1 責失、0 保送、11 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（7/5 週日）",
+    "name": "Joe Ryan",
+    "points": 28.0,
+    "line": "7 局、3 安、0 責失、1 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（7/5 週日）",
+    "name": "Emerson Hancock",
+    "points": 24.0,
+    "line": "7 局、2 安、0 責失、2 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（7/5 週日）",
+    "name": "Aaron Nola",
+    "points": 20.0,
+    "line": "7 局、7 安、3 責失、0 保送、7 K、敗投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 3 天（7/1 週三）",
+    "name": "Tatsuya Imai",
+    "points": -10.0,
+    "line": "1.1 局、4 安、5 責失、5 保送、2 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Aaron Nola",
+   "Alan Rangel",
+   "Brady Singer",
+   "Brent Rooker",
+   "Bryce Harper",
+   "Bryce Miller",
+   "Cedric Mullins",
+   "Chris Sale",
+   "Emerson Hancock",
+   "Erik Sabrowski",
+   "Gavin Williams",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Hunter Goodman",
+   "Jac Caglianone",
+   "Jack Flaherty",
+   "Jackson Merrill",
+   "Jacob deGrom",
+   "Jameson Taillon",
+   "Jared Jones",
+   "Jeffrey Springs",
+   "Joe Musgrove",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Julio Rodriguez",
+   "Justin Steele",
+   "Kazuma Okamoto",
+   "Keider Montero",
+   "Ketel Marte",
+   "Kevin McGonigle",
+   "Kody Clemens",
+   "Kumar Rocker",
+   "Kyle Stowers",
+   "Kyle Tucker",
+   "Logan Gilbert",
+   "Logan Henderson",
+   "Luis Castillo",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matthew Liberatore",
+   "Max Meyer",
+   "Max Muncy",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Otto Lopez",
+   "Paul Goldschmidt",
+   "Paul Sewald",
+   "Pete Alonso",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Rhett Lowder",
+   "Robert Gasser",
+   "Sean Burke",
+   "Shea Langeliers",
+   "Steven Kwan",
+   "Tatsuya Imai",
+   "Trevor McDonald",
+   "Trevor Megill",
+   "Vladimir Guerrero Jr.",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ],
+  "player_week_points": {
+   "Kyle Stowers": 40.0,
+   "Rafael Devers": 36.5,
+   "Ketel Marte": 34.5,
+   "Zebby Matthews": 29.0,
+   "Joe Ryan": 29.0,
+   "Trevor McDonald": 24.0,
+   "Emerson Hancock": 24.0,
+   "Ranger Suarez": 22.0,
+   "Aaron Nola": 20.0,
+   "Jack Flaherty": 19.0,
+   "Jared Jones": 13.0,
+   "Jackson Merrill": 10.5,
+   "Geraldo Perdomo": 10.0,
+   "Bryce Harper": 10.0,
+   "Brady Singer": 10.0,
+   "Zack Wheeler": 9.0,
+   "Alan Rangel": 9.0,
+   "Matthew Liberatore": 9.0,
+   "Gregory Soto": 8.0,
+   "MacKenzie Gore": 8.0,
+   "Erik Sabrowski": 7.0,
+   "Rhett Lowder": 7.0,
+   "Jonathan Aranda": 5.5,
+   "Shea Langeliers": 2.0,
+   "Grant Holmes": 0.0,
+   "Kazuma Okamoto": -1.0,
+   "Jac Caglianone": -2.0,
+   "Jeffrey Springs": -2.0,
+   "Tatsuya Imai": -10.0,
+   "Otto Lopez": 52.5,
+   "Sean Burke": 37.0,
+   "Logan Gilbert": 30.0,
+   "Bryce Miller": 29.0,
+   "Kody Clemens": 28.5,
+   "Jacob deGrom": 25.0,
+   "Hunter Goodman": 23.5,
+   "Trevor Megill": 21.0,
+   "Kyle Tucker": 20.5,
+   "Keider Montero": 19.0,
+   "Kevin McGonigle": 17.0,
+   "Max Muncy": 17.0,
+   "Luis Castillo": 16.0,
+   "Max Meyer": 16.0,
+   "Robert Gasser": 10.0,
+   "Gavin Williams": 9.0,
+   "Paul Sewald": 7.0,
+   "Kumar Rocker": 7.0,
+   "Julio Rodriguez": 6.5,
+   "Vladimir Guerrero Jr.": 4.0,
+   "Chris Sale": 4.0,
+   "Pete Alonso": 2.0,
+   "Cedric Mullins": 2.0,
+   "Steven Kwan": 0.0,
+   "Paul Goldschmidt": -6.0
+  }
+ },
+ "final": "**Merrill Madness 失利於 Yunlin Bear，最終 381 : 397.5，慘遭 16.5 分逆轉**\n\n本週開局我方在第 1 天（6/29 週一）先拔頭籌，60 分小勝 59.5 分，取得領先 0.5 分；第 2 天（6/30 週二）更將領先擴大至 16.5 分。第 4 天（7/2 週四）被反超，領先從 14 分跌至落後 10 分，局勢開始轉向。第 6 天（7/4 週六）更是慘遭 81 分淨勝，累積落後至 92 分，成為本週最大分差。第 7 天（7/5 週日）我方狂砍 108 分，單日淨勝 75.5 分，將落差縮小至 16.5 分，卻仍以 381 : 397.5 收場，遺憾敗北。\n\n本週雙方 MVP 分別是 Kyle Stowers（我方 40 分）與 Otto Lopez（對手 52.5 分），兩人皆在六場先發中保持高產。全場最高得分者仍是我方先發 Zebby Matthews（23 分），對手方面則是 Logan Gilbert（30 分），他在第 6 天的 7.1 局、7 K 表現堪稱「最佳單日」亮點。\n\n局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨後第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回大量分差，雖未翻盤，仍為本週留下最後的亮點。\n\n**扯後腿**：我方本週負分總計 -55.5，最慘單日出現在第 3 天（7/1 週三），Tatsuya Imai 失投 5 責失僅得 -10 分；同日 Kyle Stowers 亦因 3 次三振扣掉 -4.5 分。全週三振次數最高的 Bryce Harper（10 次）被扣 15 分，Jackson Merrill（9 次）則失 13.5 分。投手大爆炸方面，Jeffrey Springs（第 2 天）5.1 局、8 安、6 責失、4 保送、2 K、敗投，僅得 -2 分。對手方面負分較少（-24.5），但 Pete Alonso（第 1 天，三振 8 次，扣 -4.5 分）與 Paul Goldschmidt（第 1 天，三振 2 次，扣 -3 分），以及 Hunter Goodman（第 2 天，三振 2 次，扣 -3 分）亦貢獻負面影響。",
+ "final_program_notes": [
+  "「局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨後第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。」用了「反超」，但第 6 天結束後領先的是對手（前一天是對手），沒有換人領先",
+  "「第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回大量分差，雖未翻盤，仍為本週留下最後的亮點。」用了「翻盤」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先"
+ ],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 失利於 Yunlin Bear，最終 381 : 397.5，慘遭 16.5 分逆轉**  \n\n本週開局我方在「第 1 天（6/29 週一）」先拔頭籌，60 分小勝 59.5 分，領先 0.5 分；然而隨著第 4 天（7/2 週四）被反超成落後 10 分，整體局勢開始轉向。第 6 天（7/4 週六）更是慘遭 81 分淨勝，累積落後至 92 分，成為本週最大分差。所幸第 7 天（7/5 週日）我方狂砍 108 分，單日淨勝 75.5 分，將分差縮小至 16.5 分，但仍以 381 : 397.5 收場，遺憾敗北。\n\n本週雙方 MVP 分別是 Kyle Stowers（我方 40 分）與 Otto Lopez（對手 52.5 分），兩人皆在六場先發中保持高產。全場最高得分者仍是我方先發 Zebby Matthews（23 分），而對手方面則是 Logan Gilbert（30 分），他在第 6 天的 7.1 局、7 K 表現堪稱「最佳單日」亮點。\n\n局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨即在第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖然未能逆轉，卻為本週留下最後的亮點。\n\n**扯後腿**：我方本週負分總計 -55.5，最慘單日出現在第 3 天（7/1 週三），Tatsuya Imai 失投 5 責失僅得 -10 分；同日 Kyle Stowers 亦因 3 次三振扣掉 -4.5 分。全週三振次數最高的 Bryce Harper（10 次）被扣 15 分，Jackson Merrill（9 次）則失 13.5 分。對手方面負分較少（-24.5），但 Pete Alonso（第 1 天）與 Paul Goldschmidt 皆因三振各扣 -4.5、-3 分，Hunter Goodman 亦貢獻 -3 分的負面影響。",
+   "program_notes": [
+    "「局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨即在第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。」用了「反超」，但第 6 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "「第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖然未能逆轉，卻為本週留下最後的亮點。」用了「逆轉」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "扯後腿要寫到我方的投手大爆炸 Jeffrey Springs（第 2 天（6/30 週二） 5.1 局、8 安、6 責失、4 保送、2 K、敗投）",
+    "扯後腿要寫到對手的吞 K 王：Pete Alonso 整週被三振 8 次，三振被扣 12 分（名字和三振次數寫在同一句）"
+   ],
+   "problems": [
+    {
+     "quote": "第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖然未能逆轉，卻為本週留下最後的亮點。",
+     "issue": "描述使用了「逆轉」，但第 7 天結束後仍是對手領先，未發生領先交換。",
+     "fix": "第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖未逆轉，仍為本週留下最後的亮點。"
+    },
+    {
+     "quote": "對手方面負分較少（-24.5），但 Pete Alonso（第 1 天）與 Paul Goldschmidt 皆因三振各扣 -4.5、-3 分，Hunter Goodman 亦貢獻 -3 分的負面影響。",
+     "issue": "未同時寫出 Pete Alonso 的三振次數與扣分，應同句呈現。",
+     "fix": "對手方面負分較少（-24.5），但 Pete Alonso（第 1 天，三振 8 次，扣 -4.5 分）與 Paul Goldschmidt（第 1 天，三振 2 次，扣 -3 分），Hunter Goodman（第 2 天，三振 2 次，扣 -3 分）亦貢獻負面影響。"
+    }
+   ],
+   "dropped": [
+    {
+     "quote": "扯後腿：我方本週負分總計 -55.5，最慘單日出現在第 3 天（7/1 週三），Tatsuya Imai 失投 5 責失僅得 -10 分；同日 Kyle Stowers 亦因 3 次三振扣掉 -4.5 分。全週三振次數最高的 Bryce Harper（10 次）被扣 15 分，Jackson Merrill（9 次）則失 13.5 分。對手方面負分較少（-24.5），但 Pete Alonso（第 1 天）與 Paul Goldschmidt 皆因三振各扣 -4.5、-3 分，Hunter Goodman 亦貢獻 -3 分的負面影響。",
+     "issue": "缺少我方投手大爆炸 Jeffrey Springs（第 2 天 5.1 局、8 安、6 責失、4 保送、2 K、敗投） 的描述。",
+     "fix": "加入「我方投手 Jeffrey Springs（第 2 天 5.1 局、8 安、6 責失、4 保送、2 K、敗投）」的負分說明。",
+     "dropped_because": "引用不在戰報裡"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 失利於 Yunlin Bear，最終 381 : 397.5，慘遭 16.5 分逆轉**  \n\n本週開局我方在第 1 天（6/29 週一）先拔頭籌，60 分小勝 59.5 分，取得領先 0.5 分；第 2 天（6/30 週二）更將領先擴大至 16.5 分。第 4 天（7/2 週四）被反超，領先從 14 分跌至落後 10 分，局勢開始轉向。第 6 天（7/4 週六）更是慘遭 81 分淨勝，累積落後至 92 分，成為本週最大分差。第 7 天（7/5 週日）我方狂砍 108 分，單日淨勝 75.5 分，將分差縮小至 16.5 分，卻仍以 381 : 397.5 收場，遺憾敗北。\n\n本週雙方 MVP 分別是 Kyle Stowers（我方 40 分）與 Otto Lopez（對手 52.5 分），兩人皆在六場先發中保持高產。全場最高得分者仍是我方先發 Zebby Matthews（23 分），對手方面則是 Logan Gilbert（30 分），他在第 6 天的 7.1 局、7 K 表現堪稱「最佳單日」亮點。\n\n局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨即在第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖未逆轉，仍為本週留下最後的亮點。\n\n**扯後腿**：我方本週負分總計 -55.5，最慘單日出現在第 3 天（7/1 週三），Tatsuya Imai 失投 5 責失僅得 -10 分；同日 Kyle Stowers 亦因 3 次三振扣掉 -4.5 分。全週三振次數最高的 Bryce Harper（10 次）被扣 15 分，Jackson Merrill（9 次）則失 13.5 分。投手大爆炸方面，Jeffrey Springs（第 2 天）5.1 局、8 安、6 責失、4 保送、2 K、敗投，僅得 -2 分。對手方面負分較少（-24.5），但 Pete Alonso（第 1 天，三振 8 次，扣 -4.5 分）與 Paul Goldschmidt（第 1 天，三振 2 次，扣 -3 分），Hunter Goodman（第 2 天，三振 2 次，扣 -3 分）亦貢獻負面影響。",
+   "program_notes": [
+    "「局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨即在第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。」用了「反超」，但第 6 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "「第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回部分分差，雖未逆轉，仍為本週留下最後的亮點。」用了「逆轉」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先"
+   ]
+  },
+  {
+   "step": "修改後程式核對 2",
+   "draft": "**Merrill Madness 失利於 Yunlin Bear，最終 381 : 397.5，慘遭 16.5 分逆轉**  \n\n本週開局我方在第 1 天（6/29 週一）先拔頭籌，60 分小勝 59.5 分，取得領先 0.5 分；第 2 天（6/30 週二）更將領先擴大至 16.5 分。第 4 天（7/2 週四）被反超，領先從 14 分跌至落後 10 分，局勢開始轉向。第 6 天（7/4 週六）更是慘遭 81 分淨勝，累積落後至 92 分，成為本週最大分差。第 7 天（7/5 週日）我方狂砍 108 分，單日淨勝 75.5 分，將落差縮小至 16.5 分，卻仍以 381 : 397.5 收場，遺憾敗北。\n\n本週雙方 MVP 分別是 Kyle Stowers（我方 40 分）與 Otto Lopez（對手 52.5 分），兩人皆在六場先發中保持高產。全場最高得分者仍是我方先發 Zebby Matthews（23 分），對手方面則是 Logan Gilbert（30 分），他在第 6 天的 7.1 局、7 K 表現堪稱「最佳單日」亮點。\n\n局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨後第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回大量分差，雖未翻盤，仍為本週留下最後的亮點。\n\n**扯後腿**：我方本週負分總計 -55.5，最慘單日出現在第 3 天（7/1 週三），Tatsuya Imai 失投 5 責失僅得 -10 分；同日 Kyle Stowers 亦因 3 次三振扣掉 -4.5 分。全週三振次數最高的 Bryce Harper（10 次）被扣 15 分，Jackson Merrill（9 次）則失 13.5 分。投手大爆炸方面，Jeffrey Springs（第 2 天）5.1 局、8 安、6 責失、4 保送、2 K、敗投，僅得 -2 分。對手方面負分較少（-24.5），但 Pete Alonso（第 1 天，三振 8 次，扣 -4.5 分）與 Paul Goldschmidt（第 1 天，三振 2 次，扣 -3 分），以及 Hunter Goodman（第 2 天，三振 2 次，扣 -3 分）亦貢獻負面影響。",
+   "program_notes": [
+    "「局勢的關鍵轉折點出現在第 4 天被反超之後，我方的領先從 14 分跌至落後 10 分，隨後第 5 天與第 6 天持續擴大劣勢，特別是對手的 Bryce Miller 斬下 29 分，將我方的劣勢推向谷底。」用了「反超」，但第 6 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "「第 7 天的 Joe Ryan（28 分）與 Emerson Hancock（24 分）聯手奪回大量分差，雖未翻盤，仍為本週留下最後的亮點。」用了「翻盤」，但第 7 天結束後領先的是對手（前一天是對手），沒有換人領先"
+   ]
+  }
+ ],
+ "calls": 4,
+ "tokens": 21333
+}

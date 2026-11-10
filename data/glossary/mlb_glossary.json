@@ -1,0 +1,682 @@
+[
+ {
+  "slug": "barrel",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/barrel",
+  "definition": "The Barrel classification is assigned to batted-ball events whose comparable hit types (in terms of exit velocity and launch angle) have led to a minimum .500 batting average and 1.500 slugging percentage since Statcast was implemented Major League wide in 2015. But similar to how Quality Starts have generally yielded a mean ERA much lower than the baseline of 4.50, the average Barrel has produced a batting mark and a slugging percentage significantly higher than .500 and 1.500, respectively. During the 2016 regular season, balls assigned the Barreled classification had a batting average of .822 and a 2.386 slugging percentage. To be Barreled, a batted ball requires an exit velocity of at least 98 mph. At that speed, balls struck with a launch angle between 26-30 degrees always garner Barreled classification. For every mph over 98, the range of launch angles expands. For example : A ball traveling 99 mph always earns 'Barreled' status when struck between 25-31 degrees. Add one more mph -- to reach 100 -- and the range grows another three degrees, to 24-33. Every additional mph over 100 increases the range another two to three degrees until an exit velocity of 116 mph is reached. At that threshold, the Barreled designation is assigned to any ball with a launch angle between eight and 50 degrees. Note : The red-shaded area in the graphic above illustrates the exit velocity and launch angle combinations that yield Barreled status in 100 percent of cases.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "Barrel、強勁擊球、甜蜜點擊球",
+  "zh_tags": "打得紮實、強勁擊球、全壘打潛力"
+ },
+ {
+  "slug": "exit-velocity",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/exit-velocity",
+  "definition": "Exit Velocity measures the speed of the baseball as it comes off the bat, immediately after a batter makes contact. This is tracked for all Batted Ball Events -- outs, hits and errors. Attaining a high Exit Velocity is one of a hitter's primary goals. A hard-hit ball won't always have a positive result, but the defense has less time to react, so the batter's chances of reaching base are higher. For this very reason, Exit Velocity can also be used to evaluate pitchers (known as \"Exit Velocity Against\"). The game's best pitchers -- who naturally throw the highest quality pitches -- generally rank among the league leaders at limiting hard contact. Average Exit Velocity (aEV) is calculated by dividing the sum of all Exit Velocities by all Batted Ball Events. Fantasy advantage Hitting the ball hard (or limiting hard contact, in the case of pitchers) is skill-based and therefore considered at least somewhat predictive of future performance. If a player is struggling statistically but registering impressive Exit Velocity readings, he may be a candidate to bounce back in the near future. For example: Say Player A hit .200 in April but ranked among the league leaders in average Exit Velocity; a wise fantasy owner could look at Player A's average Exit Velocity and surmise that he will eventually regress toward his career statistical averages. The same exercise can be done with players who are exceeding expectations; if a hitter's Exit Velocity is low, he is less likely to maintain his torrid pace at the plate. In A Call \"exit velo\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "擊球初速、出棒速度、EV",
+  "zh_tags": "擊球品質、打得多強"
+ },
+ {
+  "slug": "launch-angle",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/launch-angle",
+  "definition": "Launch Angle measures the vertical angle, in degrees, at which the ball leaves a player's bat after being hit. A launch angle of zero degrees would represent a ball hit straight back off the bat, parallel to the ground, while positive launch angles represent batted balls hit higher into the air and negative launch angles represent batted balls hit down toward the ground. As a general guideline, here are the launch angles that correspond to different types of contact: Ground ball: Lower than 10 degrees Line drive: 10-25 degrees Fly ball: 25-50 degrees Pop up: Higher than 50 degrees Average launch angle is calculated for both hitters and pitchers, and is available for every MLB player on Baseball Savant. For hitters , average launch angle is based on the launch angles of all his Batted Ball Events, excluding bunts. For pitchers , average launch angle is based on his batted balls allowed. Launch angle can help tell us what type of player a hitter or pitcher is. Is a hitter a fly-ball hitter (high launch angle) or a ground-ball hitter (low launch angle)? Is a pitcher a fly-ball pitcher (high launch angle allowed) or ground-ball pitcher (low launch angle allowed)?",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "擊球仰角、LA",
+  "zh_tags": ""
+ },
+ {
+  "slug": "hard-hit-rate",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/hard-hit-rate",
+  "definition": "Statcast defines a 'hard-hit ball' as one hit with an exit velocity of 95 mph or higher, and a player's \"hard-hit rate\" is simply showing the percentage of batted balls that were hit at 95 mph or more. Why 95 mph? Because, as the image below shows, that's when exit velocity begins to \"matter.\" Another way of saying that is that balls hit at 40 mph or 70 mph will affect your average exit velocity differently, but in terms of outcomes, they're just two varieties of weakly hit balls. For true production, you need to get to 95 mph. You can see the value when you look at the 2018 MLB outcomes for hard-hit balls (95 mph+) and weakly-hit balls (below 95 mph). Hard-hit balls .524 BA, 1.047 SLG, .653 wOBA Weakly hit balls .219 BA, .259 SLG, .206 wOBA",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "強擊球率、Hard-Hit%",
+  "zh_tags": "打得紮實、擊球品質"
+ },
+ {
+  "slug": "sweet-spot",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/sweet-spot",
+  "definition": "Colloquially, a player who hits the ball solidly is said to have gotten the \"sweet spot\" of the bat on the ball. The sweet spot classification quantifies that as a batted-ball event with a launch angle ranging from 8 to 32 degrees. A player's sweet spot percentage -- or how often he produces a batted-ball event in the launch angle sweet-spot zone of 8-32 degrees -- is presented on Statcast leaderboards under LA SwSp%.",
+  "why_useful": "Sweet spot percentage can be used in concert with hard-hit rate -- the percentage of a player's batted balls that have an exit velocity of 95 mph or higher. For a batted-ball classification that takes into account both launch angle and exit velocity, check out barrels .",
+  "in_the_field": "",
+  "zh_names": "甜蜜點擊球率、Sweet Spot%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "expected-batting-average",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/expected-batting-average",
+  "definition": "Expected Batting Average (xBA) is a Statcast metric that measures the likelihood that a batted ball will become a hit. Each batted ball is assigned an xBA based on how often comparable balls -- in terms of exit velocity, launch angle and, on certain types of batted balls, Sprint Speed -- have become hits since Statcast was implemented Major League wide in 2015. (As of January 2019, xBA now factors in a batter's seasonal Sprint Speed on \"topped\" or weakly hit\" balls). For example, a line drive to the outfield with an xBA of .700 is given that figure because balls with a similar exit velocity and launch angle have become hits seven out of 10 times. Knowing the expected outcomes of each individual batted ball from a particular player over the course of a season allows for the formation of said player's Expected Batting Average on balls in play. Real-world strikeout totals are then added in, resulting in a player's seasonal Expected Batting Average based on the quality of contact, instead of the actual outcomes. Likewise, this exercise can be done for pitchers to get their Expected Batting Average against. Hit Probability Expected Batting Average is derived from Hit Probability, a depreciated metric that was used in 2017-18 and also measured the likelihood that a batted ball would become a hit. The difference is that Hit Probability was represented as a percentage, while xBA presents numbers on a batting-average scale. Beginning with 2019, the name Hit Probability has been retired in favor of Expected Batting Average.",
+  "why_useful": "Expected Batting Average is more indicative of a player's skill than regular batting average, as xBA removes defense from the equation. Hitters, and likewise pitchers, are able to influence exit velocity and launch angle but have no control over what happens to a batted ball once it is put into play.",
+  "in_the_field": "",
+  "zh_names": "預期打擊率、xBA",
+  "zh_tags": "運氣、實際 vs 預期、預期數據、是不是運氣不好、打擊率會回升嗎"
+ },
+ {
+  "slug": "expected-slugging-percentage",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/expected-slugging-percentage",
+  "definition": "Expected Slugging Percentage (xSLG) is formulated using exit velocity, launch angle and, on certain types of batted balls, Sprint Speed. In the same way that each batted ball is assigned an expected batting average, every batted ball is given a single, double, triple and home run probability based on the results of comparable batted balls since Statcast was implemented Major League wide in 2015. For the majority of batted balls, this is achieved using only exit velocity and launch angle. As of 2019, \"topped\" or \"weakly hit\" balls also incorporate a batter's seasonal Sprint Speed. All hit types are valued in the same fashion for Expected Slugging Percentage as they are in the formula for standard slugging percentage, with doubles being worth twice as much, triples being worth three times as much and homers being worth four times as much as singles. The single, double, triple and home run probabilities for an individual batted ball are plugged into the formula for slugging percentage -- (1B + 2Bx2 + 3Bx3 + HRx4)/AB) -- to get a player's Expected Slugging Percentage on said batted ball. Knowing the expected outcomes of each individual batted ball from a particular player over the course of a season allows for the formation of said player's seasonal Expected Slugging Percentage based on the quality of contact, instead of the actual outcomes. Likewise, this exercise can be done for pitchers to get their Expected Slugging Percentage against.",
+  "why_useful": "Expected Slugging Percentage is more indicative of a player's skill than regular slugging percentage, as xSLG removes defense from the equation. Hitters, and likewise pitchers, are able to influence exit velocity and launch angle but have no control over what happens to a batted ball once it is put into play.",
+  "in_the_field": "",
+  "zh_names": "預期長打率、xSLG",
+  "zh_tags": "運氣、實際 vs 預期、預期數據、長打運氣"
+ },
+ {
+  "slug": "expected-woba",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/expected-woba",
+  "definition": "Expected Weighted On-base Average (xwOBA) is formulated using exit velocity, launch angle and, on certain types of batted balls, Sprint Speed. In the same way that each batted ball is assigned an expected batting average, every batted ball is given a single, double, triple and home run probability based on the results of comparable batted balls since Statcast was implemented Major League wide in 2015. For the majority of batted balls, this is achieved using only exit velocity and launch angle. As of 2019, \"topped\" or \"weakly hit\" balls also incorporate a batter's seasonal Sprint Speed. All hit types are valued in the same fashion for xwOBA as they are in the formula for standard wOBA: (unintentional BB factor x unintentional BB + HBP factor x HBP + 1B factor x 1B + 2B factor x 2B + 3B factor x 3B + HR factor x HR)/(AB + unintentional BB + SF + HBP), where \"factor\" indicates the adjusted run expectancy of a batting event in the context of the season as a whole. Knowing the expected outcomes of each individual batted ball from a particular player over the course of a season -- with a player's real-world data used for factors such as walks, strikeouts and times hit by a pitch -- allows for the formation of said player's xwOBA based on the quality of contact, instead of the actual outcomes. Likewise, this exercise can be done for pitchers to get their expected xwOBA against.",
+  "why_useful": "xwOBA is more indicative of a player's skill than regular wOBA, as xwOBA removes defense from the equation. Hitters, and likewise pitchers, are able to influence exit velocity and launch angle but have no control over what happens to a batted ball once it is put into play. For instance, Marcell Ozuna produced a .327 wOBA in 2018. But based on the quality of his contact, his xwOBA was .359.",
+  "in_the_field": "",
+  "zh_names": "預期加權上壘率、xwOBA",
+  "zh_tags": "運氣、實際 vs 預期、預期數據、是不是運氣不好、買低賣高、趁低買"
+ },
+ {
+  "slug": "expected-era",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/expected-era",
+  "definition": "Expected ERA, or xERA, is a simple 1:1 translation of Expected Weighted On-Base Average (xwOBA), converted to the ERA scale. xwOBA takes into account the amount of contact (strikeouts, walks, hit by pitch) and the quality of that contact (exit velocity and launch angle), in an attempt to credit the pitcher or hitter for the moment of contact, not for what might happen to that contact thanks to other factors like ballpark, weather, or defense. By converting this to the ERA scale, it puts xwOBA in numbers that are more familiar, and allows it to be compared directly to the pitcher's actual ERA. (If you're familiar with FIP, or Fielding Independent Pitching, the idea is similar, just that now Statcast quality of contact can be included.) xERA is not necessarily predictive, but if a pitcher has an xERA that is significantly higher than his actual ERA, it should make you want to take a closer look into how he suppressed those runs.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "預期防禦率、xERA",
+  "zh_tags": "投手運氣、ERA 很高但投得不錯、實際 vs 預期、預期防禦率、ERA 很高、投得不錯、防禦率很高"
+ },
+ {
+  "slug": "sprint-speed",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/sprint-speed",
+  "definition": "Introduced during the 2017 season, Sprint Speed is a Statcast metric that aims to more precisely quantify speed by measuring how many feet per second a player runs in his fastest one-second window. In 2018, the metric was updated for hitters/runners to include the top home-to-first times as well as the previously qualified two-base runs, in an attempt to include more useful information and get to a meaningful number more quickly. Currently, the metric includes \"qualified runs\" from these two categories: • Runs of two bases or more on non-homers, excluding runs from second base when an extra-base hit happens. • Home-to-first runs on \"topped\" or \"weakly hit\" balls. The best of these runs, approximately two-thirds, are averaged for a player's seasonal average. Any run with a Sprint Speed of at least 30 ft/sec is known as a Bolt.",
+  "why_useful": "Approximately seven full-effort strides can be captured over the course of a one-second window, so Sprint Speed rewards those who can sustain their speed over a longer period of time. The following leaderboard is the Top 10 of the more than 500 players who had at least 10 qualified runs in the 2018 season. Top 2018 Sprint Speed by baserunners (min. 10 qualified runs) 30.5 feet per second -- Byron Buxton 30.2 feet per second -- Roman Quinn/Magneuris Sierra 30.1 feet per second -- Adam Engel/Billy Hamilton/Trea Turner 30.0 feet per second -- Delino DeShields/Garrett Hampson 29.9 feet per second -- Harrison Bader/Socrates Brito/Adalberto Mondesi/Isaac Galloway View full leaderboard",
+  "in_the_field": "",
+  "zh_names": "衝刺速度、跑速",
+  "zh_tags": ""
+ },
+ {
+  "slug": "spin-rate",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/spin-rate",
+  "definition": "Spin Rate measures the spin on the baseball when the pitch is released. It is measured in revolutions per minute. The amount of spin on a pitch changes its trajectory. The same pitch thrown at the same velocity will end up in a different place depending on how much it spins. For instance, a fastball with a high spin rate appears to have a \"rising\" effect on the hitter -- it crosses the plate a few inches higher than a fastball of equal velocity with a lower spin rate -- while a curveball with a high spin rate will tend to have more break than one with less spin. Conversely, a lower spin rate on a changeup or splitter tends to create more \"tumbling\" downward movement. For example: \"The pitch had a spin rate of 2,500 rpm.\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "轉速",
+  "zh_tags": ""
+ },
+ {
+  "slug": "velocity",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/velocity",
+  "definition": "Velocity, one of the most frequently used tools for evaluating pitchers, represents the maximum speed of a given pitch at any point from its release to the time it crosses home plate. Prior to the advent of Statcast, pitch tracking in every MLB stadium was performed by PITCHf/x. One way this system differed from Statcast is that it reported the Velocity of each pitch when it was 50 feet from the back tip of home plate, rather than at the release point. To produce Velocity readings that were closer to pitchers' actual release points, some entities began using 55 feet as the point of reference, inferring what the velocity would be at 55 feet based on the PITCHf/x data for the reported velocity at 50 feet. Conversely, Statcast can provide the maximum speed of a pitch at any point in its flight -- with the max speed always being at the release point, due to physics -- which allows for a more precise measurement of pitch velocity. In A Call \"pitch speed,\" \"velo,\" \"mph\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "球速",
+  "zh_tags": ""
+ },
+ {
+  "slug": "extension",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/extension",
+  "definition": "A pitcher must begin his throwing motion while standing on the pitching rubber -- which is 60 feet, 6 inches away from home plate. This does not mean pitches are actually thrown from 60 feet, 6 inches away from the plate. The point at which a pitcher releases the ball is actually a few feet closer to home plate than the pitching rubber itself. Extension quantifies exactly how much closer a pitcher's release point is to home plate. Taller pitchers with long wingspans tend to have the longest Extensions, because their frames allow them to hold on to the ball for a greater distance before releasing it. Not surprisingly, a longer Extension can be a major advantage to pitchers, because they are essentially shortening the distance between themselves and opposing batters. A pitcher with a longer Extension can make a 93 mph fastball look like a 96 mph fastball. In this regard, Extension is a key component in the Statcast metric \"Perceived Velocity.\" In A Call \"His release point was X inches from the front of the rubber\" ===",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "延伸距離、出手延伸",
+  "zh_tags": ""
+ },
+ {
+  "slug": "putaway-percentage",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/putaway-percentage",
+  "definition": "Putaway Percentage (PutAway%) is the rate of two-strike pitches that result in a strikeout. When examined on a pitch-type basis, this can help discern what offering a pitcher uses to finish off hitters, and his effectiveness in doing so. This puts a number to the common baseball phrase of \"putaway pitch,\" providing a more statistically based assessment of the concept. Example Highest ** PutAway% on sliders **, 2018 Min. 100 two-strike sliders thrown (154 pitchers) 1. Ryan Pressly, 38.8% 2. Edwin Diaz, 37.3% 3. Jose Leclerc, 35.9% 4. Tanner Scott, 35.3% 5. Will Smith, 34.4%",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "兩好球解決率、Putaway%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "squared-up",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/squared-up",
+  "definition": "A swing's squared-up rate tells us how much of the highest possible exit velocity available (based on the physics related to the swing speed and pitch speed) a batter was able to obtain – it is, at its simplest, how much exit velocity did you get as a share of how much exit velocity was possible based on your swing speed and the speed of the pitch. A swing that is 60% squared up, for example, tells you that the batter attained 60% of the maximum possible exit velocity available to him, again based on the speed of the swing and pitch. Data observation has told us that it's only possible to attain that maximum possible exit velocity when a ball hits the sweet spot of the bat , approximately 4 to 9 inches from the head of the bat. Therefore, comparing the exit velocity observed with the exit velocity theoretically possible can tell us a great deal about how well the batter squared the ball up. Any particular swing can range from 0% squared up to 100% squared up. For Statcast purposes, any swing that is at least 80% squared up is considered to have been “a squared-up swing.” Consider these two examples… Trevor Larnach HR [ video link ] 75.6 MPH swing off a 98.8 MPH fastball Max possible exit velo given that: 113.4 MPH Actual exit velo: 110 MPH. 97% squared up. (A squared-up ball.) Ronald Acuña Jr. fly out [ video link ] 78.6 MPH swing off a 98.4 MPH fastball Max possible exit velo given that: 117.4 MPH. Actual exit velo: 90.3 MPH. 77% squared up. (Not a squared-up ball.) Larnach didn't actually swing as hard as Acuña. But he squared it up MUCH, much better than Acuña, who got jammed. In 2024's first month, 25% of swings were squared-up and 33% of contacts were squared-up. The value difference between them is enormous. Squared up .371 BA // .656 SLG // .438 wOBA // 60% hard-hit rate // +11.4 run value per 100 Not squared up .126 BA // .142 SLG // .119 wOBA // 1% hard-hit rate // -6.7 run value per 100 That said, a squared-up swing does not have to be a hard or fast swing. For example, this Adley Rutschman 95.8 MPH exit velocity ( video link ) single up the middle was almost perfectly squared up (97%), because the combination of a 77.2 MPH curveball and a below-average swing speed of 67 MPH each worked together to limit the highest possible exit velocity available to 98.7 MPH, which he came close to attaining. For a more-valuable combination of squaring up the ball and doing so with a purposeful swing, please see: Blasts . You may view the current season's squar",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "紮實擊球率、Squared-up%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "bat-tracking-blasts",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/bat-tracking-blasts",
+  "definition": "A blast, in Statcast terms, is when a batter squares up a ball and does so with a high bat speed. (To best understand, please review the definition for a squared-up ball , or the efficiency of a batter's contact, first.) While \"squared-up\" contact reflects a batter getting close to the maximum possible exit velocity for a given swing, based on the speed of that swing and the pitch velocity, it does not strictly have a bat speed minimum requirement. A *\"blast,\"* then, is a more valuable and rarer kind of swing, taking only the most valuable combinations of hard swings and efficient contact. Due to the combination of squared-up rate and swing speed, the qualifications for a blast are on a rolling scale based on the interaction of one metric with the other. The strict definition of a blast is [squared-up percentage] x 100 + [bat speed] >= 164 , but an easier shorthand way to consider it is that the average between the hitter's squared-up percentage and bat speed on a swing has to be at least 82 in order for that swing to be a blast. So, for example, this Shohei Ohtani home run counts as a blast, because his bat speed was an excellent 82.8 MPH, and it was 93% squared-up. The resulting average of 88 exceeds our threshold of 82. But this Ohtani flyout , despite being similarly well squared-up (92%), does not count as a blast, because his bat speed was a mere 71 MPH -- and the resulting average of 81 does not cross our threshold. Squaring a ball up is important. Squaring it up with high bat speed is even better. Why do \"blasts\" matter? During the 2024 season, 10% of competitive swings and 27% of batted balls across the Major Leagues qualified as blasts. The value for hitters on blasts vs. non-blasts was about as large as you can get. Blasts (i.e., squared-up contact with a high swing speed) .563 BA // 1.182 SLG // .727 wOBA 103.5 mph exit velocity // 99.9% hard-hit rate // 28% barrel rate +34 run value per 100 pitches Non-blast batted balls .231 BA // .295 SLG // .225 wOBA 84.1 mph exit velocity // 17% hard-hit rate // 0.7% barrel rate -5 run value per 100 pitches The Statcast blasts leaderboard for the current season is viewable here .",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "Blast、強力揮擊",
+  "zh_tags": ""
+ },
+ {
+  "slug": "active-spin",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/active-spin",
+  "definition": "Statcast refers to the spin that contributes to movement as Active Spin. Not all spin actually contributes to a pitch's movement. For a football, or a bullet, none of the spin contributes to movement, and so, a football or a bullet has 100% Inactive Spin. In order for a baseball to have Inactive Spin, you would twist your arm slightly so that the baseball is thrown more like a football. The more the baseball is thrown like a football, the more the spin of a baseball will go from Active Spin to Inactive Spin. When thrown with pure topspin or backspin, then 100% of the spin contributes to movement. You can also throw a pitch with some side-action so that some of the deflection will go up or down, and some will go side to side. All of this is Active Spin. In 2019 , Rich Hill had 100% Active Spin for his curveball -- he was getting the most out of his spin. For four-seam fastballs, Justin Verlander led with 98.5% Active Spin, meaning he was almost entirely optimizing his spin",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "有效轉速、Active Spin",
+  "zh_tags": ""
+ },
+ {
+  "slug": "pitch-movement",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/pitch-movement",
+  "definition": "The movement of a pitch is defined in inches, both in raw numbers and (more importantly) as a measurement against average. It is displayed separately for horizontal break and vertical drop. As opposed to other available pitch movement numbers that remove gravity, Statcast's pitch movement numbers are displayed with gravity, in an attempt to better align with the real-world eye test, as pitches are of course affected by gravity. Since gravity requires time, and slower pitches aren't \"better\" just because they have more time to move, the movement of a pitch is compared to \"average\" movement, by comparing it to other MLB pitch types thrown within +/- 2 mph of velocity and +/- 0.5 feet of extension and release point. For example, look at the 2021 curveball drop leaders, with a minimum of 250 thrown. Dylan Cease got 61.7 inches of drop overall, less than Adam Wainwright, whose curve had 66.5 inches of drop. However, Cease generated +8.6 inches of drop more than average, while Wainwright generated +3.0 inches of drop vs. average. In other words, Cease created more drop vs. comparable curveballs. That difference between \"total drop\" and \"drop vs. average\" occurred because Wainwright threw his curveball over 6 mph slower than Cease. Cease's curveball averaged 79.9 mph, while Wainwright's averaged 73.4 mph, giving it more time to drop. On the other hand, Cease's high-spin curve (he averaged 2,754 rpm in 2021) creates sharp vertical break. Measured against the comparable curveballs to theirs, Cease had better drop vs. average than Wainwright. Statcast's Pitch Movement leaderboard on Baseball Savant displays pitch movement data for each distinct pitch type going back to the 2017 season. For breaking balls, offspeed pitches and sinkers, more vertical movement vs. average means more the pitch is generating more \"drop.\" However, for four-seam fastballs, better vertical movement vs. average means the pitch is generating more \"rise.\" Fastballs do not physically rise on their way to the plate, but a \"rising fastball\" is one that drops less than the hitter would expect, generally due to being thrown with high spin rate and true backspin. A four-seam fastball with rise is more likely to generate swings-and-misses. Therefore, four-seam fastballs on the Pitch Movement leaderboard are ranked according to their rise vs. average. How to read the Pitch Movement leaderboard \"In 2022, Seth Lugo's curveball dropped 60.8 inches. That was 8 inches more drop -- or 15% more drop -- than ",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "球路位移、進壘位移",
+  "zh_tags": ""
+ },
+ {
+  "slug": "batted-ball-event",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/batted-ball-event",
+  "definition": "A \"Batted Ball Event\" represents any batted ball that produces a result. This includes outs, hits and errors. Any fair ball is a Batted Ball Event. So, too, are foul balls that result in an out. Batted Ball Events are a fundamental part of Statcast data. They are used to help calculate batting metrics such as average exit velocity, average launch angle, hard-hit rate and barrel rate.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "擊球事件、BBE",
+  "zh_tags": ""
+ },
+ {
+  "slug": "swing-length",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/swing-length",
+  "definition": "Swing length is a metric intended to identify if a batter has a short or long swing. It is calculated in terms of feet the bat traveled during the swing, specifically laid out like this: The total (sum) distance (in feet) traveled by the barrel of the bat in X/Y/Z space, from the start of bat tracking data (generally around 150 ms), up until impact point. The average swing length is 7.3 feet, and the seasonal average spread goes from just under six feet to more than eight-and-a-half feet – or more than 40 inches from most to least. While there is some overlap between swing speed and swing length, it's hardly a perfect one. For example, in the first month of 2024, Oneil Cruz and Paul Goldschmidt had the same swing length (7.7 feet), but Cruz's swing was nearly 5 MPH faster. For a visual example, compare these two swings. This Luis Arraez swing [ link ] looks like he is quick and short to the ball, and the data says: 4.4 feet of swing length. This Giancarlo Stanton swing [ link ] looks far longer, and it is – more than twice as long, in fact, at 9.7 feet. Example: In the first month of 2024, shorter swings were – as expected – more likely to make contact and less likely to hit for power. Shorter than average swings .258 BA / .359 SLG / .268 wOBA / 19% whiff rate Longer than average swings .235 BA / .422 SLG / .282 wOBA / 30% whiff rate You may view the current season's swing length leaderboard here .",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "揮棒長度",
+  "zh_tags": ""
+ },
+ {
+  "slug": "fast-swing-rate",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/fast-swing-rate",
+  "definition": "Statcast defines a “fast swing” as one that reaches a swing speed of 75 MPH. A player's “fast-swing rate” is simply showing the percentage of all of his swings that did reach 75 MPH. In the first month of 2024, 23% of all swings qualified as a ‘fast swing.' Why 75 MPH? Similarly to how a hard-hit ball is one with 95 MPH+ of exit velocity as that's where it begins to “matter,” 75 MPH of swing speed is where you see per-swing production reach league-average, with gains then accruing as swing speed increases (to a point). The difference between a hard swing and any slower swing that did not reach 75 MPH was considerable – there is great value in swinging harder. Fast swing .307 BA // .603 SLG // .389 wOBA // 52% hard-hit rate // +0.6 run value per 100 Not a fast swing .246 BA // .369 SLG // .266 wOBA // 35% hard-hit rate // -3.2 run value per 100 You may view the current season's fast swing leaderboard here .",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "快速揮棒率",
+  "zh_tags": ""
+ },
+ {
+  "slug": "projected-home-run-distance",
+  "category": "statcast",
+  "url": "https://www.mlb.com/glossary/statcast/projected-home-run-distance",
+  "definition": "Projected Home Run Distance represents the distance a home run ball would travel if unhindered by obstructions such as stadium seats or walls. This metric is determined by finding the parabolic arc of the baseball and projecting the remainder of its flight path. Projected Home Run Distance is a pivotal tool when comparing individual home runs. Looking at Hit Distance alone is not an optimal practice for comparing home runs. This is because each stadium has unique obstructions that prevent balls from completing a full flight path. Of course, Major League stadiums have different climates, dimensions, wind currents and elevations, which affect the distance batted balls travel. But comparing the distances of monstrous home runs has long been a hobby of baseball fans. And Projected Home Run Distance gives us a slightly fairer way to do that. In A Call \"projected at X feet,\" \"projected to travel X feet\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "全壘打預估飛行距離",
+  "zh_tags": ""
+ },
+ {
+  "slug": "babip",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/babip",
+  "definition": "BABIP measures a player's batting average exclusively on balls hit into the field of play, removing outcomes not affected by the opposing defense (namely home runs and strikeouts). For example, a hitter who goes 2-for-5 with a home run and a strikeout would have a .333 BABIP. He's 1-for-3 on the balls he put in play. The formula (H - HR)/(AB - K - HR + SF)",
+  "why_useful": "BABIP can be used to provide some context when evaluating both pitchers and hitters. The league average BABIP is typically around .300. Pitchers who have allowed a high percentage of hits on balls in play will typically regress to the mean, and vice versa. In other words, over time, they'll see fewer (or more) balls in play fall for hits, and therefore experience better (or worse) results in terms of run prevention. The same applies for batters who have seen a high or low percentage of their balls in play drop in for hits. That said, skill can play a role in BABIP, as some pitchers are adept at generating weak contact, while some hitters excel at producing hard-hit balls. For example, Clayton Kershaw finished the 2019 season with a lifetime .270 BABIP allowed, while Mike Trout ended the campaign with a career .348 BABIP.",
+  "in_the_field": "",
+  "zh_names": "場內球打擊率、BABIP",
+  "zh_tags": "運氣、運氣好壞、回歸平均、打擊率會不會掉、場內球"
+ },
+ {
+  "slug": "fielding-independent-pitching",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/fielding-independent-pitching",
+  "definition": "FIP is similar to ERA, but it focuses solely on the events a pitcher has the most control over -- strikeouts, walks, hit-by-pitches and home runs. It entirely removes results on balls hit into the field of play. For example: If a pitcher has surrendered a high average on balls in play, his FIP will likely be lower than his ERA. Balls in play are not part of the FIP equation because a pitcher is believed to have limited control over their outcome. The formula Where the \"FIP constant\" puts FIP onto the same scale as the entire league's ERA: ((HR x 13) + (3 x (BB + HBP)) - (2 x K)) / IP + FIP constant.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "獨立防禦率、FIP",
+  "zh_tags": "投手運氣、ERA 很高但投得不錯、跟守備無關、三振保送全壘打、ERA 很高、投得不錯、防禦率很高"
+ },
+ {
+  "slug": "expected-fielding-independent-pitching",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/expected-fielding-independent-pitching",
+  "definition": "xFIP finds a pitcher's FIP, but it uses projected home-run rate instead of actual home runs allowed. The home run rate is determined by that season's league average HR/FB rate. For example: In 2002, Randy Johnson had a 2.66 FIP and a 2.44 xFIP -- the difference being that he allowed a 12.9 percent HR/FB rate, when the league average stood at 10.7 percent. The formula Where \"FIP constant\" puts FIP on the same plane as league-average ERA: ((Fly balls / league average rate of HR per fly ball x 13) + (3 x (BB + HBP)) - (2 x K)) / IP + FIP constant.",
+  "why_useful": "Like its cousin, FIP, xFIP can be used to portend future performance (as opposed to simply evaluating past results). However, xFIP and FIP differ in how they penalize pitchers for home run allowance. xFIP is predicated on the notion that pitchers have more control over how many fly balls they allow than how many of those fly balls leave the park. As a result, xFIP substitutes a pitcher's homer tally with an estimation of how many long balls that pitcher should have permitted given the number of fly balls he induced. To determine the latter part of the equation, xFIP assumes a pitcher should have allowed a league average HR/FB rate, which was 15.3 percent in 2019. This assumption is drawn because HR/FB rate can fluctuate a lot from year to year, with pitchers often regressing back toward the league average rate.",
+  "in_the_field": "",
+  "zh_names": "預期獨立防禦率、xFIP",
+  "zh_tags": "投手運氣、全壘打運氣、ERA 很高但投得不錯、ERA 很高、投得不錯、防禦率很高"
+ },
+ {
+  "slug": "isolated-power",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/isolated-power",
+  "definition": "ISO measures the raw power of a hitter by taking only extra-base hits -- and the type of extra-base hit -- into account. For example, a player who goes 1-for-5 with a double has an ISO of .200. A player who goes 2-for-5 with a single and a double has a higher batting average than the first player, but the same ISO of .200. The formula (1x2B + 2x3B + 3xHR) / At-bats OR Slugging percentage - Batting average",
+  "why_useful": "By focusing strictly on extra-base hits, ISO can help evaluate the raw power a player has. ===",
+  "in_the_field": "",
+  "zh_names": "純長打率、ISO",
+  "zh_tags": ""
+ },
+ {
+  "slug": "strikeout-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/strikeout-rate",
+  "definition": "Strikeout rate represents the frequency with which a pitcher strikes out hitters, as determined by total strikeouts divided by total batters faced. The K rate leaderboards are generally made up of the game's best pitchers. However, plenty of pitchers have succeeded with lower strikeout rates, generally because they are able to induce weak contact. Fantasy advantage Strikeouts are valuable to fantasy owners and K rates correlate closely to strikeout totals. Additionally, pitchers with high K rates tend to be among the best at notching impressive ERA and WHIP figures. In A Call \"K-rate,\" \"strikeout percentage\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "三振率、K%",
+  "zh_tags": "三振多不多、吞 K"
+ },
+ {
+  "slug": "walk-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/walk-rate",
+  "definition": "Walk rate represents the frequency with which a pitcher walks hitters, as determined by total walks divided by total batters faced. It's an important tool for assessing a pitcher's capabilities and perhaps the most important in judging a pitcher's tendency to walk batters. Obviously, one of a pitcher's primary goals is to avoid putting hitters on base, and by walking hitters, he's doing just that. Unlike batted balls -- where the outcome is largely a result of team defense and luck -- walks are a surefire way to allow baserunners. In A Call \"walk percentage\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "保送率、BB%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "strikeout-to-walk-ratio",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/strikeout-to-walk-ratio",
+  "definition": "K/BB ratio tells us how many strikeouts a pitcher records for each walk he allows. The number is found simply by dividing a pitcher's total number of strikeouts by his total number of walks. It's an essential tool for evaluating pitchers. In A Call \"K's per walk,\" \"strikeouts per walk,\" \"strikeout-to-walk ratio,\" \"strikeouts vs. walks ratio\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "三振保送比、K/BB",
+  "zh_tags": ""
+ },
+ {
+  "slug": "line-drive-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/line-drive-rate",
+  "definition": "Line-drive rate represents the percentage of balls hit into the field of play that are characterized as line drives. Each ball that is hit into the field of play is characterized as a line drive, a fly ball, a ground ball or a pop-up. Line-drive rate can be used as a metric to evaluate both hitters and pitchers. In A Call \"line-drive percentage\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "平飛球率、LD%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "ground-ball-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/ground-ball-rate",
+  "definition": "Ground-ball rate represents the percentage of balls hit into the field of play that are characterized as ground balls. Each ball that is hit into the field of play is characterized as a line drive, a fly ball, a ground ball or a pop-up. Ground-ball rate can be used as a metric to evaluate both hitters and pitchers. Pitchers with high ground-ball rates have a tendency to allow fewer home runs (which result from fly balls and line drives). Likewise, hitters with higher ground-ball rates tend to hit fewer home runs. In A Call \"ground-ball percentage\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "滾地球率、GB%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "fly-ball-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/fly-ball-rate",
+  "definition": "Fly-ball rate represents the percentage of balls hit into the field of play that are characterized as fly balls. Each ball that is hit into the field of play is characterized as a line drive, a fly ball, a ground ball or a pop-up. (A fly ball is a fly to the outfield, while a pop-up is hit to the infield.) Fly-ball rate can be used as a metric to evaluate both hitters and pitchers, although it's more frequently used to evaluate pitchers. With pitchers, fly-ball rate can be very telling. For one thing, it tells us what type of pitcher we have. Pitchers with high fly-ball rates have a tendency to allow home runs (which result exclusively from fly balls and line drives). In this regard, pitchers generally strive to avoid high fly-ball rates. But some pitchers can thrive with a high fly-ball rate as long as they limit their home runs, because outs occur more frequently on fly balls than on ground balls. In A Call \"fly-ball percentage\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "飛球率、FB%",
+  "zh_tags": ""
+ },
+ {
+  "slug": "home-run-to-fly-ball-rate",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/home-run-to-fly-ball-rate",
+  "definition": "Home-run-to-fly-ball (HR/FB) rate is the rate at which home runs are hit against a pitcher for every fly ball he allows. It's as simple as the name makes it sound. The league average HR/FB rate is usually slightly below 10 percent. For example, if a pitcher faces 25 batters -- 10 of whom hit fly balls -- and he surrenders one home run, his HR/FB rate is 10 percent. The formula: Home runs / total fly balls, including home runs.",
+  "why_useful": ": Research shows that the HR/FB rate of individual pitchers can vary greatly from year to year. That means pitchers with high HR/FB rate have generally -- but not always -- experienced some bad luck.",
+  "in_the_field": "",
+  "zh_names": "全壘打飛球比、HR/FB",
+  "zh_tags": "全壘打運氣、飛球變全壘打的比例"
+ },
+ {
+  "slug": "weighted-on-base-average",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/weighted-on-base-average",
+  "definition": "wOBA is a version of on-base percentage that accounts for how a player reached base -- instead of simply considering whether a player reached base. The value for each method of reaching base is determined by how much that event is worth in relation to projected runs scored (example: a double is worth more than a single). For instance: In 2014, a home run was worth 2.101 times on base, while a walk was worth 0.69 times on base. So a player who went 1-for-4 with a home run and a walk would have a wOBA of .558 -- (2.101 + 0.69 / 5 PAs). The formula Where \"factor\" indicates the adjusted run expectancy of a batting event in the context of the season as a whole: (unintentional BB factor x unintentional BB + HBP factor x HBP + 1B factor x 1B + 2B factor x 2B + 3B factor x 3B + HR factor x HR)/(AB + unintentional BB + SF + HBP).",
+  "why_useful": "Unlike on-base percentage and OPS (OBP + SLG), wOBA assigns value to each method of reaching base, in terms of its impact on scoring runs.",
+  "in_the_field": "",
+  "zh_names": "加權上壘率、wOBA",
+  "zh_tags": ""
+ },
+ {
+  "slug": "weighted-runs-created-plus",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/weighted-runs-created-plus",
+  "definition": "wRC+ is a stat that measures a hitter's overall offensive value compared to league average. It takes all of a hitter's contributions at the plate and translates that to his impact on runs created for his team. wRC+ attempts to credit the hitter for the appropriate value of each outcome of a plate appearance -- a home run is worth more than a single, for example -- rather than treat all hits equally (as in batting average) or all times on base equally (as in on-base percentage). A wRC+ of 100 means a league-average hitter, and a wRC+ of 150 means a hitter is 50% better than league average. Every point of wRC+ above or below 100 is equal to one percentage point above or below average. Weighted Runs Created Plus also accounts for important external factors, like ballpark or era. For example, a player who plays his home games at hitter-friendly Coors Field (home of the Rockies) will have a lower wRC+ than a player who posts identical stats at pitcher-friendly T-Mobile Park (home of the Mariners). wRC+ is similar to OPS+, which adjusts a player's OPS to league average in the same way, showing one overall number compared to 100. A hitter's wRC+ and OPS+ for a given season will almost always look very similar.",
+  "why_useful": "wRC+ quantifies run creation and normalizes it, so we can compare players who play in different ballparks and even different eras. It also puts offensive value on a simple scale where every hitter can be compared to the league average at a glance.",
+  "in_the_field": "",
+  "zh_names": "加權得分創造值、wRC+",
+  "zh_tags": ""
+ },
+ {
+  "slug": "wins-above-replacement",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/wins-above-replacement",
+  "definition": "WAR measures a player's value in all facets of the game by deciphering how many more wins he's worth than a replacement-level player at his same position (e.g., a Minor League replacement or a readily available fill-in free agent). For example, if a shortstop and a first baseman offer the same overall production (on offense, defense and the basepaths), the shortstop will have a better WAR because his position sees a lower level of production from replacement-level players. The formula For position players: (The number of runs above average a player is worth in his batting, baserunning and fielding + adjustment for position + adjustment for league + the number of runs provided by a replacement-level player) / runs per win For pitchers: Different WAR computations use either RA9 or FIP. Those numbers are adjusted for league and ballpark. Then, using league averages, it is determined how many wins a pitcher was worth based on those numbers and his innings pitched total. Note: fWAR refers to Fangraphs' calculation of WAR. bWAR or rWAR refer to Baseball-Reference's calculation. And WARP refers to Baseball Prospectus' statistic \"Wins Above Replacement Player.\" The calculations differ slightly -- for instance, fWAR uses FIP in determining pitcher WAR, while bWAR uses RA9. But all three stats answer the same question: How valuable is a player in comparison to replacement level?",
+  "why_useful": "WAR quantifies each player's value in terms of a specific numbers of wins. And because WAR factors in a positional adjustment, it is well suited for comparing players who man different defensive positions.",
+  "in_the_field": "",
+  "zh_names": "勝場貢獻值、WAR",
+  "zh_tags": ""
+ },
+ {
+  "slug": "earned-run-average-plus",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/earned-run-average-plus",
+  "definition": "ERA+ takes a player's ERA and normalizes it across the entire league. It accounts for external factors like ballparks and opponents. It then adjusts, so a score of 100 is league average, and 150 is 50 percent better than the league average. For example, Mariano Rivera's 2.21 career ERA was 105 percent better than the MLB average during the time he pitched (including adjustments for park and league). That gives him a 205 career ERA+ (the best all-time). The formula League ERA, adjusted for park factors x 100 / ERA.",
+  "why_useful": "ERA is the most universally accepted tool for measuring the performance of a pitcher. But ERA+ attempts to level the playing field for all pitchers by adjusting for the impact their home ballpark had on their performance. This section was created by the MLB.com editorial staff for fan entertainment and education, and was not officially provided by Major League Baseball.",
+  "in_the_field": "",
+  "zh_names": "調整後防禦率、ERA+",
+  "zh_tags": ""
+ },
+ {
+  "slug": "on-base-plus-slugging-plus",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/on-base-plus-slugging-plus",
+  "definition": "OPS+ takes a player's on-base plus slugging percentage and normalizes the number across the entire league. It accounts for external factors like ballparks. It then adjusts so a score of 100 is league average, and 150 is 50 percent better than the league average. For example, Miguel Cabrera's .895 OPS in 2014 was 50 percent better than the MLB average after being adjusted for league and park factors. As a result, his OPS+ was 150. The formula 100 x (OBP/lgOBP + SLG/lgSLG - 1)",
+  "why_useful": "OPS does not tell you how much a player was affected by factors such as his home ballpark's dimensions or altitude. OPS+ attempts to adjust for those factors to give you a context-neutral number.",
+  "in_the_field": "",
+  "zh_names": "調整後整體攻擊指數、OPS+",
+  "zh_tags": ""
+ },
+ {
+  "slug": "strikeouts-per-nine-innings",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/strikeouts-per-nine-innings",
+  "definition": "K/9 rate measures how many strikeouts a pitcher averages for every nine innings pitched. It is determined by dividing his strikeout total by his innings pitched total and multiplying the result by nine. Because a strikeout is so straightforward -- with no chance of error or bad luck, like on a ball in play -- a pitcher's K/9 rate reveals a lot about his success. However, there are many successful pitchers who get by with lower K/9 rates by inducing a high rate of ground balls and/or soft contact. K/9 rate tells us a lot, but it's important to note the difference between starters and relievers within the statistic. Because relievers generally pitch for such a short period of time and aren't as concerned about conserving pitches, they can throw with higher intensity for each batter. As a result, relief-pitcher K/9 numbers are generally higher than those of starting pitchers. In A Call \"K's per nine,\" \"K-rate per nine,\" \"strikeout rate per nine\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "每九局三振、K/9",
+  "zh_tags": ""
+ },
+ {
+  "slug": "walks-per-nine-innings",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/walks-per-nine-innings",
+  "definition": "Walks per nine innings tells us how many walks a given pitcher allows per nine innings pitched -- using the formula walks divided by innings times nine. Obviously, a pitcher's goal is to keep opposing batters off the bases -- and a walk does just the opposite of that. If he allows a ball in play, he at least puts the outcome in the hands of his defense -- and luck. But a walk gives the team behind him no chance to help. In A Call \"walks per nine,\" \"walk rate per nine,\" \"walks per game\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "每九局保送、BB/9",
+  "zh_tags": ""
+ },
+ {
+  "slug": "home-runs-per-nine-innings",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/home-runs-per-nine-innings",
+  "definition": "HR/9 represents the average number of home runs allowed by a pitcher on a nine-inning scale. The statistic is determined by dividing a pitcher's home runs allowed by his total innings pitched and multiplying the result by nine. HR/9 is a statistic that -- relatively speaking -- is in the control of the pitcher, because defensive positioning plays no factor. Certain pitchers can have success with a high HR/9 rate, as long as they manage to limit their baserunners otherwise -- leading to fewer multi-run home runs. Pitchers with high fly-ball rates are more likely than ground-ball pitchers to have high HR/9 rates. However, some pitchers have mastered the art of allowing fly balls but not many home runs. In A Call \"homers per nine\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "每九局被全壘打、HR/9",
+  "zh_tags": ""
+ },
+ {
+  "slug": "skill-interactive-earned-run-average",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/skill-interactive-earned-run-average",
+  "definition": "SIERA quantifies a pitcher's performance by trying to eliminate factors the pitcher can't control by himself. But unlike a stat such as xFIP, SIERA considers balls in play and adjusts for the type of ball in play. For example, if a pitcher has a high xFIP but has also induced a high proportion of grounders and pop-ups instead of line drives, his SIERA will be lower than his xFIP. The formula 6.145 - 16.986 (SO/PA) + 11.434 (BB/PA) - 1.858 ((GB-FB-PU)/PA) + 7.653 ((SO/PA)^2) +/- 6.664 (((GB-FB-PU)/PA)^2) + 10.130 (SO/PA) ((GB-FB-PU)/PA) - 5.195 (BB/PA)*((GB-FB-PU)/PA)",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "SIERA",
+  "zh_tags": "投手真實實力、ERA 很高但投得不錯、ERA 很高、投得不錯、防禦率很高"
+ },
+ {
+  "slug": "leverage-index",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/leverage-index",
+  "definition": "Created by Tom Tango, Leverage Index measures the importance of a particular event by quantifying the extent to which win probability could change on said event, with 1.0 representing a neutral situation. For instance, if a team trailing by three runs had the bases loaded with two outs in the eighth inning, the ensuing plate appearance would register an LI above 1.0. This is because the outcome of the game could dramatically change on that one plate appearance. Conversely, if a team trailing by four runs has a man on first with one out in the top of the ninth inning, the ensuing plate appearance would register an LI below 1.0.",
+  "why_useful": "LI can be used to more easily pinpoint the pivotal moments in a particular game and determine how often players face high-leverage situations.",
+  "in_the_field": "",
+  "zh_names": "關鍵指數、LI",
+  "zh_tags": "關鍵時刻、救援投手重要性"
+ },
+ {
+  "slug": "innings-per-start",
+  "category": "advanced-stats",
+  "url": "https://www.mlb.com/glossary/advanced-stats/innings-per-start",
+  "definition": "Innings per start signifies the average number of innings a pitcher throws per game started and is determined by dividing his innings pitched by his starts. In A Call \"innings per game started,\" \"average start length\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "每場先發局數",
+  "zh_tags": ""
+ },
+ {
+  "slug": "quality-start",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/quality-start",
+  "definition": "A starting pitcher records a quality start when he pitches at least six innings and allows three earned runs or fewer. A starting pitcher has two jobs: to prevent runs and get outs. The quality start statistic helps to quantify which pitchers did a \"quality\" job in those two departments.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "優質先發、QS",
+  "zh_tags": "先發投手穩不穩、6 局 3 自責內"
+ },
+ {
+  "slug": "hold",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/hold",
+  "definition": "A hold occurs when a relief pitcher enters the game in a save situation and maintains his team's lead for the next relief pitcher, while recording at least one out. One of two conditions must be met for a pitcher to record a hold: 1) He enters with a lead of three runs or less and maintains that lead while recording at least one out. 2) He enters the game with the tying run on-deck, at the plate or on the bases, and records an out. As a statistic, holds are designed to credit late-relief pitchers who are not closers. For those pitchers, their primary job is to not relinquish the lead, while getting the ball to the next reliever in line. Every save opportunity in which a pitcher records at least one out will result in either a save, a blown save or a hold. A pitcher cannot receive a win or a save in a game in which he records a hold. However, more than one relief pitcher can record a hold in a single game. It is also possible for a pitcher to receive a hold and a loss in the same game should he exit with the lead, only to see the runners he left on base score the tying and go-ahead runs.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "中繼成功、HLD",
+  "zh_tags": ""
+ },
+ {
+  "slug": "blown-save",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/blown-save",
+  "definition": "A blown save occurs when a relief pitcher enters a game in a save situation, but allows the tying run to score. The run does not have to be charged to that pitcher. If a reliever enters with a man already on third base, and he allows that runner to score the tying run, he is charged with a blown save. Although many blown saves occur in the ninth inning or later, they aren't limited to the ninth inning. If a pitcher enters in the eighth inning and surrenders the tying run in a save situation, he is given a blown save -- regardless of whether he pitches the ninth. A pitcher can still receive either a win or a loss (or a no-decision) after recording a blown save, depending on the ensuing results. Blown saves are used as a tool to evaluate the effectiveness of a closer. However, not all blown saves are created equal -- after all, entering with a three-run lead in the ninth and entering with a one-run lead and a man on third in the eighth are both considered save situations. It's important to remember this when assessing closers based on their blown saves.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "救援失敗、BS",
+  "zh_tags": ""
+ },
+ {
+  "slug": "save",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/save",
+  "definition": "A save is awarded to the relief pitcher who finishes a game for the winning team, under certain circumstances. A pitcher cannot receive a save and a win in the same game. A relief pitcher recording a save must preserve his team's lead while doing one of the following: Enter the game with a lead of no more than three runs and pitch at least one inning. Enter the game with the tying run in the on-deck circle, at the plate or on the bases. Pitch at least three innings.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "救援成功、SV",
+  "zh_tags": ""
+ },
+ {
+  "slug": "save-opportunity",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/save-opportunity",
+  "definition": "A save opportunity occurs every time a relief pitcher either records a save or a blown save. For a save opportunity, a pitcher must be the final pitcher for his team (and not the winning pitcher) and do one of the following: Enter the game with a lead of no more than three runs and pitch at least one inning. Enter the game with the tying run in the on-deck circle -- or closer to scoring. Pitch at least three innings. Save opportunities are crucial in determining saves, blown saves and holds. In order for any of those three to occur, a pitcher must first have a save opportunity. Typically, closers will receive the most save opportunities during the course of a season because their role is to maintain leads at the end of games. A setup man who earns a hold is not credited with a save opportunity, because he neither completed nor blew the save.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "救援機會",
+  "zh_tags": ""
+ },
+ {
+  "slug": "extra-base-hit",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/extra-base-hit",
+  "definition": "An extra-base hit is defined as any hit that is not a single, meaning doubles, triples and home runs are all considered extra-base hits. They are a good stat to look at to evaluate an offensive player's power -- and in some cases, his speed. An extra-base hit is typically a ball that is hit very hard, and it often goes to the outfield wall. (Obviously, in the case of a home run, it usually goes over the wall). Speedier hitters have a slight advantage in attaining extra-base hits because they can use their foot speed to reach second base faster. Extra-base-hit totals can also be used to evaluate pitchers, although this is done less frequently. In that case, it is referred to as extra-base hits against. In A Call \"extra bags,\" \"long hit\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "長打、XBH",
+  "zh_tags": ""
+ },
+ {
+  "slug": "error",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/error",
+  "definition": "A fielder is given an error if, in the judgment of the official scorer, he fails to convert an out on a play that an average fielder should have made. Fielders can also be given errors if they make a poor play that allows one or more runners to advance on the bases. A batter does not necessarily need to reach base for a fielder to be given an error. If he drops a foul ball that extends an at-bat, that fielder can also be assessed an error. Defensive errors are a factor in some statistical equations. For instance, batters do not receive RBIs for any runs that would not have scored without the help of an error. And pitchers are not assessed any earned runs for runs that would not have scored without the error. The league leaders in errors are typically shortstops and third basemen, who have to deal with a wide array of tricky ground balls and tough throws across the diamond. There is no classification of errors either. So a shortstop who makes a nice play on a ball but throws it away, allowing the batter to advance to second, is given an error, much in the same way an outfielder would be if he dropped an easy fly ball. In A Call \"blunder,\" \"booted it,\" \"miscue,\" \"mishap,\" \"E\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "失誤、E",
+  "zh_tags": ""
+ },
+ {
+  "slug": "caught-stealing",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/caught-stealing",
+  "definition": "A caught stealing occurs when a runner attempts to steal but is tagged out before reaching second base, third base or home plate. This typically happens after a pitch, when a catcher throws the ball to the fielder at the base before the runner reaches it. But it can also happen before a pitch, typically when a pitcher throws the ball to first base for a pickoff attempt but the batter has already left for second. Many different factors go into a caught stealing. Namely: a pitcher's quick release to home plate, a catcher's quick transfer and throw, a good tag by the fielder receiving the ball and a poor jump -- or slow first step -- by the baserunner. If a runner is thrown out trying to advance on a wild pitch or a passed ball, this does not count as a caught stealing. Similarly, a runner who is picked off while diving back to a base has not been \"caught stealing\" because he never attempted to steal in the first place. If a batter steals a base safely but is tagged when he comes off the base before fully gaining his balance, it still counts as a caught stealing, because he was never established on the base. Baseball's caught-stealing leaders are typically some of the fastest players in the game, as such players attempt to steal the most bases. When a catcher gets an assist on a caught stealing, he is awarded a catcher caught stealing (CCS). He is also awarded a CCS if the recipient drops his throw for an error and the official scorer judges that the runner would have been out had the ball been caught. However, when a runner is thrown out trying to advance on a wild pitch or a passed ball, a catcher caught stealing is not awarded. In A Call \"nailed,\" \"thrown out,\" \"nabbed,\" \"hosed\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "盜壘失敗、CS",
+  "zh_tags": ""
+ },
+ {
+  "slug": "walks-and-hits-per-inning-pitched",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/walks-and-hits-per-inning-pitched",
+  "definition": "WHIP is one of the most commonly used statistics for evaluating a pitcher's performance. The statistic shows how well a pitcher has kept runners off the basepaths, one of his main goals. The formula is simple enough -- it's the sum of a pitcher's walks and hits, divided by his total innings pitched. The pitchers with the lowest WHIPs are generally the best pitchers in the league -- which makes sense, because the best pitchers should be able to prevent baserunners. However, WHIP does not consider the way in which a hitter reached base. (Obviously, home runs are more harmful to pitchers than walks.) Hit batsmen, errors and hitters who reach via fielder's choice do not count against a pitcher's WHIP.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "每局被上壘率、WHIP",
+  "zh_tags": ""
+ },
+ {
+  "slug": "on-base-plus-slugging",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/on-base-plus-slugging",
+  "definition": "OPS adds on-base percentage and slugging percentage to get one number that unites the two. It's meant to combine how well a hitter can reach base, with how well he can hit for average and for power. It can also be used in evaluating pitchers; when used in that context, it is referred to as OPS against. OPS leaders: All-time | Single-season | Current season Babe Ruth (left) ranks first all-time in AL-NL history with a career 1.164 OPS, while longtime Yankees teammate Lou Gehrig is third at 1.079. Ted Williams is second with a 1.116 lifetime OPS. (AP)",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "整體攻擊指數、OPS",
+  "zh_tags": ""
+ },
+ {
+  "slug": "slugging-percentage",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/slugging-percentage",
+  "definition": "Slugging percentage represents the total number of bases a player records per at-bat. Unlike on-base percentage, slugging percentage deals only with hits and does not include walks and hit-by-pitches in its equation. Slugging percentage differs from batting average in that all hits are not valued equally. While batting average is calculated by dividing the total number of hits by the total number of at-bats, the formula for slugging percentage is: (1B + 2Bx2 + 3Bx3 + HRx4)/AB. Although a double is not worth exactly twice as much as a single in the context of scoring runs, slugging percentage is still one of the best evaluators of power, because it accounts for more than just home runs. Slugging percentage can also be applied as an evaluative tool for pitchers, although this is done less frequently. In such cases, it is referred to as slugging-percentage against. In A Call \"slugging,\" as a verb: \"to slug\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "長打率、SLG",
+  "zh_tags": ""
+ },
+ {
+  "slug": "on-base-percentage",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/on-base-percentage",
+  "definition": "OBP refers to how frequently a batter reaches base per plate appearance. Times on base include hits, walks and hit-by-pitches, but do not include errors, times reached on a fielder's choice or a dropped third strike. (Separately, sacrifice bunts are removed from the equation entirely, because it is rarely a hitter's decision to sacrifice himself, but rather a manager's choice as part of an in-game strategy.) A hitter's goal is to avoid making an out, and on-base percentage shows which hitters have accomplished that task the best. On-base percentage can also be applied as an evaluative tool for pitchers, although this is done less frequently. In such cases, it is referred to as on-base against.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "上壘率、OBP",
+  "zh_tags": ""
+ },
+ {
+  "slug": "earned-run",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/earned-run",
+  "definition": "An earned run is any run that scores against a pitcher without the benefit of an error or a passed ball. Often, it is the judgment of the official scorer as to whether a specific run would've scored without the defensive mishap. If a pitcher exits a game with runners on base, any earned runs scored by those runners will count against him. Earned runs is the key counting statistic used in ERA, the most widely accepted barometer of a pitcher's success. If there are no errors or passed balls in a given inning or game, all the runs in that inning or game are earned runs. In A Call \"He allowed X earned\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "自責分、ER",
+  "zh_tags": ""
+ },
+ {
+  "slug": "earned-run-average",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/earned-run-average",
+  "definition": "Earned run average represents the number of earned runs a pitcher allows per nine innings -- with earned runs being any runs that scored without the aid of an error or a passed ball. ERA is the most commonly accepted statistical tool for evaluating pitchers. The formula for finding ERA is: 9 x earned runs / innings pitched. If a pitcher exits a game with runners on base, any earned runs scored by those runners will count against him. ERA should be an ideal evaluation of pitchers. The goal of pitching is to prevent runs from scoring, and ERA tells us basically how well a pitcher does that. How many runs does he allow, on average, that are his fault in a given game? But there are a few flaws with ERA, because so many different factors can affect it. While defensive mistakes are taken into account, great defensive plays are not. So a pitcher with an average defense is at a disadvantage to a pitcher with a great defense. It's also hard to evaluate ERA across the two leagues in Major League Baseball, because the absence of a designated hitter in the National League tends to keep pitchers' ERAs lower. Even the ballpark in which a pitcher pitches can affect a pitcher's ERA because certain stadiums are more conducive to run scoring. Still, ERA is a useful tool for measuring a starting pitcher's success. However, it's not quite as effective in measuring relief pitchers, who often pitch only fractions of an inning -- sometimes leaving their ERA in the hands of other relievers. Even relief pitchers who pitch a full inning tend to exert all their energy on those three outs, instead of spreading it out over the course of a game. This means relievers generally have lower ERAs than starting pitchers.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "防禦率、ERA",
+  "zh_tags": ""
+ },
+ {
+  "slug": "complete-game",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/complete-game",
+  "definition": "A pitcher earns a complete game if he pitches the entire game for his team regardless of how long it lasts. If the game is shortened by rain or if it lasts into extra innings, it counts as a complete game if the pitcher was the only pitcher to record an appearance for his team. Complete games are considered valuable in baseball for a variety of reasons. First of all, if a pitcher hurls a complete game, it generally means he pitched well -- usually well enough for a victory and sometimes even well enough for a shutout (a complete game with no runs allowed). But complete games are also important because they give the bullpen an entire day of rest, keeping it fresh for the future. Typically, the league leaders in complete games are pitchers who can keep their pitch counts low and avoid walks (and sometimes strikeouts, too, because strikeouts typically require more pitches to achieve than other types of outs). It takes a major effort for a pitcher to toss a complete game, as fatigue generally sets in during the later innings. As bullpens have grown in importance over the past few decades, complete games have become increasingly rare. In A Call \"goes the distance\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "完投、CG",
+  "zh_tags": ""
+ },
+ {
+  "slug": "plate-appearance",
+  "category": "standard-stats",
+  "url": "https://www.mlb.com/glossary/standard-stats/plate-appearance",
+  "definition": "A plate appearance refers to a batter's turn at the plate. Each completed turn batting is one plate appearance. Plate appearances can often be confused with at-bats. But unlike with at-bats -- which only occur on certain results -- a plate appearance takes into account every single time a batter comes up and a result between batter and pitcher is obtained. Total plate appearances are used to determine which players have qualified for the batting title; at-bats are not used for this purpose, even though at-bats are used to decipher batting average. This rule is in place because not every plate appearance results in an at-bat, and some hitters -- those who walk and are hit by pitches more frequently -- might not qualify for certain statistical leaderboards if only their at-bats were considered. The total plate appearances for a team in a game should equal its runs, men left on base and men put out. A batter does not receive a plate appearance if a runner is thrown out on the bases to end the inning while he is at bat, or if the game-winning run scores on a balk, wild pitch or passed ball while he is at bat. In A Call \"times to the plate,\" \"appearances\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "打席、PA",
+  "zh_tags": ""
+ },
+ {
+  "slug": "10-day-injured-list",
+  "category": "injuries",
+  "url": "https://www.mlb.com/glossary/injuries/10-day-injured-list",
+  "definition": "The 10-day injured list allows clubs to remove injured position players from the 26-man active roster while keeping them on the 40-man roster. There is a separate 15-day injured list for pitchers and two-way players. Players can be placed on the 10-day injured list for any type of injury, though players with concussion symptoms are first sent to the 7-day injured list. Players on the 10-day injured list must remain out of action for at least 10 days, though a player can also stay on the list for considerably longer than 10 days, if necessary. Players may be placed on the 10-day injured list \"retroactively,\" meaning the stint is backdated to the day after the last date on which the player appeared in a game. The maximum an IL stint can be backdated is three days, even if a player hasn't appeared in a game for longer than that. For instance, if a player last played on June 1 but isn't placed on the 10-day IL until June 7, the player's team can backdate the 10-day IL stint to June 4. He would be eligible to return from the IL on June 14. History After the 2018 season, the 7-day disabled list (or \"DL\"), 10-day disabled list and 60-day disabled list were renamed, becoming the 7-day injured list, the 10-day injured list and the 60-day injured list. As part of the 2017-21 Collective Bargaining Agreement, the 10-day injured list replaced the 15-day injured list as the shortest option for non-concussion injuries. Baseball had a 10-day injured list at various points through its history before it was dropped in 1984. MLB brought back the 15-day IL for pitchers and two-way players in 2022, with the 10-day IL remaining in place for position players.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "10 天傷兵名單、IL10",
+  "zh_tags": ""
+ },
+ {
+  "slug": "15-day-injured-list",
+  "category": "injuries",
+  "url": "https://www.mlb.com/glossary/injuries/15-day-injured-list",
+  "definition": "The 15-day injured list is specifically for pitchers and two-way players. It allows clubs to remove injured pitchers and two-way players from the 26-man active roster while keeping them on the 40-man roster. Players on the 15-day injured list must remain out of action for at least 15 days, though a player can also stay on the list for considerably longer than 15 days, if necessary. Players may be placed on the 15-day injured list \"retroactively,\" meaning the stint is backdated to the day after the last date on which the player appeared in a game. The maximum an IL stint can be backdated is three days, even if a player hasn't appeared in a game for longer than that. For instance, if a player last played on June 1 but isn't placed on the 10-day IL until June 7, the player's team can backdate the 10-day IL stint to June 4. He would be eligible to return from the IL on June 19. History As part of the 2017-21 Collective Bargaining Agreement, the 10-day injured list replaced the 15-day injured list as the shortest option for non-concussion injuries. Baseball had a 10-day injured list at various points through its history before it was dropped in 1984. MLB brought back the 15-day IL for pitchers and two-way players in 2022, with the 10-day IL remaining in place for position players. MLB teams must designate every player on the active roster as either a pitcher or a position player and are limited to carrying 13 pitchers on the active roster (14 pitchers from Sept. 1 through the end of the regular season). Those designated as position players are unable to pitch unless it is extra innings or their team is ahead or trailing by more than six runs when they take the mound. Teams can also designate players as two-way players if they meet certain criteria. Two-way players are able to pitch in any situation but don't count toward the active roster's pitcher total.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "15 天傷兵名單、IL15",
+  "zh_tags": ""
+ },
+ {
+  "slug": "60-day-injured-list",
+  "category": "injuries",
+  "url": "https://www.mlb.com/glossary/injuries/60-day-injured-list",
+  "definition": "The 60-day injured list is the longest of the Major League Baseball injured lists. Players placed on the 60-day injured must remain on it for a minimum of 60 days and are temporarily removed from a club's 40-man roster, which often makes the list a last resort for clubs. If a club doesn't need a 40-man roster spot to replace an injured player, the player may be kept on the 10-day injured list longer than 60 days rather than being transferred to the 60-day injured list. That way, the club won't need to risk losing another player by going through the process to clear a spot on the 40-man roster when the injured player is ready to return. All players are eligible for the 60-day IL, unlike the 10-day IL, which is only for position players, and the 15-day IL, which is for pitchers and two-way players. History After the 2018 season, the 7-day disabled list (or \"DL\"), 10-day disabled list and 60-day disabled list were renamed, becoming the 7-day injured list, the 10-day injured list and the 60-day injured list. The decision to change the 15-day injured list to the 10-day injured list as the shortest IL option for non-concussion injuries prior to the 2017 season did not affect the parameters of the 7-day injured list or the 60-day injured list. MLB brought back the 15-day IL for pitchers and two-way players in 2022, with the 10-day IL remaining in place for position players. Again, the parameters of the 7-day IL and 60-day IL were unaffected.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "60 天傷兵名單、IL60",
+  "zh_tags": ""
+ },
+ {
+  "slug": "tommy-john-surgery",
+  "category": "injuries",
+  "url": "https://www.mlb.com/glossary/injuries/tommy-john-surgery",
+  "definition": "Tommy John surgery is a procedure in which a partial or fully torn ulnar collateral ligament on the medial side of the elbow is replaced with a tendon from another part of a patient's body or from a cadaver. The procedure was first performed by Dr. Frank Jobe on Dodgers pitcher Tommy John in September 1974. Taking a tendon from John's wrist, Jobe drilled holes into John's ulna and humerus bones and grafted the tendon in a basic figure-eight design, held in place by anchors. Jobe said in 2013 that he gave the procedure \"about a one in 100 chance\" of working at the time. John returned to big league action in April 1976. The second Tommy John surgery wasn't done until 1978, when pitcher Brent Strom was operated on by Jobe. Tommy John surgery has become much more common in the years since then. The procedure has revolutionized the game, making it possible and even probable to return from an injury that previously was likely to end a career. As of June 2017, 86 percent of all players who had reportedly undergone Tommy John surgery had at the very least returned to the competition level they were at prior to the procedure. For example, a Triple-A pitcher who had Tommy John surgery and subsequently made it back to Triple-A or appeared in the Majors would count toward the 86 percent of successful cases. Typical recovery time Pitchers who have undergone Tommy John surgery are usually given a recovery timetable of 12 to 18 months. The recovery time is much less certain for those undergoing the procedure for a second time, though fewer than 90 players are known to have had the surgery more than once, as of August 2017. A experimental procedure known as \"primary repair\" has emerged as a potential alternative to Tommy John surgery, offering a shorter recovery time. The procedure uses a technique, pioneered by Dr. Gordon Mackay, in which a product called SutureTape is attached to two screws inserted into the bones at each end of a ligament or tendon, providing a framework against which the ligament or tendon can heal. Because the SutureTape is porous, the damaged ligament or tendon grows through the lattice of the SutureTape and is supported by it.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "Tommy John 手術、韌帶重建手術",
+  "zh_tags": ""
+ },
+ {
+  "slug": "steamer",
+  "category": "projection-systems",
+  "url": "https://www.mlb.com/glossary/projection-systems/steamer",
+  "definition": "Steamer is a system of projections developed by Jared Cross -- a high school science teacher in Brooklyn -- and two of his former students, Dash Davidson and Peter Rosenbloom. It is currently used by Fangraphs as its primary projection system for individual players. According to Steamer's website, the projection system got its name because St. Ann's High School goes by the nickname the \"Steamers.\" The system began simply as part of an independent research program at the high school, on which Davidson and Rosenbloom teamed up with Cross. Like other projection systems, Steamer uses past performance and aging trends to develop a future projection for players. It also uses pitch-tracking data to help forecast pitchers. On Fangraphs, the projections are updated daily and predict each player's numbers over the course of the remainder of the season. Obviously, no one is claiming that every one of Steamer's predictions will come true, but it is widely regarded as one of the most accurate predictors in the industry.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "Steamer 成績預測系統",
+  "zh_tags": "成績預測、下半季預測"
+ },
+ {
+  "slug": "three-true-outcomes",
+  "category": "idioms",
+  "url": "https://www.mlb.com/glossary/idioms/three-true-outcomes",
+  "definition": "The \"three true outcomes\" in baseball are said to be a home run, a walk or a strikeout due to the fact that none of the three, with the rare exception of an inside-the-park home run or a strikeout with a dropped third strike, involve the defense beyond the pitcher or the catcher. The phrase, which was coined by baseball writer and historian Christina Kahrl, can also be used as an adjective, calling someone a \"three-true-outcomes player.\" Players with well above-average power, walk rates and strikeout tendencies often bear that description.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "三真結果（全壘打、保送、三振）",
+  "zh_tags": ""
+ },
+ {
+  "slug": "opener",
+  "category": "idioms",
+  "url": "https://www.mlb.com/glossary/idioms/opener",
+  "definition": "An \"opener\" is a pitcher -- normally a reliever -- who starts a game for purposes of matching up against the top of the opponent's lineup in the first inning, which has traditionally been the highest-scoring inning, before being relieved by a pitcher who would otherwise function as a starter. This allows for a team to counter its opponent's first three batters with the pitcher it feels has the best chance for success against them. The second pitcher (often called the headliner) usually pitches the bulk of the game, potentially relieved in the later innings due to high-leverage situations or high pitch count.",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "開局投手、Opener",
+  "zh_tags": ""
+ },
+ {
+  "slug": "slash-line",
+  "category": "miscellaneous",
+  "url": "https://www.mlb.com/glossary/miscellaneous/slash-line",
+  "definition": "Slash line is a colloquial term used to represent a player's batting average, on-base percentage and slugging percentage. Those three stats are often referenced together in baseball media with forward slashes separating them, which is where the term slash line comes from. A slash line is presented with a player's batting average first, on-base percentage second and slugging percentage third (AVG/OBP/SLG). The latter two stats are added together to generate a player's OPS (on-base plus slugging). \"Slashed\" is also sometimes used as a shorthand way to say a player produced a specific slash line, as in \"Player A slashed .300/.400/.500 last season.\"",
+  "why_useful": "",
+  "in_the_field": "",
+  "zh_names": "打擊三圍、slash line",
+  "zh_tags": ""
+ }
+]

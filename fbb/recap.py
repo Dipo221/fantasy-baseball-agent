@@ -16,7 +16,7 @@ from opencc import OpenCC
 from . import llm
 from .constants import GAMES
 
-RECAP_VERSION = "v14"          # 改了戰報流程或檢查就加一號；批次程式會重跑舊版本產生的週
+RECAP_VERSION = "v15"          # 改了戰報流程或檢查就加一號；批次程式會重跑舊版本產生的週
 WEEKDAY = "一二三四五六日"
 _s2tw = OpenCC("s2tw")
 
@@ -344,6 +344,26 @@ def numbers_not_in_facts(text, facts):
 LEAD_WORDS = ("翻盤", "逆轉", "逆襲", "反超", "超前", "反攻", "拿回領先", "重新領先")
 TREND_WORDS = ("領先擴大", "領先縮小", "落後擴大", "落後縮小")
 DAY_RE = re.compile(r"第\s*(\d+)\s*天")
+DAY_LIST_RE = re.compile(r"第\s*(\d+)((?:\s*(?:、|,|，|與|和|及|至|到|~|～|-|–|—)\s*第?\s*\d+)*)\s*天")
+
+
+def days_in(sent):
+    """句子提到的第幾天，看得懂「第 5、6 天」「第 5 至 7 天」「第 5 天與第 6 天」。"""
+    out = []
+    for m in DAY_LIST_RE.finditer(sent):
+        nums = [int(m.group(1))] + [int(x) for x in re.findall(r"\d+", m.group(2))]
+        if re.search(r"至|到|~|～|-|–|—", m.group(2)) and len(nums) == 2:
+            nums = list(range(nums[0], nums[1] + 1))
+        out += nums
+    return out
+
+
+NEGATION_RE = re.compile(r"(?:未|沒|沒有|無法|未能|難以|不)(?:能)?$")
+
+
+def lead_words_in(sent):
+    """句子裡用到的逆轉類詞（「雖未翻盤」「無法逆轉」這種否定說法不算）。"""
+    return [w for w in LEAD_WORDS for m in re.finditer(w, sent) if not NEGATION_RE.search(sent[max(0, m.start() - 3):m.start()])]
 
 
 def sentences(text):
@@ -356,7 +376,7 @@ def sentences_with_days(text):
     for para in re.split(r"\n\s*\n", text):
         current = []
         for sent in sentences(para):
-            days = [int(n) for n in DAY_RE.findall(sent)] or current
+            days = days_in(sent) or current
             current = days
             out.append((sent, days))
     return out
@@ -367,17 +387,18 @@ def lead_claim_errors(text, facts):
     leaders = ["平手"] + [d["leader_after_day"] for d in facts["daily"]]
     errors = []
     for sent, nums in sentences_with_days(text):          # 句子沒寫第幾天，就沿用同一段前面提到的那天
-        words = [w for w in LEAD_WORDS if w in sent]
+        words = lead_words_in(sent)
         days = [n for n in nums if 1 <= n < len(leaders)]
         if not words or not days:
             continue
-        n = days[-1]                              # 一句提到好幾天時，以最後提到的那天為準
+        changed = [d for d in days if leaders[d] not in (leaders[d - 1], "平手")]
+        n = days[-1]
         before, after = leaders[n - 1], leaders[n]
-        if after == before or after == "平手":
+        if not changed:                           # 一句提到好幾天時，其中任何一天真的換人領先就算對
             errors.append(f"「{sent}」用了「{words[0]}」，但第 {n} 天結束後領先的是{after}（前一天是{before}），沒有換人領先")
     # 整週都沒有換人領先：全文（包括標題）都不能出現逆轉類的詞
     if not any("反超" in d["situation"] for d in facts["daily"]):
-        used = sorted({w for w in LEAD_WORDS if w in text})
+        used = sorted({w for sn in sentences(text) for w in lead_words_in(sn)})
         if used:
             errors.append(f"本週沒有任何一天換人領先，不能用「{'、'.join(used)}」（標題也一樣）")
     # 「領先擴大／落後縮小」要和當天的 situation 一致
@@ -539,9 +560,10 @@ def best_player_errors(text, facts):
                 continue
             before = sent[:m.start()]
             near = max(((before.rfind(n), n) for n in all_names if n in before), default=(-1, None))[1]
-            want = names.get(f"第{days[0]}天")
-            if near and want and near != want:
-                errors.append(f"「{sent}」說 {near} 是全場最高，但第 {days[0]} 天全場最高是 {want}")
+            wants = {d: names.get(f"第{d}天") for d in days if names.get(f"第{d}天")}
+            if near and wants and near not in wants.values():      # 提到好幾天時，符合其中一天就算對
+                d = days[-1] if days[-1] in wants else next(iter(wants))
+                errors.append(f"「{sent}」說 {near} 是全場最高，但第 {d} 天全場最高是 {wants[d]}")
     return errors
 
 

@@ -10,3 +10,5 @@ cache_raw/
 繳交說明*.md
 截圖/
 .venv/
+data/glossary/index_vectors.npy
+data/glossary/index_meta.json

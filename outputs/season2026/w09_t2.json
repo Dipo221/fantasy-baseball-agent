@@ -1,0 +1,691 @@
+{
+ "version": "v14",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 9,
+  "stage": "例行賽",
+  "dates": "2026-05-25 ~ 2026-05-31",
+  "my_team": "Merrill Madness",
+  "opponent": "YU's Cool Team",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "14-8-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [],
+  "final_score": {
+   "my": 408.0,
+   "opp": 473.5,
+   "margin": -65.5,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（5/25 週一）",
+    "my_points": 43.5,
+    "opp_points": 62.5,
+    "day_margin": -19.0,
+    "cumulative_margin": -19.0,
+    "leader_after_day": "對手",
+    "situation": "開始落後 19 分",
+    "day_summary": "我方單日得 43.5 分、對手單日得 62.5 分，對手單日淨勝 19 分",
+    "my_best_player": {
+     "name": "Zebby Matthews",
+     "points": 15.0
+    },
+    "opp_best_player": {
+     "name": "Jacob Misiorowski",
+     "points": 31.0
+    },
+    "best_player_both_teams": {
+     "name": "Jacob Misiorowski",
+     "points": 31.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（5/26 週二）",
+    "my_points": 95.5,
+    "opp_points": 71.5,
+    "day_margin": 24.0,
+    "cumulative_margin": 5.0,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 19 分變成領先 5 分",
+    "day_summary": "我方單日得 95.5 分、對手單日得 71.5 分，我方單日淨勝 24 分",
+    "my_best_player": {
+     "name": "Joe Ryan",
+     "points": 26.0
+    },
+    "opp_best_player": {
+     "name": "Cam Schlittler",
+     "points": 20.0
+    },
+    "best_player_both_teams": {
+     "name": "Joe Ryan",
+     "points": 26.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（5/27 週三）",
+    "my_points": 52.5,
+    "opp_points": 40.5,
+    "day_margin": 12.0,
+    "cumulative_margin": 17.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 5 分變成領先 17 分",
+    "day_summary": "我方單日得 52.5 分、對手單日得 40.5 分，我方單日淨勝 12 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 17.0
+    },
+    "opp_best_player": {
+     "name": "Eury Perez",
+     "points": 18.0
+    },
+    "best_player_both_teams": {
+     "name": "Eury Perez",
+     "points": 18.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（5/28 週四）",
+    "my_points": 15.0,
+    "opp_points": 65.0,
+    "day_margin": -50.0,
+    "cumulative_margin": -33.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 17 分變成落後 33 分",
+    "day_summary": "我方單日得 15 分、對手單日得 65 分，對手單日淨勝 50 分",
+    "my_best_player": {
+     "name": "Jack Flaherty",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Nathan Eovaldi",
+     "points": 14.0
+    },
+    "best_player_both_teams": {
+     "name": "Jack Flaherty",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（5/29 週五）",
+    "my_points": 71.5,
+    "opp_points": 40.0,
+    "day_margin": 31.5,
+    "cumulative_margin": -1.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 33 分變成落後 1.5 分",
+    "day_summary": "我方單日得 71.5 分、對手單日得 40 分，我方單日淨勝 31.5 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Justin Wrobleski",
+     "points": 29.0
+    },
+    "best_player_both_teams": {
+     "name": "Justin Wrobleski",
+     "points": 29.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（5/30 週六）",
+    "my_points": 48.5,
+    "opp_points": 103.0,
+    "day_margin": -54.5,
+    "cumulative_margin": -56.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 1.5 分變成落後 56 分",
+    "day_summary": "我方單日得 48.5 分、對手單日得 103 分，對手單日淨勝 54.5 分",
+    "my_best_player": {
+     "name": "Shea Langeliers",
+     "points": 10.0
+    },
+    "opp_best_player": {
+     "name": "Brandon Young",
+     "points": 19.0
+    },
+    "best_player_both_teams": {
+     "name": "Brandon Young",
+     "points": 19.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（5/31 週日）",
+    "my_points": 81.5,
+    "opp_points": 91.0,
+    "day_margin": -9.5,
+    "cumulative_margin": -65.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 56 分變成落後 65.5 分",
+    "day_summary": "我方單日得 81.5 分、對手單日得 91 分，對手單日淨勝 9.5 分",
+    "my_best_player": {
+     "name": "Matthew Liberatore",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Jacob Misiorowski",
+     "points": 28.0
+    },
+    "best_player_both_teams": {
+     "name": "Jacob Misiorowski",
+     "points": 28.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 2 天（5/26 週二）",
+    "第 4 天（5/28 週四）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 65.5,
+   "after": "第 7 天（5/31 週日）"
+  },
+  "largest_lead": {
+   "points": 17.0,
+   "after": "第 3 天（5/27 週三）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Jonathan Aranda",
+    "points": 37.5,
+    "games_played": 6
+   },
+   {
+    "name": "Jarren Duran",
+    "points": 33.5,
+    "games_played": 6
+   },
+   {
+    "name": "Joe Ryan",
+    "points": 26.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Jacob Misiorowski",
+    "points": 59.0,
+    "games_played": 2
+   },
+   {
+    "name": "Tyler Soderstrom",
+    "points": 34.5,
+    "games_played": 6
+   },
+   {
+    "name": "Will Warren",
+    "points": 30.0,
+    "games_played": 2
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（5/31 週日）",
+   "my_points": 81.5,
+   "opp_points": 91.0,
+   "my_top": [
+    {
+     "name": "Matthew Liberatore",
+     "points": 16.0,
+     "line": "5.1 局、3 安、0 責失、1 保送、4 K、勝投"
+    },
+    {
+     "name": "Rafael Devers",
+     "points": 14.5,
+     "line": "6 打數 4 安、3 二壘安打、4 得分、1 打點、1 保送、1 三振"
+    },
+    {
+     "name": "Jarren Duran",
+     "points": 11.0,
+     "line": "3 打數 1 安、1 全壘打、2 得分、1 打點、2 保送"
+    },
+    {
+     "name": "Ranger Suarez",
+     "points": 11.0,
+     "line": "5 局、8 安、4 責失、2 保送、10 K"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Matthew Liberatore",
+     "Rafael Devers",
+     "Jarren Duran",
+     "Ranger Suarez"
+    ],
+    "points": 52.5,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Jonathan Aranda",
+     "points": 37.5,
+     "games_played": 6
+    },
+    "對手": {
+     "name": "Jacob Misiorowski",
+     "points": 59.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 5 天（5/29 週五）",
+    "margin": 31.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 6 天（5/30 週六）",
+    "margin": 54.5
+   },
+   "first_day_my_team_won_the_day": "第 2 天（5/26 週二）",
+   "days_my_team_won": 3,
+   "days_opp_won": 4,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 1 天（5/25 週一）",
+    "name": "Jacob Misiorowski",
+    "points": 31.0,
+    "line": "7 局、2 安、1 責失、1 保送、12 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 2 天（5/26 週二）",
+    "name": "Joe Ryan",
+    "points": 26.0,
+    "line": "7.2 局、5 安、2 責失、0 保送、9 K、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 1 天（5/25 週一）",
+    "name": "Jacob Misiorowski",
+    "points": 31.0,
+    "line": "7 局、2 安、1 責失、1 保送、12 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -36.0,
+    "negative_games": {
+     "count": 20,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 1 天（5/25 週一）",
+      "name": "Brent Rooker",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Brent Rooker 第 1 天（5/25 週一）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 1 天（5/25 週一）",
+      "name": "Jackson Merrill",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jackson Merrill 第 1 天（5/25 週一）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 5 天（5/29 週五）",
+      "name": "Bryce Harper",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Bryce Harper 第 5 天（5/29 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jarren Duran",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Jarren Duran 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Brent Rooker",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Brent Rooker 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（5/31 週日）",
+      "name": "Zebby Matthews",
+      "earned_runs": 7,
+      "points": 3.0,
+      "line": "4.1 局、6 安、7 責失、2 保送、7 K、敗投",
+      "summary": "Zebby Matthews 第 7 天（5/31 週日）：4.1 局、6 安、7 責失、2 保送、7 K、敗投，得 3 分"
+     },
+     {
+      "day": "第 5 天（5/29 週五）",
+      "name": "Jared Jones",
+      "earned_runs": 5,
+      "points": 3.0,
+      "line": "4.1 局、7 安、5 責失、2 保送、6 K",
+      "summary": "Jared Jones 第 5 天（5/29 週五）：4.1 局、7 安、5 責失、2 保送、6 K，得 3 分"
+     },
+     {
+      "day": "第 2 天（5/26 週二）",
+      "name": "Ranger Suarez",
+      "earned_runs": 5,
+      "points": 4.0,
+      "line": "5 局、6 安、5 責失、3 保送、4 K、敗投",
+      "summary": "Ranger Suarez 第 2 天（5/26 週二）：5 局、6 安、5 責失、3 保送、4 K、敗投，得 4 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Tanner Gordon",
+     "points": 0.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -37.5,
+    "negative_games": {
+     "count": 15,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 1 天（5/25 週一）",
+      "name": "Elly De La Cruz",
+      "points": -6.0,
+      "line": "5 打數 0 安、4 三振",
+      "summary": "Elly De La Cruz 第 1 天（5/25 週一）：5 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 5 天（5/29 週五）",
+      "name": "Lucas Giolito",
+      "points": -6.0,
+      "line": "2.2 局、5 安、4 責失、4 保送、1 K",
+      "summary": "Lucas Giolito 第 5 天（5/29 週五）：2.2 局、5 安、4 責失、4 保送、1 K，得 -6 分"
+     },
+     {
+      "day": "第 2 天（5/26 週二）",
+      "name": "Nick Kurtz",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Nick Kurtz 第 2 天（5/26 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Elly De La Cruz",
+      "strikeouts": 11,
+      "points_lost_to_strikeouts": -16.5,
+      "summary": "Elly De La Cruz 整週被三振 11 次，三振被扣 16.5 分"
+     },
+     {
+      "name": "Nick Kurtz",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Nick Kurtz 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 4 天（5/28 週四）",
+      "name": "Nathan Eovaldi",
+      "earned_runs": 5,
+      "points": 14.0,
+      "line": "7 局、4 安、5 責失、2 保送、6 K、敗投",
+      "summary": "Nathan Eovaldi 第 4 天（5/28 週四）：7 局、4 安、5 責失、2 保送、6 K、敗投，得 14 分"
+     },
+     {
+      "day": "第 5 天（5/29 週五）",
+      "name": "Lucas Giolito",
+      "earned_runs": 4,
+      "points": -6.0,
+      "line": "2.2 局、5 安、4 責失、4 保送、1 K",
+      "summary": "Lucas Giolito 第 5 天（5/29 週五）：2.2 局、5 安、4 責失、4 保送、1 K，得 -6 分"
+     },
+     {
+      "day": "第 7 天（5/31 週日）",
+      "name": "Andrew Painter",
+      "earned_runs": 4,
+      "points": -1.0,
+      "line": "3.1 局、7 安、4 責失、1 保送、3 K、敗投",
+      "summary": "Andrew Painter 第 7 天（5/31 週日）：3.1 局、7 安、4 責失、1 保送、3 K、敗投，得 -1 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Lucas Giolito",
+     "points": -6.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 1 天（5/25 週一）",
+    "name": "Jacob Misiorowski",
+    "points": 31.0,
+    "line": "7 局、2 安、1 責失、1 保送、12 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（5/26 週二）",
+    "name": "Joe Ryan",
+    "points": 26.0,
+    "line": "7.2 局、5 安、2 責失、0 保送、9 K、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（5/26 週二）",
+    "name": "Emerson Hancock",
+    "points": 20.0,
+    "line": "6 局、1 安、0 責失、2 保送、3 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（5/26 週二）",
+    "name": "Shane Baz",
+    "points": 22.0,
+    "line": "7 局、7 安、1 責失、2 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 2 天（5/26 週二）",
+    "name": "Cam Schlittler",
+    "points": 20.0,
+    "line": "6 局、4 安、1 責失、0 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（5/29 週五）",
+    "name": "Justin Wrobleski",
+    "points": 29.0,
+    "line": "7 局、1 安、1 責失、0 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/31 週日）",
+    "name": "Yoshinobu Yamamoto",
+    "points": 20.0,
+    "line": "5.1 局、4 安、0 責失、2 保送、10 K、勝投"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（5/31 週日）",
+    "name": "Jacob Misiorowski",
+    "points": 28.0,
+    "line": "7 局、3 安、0 責失、0 保送、8 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "對手",
+    "day": "第 1 天（5/25 週一）",
+    "name": "Elly De La Cruz",
+    "points": -6.0,
+    "line": "5 打數 0 安、4 三振"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（5/29 週五）",
+    "name": "Lucas Giolito",
+    "points": -6.0,
+    "line": "2.2 局、5 安、4 責失、4 保送、1 K"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Aaron Nola",
+   "Andrew Painter",
+   "Aroldis Chapman",
+   "Brandon Young",
+   "Brent Rooker",
+   "Bryce Harper",
+   "Byron Buxton",
+   "Cam Schlittler",
+   "Dean Kremer",
+   "Elly De La Cruz",
+   "Emerson Hancock",
+   "Erik Sabrowski",
+   "Eury Perez",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Griffin Canning",
+   "J.T. Ginn",
+   "Jack Flaherty",
+   "Jackson Merrill",
+   "Jacob Misiorowski",
+   "Jacob Wilson",
+   "Jared Jones",
+   "Jarren Duran",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Jordan Lawlar",
+   "Justin Wrobleski",
+   "Ketel Marte",
+   "Kyle Leahy",
+   "Lucas Giolito",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matthew Liberatore",
+   "Michael Soroka",
+   "Mike Trout",
+   "Munetaka Murakami",
+   "Nathan Eovaldi",
+   "Nick Kurtz",
+   "Nick Pivetta",
+   "Ozzie Albies",
+   "Patrick Corbin",
+   "Payton Tolle",
+   "Pete Crow-Armstrong",
+   "Peter Lambert",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Riley O'Brien",
+   "Ryne Nelson",
+   "Samuel Basallo",
+   "Shane Baz",
+   "Shea Langeliers",
+   "Tanner Gordon",
+   "Tyler Mahle",
+   "Tyler Phillips",
+   "Tyler Soderstrom",
+   "Walker Buehler",
+   "Will Warren",
+   "Yoshinobu Yamamoto",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ],
+  "player_week_points": {
+   "Jonathan Aranda": 37.5,
+   "Jarren Duran": 33.5,
+   "Joe Ryan": 26.0,
+   "Shane Baz": 22.0,
+   "Rafael Devers": 21.5,
+   "Emerson Hancock": 20.0,
+   "Ketel Marte": 19.0,
+   "MacKenzie Gore": 19.0,
+   "Zebby Matthews": 18.0,
+   "Gregory Soto": 17.0,
+   "Michael Soroka": 17.0,
+   "Shea Langeliers": 16.0,
+   "Jack Flaherty": 16.0,
+   "Matthew Liberatore": 12.0,
+   "Geraldo Perdomo": 15.0,
+   "Ranger Suarez": 15.0,
+   "Walker Buehler": 13.0,
+   "Kyle Leahy": 10.0,
+   "Zack Wheeler": 8.0,
+   "Jackson Merrill": 7.5,
+   "Bryce Harper": 7.5,
+   "Tyler Phillips": 7.0,
+   "Grant Holmes": 6.0,
+   "Maikel Garcia": 5.5,
+   "Griffin Canning": 5.0,
+   "Ryne Nelson": 4.0,
+   "Brent Rooker": 3.0,
+   "Jared Jones": 3.0,
+   "Erik Sabrowski": 0.0,
+   "Tanner Gordon": 0.0,
+   "Jacob Misiorowski": 59.0,
+   "Tyler Soderstrom": 34.5,
+   "Will Warren": 30.0,
+   "Munetaka Murakami": 29.5,
+   "Justin Wrobleski": 29.0,
+   "Samuel Basallo": 28.0,
+   "Mike Trout": 24.5,
+   "Cam Schlittler": 20.0,
+   "Yoshinobu Yamamoto": 20.0,
+   "Aaron Nola": 19.0,
+   "Brandon Young": 19.0,
+   "Pete Crow-Armstrong": 18.0,
+   "Eury Perez": 18.0,
+   "Ozzie Albies": 17.5,
+   "J.T. Ginn": 17.0,
+   "Nick Kurtz": 15.0,
+   "Nathan Eovaldi": 14.0,
+   "Payton Tolle": 12.0,
+   "Patrick Corbin": 12.0,
+   "Byron Buxton": 9.0,
+   "Peter Lambert": 8.0,
+   "Tyler Mahle": 8.0,
+   "Riley O'Brien": 4.0,
+   "Aroldis Chapman": 4.0,
+   "Elly De La Cruz": -0.5,
+   "Andrew Painter": -1.0,
+   "Lucas Giolito": -6.0
+  }
+ },
+ "final": "**Merrill Madness 失守 408 分，YU's Cool Team 以 473.5 分逆轉取勝**\n\n本週七天的對決中，最終比分定格在 408 分對 473.5 分，我方以 65.5 分之差落敗。全場最高得分者為對手的 Jacob Misiorowski（31 分），而我方的 MVP 則是 Jonathan Aranda（37.5 分），對手的 MVP 為 Jacob Misiorowski（59 分）。\n\n### 先聲奪人：第 1 天（5/25 週一）\n比賽伊始，我方就開始落後 19 分，單日僅拿到 43.5 分，對手則以 62.5 分取得 19 分的淨勝。Jacob Misiorowski 成為全場最佳先發，拿下 31 分，奠定了對手的早期領先基調。\n\n### 逆轉關鍵：第 2 天（5/26 週二）\n第二天是本週唯一的反超時刻，我方以 95.5 分對 71.5 分的 24 分淨勝，將累計分差從落後 19 分變成領先 5 分。Joe Ryan 的 26 分成為雙方當天的最佳單日表現，為我方奠定短暫的領先。這也是本週我方首次贏得當天比賽。\n\n### 失守轉折：第 4 天（5/28 週四）\n然而在第 4 天，我方被反超——從領先 17 分跌至落後 33 分，單日僅得 15 分，對手狂砍 65 分。儘管 Jack Flaherty 個人拿下 16 分，但整體表現仍無法阻止對手的猛烈攻勢。\n\n### 追分與最終定局：第 5–7 天\n第 5 天我方縮小劣勢，單日淨勝 31.5 分，將落後縮至 1.5 分；但第 6 天和第 7 天的落後擴大讓局勢再度失控。第 6 天對手以 103 分的高分拉開 54.5 分差距，第 7 天再以 9.5 分的淨勝將最終落差擴大至 65.5 分，最終以 473.5 分鎖定勝局。\n\n### 本週雙方 MVP\n- **我方 MVP**：Jonathan Aranda（37.5 分，出賽 6 場）\n- **對手 MVP**：Jacob Misiorowski（59 分，出賽 2 場）\n\n### 扯後腿的「拖累」\n我方本週負分總計 -36.0，主要來自 20 次負分先發。最慘的三天分別是第 1 天的 Brent Rooker、Jackson Merrill（各 -4.5 分）以及第 5 天的 Bryce Harper（-4.5 分）。此外，Jarren Duran 本週被三振 9 次，扣走 13.5 分；Ranger Suarez 在第 2 天爆發 5 責失，僅得 4 分。投手方面，Zebby Matthews 在第 7 天被砍 7 責失，只拿到 3 分。\n\n對手方面，負分總計 -37.5，最慘的單日是第 1 天的 Elly De La Cruz（-6 分）與第 5 天的 Lucas Giolito（-6 分）。Elly De La Cruz 本週三振 11 次，扣掉 16.5 分。投手方面，Nathan Eovaldi 在第 4 天被砍 5 責失，仍保有 14 分的得分，算是「大爆炸」中唯一稍微保住分數的例外。\n\n雖然 Merrill Madness 在第 2 天一度翻盤，但隨後的連續失分讓對手在後半段奪回主導，最終以 65.5 分的差距落敗。下週若能減少負分先發與三振損失，仍有機會在聯盟中翻盤。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 失守 408 分，YU's Cool Team 以 473.5 分逆轉取勝**  \n\n本週七天的對決中，最終比分定格在 408 分對 473.5 分，我方以 65.5 分之差落敗。全場最高得分者為對手的 Jacob Misiorowski（31 分），而我方的 MVP 則是 Jonathan Aranda（37.5 分），對手的 MVP 為 Jacob Misiorowski（59 分）。\n\n### 先聲奪人：第 1 天（5/25 週一）  \n比賽伊始，我方就開始落後 19 分，單日僅拿到 43.5 分，對手則以 62.5 分取得 19 分的淨勝。Jacob Misiorowski 成為全場最佳先發，拿下 31 分，奠定了對手的早期領先基調。\n\n### 逆轉關鍵：第 2 天（5/26 週二）  \n第二天是本週唯一的反超時刻，我方以 95.5 分對 71.5 分的 24 分淨勝，將累計分差從落後 19 分變成領先 5 分。Joe Ryan 的 26 分成為雙方當天的最佳單日表現，為我方奠定短暫的領先。這也是本週我方首次贏得當天比賽。\n\n### 失守轉折：第 4 天（5/28 週四）  \n然而在第 4 天，我方被反超——從領先 17 分跌至落後 33 分，單日僅得 15 分，對手狂砍 65 分。儘管 Jack Flaherty 個人拿下 16 分，但整體表現仍無法阻止對手的猛烈攻勢。\n\n### 追分與最終定局：第 5–7 天  \n第 5 天我方縮小劣勢，單日淨勝 31.5 分，將落後縮至 1.5 分；但第 6 天和第 7 天的落後擴大讓局勢再度失控。第 6 天對手以 103 分的高分拉開 54.5 分差距，第 7 天再以 9.5 分的淨勝將最終落差擴大至 65.5 分，最終以 473.5 分鎖定勝局。\n\n### 本週雙方 MVP  \n- **我方 MVP**：Jonathan Aranda（37.5 分，出賽 6 場）  \n- **對手 MVP**：Jacob Misiorowski（59 分，出賽 2 場）\n\n### 扯後腿的「拖累」  \n我方本週負分總計 -36.0，主要來自 20 次負分先發。最慘的三天分別是第 1 天的 Brent Rooker、Jackson Merrill（各 -4.5 分）以及第 5 天的 Bryce Harper（-4.5 分）。此外，Jarren Duran 本週被三振 9 次，扣走 13.5 分；Ranger Suarez 在第 2 天爆發 5 責失，僅得 4 分。投手方面，Zebby Matthews 在第 7 天被砍 7 責失，只拿到 3 分。\n\n對手方面，負分總計 -37.5，最慘的單日是第 1 天的 Elly De La Cruz（-6 分）與第 5 天的 Lucas Giolito（-6 分）。Elly De La Cruz 本週三振 11 次，扣掉 16.5 分。投手方面，Nathan Eovaldi 在第 4 天被砍 5 責失，仍保有 14 分的得分，算是「大爆炸」中唯一稍微保住分數的例外。\n\n雖然 Merrill Madness 在第 2 天一度翻盤，但隨後的連續失分讓對手在後半段奪回主導，最終以 65.5 分的差距落敗。下週若能減少負分先發與三振損失，仍有機會在聯盟中翻盤。",
+   "program_notes": [],
+   "problems": [],
+   "dropped": []
+  }
+ ],
+ "calls": 2,
+ "tokens": 10390
+}

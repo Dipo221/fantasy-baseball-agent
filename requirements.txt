@@ -6,3 +6,9 @@ matplotlib==3.11.2
 gradio==6.31.0
 opencc-python-reimplemented==0.1.7
 pytest==9.2.0
+# RAG（沿用 HW07 的版本）；本機沒有 GPU 時可先裝 CPU 版 torch：pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+sentence-transformers==6.1.0
+transformers==5.20.1
+faiss-cpu==1.15.1
+torch
+torchvision
