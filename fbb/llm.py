@@ -82,7 +82,7 @@ def chat(system, user, temperature=0.3, max_tokens=2500):
                 print(f"（Groq 每分鐘用量到上限，等 {wait:.0f} 秒後重試）")
                 time.sleep(wait)
                 continue
-            raise RuntimeError("Groq 呼叫失敗：\n" + safe_error(exc)) from None
+            raise RuntimeError(friendly_error(exc)) from None
         USAGE["calls"] += 1
         USAGE["tokens"] += getattr(getattr(r, "usage", None), "total_tokens", 0) or 0
         text = r.choices[0].message.content
@@ -90,3 +90,18 @@ def chat(system, user, temperature=0.3, max_tokens=2500):
             return text.strip()
         print("（模型這次沒有回傳文字，重試一次）")
     raise RuntimeError(f"模型連續 {MAX_ATTEMPTS} 次沒有回傳文字。")
+
+
+def friendly_error(exc):
+    """把 Groq 的英文錯誤轉成看得懂的中文；原始訊息附在最後（已遮蔽金鑰）。"""
+    detail = safe_error(exc)
+    m = re.search(r"tokens per day \(TPD\): Limit (\d+), Used (\d+), Requested (\d+).*?try again in ([\dhms.]+)", detail)
+    if m:
+        limit, used, req, wait = m.groups()
+        wait = re.sub(r"(\d+)\.\d+s", r"\1s", wait.rstrip(".")).replace("h", " 小時 ").replace("m", " 分 ").replace("s", " 秒")
+        return (f"Groq 今天的免費額度用完了：每天上限 {int(limit):,} tokens，已用 {int(used):,}，這次需要 {int(req):,}。\n"
+                f"額度會陸續回補，約 {wait.strip()}後夠這一次呼叫，但問一題通常要呼叫好幾次（約 3,500～10,000 tokens），"
+                "建議過幾個小時或明天再試。")
+    if "tokens per minute" in detail or "TPM" in detail:
+        return "Groq 每分鐘的用量到上限了（每分鐘 8,000 tokens），等一分鐘再試一次。"
+    return "Groq 呼叫失敗：\n" + detail
