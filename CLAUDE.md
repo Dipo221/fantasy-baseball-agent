@@ -63,6 +63,8 @@ python -m venv .venv
 | `fbb/mlb.py` | MLB Stats API 逐場紀錄 → ESPN statId → 可用聯盟規則算任何球員（含自由球員）的分數；和 ESPN 快照比對一致率 99.9% |
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
+| `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
+| `app.py` | Gradio 介面：① 球員分析（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報（讀已產生的戰報，可重新產生）。`python app.py` |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
@@ -139,13 +141,14 @@ python -m venv .venv
   第 25 週（季軍戰，366.5 : 310 勝，最終第 3 名）v12 定稿程式核對全過、人工對照正確（只剩「單日貢獻 48 分」用詞）。
   第 1、23 週套用 v12 程式處理後也全過。outputs 裡的定稿是當時版本的實際輸出，沒有事後修改。
 - 第 24 週準決賽輸給 🚧in TSGH；冠軍是 Yunlin Bear（第 25 週 322 : 291.5 勝 🚧in TSGH）。使用者一開始以為自己打冠軍戰，已說明。
+- 球季分段（快照驗證）：明星賽休兵 7/13～7/15，上半季到 7/12、下半季 7/16 起。
 - 使用者回饋：戰報很刺激；想看「誰在扯後腿」（吞 K、投手大爆炸）→ 已做成 `drag`。
 - Groq：2026-11-08 這天用了將近每日上限（約 20 萬 tokens），隔天再跑。
 
 ## 下一步
 
 1. 戰報已測過：逆轉勝、平手、大敗、季軍戰、大勝、整週落後、開季 12 天、有明星賽空檔的 14 天週。批次已寫好，每天跑 8 篇把第 9～25 週補完，抽查幾篇。
-2. ① 球員分析 agent：工具都好了，下一步是 agent 迴圈（沿用 HW08 的 JSON 選工具＋Python 守門＋數字核對）和 Gradio 介面。
+2. ① 球員分析 agent 與 Gradio 已寫好，假 LLM 流程測試 9 項通過；**下一步用真的 Groq 測一輪問題**（一般、邊界、刁難題），把抓到的錯照例寫成測試、改成程式保證。
    也可以做「其他隊伍視角」的戰報（例如冠軍戰 Yunlin Bear vs 🚧in TSGH），目前「我方」的稱呼是寫死給 teamId 那隊的。
 3. 依時程：12/08 起做 ① 球員分析（Tool Use＋RAG）、② 交易／撿人評估（Planning）；12/22 起回測與 Gradio；最後做 Colab notebook（讀快照、全部執行）、測試集、簡報。
 4. 使用者想到的戰報點子要加進 `drag` 或 `highlights`（例如 0 安天數、救援失敗）。

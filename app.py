@@ -1,0 +1,112 @@
+"""Fantasy Baseball 軍師：Gradio 介面。
+
+本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
+分頁：① 球員分析（Agent：Tool Use＋RAG）　③ 對戰戰報（讀已產生的戰報；可重新產生）
+"""
+import json
+from pathlib import Path
+
+import gradio as gr
+
+from fbb.agent import run_agent_iter
+from fbb.charts import matchup_chart
+from fbb.constants import MY_TEAM_ID, SEASON
+from fbb.data import load_season
+
+ROOT = Path(__file__).resolve().parent
+RECAPS = ROOT / "outputs" / f"season{SEASON}"
+season = load_season()
+
+EXAMPLES = ["Bobby Witt Jr. 今年是不是運氣不好？", "Zack Wheeler 下半季表現怎麼樣？畫個走勢圖",
+            "比較 Kyle Stowers 和 Jonathan Aranda 下半季誰比較值得留", "xwOBA 是什麼？跟 wOBA 差在哪？",
+            "我們聯盟一支全壘打值幾分？"]
+
+
+def format_step(step):
+    req = step["request"]
+    if req is None:
+        return f"第 {step['step']} 步｜模型輸出格式不對，下一步讓它修正"
+    head = f"第 {step['step']} 步｜{req['tool']}　{json.dumps(req['arguments'], ensure_ascii=False)}"
+    if req["why"]:
+        head += f"\n　理由：{req['why']}"
+    if step["kind"] == "finish":
+        return head + "\n　→ 資料夠了，交給回答階段"
+    r = step["result"] or {}
+    if step["kind"] == "tool" and r.get("ok") is False:
+        return head + f"\n　Python：失敗（{r.get('error', '')}）"
+    return head + "\n　Python：完成"
+
+
+def ask(question):
+    for t in run_agent_iter(question):
+        steps = "\n\n".join(format_step(s) for s in t["steps"])
+        foot = []
+        if t["status"] == "完成":
+            foot.append(f"停止原因：{t['stop_reason']}｜本題用了 {t.get('tokens', 0):,} tokens")
+            foot.append("數字核對：" + ("全部數字都查得到來源 ✅" if not t["unchecked_numbers"] else
+                                      f"⚠️ 這些數字在工具結果裡找不到，請小心：{'、'.join(t['unchecked_numbers'])}"))
+        else:
+            foot.append(t["status"])
+        charts = t.get("charts") or []
+        yield t["answer"] or "（思考中…）", steps, "\n".join(foot), (charts[-1] if charts else None)
+
+
+def week_choices():
+    out = []
+    for w in sorted(season.weeks):
+        opp, m = season.matchup(w, MY_TEAM_ID)
+        if opp is None:
+            continue
+        me, op = ("home", "away") if m["home"] == MY_TEAM_ID else ("away", "home")
+        out.append((f"第 {w} 週　{m[me + '_points']:g} : {m[op + '_points']:g}　{season.team_name(opp)}", w))
+    return out
+
+
+def show_recap(week):
+    p = RECAPS / f"w{int(week):02d}_t{MY_TEAM_ID}.json"
+    if not p.exists():
+        return "這一週的戰報還沒產生，可以按「重新產生」。", None, ""
+    r = json.loads(p.read_text(encoding="utf-8"))
+    info = f"版本 {r.get('version', '?')}｜產生時用了 {r.get('tokens', 0):,} tokens｜程式核對：" + \
+           ("全部通過 ✅" if not r["final_program_notes"] else "⚠️ " + "；".join(r["final_program_notes"]))
+    return r["final"], matchup_chart(r["facts"]), info
+
+
+def regenerate(week):
+    from fbb.recap import write_recap
+    r = write_recap(season, int(week), MY_TEAM_ID, log=lambda m: None)
+    info = f"剛產生｜用了 {r['tokens']:,} tokens｜程式核對：" + \
+           ("全部通過 ✅" if not r["final_program_notes"] else "⚠️ " + "；".join(r["final_program_notes"]))
+    return r["final"], matchup_chart(r["facts"]), info
+
+
+with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
+    gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}（{SEASON} 球季，ESPN H2H 積分制）。"
+                "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
+    with gr.Tab("① 球員分析"):
+        q = gr.Textbox(label="問題", placeholder="例如：Bobby Witt Jr. 今年是不是運氣不好？", lines=2)
+        gr.Examples(EXAMPLES, inputs=q)
+        btn = gr.Button("問軍師", variant="primary")
+        ans = gr.Markdown()
+        chart = gr.Plot(label="圖表")
+        with gr.Accordion("Agent 每一步做了什麼", open=False):
+            steps = gr.Textbox(lines=12, show_label=False)
+        foot = gr.Markdown()
+        btn.click(ask, q, [ans, steps, foot, chart])
+        q.submit(ask, q, [ans, steps, foot, chart])
+    with gr.Tab("③ 對戰戰報"):
+        choices = week_choices()
+        wk = gr.Dropdown(choices, value=choices[0][1], label="對戰週（我方 : 對手）")
+        with gr.Row():
+            show = gr.Button("看戰報", variant="primary")
+            again = gr.Button("重新產生（會用掉約 2 萬 tokens）")
+        recap = gr.Markdown()
+        recap_chart = gr.Plot(label="每日得分與累計分差")
+        recap_info = gr.Markdown()
+        show.click(show_recap, wk, [recap, recap_chart, recap_info])
+        wk.change(show_recap, wk, [recap, recap_chart, recap_info])
+        again.click(regenerate, wk, [recap, recap_chart, recap_info])
+    demo.load(show_recap, wk, [recap, recap_chart, recap_info])
+
+if __name__ == "__main__":
+    demo.launch()
