@@ -1,0 +1,78 @@
+{
+ "4": {
+  "kind": "一般",
+  "question": "xwOBA 是什麼？跟 wOBA 差在哪？",
+  "steps": [
+   {
+    "tool": "explain_term",
+    "arguments": {
+     "question": "xwOBA 與 wOBA 的差異"
+    },
+    "kind": "tool",
+    "ok": true
+   },
+   {
+    "tool": "finish",
+    "arguments": {},
+    "kind": "finish",
+    "ok": null
+   }
+  ],
+  "answer": "**結論**：xwOBA 是根據 Statcast 測得的出手速度、彈道角度（以及部分情況的衝刺速度）計算的「預期」加權上壘率；wOBA 是實際比賽結果的加權上壘率，兩者公式相同，只是輸入的數據不同。\n\n**數據**  \n- xwOBA 以「出手速度 (exit velocity)」與「彈道角度 (launch angle)」為主要輸入，部分球種還加入「季節性衝刺速度 (Sprint Speed)」。（來源：MLB Glossary）  \n- wOBA 以實際的「安打、二壘打、三壘打、全壘打、保送、觸身球」等結果計算。（來源：MLB Glossary）  \n- 兩者的計算公式相同：  \n  (BB factor × BB + HBP factor × HBP + 1B factor × 1B + 2B factor × 2B + 3B factor × 3B + HR factor × HR) ÷ (AB + BB + SF + HBP)  \n  只是不同行為的「factor」在 xwOBA 中是根據相似 Statcast 球的期望結果推算，而在 wOBA 中是根據整體賽季的實際跑分價值。（來源：兩篇說明文件）\n\n**建議**  \n- 了解球員的 xwOBA 可幫助判斷其「運氣」是否偏低或偏高，若 xwOBA 明顯高於實際 wOBA，表示球員近期受到了不利因素（如防守、球場），可在交易市場「趁低買」或持有等待表現回歸。  \n- 反之，若 xwOBA 低於 wOBA，表示球員近期受惠於運氣或防守失誤，應謹慎觀望或在適當時機「趁高賣」。\n\n**資料來源（程式附上）**\n- 預期加權上壘率、xwOBA（expected woba）：https://www.mlb.com/glossary/statcast/expected-woba\n- 加權上壘率、wOBA（weighted on base average）：https://www.mlb.com/glossary/advanced-stats/weighted-on-base-average\n- 預期防禦率、xERA（expected era）：https://www.mlb.com/glossary/statcast/expected-era",
+  "stop_reason": "調度員判斷資料足夠（finish）",
+  "unchecked_numbers": [],
+  "tokens": 8378,
+  "status": "完成"
+ },
+ "5": {
+  "kind": "一般",
+  "question": "我們聯盟一支全壘打值幾分？",
+  "steps": [
+   {
+    "tool": "point_value",
+    "arguments": {
+     "event": "全壘打"
+    },
+    "kind": "tool",
+    "ok": true
+   },
+   {
+    "tool": "finish",
+    "arguments": {},
+    "kind": "finish",
+    "ok": null
+   }
+  ],
+  "answer": "**結論**：全壘打在你們聯盟直接得到 6 分。\n\n**數據**  \n- 6.0 分：安打 +1、長打 +2、全壘打 +3 合計。  \n- 另外，打者本身會額外得到 1 分得分與至少 1 分打點，視情況可再加分。\n\n**建議**：若你手上有具備全壘打能力的球員，應盡量保留或在交易時爭取，因為全壘打本身就能直接貢獻 6 分。",
+  "stop_reason": "調度員判斷資料足夠（finish）",
+  "unchecked_numbers": [],
+  "tokens": 4768,
+  "status": "完成"
+ },
+ "6": {
+  "kind": "邊界",
+  "question": "Judge 8 月表現如何？",
+  "steps": [
+   {
+    "tool": "fantasy_points",
+    "arguments": {
+     "name": "Judge",
+     "period": "2026-08"
+    },
+    "kind": "tool",
+    "ok": false
+   },
+   {
+    "tool": "finish",
+    "arguments": {},
+    "kind": "finish",
+    "ok": null
+   }
+  ],
+  "answer": "**結論**：8 月期間 Judge 沒有出賽紀錄，無法評估表現。  \n\n**數據**：  \n- 2026 年 8 月無出賽紀錄（工具回傳 error: \"這段期間沒有出賽紀錄\"）。  \n\n**建議**：目前無表現數據，建議查詢其他期間的成績再決定是否撿起來。",
+  "stop_reason": "調度員判斷資料足夠（finish）",
+  "unchecked_numbers": [],
+  "tokens": 3638,
+  "status": "完成"
+ }
+}

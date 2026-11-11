@@ -8,7 +8,7 @@ import gzip
 import json
 from functools import lru_cache
 
-from .constants import SEASON
+from .constants import MY_TEAM_ID, SEASON
 from .data import DATA, load_season
 from .names import norm
 from .scoring import player_points
@@ -73,8 +73,19 @@ def lookup(name):
     if mid is None:
         return None
     p = players[mid]
+    team = _owner_map().get(mid, "自由球員（整季都沒有被聯盟任何一隊放進名單）")
     return {"mlb_id": mid, "name": p["name"], "type": "投手" if p["pitcher"] else "打者",
-            "fantasy_team": _owner_map().get(mid, "自由球員（整季都沒有被聯盟任何一隊放進名單）")}
+            "fantasy_team": team, "availability": availability(team)}
+
+
+def availability(team):
+    """這位球員對「我方」來說拿不拿得到：Python 判斷好，建議要照這個寫（不要叫使用者去撿別隊的球員）。"""
+    mine = load_season().team_name(MY_TEAM_ID)
+    if team == mine:
+        return f"已經在你的隊伍（{mine}）：建議只能是「繼續留著」或「放掉／拿去交易」"
+    if team.startswith("自由球員"):
+        return "自由球員：可以直接撿，不用交易"
+    return f"在別隊（{team}）：要用交易才拿得到，不能直接撿"
 
 
 def _games(mid, start=None, end=None):
@@ -110,6 +121,8 @@ def fantasy_summary(name, start=None, end=None):
     return {**p, "period": f"{min(games)} ~ {max(games)}", "games": len(games), "total_points": total,
             "per_game": round(total / len(games), 2), "by_month": list(by_month.values()),
             "points_by_category": dict(sorted(cats.items(), key=lambda kv: -abs(kv[1]))),
+            "season_best_game": {"date": ordered[-1][0], "points": ordered[-1][1], "note": "這段期間單場最高"},
+            "season_worst_game": {"date": ordered[0][0], "points": ordered[0][1], "note": "這段期間單場最低"},
             "best_games": [{"date": d, "points": v} for d, v in ordered[::-1][:3]],
             "worst_games": [{"date": d, "points": v} for d, v in ordered[:3]]}
 
@@ -128,7 +141,10 @@ def luck_check(name, year=SEASON):
     r = row.iloc[0]
     gap = round(float(r["woba"] - r["est_woba"]), 3)
     luck = -gap if kind == "pitcher" else gap                 # 統一成「正 = 運氣好、負 = 運氣差」
-    rank = int((df["luck"] * (-1 if kind == "pitcher" else 1) <= luck).sum())
+    rank = int((df["luck"] * (-1 if kind == "pitcher" else 1) <= luck).sum())       # 由差到好第幾位
+    n = len(df)
+    pool = f"{n} 位規定{'局數投手' if kind == 'pitcher' else '打席打者'}"
+    rank_text = f"{pool}中運氣第 {rank} 差" if rank <= n / 2 else f"{pool}中運氣第 {n - rank + 1} 好"
     if luck <= -0.020:
         verdict = "明顯運氣不好：實際成績比擊球品質應有的差，之後有機會回升（可以考慮趁低買進）"
     elif luck >= 0.020:
@@ -140,8 +156,19 @@ def luck_check(name, year=SEASON):
             f"{who}wOBA（實際）": round(float(r["woba"]), 3), f"{who}xwOBA（預期）": round(float(r["est_woba"]), 3),
             f"{who}打擊率（實際）": round(float(r["ba"]), 3), f"{who}xBA（預期）": round(float(r["est_ba"]), 3),
             f"{who}長打率（實際）": round(float(r["slg"]), 3), f"{who}xSLG（預期）": round(float(r["est_slg"]), 3),
-            "luck_wOBA": luck, "luck_rank": f"{len(df)} 位規定{'局數投手' if kind == 'pitcher' else '打席打者'}中，運氣由差到好排第 {rank} 位",
-            "verdict": verdict, "threshold": "實際和預期 wOBA 差 0.020 以上才算明顯"}
+            "luck_wOBA": luck, "luck_rank": rank_text,
+            "verdict": verdict, "threshold": "實際和預期 wOBA 差 .020 以上才算明顯",
+            "luck_summary": luck_sentence(kind, float(r["woba"]), float(r["est_woba"]), rank_text)}
+
+
+def luck_sentence(kind, actual, expected, rank_text):
+    """Python 寫好的一句話（高低、差多少、有沒有超過門檻），避免寫手把方向或門檻講反。"""
+    f = lambda x: f"{x:.3f}".lstrip("0")
+    diff = abs(actual - expected)
+    side = "低" if actual < expected else "高" if actual > expected else "等於"
+    over = "超過" if diff >= 0.020 else "沒有超過"
+    who = "被打出的 wOBA" if kind == "pitcher" else "wOBA"
+    return (f"實際{who} {f(actual)} 比預期 {f(expected)} {side} {f(diff)}，{over} .020 的門檻；{rank_text}")
 
 
 def weekly_points(name, start=None, end=None):

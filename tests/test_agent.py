@@ -74,3 +74,65 @@ def test_number_check():
     ok = "實際 wOBA .345、預期 .378，差 0.033，246 位裡排第 3。"
     assert check_numbers(ok, "Witt", steps) == []
     assert check_numbers("預估明年打擊率 .310，可以拿 450 分。", "Witt", steps) == [".310", "450"]
+
+
+def test_round1_issues_are_caught():
+    """第 1 輪真實測試抓到的錯：
+    - 第 5 題「全壘打實際可達 +5 分」（正確是 6 分）：小整數後面接「分」也要查
+    - 第 9 題把 6/30 的 18 分說成單日最高（最高是 8/17 的 19 分）
+    - 第 1 題寫出 luck_rank、verdict 欄位名稱
+    - 使用者問題裡的 .350 要認得（引用使用者的說法不算編造）"""
+    from fbb.agent import answer_problems
+    steps = run_agent("Witt", chat=fake_llm([J("fantasy_points", name="witt"), J("luck_check", name="witt"), J("finish")]))["steps"]
+    assert any("2026-08-17" in n for n in answer_problems("2026-06-30 單日最高 18.0 分。", "Witt", steps))
+    assert any("luck_rank" in n for n in answer_problems("luck_rank 在 246 位中第 3 差。", "Witt", steps))
+    assert answer_problems("你說的 .350 不對，實際打擊率是 .281。", "Witt 打擊率 .350", steps) == []
+    rules = run_agent("全壘打幾分", chat=fake_llm([J("explain_term", question="全壘打 分數"), J("finish")]))["steps"]
+    assert any("數字 5" in n for n in answer_problems("全壘打實際貢獻可達 +5 分。", "全壘打幾分", rules))
+    assert not any("數字 6" in n for n in answer_problems("全壘打 = +6 分。", "全壘打幾分", rules))
+
+
+def test_revision_and_drop():
+    """回答有編造的數字 → 退回修改一次；修改後還有 → 程式刪掉那一句。"""
+    chat = fake_llm([J("luck_check", name="witt"), J("finish")], answer="預期 .378。明年會打 .320。")
+    t = run_agent("Witt", chat=chat)
+    assert t["reflection"]["program_notes"] and ".320" not in t["answer"] and ".378" in t["answer"]
+    assert t["reflection"]["removed"] == ["明年會打 .320。"]
+
+
+def test_availability():
+    from fbb.players import lookup
+    assert lookup("witt")["availability"].startswith("在別隊")
+    assert lookup("Zack Wheeler")["availability"].startswith("已經在你的隊伍")
+    assert lookup("Kyle Stowers")["availability"].startswith("自由球員")
+
+
+def test_wrong_arg_type_does_not_crash():
+    """第 2 輪真實測試：調度員把 name 填成陣列，程式當掉 → 改成回報型別錯誤，讓下一步修正。"""
+    chat = fake_llm([J("fantasy_points", name=["Kyle Stowers", "Jonathan Aranda"]),
+                     J("compare_players", names=["Kyle Stowers", "Jonathan Aranda"]), J("finish")])
+    t = run_agent("比較 Stowers 和 Aranda", chat=chat)
+    assert t["steps"][0]["result"]["ok"] is False and "compare_players" in t["steps"][0]["result"]["error"]
+    assert t["steps"][1]["result"]["ok"] is True
+
+
+def test_luck_summary_sentence():
+    """第 2 輪：寫手把「差 .033 超過 .020 門檻」講成「低於門檻」、把總人數 246 講成排名 → 改由 Python 寫好整句。"""
+    from fbb.players import luck_check
+    assert luck_check("Bobby Witt Jr.")["luck_summary"] == \
+        "實際wOBA .345 比預期 .378 低 .033，超過 .020 的門檻；246 位規定打席打者中運氣第 3 差"
+
+
+def test_point_value_tool():
+    """第 2 輪：「全壘打值幾分」靠 RAG 讓 LLM 自己拆解，拆錯 → 改成 Python 工具算。"""
+    from fbb.agent import tool_point_value
+    hr = tool_point_value("全壘打")
+    assert hr["total_points"] == 6 and hr["breakdown"].startswith("安打 +1＋長打 +2＋全壘打 +3")
+    assert tool_point_value("打者被三振")["total_points"] == -1.5
+    assert tool_point_value("投手投一局")["total_points"] == 3
+    assert tool_point_value("觸身球")["ok"] is False
+
+
+def test_latex_is_caught():
+    from fbb.agent import answer_problems
+    assert any("LaTeX" in n for n in answer_problems("公式：\\[ a ÷ b \\]", "xwOBA", []))
