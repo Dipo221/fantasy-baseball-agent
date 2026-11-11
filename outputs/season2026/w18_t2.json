@@ -1,0 +1,650 @@
+{
+ "version": "v15",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 18,
+  "stage": "例行賽",
+  "dates": "2026-08-03 ~ 2026-08-09",
+  "my_team": "Merrill Madness",
+  "opponent": "阿倫甲基",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "2-20-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 7,
+    "my": 364.0,
+    "opp": 261.5,
+    "result": "我方勝"
+   }
+  ],
+  "final_score": {
+   "my": 287.5,
+   "opp": 249.5,
+   "margin": 38.0,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（8/3 週一）",
+    "my_points": 51.0,
+    "opp_points": 39.0,
+    "day_margin": 12.0,
+    "cumulative_margin": 12.0,
+    "leader_after_day": "我方",
+    "situation": "取得領先 12 分",
+    "day_summary": "我方單日得 51 分、對手單日得 39 分，我方單日淨勝 12 分",
+    "my_best_player": {
+     "name": "Shane Bieber",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Ezequiel Duran",
+     "points": 12.0
+    },
+    "best_player_both_teams": {
+     "name": "Ezequiel Duran",
+     "points": 12.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（8/4 週二）",
+    "my_points": 65.5,
+    "opp_points": 53.0,
+    "day_margin": 12.5,
+    "cumulative_margin": 24.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 12 分變成領先 24.5 分",
+    "day_summary": "我方單日得 65.5 分、對手單日得 53 分，我方單日淨勝 12.5 分",
+    "my_best_player": {
+     "name": "Grant Holmes",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Wilyer Abreu",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Grant Holmes",
+     "points": 19.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（8/5 週三）",
+    "my_points": 4.5,
+    "opp_points": 58.0,
+    "day_margin": -53.5,
+    "cumulative_margin": -29.0,
+    "leader_after_day": "對手",
+    "situation": "被反超：從領先 24.5 分變成落後 29 分",
+    "day_summary": "我方單日得 4.5 分、對手單日得 58 分，對手單日淨勝 53.5 分",
+    "my_best_player": {
+     "name": "Rafael Devers",
+     "points": 2.0
+    },
+    "opp_best_player": {
+     "name": "Bryan Woo",
+     "points": 24.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryan Woo",
+     "points": 24.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（8/6 週四）",
+    "my_points": 19.0,
+    "opp_points": 9.0,
+    "day_margin": 10.0,
+    "cumulative_margin": -19.0,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 29 分變成落後 19 分",
+    "day_summary": "我方單日得 19 分、對手單日得 9 分，我方單日淨勝 10 分",
+    "my_best_player": {
+     "name": "Bryce Harper",
+     "points": 7.0
+    },
+    "opp_best_player": {
+     "name": "Aaron Civale",
+     "points": 7.0
+    },
+    "best_player_both_teams": {
+     "name": "Bryce Harper",
+     "points": 7.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（8/7 週五）",
+    "my_points": 57.5,
+    "opp_points": 28.0,
+    "day_margin": 29.5,
+    "cumulative_margin": 10.5,
+    "leader_after_day": "我方",
+    "situation": "反超：從落後 19 分變成領先 10.5 分",
+    "day_summary": "我方單日得 57.5 分、對手單日得 28 分，我方單日淨勝 29.5 分",
+    "my_best_player": {
+     "name": "Rafael Devers",
+     "points": 9.0
+    },
+    "opp_best_player": {
+     "name": "Daylen Lile",
+     "points": 11.0
+    },
+    "best_player_both_teams": {
+     "name": "Daylen Lile",
+     "points": 11.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（8/8 週六）",
+    "my_points": 45.5,
+    "opp_points": 9.5,
+    "day_margin": 36.0,
+    "cumulative_margin": 46.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 10.5 分變成領先 46.5 分",
+    "day_summary": "我方單日得 45.5 分、對手單日得 9.5 分，我方單日淨勝 36 分",
+    "my_best_player": {
+     "name": "Jac Caglianone",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Andres Munoz",
+     "points": 5.0
+    },
+    "best_player_both_teams": {
+     "name": "Jac Caglianone",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（8/9 週日）",
+    "my_points": 44.5,
+    "opp_points": 53.0,
+    "day_margin": -8.5,
+    "cumulative_margin": 38.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 46.5 分變成領先 38 分",
+    "day_summary": "我方單日得 44.5 分、對手單日得 53 分，對手單日淨勝 8.5 分",
+    "my_best_player": {
+     "name": "Randy Vasquez",
+     "points": 11.0
+    },
+    "opp_best_player": {
+     "name": "Eduardo Rodriguez",
+     "points": 23.0
+    },
+    "best_player_both_teams": {
+     "name": "Eduardo Rodriguez",
+     "points": 23.0,
+     "team": "對手"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 2,
+   "days": [
+    "第 3 天（8/5 週三）",
+    "第 5 天（8/7 週五）"
+   ]
+  },
+  "largest_deficit": {
+   "points": 29.0,
+   "after": "第 3 天（8/5 週三）"
+  },
+  "largest_lead": {
+   "points": 46.5,
+   "after": "第 6 天（8/8 週六）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Jackson Merrill",
+    "points": 30.5,
+    "games_played": 7
+   },
+   {
+    "name": "Bryce Harper",
+    "points": 29.0,
+    "games_played": 7
+   },
+   {
+    "name": "Jac Caglianone",
+    "points": 23.5,
+    "games_played": 2
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Wilyer Abreu",
+    "points": 42.0,
+    "games_played": 5
+   },
+   {
+    "name": "Eduardo Rodriguez",
+    "points": 28.0,
+    "games_played": 2
+   },
+   {
+    "name": "Bryan Woo",
+    "points": 24.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（8/9 週日）",
+   "my_points": 44.5,
+   "opp_points": 53.0,
+   "my_top": [
+    {
+     "name": "Randy Vasquez",
+     "points": 11.0,
+     "line": "5 局、2 安、2 責失、0 保送、1 K、勝投"
+    },
+    {
+     "name": "Jackson Merrill",
+     "points": 9.0,
+     "line": "4 打數 2 安、1 全壘打、1 得分、1 打點"
+    },
+    {
+     "name": "Ketel Marte",
+     "points": 7.5,
+     "line": "4 打數 1 安、1 全壘打、1 得分、2 打點、1 三振"
+    },
+    {
+     "name": "Emerson Hancock",
+     "points": 5.0,
+     "line": "4.2 局、9 安、2 責失、1 保送、3 K、敗投"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Randy Vasquez",
+     "Jackson Merrill",
+     "Ketel Marte",
+     "Emerson Hancock"
+    ],
+    "points": 32.5,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Jackson Merrill",
+     "points": 30.5,
+     "games_played": 7
+    },
+    "對手": {
+     "name": "Wilyer Abreu",
+     "points": 42.0,
+     "games_played": 5
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 6 天（8/8 週六）",
+    "margin": 36.0
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 3 天（8/5 週三）",
+    "margin": 53.5
+   },
+   "first_day_my_team_won_the_day": "第 1 天（8/3 週一）",
+   "days_my_team_won": 5,
+   "days_opp_won": 2,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 3 天（8/5 週三）",
+    "name": "Bryan Woo",
+    "points": 24.0,
+    "line": "7 局、3 安、0 責失、1 保送、5 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 6 天（8/8 週六）",
+    "name": "Jac Caglianone",
+    "points": 24.0,
+    "line": "4 打數 4 安、2 全壘打、2 二壘安打、2 得分、4 打點"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（8/5 週三）",
+    "name": "Bryan Woo",
+    "points": 24.0,
+    "line": "7 局、3 安、0 責失、1 保送、5 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -29.5,
+    "negative_games": {
+     "count": 12,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 7 天（8/9 週日）",
+      "name": "Jared Jones",
+      "points": -6.0,
+      "line": "3 局、6 安、8 責失、3 保送、3 K、敗投",
+      "summary": "Jared Jones 第 7 天（8/9 週日）：3 局、6 安、8 責失、3 保送、3 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 2 天（8/4 週二）",
+      "name": "Kazuma Okamoto",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Kazuma Okamoto 第 2 天（8/4 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 4 天（8/6 週四）",
+      "name": "Geraldo Perdomo",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Geraldo Perdomo 第 4 天（8/6 週四）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Geraldo Perdomo",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Geraldo Perdomo 整週被三振 6 次，三振被扣 9 分"
+     },
+     {
+      "name": "Bryce Harper",
+      "strikeouts": 6,
+      "points_lost_to_strikeouts": -9.0,
+      "summary": "Bryce Harper 整週被三振 6 次，三振被扣 9 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 7 天（8/9 週日）",
+      "name": "Jared Jones",
+      "earned_runs": 8,
+      "points": -6.0,
+      "line": "3 局、6 安、8 責失、3 保送、3 K、敗投",
+      "summary": "Jared Jones 第 7 天（8/9 週日）：3 局、6 安、8 責失、3 保送、3 K、敗投，得 -6 分"
+     },
+     {
+      "day": "第 7 天（8/9 週日）",
+      "name": "Shane Bieber",
+      "earned_runs": 5,
+      "points": 5.0,
+      "line": "5.2 局、6 安、5 責失、3 保送、4 K",
+      "summary": "Shane Bieber 第 7 天（8/9 週日）：5.2 局、6 安、5 責失、3 保送、4 K，得 5 分"
+     },
+     {
+      "day": "第 7 天（8/9 週日）",
+      "name": "Cristian Javier",
+      "earned_runs": 4,
+      "points": 2.0,
+      "line": "5 局、8 安、4 責失、1 保送、2 K、敗投",
+      "summary": "Cristian Javier 第 7 天（8/9 週日）：5 局、8 安、4 責失、1 保送、2 K、敗投，得 2 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Jared Jones",
+     "points": -4.0,
+     "games_played": 2
+    }
+   },
+   "對手": {
+    "negative_points_total": -29.0,
+    "negative_games": {
+     "count": 19,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（8/7 週五）",
+      "name": "Carmen Mlodzinski",
+      "points": -4.0,
+      "line": "3 局、7 安、5 責失、1 保送、1 K、敗投",
+      "summary": "Carmen Mlodzinski 第 5 天（8/7 週五）：3 局、7 安、5 責失、1 保送、1 K、敗投，得 -4 分"
+     },
+     {
+      "day": "第 3 天（8/5 週三）",
+      "name": "Daylen Lile",
+      "points": -3.0,
+      "line": "5 打數 0 安、2 三振",
+      "summary": "Daylen Lile 第 3 天（8/5 週三）：5 打數 0 安、2 三振，得 -3 分"
+     },
+     {
+      "day": "第 1 天（8/3 週一）",
+      "name": "Brandon Nimmo",
+      "points": -2.5,
+      "line": "4 打數 0 安、1 三振、1 守備失誤",
+      "summary": "Brandon Nimmo 第 1 天（8/3 週一）：4 打數 0 安、1 三振、1 守備失誤，得 -2.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Miguel Vargas",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Miguel Vargas 整週被三振 8 次，三振被扣 12 分"
+     },
+     {
+      "name": "Daylen Lile",
+      "strikeouts": 8,
+      "points_lost_to_strikeouts": -12.0,
+      "summary": "Daylen Lile 整週被三振 8 次，三振被扣 12 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 5 天（8/7 週五）",
+      "name": "Carmen Mlodzinski",
+      "earned_runs": 5,
+      "points": -4.0,
+      "line": "3 局、7 安、5 責失、1 保送、1 K、敗投",
+      "summary": "Carmen Mlodzinski 第 5 天（8/7 週五）：3 局、7 安、5 責失、1 保送、1 K、敗投，得 -4 分"
+     },
+     {
+      "day": "第 2 天（8/4 週二）",
+      "name": "Eduardo Rodriguez",
+      "earned_runs": 5,
+      "points": 5.0,
+      "line": "5.2 局、11 安、5 責失、0 保送、4 K、敗投",
+      "summary": "Eduardo Rodriguez 第 2 天（8/4 週二）：5.2 局、11 安、5 責失、0 保送、4 K、敗投，得 5 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Carmen Mlodzinski",
+     "points": -4.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 3 天（8/5 週三）",
+    "name": "Bryan Woo",
+    "points": 24.0,
+    "line": "7 局、3 安、0 責失、1 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（8/8 週六）",
+    "name": "Jac Caglianone",
+    "points": 24.0,
+    "line": "4 打數 4 安、2 全壘打、2 二壘安打、2 得分、4 打點"
+   },
+   {
+    "team": "對手",
+    "day": "第 7 天（8/9 週日）",
+    "name": "Eduardo Rodriguez",
+    "points": 23.0,
+    "line": "7 局、5 安、2 責失、2 保送、9 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 7 天（8/9 週日）",
+    "name": "Jared Jones",
+    "points": -6.0,
+    "line": "3 局、6 安、8 責失、3 保送、3 K、敗投"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "AJ Smith-Shawver",
+   "Aaron Civale",
+   "Adley Rutschman",
+   "Andres Munoz",
+   "Blake Snell",
+   "Brandon Nimmo",
+   "Bryan Woo",
+   "Bryce Harper",
+   "Caleb Durbin",
+   "Carlos Rodon",
+   "Carmen Mlodzinski",
+   "Chad Patrick",
+   "Colin Rea",
+   "Cristian Javier",
+   "David Bednar",
+   "Daylen Lile",
+   "Eduard Bazardo",
+   "Eduardo Rodriguez",
+   "Emerson Hancock",
+   "Emilio Pagan",
+   "Ezequiel Duran",
+   "Francisco Alvarez",
+   "George Springer",
+   "Geraldo Perdomo",
+   "Grant Holmes",
+   "Gregory Soto",
+   "Gunnar Henderson",
+   "Hunter Greene",
+   "Jac Caglianone",
+   "Jackson Merrill",
+   "Jared Jones",
+   "Joe Ryan",
+   "Jonathan Aranda",
+   "Jonny DeLuca",
+   "Jordan Walker",
+   "Kazuma Okamoto",
+   "Ketel Marte",
+   "Kyle Stowers",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Max Fried",
+   "Max Muncy",
+   "Michael McGreevy",
+   "Michael Soroka",
+   "Mickey Moniak",
+   "Miguel Vargas",
+   "Mitch Bratt",
+   "Nick Pivetta",
+   "Rafael Devers",
+   "Randy Vasquez",
+   "Ranger Suarez",
+   "Ronel Blanco",
+   "Sam Antonacci",
+   "Shane Bieber",
+   "Shea Langeliers",
+   "Shota Imanaga",
+   "TJ Rumfield",
+   "Tyler Phillips",
+   "Wilyer Abreu",
+   "Zack Wheeler",
+   "Zebby Matthews"
+  ],
+  "player_week_points": {
+   "Jackson Merrill": 30.5,
+   "Bryce Harper": 29.0,
+   "Jac Caglianone": 23.5,
+   "Jonathan Aranda": 23.0,
+   "Grant Holmes": 19.0,
+   "MacKenzie Gore": 18.0,
+   "Emerson Hancock": 17.0,
+   "Caleb Durbin": 16.5,
+   "Shane Bieber": 16.0,
+   "Cristian Javier": 13.0,
+   "Geraldo Perdomo": 12.0,
+   "Kyle Stowers": 12.0,
+   "Randy Vasquez": 11.0,
+   "Gregory Soto": 10.0,
+   "Ketel Marte": 8.5,
+   "Tyler Phillips": 8.0,
+   "Rafael Devers": 6.5,
+   "Joe Ryan": 6.0,
+   "Zack Wheeler": 5.0,
+   "Ronel Blanco": 4.0,
+   "Ranger Suarez": 3.0,
+   "George Springer": 2.0,
+   "Sam Antonacci": 1.0,
+   "Zebby Matthews": 0.0,
+   "Mitch Bratt": 0.0,
+   "Emilio Pagan": 0.0,
+   "Blake Snell": 0.0,
+   "Kazuma Okamoto": -3.0,
+   "Jared Jones": -4.0,
+   "Wilyer Abreu": 42.0,
+   "Eduardo Rodriguez": 28.0,
+   "Bryan Woo": 24.0,
+   "Ezequiel Duran": 23.5,
+   "Brandon Nimmo": 21.5,
+   "Mickey Moniak": 18.0,
+   "Michael McGreevy": 17.0,
+   "Daylen Lile": 17.0,
+   "David Bednar": 16.0,
+   "Andres Munoz": 13.0,
+   "TJ Rumfield": 9.0,
+   "Aaron Civale": 7.0,
+   "Gunnar Henderson": 6.0,
+   "Miguel Vargas": 6.0,
+   "Eduard Bazardo": 5.0,
+   "Jonny DeLuca": 0.5,
+   "Carlos Rodon": 0.0,
+   "Adley Rutschman": 0.0,
+   "Carmen Mlodzinski": -4.0
+  }
+ },
+ "final": "**Merrill Madness 以 287.5 : 249.5 逆轉阿倫甲基，贏下第 18 週 H2H 積分戰**\n\n本週最終比分為我方 287.5 分、對手 249.5 分，我方以 38 分的優勢取得勝利。從開局的領先到第 3 天被反超，再在第 5 天完成反超，最後以穩固的領先收尾，整體局勢跌宕起伏，精彩可見。\n\n**關鍵日一：第 1 天（8/3 週一）— 先聲奪人**\n我方在第 1 天以 51.0 分對 39.0 分取得 12 分領先，日淨勝 12 分，Shane Bieber 為我方送出 11.0 分的最佳表現。對手則由 Ezequiel Duran 斬獲 12.0 分的最高單日得分。此日的取得領先 12 分奠定了本週開局的基調。\n\n**關鍵日二：第 3 天（8/5 週三）— 被反超的低潮**\n第 3 天我方僅得 4.5 分，對手狂砍 58.0 分，對手淨勝 53.5 分，局勢從領先 24.5 分直接被反超至落後 29 分。Bryan Woo 的 24.0 分成為全場最高單日表現，讓對手一舉奪回主動權。此日的被反超是本週最大分差的起點。\n\n**關鍵日三：第 5 天（8/7 週五）— 逆轉反超**\n在落後 19 分的情況下，我方於第 5 天以 57.5 分對 28.0 分的優勢，單日淨勝 29.5 分，成功反超至領先 10.5 分。Rafael Devers 交出 9.0 分的最佳貢獻，Daylen Lile 則為對手拿下 11.0 分。此役奠定了最終勝局的基礎。\n\n**本週 MVP**\nMerrill Madness 的週 MVP 為 Jackson Merrill，累計 30.5 分（出賽 7 場），而阿倫甲基的週 MVP 則是 Wilyer Abreu，拿下 42.0 分（出賽 5 場），兩人皆在本週的得分榜上拔得頭籌。\n\n**扯後腿**\n我方的「扯後腿」出現在第 7 天（8/9 週日），Jared Jones 因 3 局 6 安 8 責失、3 保送、3 K，得到 -6 分；同時 Kazuma Okamoto（第 2 天）與 Geraldo Perdomo（第 4 天）各自因三振失分 -4.5 分。整週負分總計 -29.5，且 Bryce Harper 與 Geraldo Perdomo 各被三振 6 次，扣掉 9 分。對手方面，Carmen Mlodzinski（第 5 天）與 Daylen Lile（第 3 天）分別負 -4 分與 -3 分，Miguel Vargas 與 Daylen Lile 兩位打者全週共計 8 次三振，扣除 12 分。\n\n整體而言，Merrill Madness 在第 6 天（8/8 週六）以 45.5 分對 9.5 分的巨大差距將領先擴大至 46.5 分，雖然第 7 天稍有縮小，但仍以 38 分的最終領先收官。這場激烈的七日對決再次證明了我方的韌性與關鍵時刻的爆發力。祝賀隊伍，期待下週再創佳績！",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 287.5 : 249.5 逆轉阿倫甲基，贏下第 18 週 H2H 積分戰**  \n\n本週最終比分為我方 287.5 分、對手 249.5 分，我方以 38 分的優勢取得勝利。從開局的領先到第 3 天被反超，再在第 5 天完成反超，最後以穩固的領先收尾，整體局勢跌宕起伏，精彩可見。\n\n**關鍵日一：第 1 天（8/3 週一）— 先聲奪人**  \n我方在第 1 天以 51.0 分對 39.0 分取得 12 分領先，日淨勝 12 分，Shane Bieber 為我方送出 11.0 分的最佳表現。對手則由 Ezequiel Duran 斬獲 12.0 分的最高單日得分。此日的取得領先 12 分奠定了本週開局的基調。\n\n**關鍵日二：第 3 天（8/5 週三）— 被反超的低潮**  \n第 3 天我方僅得 4.5 分，對手狂砍 58.0 分，淨勝 53.5 分，局勢從領先 24.5 分直接被反超至落後 29 分。Bryan Woo 的 24.0 分成為全場最高單日表現，讓對手一舉奪回主動權。此日的被反超是本週最大分差的起點。\n\n**關鍵日三：第 5 天（8/7 週五）— 逆轉反超**  \n在落後 19 分的情況下，我方於第 5 天以 57.5 分對 28.0 分的優勢，單日淨勝 29.5 分，成功反超至領先 10.5 分。Rafael Devers 交出 9.0 分的最佳貢獻，Daylen Lile 則為對手拿下 11.0 分。此役奠定了最終勝局的基礎。\n\n**本週 MVP**  \nMerrill Madness 的週 MVP 為 Jackson Merrill，累計 30.5 分（出賽 7 場），而阿倫甲基的週 MVP 則是 Wilyer Abreu，拿下 42.0 分（出賽 5 場），兩人皆在本週的得分榜上拔得頭籌。\n\n**扯後腿**  \n我方的「扯後腿」出現在第 7 天（8/9 週日），Jared Jones 因 3 局 6 安 8 責失、3 保送、3 K，得到 -6 分；同時 Kazuma Okamoto（第 2 天）與 Geraldo Perdomo（第 4 天）各自因三振失分 -4.5 分。整週負分總計 -29.5，且 Bryce Harper 與 Geraldo Perdomo 各被三振 6 次，扣掉 9 分。對手方面，Carmen Mlodzinski（第 5 天）與 Daylen Lile（第 3 天）分別負 -4 分與 -3 分，Miguel Vargas 與 Daylen Lile 兩位打者全週共計 8 次三振，扣除 12 分。\n\n整體而言，Merrill Madness 在第 6 天（第 6 天（8/8 週六））以 45.5 分對 9.5 分的巨大差距將領先擴大至 46.5 分，雖然第 7 天稍有縮小，但仍以 38 分的最終領先收官。這場激烈的七日對決再次證明了我方的韌性與關鍵時刻的爆發力。祝賀隊伍，期待下週再創佳績！",
+   "program_notes": [],
+   "problems": [
+    {
+     "quote": "第 3 天我方僅得 4.5 分，對手狂砍 58.0 分，淨勝 53.5 分，局勢從領先 24.5 分直接被反超至落後 29 分。",
+     "issue": "「淨勝 53.5 分」描述錯誤，實際上是對手淨勝 53.5 分，我方落後。",
+     "fix": "第 3 天我方僅得 4.5 分，對手狂砍 58.0 分，對手淨勝 53.5 分，局勢從領先 24.5 分直接被反超至落後 29 分。"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 287.5 : 249.5 逆轉阿倫甲基，贏下第 18 週 H2H 積分戰**  \n\n本週最終比分為我方 287.5 分、對手 249.5 分，我方以 38 分的優勢取得勝利。從開局的領先到第 3 天被反超，再在第 5 天完成反超，最後以穩固的領先收尾，整體局勢跌宕起伏，精彩可見。\n\n**關鍵日一：第 1 天（8/3 週一）— 先聲奪人**  \n我方在第 1 天以 51.0 分對 39.0 分取得 12 分領先，日淨勝 12 分，Shane Bieber 為我方送出 11.0 分的最佳表現。對手則由 Ezequiel Duran 斬獲 12.0 分的最高單日得分。此日的取得領先 12 分奠定了本週開局的基調。\n\n**關鍵日二：第 3 天（8/5 週三）— 被反超的低潮**  \n第 3 天我方僅得 4.5 分，對手狂砍 58.0 分，對手淨勝 53.5 分，局勢從領先 24.5 分直接被反超至落後 29 分。Bryan Woo 的 24.0 分成為全場最高單日表現，讓對手一舉奪回主動權。此日的被反超是本週最大分差的起點。\n\n**關鍵日三：第 5 天（8/7 週五）— 逆轉反超**  \n在落後 19 分的情況下，我方於第 5 天以 57.5 分對 28.0 分的優勢，單日淨勝 29.5 分，成功反超至領先 10.5 分。Rafael Devers 交出 9.0 分的最佳貢獻，Daylen Lile 則為對手拿下 11.0 分。此役奠定了最終勝局的基礎。\n\n**本週 MVP**  \nMerrill Madness 的週 MVP 為 Jackson Merrill，累計 30.5 分（出賽 7 場），而阿倫甲基的週 MVP 則是 Wilyer Abreu，拿下 42.0 分（出賽 5 場），兩人皆在本週的得分榜上拔得頭籌。\n\n**扯後腿**  \n我方的「扯後腿」出現在第 7 天（8/9 週日），Jared Jones 因 3 局 6 安 8 責失、3 保送、3 K，得到 -6 分；同時 Kazuma Okamoto（第 2 天）與 Geraldo Perdomo（第 4 天）各自因三振失分 -4.5 分。整週負分總計 -29.5，且 Bryce Harper 與 Geraldo Perdomo 各被三振 6 次，扣掉 9 分。對手方面，Carmen Mlodzinski（第 5 天）與 Daylen Lile（第 3 天）分別負 -4 分與 -3 分，Miguel Vargas 與 Daylen Lile 兩位打者全週共計 8 次三振，扣除 12 分。\n\n整體而言，Merrill Madness 在第 6 天（8/8 週六）以 45.5 分對 9.5 分的巨大差距將領先擴大至 46.5 分，雖然第 7 天稍有縮小，但仍以 38 分的最終領先收官。這場激烈的七日對決再次證明了我方的韌性與關鍵時刻的爆發力。祝賀隊伍，期待下週再創佳績！",
+   "program_notes": []
+  }
+ ],
+ "calls": 3,
+ "tokens": 16314
+}

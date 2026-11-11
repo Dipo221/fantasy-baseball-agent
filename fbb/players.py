@@ -32,16 +32,26 @@ def _snapshot():
     return players, {int(k): v["mlb_id"] for k, v in raw["espn_to_mlb"].items()}
 
 
+@lru_cache(maxsize=1)
 def _owner_map():
-    """MLB id → 球季最後一天在哪一隊（ESPN）。不在任何隊伍名單上就是自由球員。"""
+    """MLB id → 在聯盟哪一隊。球季最後一天還在名單上就寫隊名；不在的話寫「自由球員」並註明最後待過哪一隊、到哪天
+    （例如 Aaron Judge 最後幾天在傷兵名單、最後一週被釋出，只寫「自由球員」會誤導）。"""
     season = load_season()
     _, espn_to_mlb = _snapshot()
-    last = max(season.days)
+    last_day = max(season.days)
+    seen = {}
+    for sp in sorted(season.days):
+        for tid, rows in season.days[sp]["teams"].items():
+            for pid, *_ in rows:
+                if pid in espn_to_mlb:
+                    seen[espn_to_mlb[pid]] = (sp, season.team_name(tid))
     out = {}
-    for tid, rows in season.days[last]["teams"].items():
-        for pid, *_ in rows:
-            if pid in espn_to_mlb:
-                out[espn_to_mlb[pid]] = season.team_name(tid)
+    for mid, (sp, team) in seen.items():
+        if sp == last_day:
+            out[mid] = team
+        else:
+            d = season.days[sp]["date"]
+            out[mid] = f"自由球員（球季結束時不在任何隊伍名單上；最後在 {team}，到 {int(d[5:7])}/{int(d[8:])}）"
     return out
 
 
@@ -64,7 +74,7 @@ def lookup(name):
         return None
     p = players[mid]
     return {"mlb_id": mid, "name": p["name"], "type": "投手" if p["pitcher"] else "打者",
-            "fantasy_team": _owner_map().get(mid, "自由球員（球季結束時不在任何隊伍名單上）")}
+            "fantasy_team": _owner_map().get(mid, "自由球員（整季都沒有被聯盟任何一隊放進名單）")}
 
 
 def _games(mid, start=None, end=None):

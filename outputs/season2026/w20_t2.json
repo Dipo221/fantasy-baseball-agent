@@ -1,0 +1,742 @@
+{
+ "version": "v15",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 20,
+  "stage": "例行賽",
+  "dates": "2026-08-17 ~ 2026-08-23",
+  "my_team": "Merrill Madness",
+  "opponent": "YU's Cool Team",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "14-8-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 9,
+    "my": 408.0,
+    "opp": 473.5,
+    "result": "我方敗"
+   }
+  ],
+  "final_score": {
+   "my": 356.0,
+   "opp": 248.5,
+   "margin": 107.5,
+   "result": "我方勝"
+  },
+  "official_scoreboard": {
+   "same_as_final_score": true
+  },
+  "daily": [
+   {
+    "day": "第 1 天（8/17 週一）",
+    "my_points": 44.0,
+    "opp_points": 42.5,
+    "day_margin": 1.5,
+    "cumulative_margin": 1.5,
+    "leader_after_day": "我方",
+    "situation": "取得領先 1.5 分",
+    "day_summary": "我方單日得 44 分、對手單日得 42.5 分，我方單日淨勝 1.5 分",
+    "my_best_player": {
+     "name": "Blake Snell",
+     "points": 19.0
+    },
+    "opp_best_player": {
+     "name": "Pete Crow-Armstrong",
+     "points": 21.5
+    },
+    "best_player_both_teams": {
+     "name": "Pete Crow-Armstrong",
+     "points": 21.5,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（8/18 週二）",
+    "my_points": 58.0,
+    "opp_points": 25.5,
+    "day_margin": 32.5,
+    "cumulative_margin": 34.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 1.5 分變成領先 34 分",
+    "day_summary": "我方單日得 58 分、對手單日得 25.5 分，我方單日淨勝 32.5 分",
+    "my_best_player": {
+     "name": "Cal Quantrill",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Pete Crow-Armstrong",
+     "points": 7.5
+    },
+    "best_player_both_teams": {
+     "name": "Cal Quantrill",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（8/19 週三）",
+    "my_points": 58.5,
+    "opp_points": 54.0,
+    "day_margin": 4.5,
+    "cumulative_margin": 38.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 34 分變成領先 38.5 分",
+    "day_summary": "我方單日得 58.5 分、對手單日得 54 分，我方單日淨勝 4.5 分",
+    "my_best_player": {
+     "name": "Matthew Liberatore",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Aaron Nola",
+     "points": 24.0
+    },
+    "best_player_both_teams": {
+     "name": "Aaron Nola",
+     "points": 24.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 4 天（8/20 週四）",
+    "my_points": 34.0,
+    "opp_points": 17.0,
+    "day_margin": 17.0,
+    "cumulative_margin": 55.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 38.5 分變成領先 55.5 分",
+    "day_summary": "我方單日得 34 分、對手單日得 17 分，我方單日淨勝 17 分",
+    "my_best_player": {
+     "name": "Shane Bieber",
+     "points": 27.0
+    },
+    "opp_best_player": {
+     "name": "Andrew Alvarez",
+     "points": 11.0
+    },
+    "best_player_both_teams": {
+     "name": "Shane Bieber",
+     "points": 27.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 5 天（8/21 週五）",
+    "my_points": 44.0,
+    "opp_points": 79.5,
+    "day_margin": -35.5,
+    "cumulative_margin": 20.0,
+    "leader_after_day": "我方",
+    "situation": "領先縮小：從領先 55.5 分變成領先 20 分",
+    "day_summary": "我方單日得 44 分、對手單日得 79.5 分，對手單日淨勝 35.5 分",
+    "my_best_player": {
+     "name": "MacKenzie Gore",
+     "points": 24.0
+    },
+    "opp_best_player": {
+     "name": "Yoshinobu Yamamoto",
+     "points": 22.0
+    },
+    "best_player_both_teams": {
+     "name": "MacKenzie Gore",
+     "points": 24.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 6 天（8/22 週六）",
+    "my_points": 41.0,
+    "opp_points": 15.0,
+    "day_margin": 26.0,
+    "cumulative_margin": 46.0,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 20 分變成領先 46 分",
+    "day_summary": "我方單日得 41 分、對手單日得 15 分，我方單日淨勝 26 分",
+    "my_best_player": {
+     "name": "Carson Benge",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Brandon Young",
+     "points": 8.0
+    },
+    "best_player_both_teams": {
+     "name": "Carson Benge",
+     "points": 13.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 7 天（8/23 週日）",
+    "my_points": 76.5,
+    "opp_points": 15.0,
+    "day_margin": 61.5,
+    "cumulative_margin": 107.5,
+    "leader_after_day": "我方",
+    "situation": "領先擴大：從領先 46 分變成領先 107.5 分",
+    "day_summary": "我方單日得 76.5 分、對手單日得 15 分，我方單日淨勝 61.5 分",
+    "my_best_player": {
+     "name": "Blake Snell",
+     "points": 21.0
+    },
+    "opp_best_player": {
+     "name": "Pete Crow-Armstrong",
+     "points": 12.5
+    },
+    "best_player_both_teams": {
+     "name": "Blake Snell",
+     "points": 21.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": null,
+  "largest_lead": {
+   "points": 107.5,
+   "after": "第 7 天（8/23 週日）"
+  },
+  "my_top3_week": [
+   {
+    "name": "Cal Quantrill",
+    "points": 44.0,
+    "games_played": 2
+   },
+   {
+    "name": "Blake Snell",
+    "points": 40.0,
+    "games_played": 2
+   },
+   {
+    "name": "Shane Bieber",
+    "points": 27.0,
+    "games_played": 1
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Pete Crow-Armstrong",
+    "points": 52.0,
+    "games_played": 6
+   },
+   {
+    "name": "Aaron Nola",
+    "points": 24.0,
+    "games_played": 1
+   },
+   {
+    "name": "Yoshinobu Yamamoto",
+    "points": 22.0,
+    "games_played": 1
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（8/23 週日）",
+   "my_points": 76.5,
+   "opp_points": 15.0,
+   "my_top": [
+    {
+     "name": "Blake Snell",
+     "points": 21.0,
+     "line": "6 局、2 安、0 責失、3 保送、6 K、勝投、優質先發"
+    },
+    {
+     "name": "Cal Quantrill",
+     "points": 20.0,
+     "line": "6 局、6 安、0 責失、0 保送、6 K、勝投、優質先發"
+    },
+    {
+     "name": "Cristian Javier",
+     "points": 10.0,
+     "line": "4 局、4 安、3 責失、2 保送、8 K"
+    },
+    {
+     "name": "Ildemaro Vargas",
+     "points": 8.0,
+     "line": "4 打數 2 安、1 三壘安打、1 二壘安打、1 得分、2 打點、1 守備失誤"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Blake Snell",
+     "Cal Quantrill",
+     "Cristian Javier",
+     "Ildemaro Vargas"
+    ],
+    "points": 59.0,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Cal Quantrill",
+     "points": 44.0,
+     "games_played": 2
+    },
+    "對手": {
+     "name": "Pete Crow-Armstrong",
+     "points": 52.0,
+     "games_played": 6
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 7 天（8/23 週日）",
+    "margin": 61.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 5 天（8/21 週五）",
+    "margin": 35.5
+   },
+   "first_day_my_team_won_the_day": "第 1 天（8/17 週一）",
+   "days_my_team_won": 6,
+   "days_opp_won": 1,
+   "best_single_player_day": {
+    "team": "我方",
+    "day": "第 4 天（8/20 週四）",
+    "name": "Shane Bieber",
+    "points": 27.0,
+    "line": "7 局、3 安、0 責失、0 保送、7 K、勝投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 4 天（8/20 週四）",
+    "name": "Shane Bieber",
+    "points": 27.0,
+    "line": "7 局、3 安、0 責失、0 保送、7 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 3 天（8/19 週三）",
+    "name": "Aaron Nola",
+    "points": 24.0,
+    "line": "7 局、5 安、1 責失、0 保送、8 K、勝投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -35.0,
+    "negative_games": {
+     "count": 17,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 2 天（8/18 週二）",
+      "name": "Jackson Merrill",
+      "points": -6.0,
+      "line": "4 打數 0 安、4 三振",
+      "summary": "Jackson Merrill 第 2 天（8/18 週二）：4 打數 0 安、4 三振，得 -6 分"
+     },
+     {
+      "day": "第 2 天（8/18 週二）",
+      "name": "Rafael Devers",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Rafael Devers 第 2 天（8/18 週二）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 5 天（8/21 週五）",
+      "name": "Jackson Merrill",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Jackson Merrill 第 5 天（8/21 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 9,
+      "points_lost_to_strikeouts": -13.5,
+      "summary": "Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分"
+     },
+     {
+      "name": "Rafael Devers",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Rafael Devers 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（8/22 週六）",
+      "name": "Michael Soroka",
+      "earned_runs": 6,
+      "points": -2.0,
+      "line": "3.1 局、6 安、6 責失、3 保送、3 K、敗投",
+      "summary": "Michael Soroka 第 6 天（8/22 週六）：3.1 局、6 安、6 責失、3 保送、3 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 2 天（8/18 週二）",
+      "name": "Ranger Suarez",
+      "earned_runs": 4,
+      "points": 8.0,
+      "line": "5.1 局、4 安、4 責失、2 保送、3 K、勝投",
+      "summary": "Ranger Suarez 第 2 天（8/18 週二）：5.1 局、4 安、4 責失、2 保送、3 K、勝投，得 8 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Michael Soroka",
+     "points": -2.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -37.0,
+    "negative_games": {
+     "count": 21,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 4 天（8/20 週四）",
+      "name": "Peter Lambert",
+      "points": -5.0,
+      "line": "3.2 局、8 安、9 責失、2 保送、3 K、敗投",
+      "summary": "Peter Lambert 第 4 天（8/20 週四）：3.2 局、8 安、9 責失、2 保送、3 K、敗投，得 -5 分"
+     },
+     {
+      "day": "第 6 天（8/22 週六）",
+      "name": "Munetaka Murakami",
+      "points": -5.0,
+      "line": "5 打數 1 安、4 三振",
+      "summary": "Munetaka Murakami 第 6 天（8/22 週六）：5 打數 1 安、4 三振，得 -5 分"
+     },
+     {
+      "day": "第 7 天（8/23 週日）",
+      "name": "Zack Gelof",
+      "points": -3.5,
+      "line": "4 打數 0 安、1 得分、3 三振",
+      "summary": "Zack Gelof 第 7 天（8/23 週日）：4 打數 0 安、1 得分、3 三振，得 -3.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Munetaka Murakami",
+      "strikeouts": 11,
+      "points_lost_to_strikeouts": -16.5,
+      "summary": "Munetaka Murakami 整週被三振 11 次，三振被扣 16.5 分"
+     },
+     {
+      "name": "Zack Gelof",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Zack Gelof 整週被三振 10 次，三振被扣 15 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 4 天（8/20 週四）",
+      "name": "Peter Lambert",
+      "earned_runs": 9,
+      "points": -5.0,
+      "line": "3.2 局、8 安、9 責失、2 保送、3 K、敗投",
+      "summary": "Peter Lambert 第 4 天（8/20 週四）：3.2 局、8 安、9 責失、2 保送、3 K、敗投，得 -5 分"
+     },
+     {
+      "day": "第 4 天（8/20 週四）",
+      "name": "Gage Jump",
+      "earned_runs": 5,
+      "points": -2.0,
+      "line": "4 局、8 安、5 責失、3 保送、3 K、敗投",
+      "summary": "Gage Jump 第 4 天（8/20 週四）：4 局、8 安、5 責失、3 保送、3 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 1 天（8/17 週一）",
+      "name": "Brandon Young",
+      "earned_runs": 4,
+      "points": -1.0,
+      "line": "4 局、8 安、4 責失、1 保送、3 K",
+      "summary": "Brandon Young 第 1 天（8/17 週一）：4 局、8 安、4 責失、1 保送、3 K，得 -1 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Peter Lambert",
+     "points": -5.0,
+     "games_played": 1
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 1 天（8/17 週一）",
+    "name": "Pete Crow-Armstrong",
+    "points": 21.5,
+    "line": "5 打數 4 安、2 全壘打、1 二壘安打、2 得分、3 打點、1 保送、1 盜壘、1 三振"
+   },
+   {
+    "team": "我方",
+    "day": "第 2 天（8/18 週二）",
+    "name": "Cal Quantrill",
+    "points": 24.0,
+    "line": "7 局、4 安、0 責失、0 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 3 天（8/19 週三）",
+    "name": "Matthew Liberatore",
+    "points": 21.0,
+    "line": "6 局、4 安、3 責失、0 保送、9 K、敗投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 3 天（8/19 週三）",
+    "name": "Aaron Nola",
+    "points": 24.0,
+    "line": "7 局、5 安、1 責失、0 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 4 天（8/20 週四）",
+    "name": "Shane Bieber",
+    "points": 27.0,
+    "line": "7 局、3 安、0 責失、0 保送、7 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 5 天（8/21 週五）",
+    "name": "MacKenzie Gore",
+    "points": 24.0,
+    "line": "6 局、2 安、0 責失、1 保送、7 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（8/21 週五）",
+    "name": "Yoshinobu Yamamoto",
+    "points": 22.0,
+    "line": "6.1 局、5 安、2 責失、1 保送、9 K、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 5 天（8/21 週五）",
+    "name": "Jacob Misiorowski",
+    "points": 20.0,
+    "line": "6 局、4 安、0 責失、2 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（8/23 週日）",
+    "name": "Blake Snell",
+    "points": 21.0,
+    "line": "6 局、2 安、0 責失、3 保送、6 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 7 天（8/23 週日）",
+    "name": "Cal Quantrill",
+    "points": 20.0,
+    "line": "6 局、6 安、0 責失、0 保送、6 K、勝投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [
+   {
+    "team": "我方",
+    "day": "第 2 天（8/18 週二）",
+    "name": "Jackson Merrill",
+    "points": -6.0,
+    "line": "4 打數 0 安、4 三振"
+   },
+   {
+    "team": "對手",
+    "day": "第 4 天（8/20 週四）",
+    "name": "Peter Lambert",
+    "points": -5.0,
+    "line": "3.2 局、8 安、9 責失、2 保送、3 K、敗投"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（8/22 週六）",
+    "name": "Munetaka Murakami",
+    "points": -5.0,
+    "line": "5 打數 1 安、4 三振"
+   }
+  ],
+  "bench_points_not_counted": {
+   "total": 1.5,
+   "items": [
+    {
+     "day": "第 1 天（8/17 週一）",
+     "name": "Maikel Garcia",
+     "points": 1.5,
+     "line": "5 打數 2 安、1 得分、1 打點、1 盜壘失敗、1 三振"
+    }
+   ]
+  },
+  "roster_names": [
+   "Aaron Nola",
+   "Adrian Houser",
+   "Alec Bohm",
+   "Alejandro Kirk",
+   "Andrew Alvarez",
+   "Aroldis Chapman",
+   "Blake Snell",
+   "Brandon Young",
+   "Brendan Donovan",
+   "Bryce Harper",
+   "Byron Buxton",
+   "Cal Quantrill",
+   "Caleb Durbin",
+   "Cam Schlittler",
+   "Carson Benge",
+   "Carter Jensen",
+   "Cole Carrigg",
+   "Cristian Javier",
+   "Emerson Hancock",
+   "Emilio Pagan",
+   "Gage Jump",
+   "George Klassen",
+   "Geraldo Perdomo",
+   "Gleyber Torres",
+   "Gregory Soto",
+   "Ian Seymour",
+   "Ildemaro Vargas",
+   "J.T. Ginn",
+   "Jac Caglianone",
+   "Jackson Merrill",
+   "Jacob Misiorowski",
+   "Jacob Wilson",
+   "Jared Jones",
+   "Joe Ryan",
+   "Justin Wrobleski",
+   "Ketel Marte",
+   "Kyle Stowers",
+   "MacKenzie Gore",
+   "Maikel Garcia",
+   "Matthew Liberatore",
+   "Michael Soroka",
+   "Mike Trout",
+   "Mitch Bratt",
+   "Munetaka Murakami",
+   "Nathan Eovaldi",
+   "Nick Kurtz",
+   "Nick Pivetta",
+   "Ozzie Albies",
+   "Payton Tolle",
+   "Pete Crow-Armstrong",
+   "Peter Lambert",
+   "Quinn Mathews",
+   "Rafael Devers",
+   "Randy Dobnak",
+   "Ranger Suarez",
+   "Sam Antonacci",
+   "Shane Bieber",
+   "Tyler Phillips",
+   "Tyler Soderstrom",
+   "Will Warren",
+   "Yoshinobu Yamamoto",
+   "Zack Gelof",
+   "Zack Wheeler"
+  ],
+  "player_week_points": {
+   "Cal Quantrill": 44.0,
+   "Blake Snell": 40.0,
+   "Shane Bieber": 27.0,
+   "Carson Benge": 24.0,
+   "MacKenzie Gore": 24.0,
+   "Bryce Harper": 23.5,
+   "Matthew Liberatore": 21.0,
+   "Cristian Javier": 18.0,
+   "Caleb Durbin": 14.0,
+   "Zack Wheeler": 13.0,
+   "Adrian Houser": 12.0,
+   "Geraldo Perdomo": 11.5,
+   "Gregory Soto": 11.0,
+   "Ildemaro Vargas": 10.5,
+   "Emerson Hancock": 10.0,
+   "Rafael Devers": 9.5,
+   "Jac Caglianone": 8.5,
+   "Maikel Garcia": 8.5,
+   "Ranger Suarez": 8.0,
+   "Jared Jones": 7.0,
+   "Jackson Merrill": 5.5,
+   "Emilio Pagan": 5.0,
+   "Tyler Phillips": 4.0,
+   "Ketel Marte": 0.0,
+   "Mitch Bratt": 0.0,
+   "Brendan Donovan": 0.0,
+   "Alec Bohm": 0.0,
+   "Sam Antonacci": -1.5,
+   "Michael Soroka": -2.0,
+   "Pete Crow-Armstrong": 52.0,
+   "Aaron Nola": 24.0,
+   "Yoshinobu Yamamoto": 22.0,
+   "Jacob Misiorowski": 20.0,
+   "Aroldis Chapman": 18.0,
+   "Cam Schlittler": 14.0,
+   "Quinn Mathews": 12.0,
+   "Andrew Alvarez": 11.0,
+   "Payton Tolle": 10.0,
+   "Ian Seymour": 10.0,
+   "Will Warren": 9.0,
+   "J.T. Ginn": 8.0,
+   "Brandon Young": 7.0,
+   "Mike Trout": 6.5,
+   "Carter Jensen": 6.0,
+   "Randy Dobnak": 6.0,
+   "Gleyber Torres": 6.0,
+   "Alejandro Kirk": 6.0,
+   "Ozzie Albies": 5.5,
+   "Byron Buxton": 5.0,
+   "Munetaka Murakami": 1.5,
+   "Jacob Wilson": 0.0,
+   "George Klassen": 0.0,
+   "Cole Carrigg": -1.0,
+   "Gage Jump": -2.0,
+   "Zack Gelof": -3.0,
+   "Peter Lambert": -5.0
+  }
+ },
+ "final": "**Merrill Madness 以 356 分擊敗 YU's Cool Team 248.5 分，贏下第 20 週 H2H 積分賽**\n\n本週七天激戰，Merrill Madness 以 107.5 分的累計領先優勢奪得勝利，最終比分 356 分對 248.5 分，讓本季戰績再添一勝。\n\n**開局奪先，快速擴大領先**\n第 1 天（8/17 週一）雙方僅以 1.5 分之差交鋒，Merrill Madness 以 44 分稍稍領先。Pete Crow‑Armstrong 為對手拿下 21.5 分的最高分，卻仍無法阻止我方取得領先。\n第 2 天（8/18 週二）成為本週的關鍵轉折點，我方先發 Cal Quantrill 單日狂砍 24 分，帶領全隊取得 58 分的高分，對手僅得 25.5 分，領先差距瞬間拉大至 34 分，奠定了後續的基調。\n\n**對手短暫縮小差距，我方穩住局勢**\n第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能改變我方的領先局勢。\n\n**最後兩天狂飆，確立勝局**\n第 6 天（8/22 週六）Merrill Madness 再次擴大領先，單日拿下 41 分，對手僅得 15 分。第 7 天（8/23 週日）更是以 76.5 分的巨幅得分，將領先差距推至 107.5 分，完成本週的領先擴大收官。\n\n**本週雙方 MVP**\nMerrill Madness 的 Cal Quantrill 以兩場合計 44 分榮膺我方 MVP；對手則由 Pete Crow‑Armstrong 以 52 分的全週最高得分摘得對手 MVP。\n\n**扯後腿**\n本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分）與 Rafael Devers（-4.5 分）以及再次負分的 Jackson Merrill（-4.5 分），再加上投手 Michael Soroka 在第 6 天因 6 分自責跑失利僅得 -2 分。值得一提的是，Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分，成為我方的「吞 K 王」。\n對手方面，負分總計 -37 分，其中 Peter Lambert（-5 分）與 Munetaka Murakami（-5 分）分別在第 4 天與第 6 天成為「投手大爆炸」的代表；Munetaka Murakami 整週被三振 11 次，扣除 16.5 分。\n\n**板凳上的遺憾**\n本週 Maikel Garcia 在第 1 天的板凳得分 1.5 分未被計入，成為唯一的「白白浪費的分數」。\n\nMerrill Madness 以穩定的先發表現與關鍵時刻的爆發，成功在第 20 週奪下勝利，期待下週再度展現強勢。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 以 356 分擊敗 YU's Cool Team 248.5 分，贏下第 20 週 H2H 積分賽**  \n\n本週雙方在七天激戰中，Merrill Madness 以 107.5 分的累計領先優勢奪得勝利。最終比分 356 分對 248.5 分，讓本季戰績再添一勝。  \n\n**開局奪先，快速擴大領先**  \n第 1 天（8/17 週一）雙方僅以 1.5 分之差交鋒，Merrill Madness 以 44 分稍稍領先。Pete Crow‑Armstrong 為對手拿下 21.5 分的最高分，卻仍無法阻止我方取得領先。  \n第 2 天（8/18 週二）成為本週的關鍵轉折點，我方的 Cal Quantrill 單日狂砍 24 分，帶領全隊取得 58 分的高分，對手僅得 25.5 分，領先差距瞬間拉大至 34 分。此日的領先擴大奠定了後續的基調。  \n\n**對手短暫反撲，卻被我方再度拉開**  \n第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能完全逆轉局勢。  \n\n**最後兩天狂飆，確立勝局**  \n第 6 天（8/22 週六）Merrill Madness 再次擴大領先，單日拿下 41 分，對手僅得 15 分。第 7 天（8/23 週日）更是以 76.5 分的巨幅得分，將領先差距推至 107.5 分，完成本週的領先擴大收官。  \n\n**本週雙方 MVP**  \nMerrill Madness 的 Cal Quantrill 以兩場合計 44 分榮膺我方 MVP；對手則由 Pete Crow‑Armstrong 以 52 分的全週最高得分摘得對手 MVP。  \n\n**扯後腿**  \n本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分、-4.5 分）與 Rafael Devers（-4.5 分）的三振失分，兩人共計 9 次三振扣除 13.5 分。投手方面，Michael Soroka 在第 6 天因 6 分自責跑失利，僅得 -2 分。  \n對手方面，負分總計 -37 分，其中 Peter Lambert（-5 分）與 Munetaka Murakami（-5 分）分別在第 4 天與第 6 天成為「投手大爆炸」的代表；Munetaka Murakami 甚至在全週累計 11 次三振，扣除 16.5 分。  \n\n**板凳上的遺憾**  \n本週 Maikel Garcia 在第 1 天的板凳得分 1.5 分未被計入，成為唯一的「白白浪費的分數」。  \n\nMerrill Madness 以穩定的先發表現與關鍵時刻的爆發，成功在第 20 週奪下勝利，期待下週再度展現強勢。",
+   "program_notes": [
+    "「但同日我的 MacKenzie Gore 仍有 24 分的表現，未能完全逆轉局勢。」用了「逆轉」，但第 5 天結束後領先的是我方（前一天是我方），沒有換人領先",
+    "本週沒有任何一天換人領先，不能用「逆轉」（標題也一樣）",
+    "「本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分、-4.5 分）與 Rafael Devers（-4.5 分）的三振失分，兩人共計 9 次三振扣除 13.5 分。」的「兩人共計 9」不是 Python 算好的總和，可能是自己加總；請改用事實裡的合計欄位或刪掉"
+   ],
+   "problems": [
+    {
+     "quote": "第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能完全逆轉局勢。",
+     "issue": "使用了「逆轉」一詞，但本週沒有任何一天出現領先交換，沒有發生逆轉。",
+     "fix": "第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能改變我方的領先局勢。"
+    }
+   ],
+   "dropped": [
+    {
+     "quote": "本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分、-4.5 分）與 Rafael Devers（-4.5 分）的三振失分，兩人共計 9 次三振扣除 13.5 分。",
+     "issue": "「兩人共計 9 次三振扣除 13.5 分」的數字與事實不符，實際上 Jackson Merrill 9 次、Rafael Devers 7 次，合計 16 次三振，扣除分數合計 -24 分。",
+     "fix": "本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分、-4.5 分）與 Rafael Devers（-4.5 分）的三振失分，兩人共計 16 次三振，扣除 24 分。",
+     "dropped_because": "修改意見用了事實裡沒有的數字 [16.0]"
+    }
+   ]
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 以 356 分擊敗 YU's Cool Team 248.5 分，贏下第 20 週 H2H 積分賽**  \n\n本週七天激戰，Merrill Madness 以 107.5 分的累計領先優勢奪得勝利，最終比分 356 分對 248.5 分，讓本季戰績再添一勝。  \n\n**開局奪先，快速擴大領先**  \n第 1 天（8/17 週一）雙方僅以 1.5 分之差交鋒，Merrill Madness 以 44 分稍稍領先。Pete Crow‑Armstrong 為對手拿下 21.5 分的最高分，卻仍無法阻止我方取得領先。  \n第 2 天（8/18 週二）成為本週的關鍵轉折點，我方先發 Cal Quantrill 單日狂砍 24 分，帶領全隊取得 58 分的高分，對手僅得 25.5 分，領先差距瞬間拉大至 34 分，奠定了後續的基調。  \n\n**對手短暫縮小差距，我方穩住局勢**  \n第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能改變我方的領先局勢。  \n\n**最後兩天狂飆，確立勝局**  \n第 6 天（8/22 週六）Merrill Madness 再次擴大領先，單日拿下 41 分，對手僅得 15 分。第 7 天（8/23 週日）更是以 76.5 分的巨幅得分，將領先差距推至 107.5 分，完成本週的領先擴大收官。  \n\n**本週雙方 MVP**  \nMerrill Madness 的 Cal Quantrill 以兩場合計 44 分榮膺我方 MVP；對手則由 Pete Crow‑Armstrong 以 52 分的全週最高得分摘得對手 MVP。  \n\n**扯後腿**  \n本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分）與 Rafael Devers（-4.5 分）以及同樣負分的 Jackson Merrill（-4.5 分），以及投手 Michael Soroka 在第 6 天因 6 分自責跑失利僅得 -2 分。  \n對手方面，負分總計 -37 分，其中 Peter Lambert（-5 分）與 Munetaka Murakami（-5 分）分別在第 4 天與第 6 天成為「投手大爆炸」的代表；Munetaka Murakami 整週被三振 11 次，扣除 16.5 分。  \n\n**板凳上的遺憾**  \n本週 Maikel Garcia 在第 1 天的板凳得分 1.5 分未被計入，成為唯一的「白白浪費的分數」。  \n\nMerrill Madness 以穩定的先發表現與關鍵時刻的爆發，成功在第 20 週奪下勝利，期待下週再度展現強勢。",
+   "program_notes": [
+    "扯後腿要寫到我方的吞 K 王：Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分（名字和三振次數寫在同一句）"
+   ]
+  },
+  {
+   "step": "修改後程式核對 2",
+   "draft": "**Merrill Madness 以 356 分擊敗 YU's Cool Team 248.5 分，贏下第 20 週 H2H 積分賽**  \n\n本週七天激戰，Merrill Madness 以 107.5 分的累計領先優勢奪得勝利，最終比分 356 分對 248.5 分，讓本季戰績再添一勝。  \n\n**開局奪先，快速擴大領先**  \n第 1 天（8/17 週一）雙方僅以 1.5 分之差交鋒，Merrill Madness 以 44 分稍稍領先。Pete Crow‑Armstrong 為對手拿下 21.5 分的最高分，卻仍無法阻止我方取得領先。  \n第 2 天（8/18 週二）成為本週的關鍵轉折點，我方先發 Cal Quantrill 單日狂砍 24 分，帶領全隊取得 58 分的高分，對手僅得 25.5 分，領先差距瞬間拉大至 34 分，奠定了後續的基調。  \n\n**對手短暫縮小差距，我方穩住局勢**  \n第 5 天（8/21 週五）YU's Cool Team 以 79.5 分的單日爆發，一度將領先差距縮小至僅剩 20 分，Yoshinobu Yamamoto 也貢獻 22 分。但同日我的 MacKenzie Gore 仍有 24 分的表現，未能改變我方的領先局勢。  \n\n**最後兩天狂飆，確立勝局**  \n第 6 天（8/22 週六）Merrill Madness 再次擴大領先，單日拿下 41 分，對手僅得 15 分。第 7 天（8/23 週日）更是以 76.5 分的巨幅得分，將領先差距推至 107.5 分，完成本週的領先擴大收官。  \n\n**本週雙方 MVP**  \nMerrill Madness 的 Cal Quantrill 以兩場合計 44 分榮膺我方 MVP；對手則由 Pete Crow‑Armstrong 以 52 分的全週最高得分摘得對手 MVP。  \n\n**扯後腿**  \n本週我方的負分總計 -35 分，主要來自 Jackson Merrill（-6 分）與 Rafael Devers（-4.5 分）以及再次負分的 Jackson Merrill（-4.5 分），再加上投手 Michael Soroka 在第 6 天因 6 分自責跑失利僅得 -2 分。值得一提的是，Jackson Merrill 整週被三振 9 次，三振被扣 13.5 分，成為我方的「吞 K 王」。  \n對手方面，負分總計 -37 分，其中 Peter Lambert（-5 分）與 Munetaka Murakami（-5 分）分別在第 4 天與第 6 天成為「投手大爆炸」的代表；Munetaka Murakami 整週被三振 11 次，扣除 16.5 分。  \n\n**板凳上的遺憾**  \n本週 Maikel Garcia 在第 1 天的板凳得分 1.5 分未被計入，成為唯一的「白白浪費的分數」。  \n\nMerrill Madness 以穩定的先發表現與關鍵時刻的爆發，成功在第 20 週奪下勝利，期待下週再度展現強勢。",
+   "program_notes": []
+  }
+ ],
+ "calls": 4,
+ "tokens": 22812
+}

@@ -1,5 +1,5 @@
 {
- "version": "v14",
+ "version": "v15",
  "facts": {
   "rules": [
    "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
@@ -844,55 +844,59 @@
    "Hurston Waldrep": -8.0
   }
  },
- "final": "**Merrill Madness 失守 405‑625　🚧in TSGH 取勝**\n\n本週對決最終以我方 405 分慘敗給對手 625 分，落後 220 分，結束於第 14 天（7/19 週日）。雙方 MVP 分別是 Zack Wheeler（我方 57 分）與 Tarik Skubal（對手 55 分），兩位先發皆在本週展現了「優質先發」的水準。\n\n### 先發局勢的起伏\n\n- **第 1 天（7/6 週一）** 開局即落後 8.5 分，對手的 Brandon Pfaadt 斬獲 17 分，成為全場最高得分者，我方則由 Geraldo Perdomo 只拿到 11 分，顯示出雙方先發火力的差距。\n- **第 5 天（7/10 週五）** 我方終於在第 5 天縮小分差，單日淨勝 7.5 分，Aaron Nola 斬下 15 分，對手的 Sandy Alcantara 仍以 22 分領跑。這是本週唯一一次我方單日得分超過對手，暫時止住頹勢。\n- **第 12 天（7/17 週五）** 形勢急轉直下，對手單日狂拿 105 分，Cade Cavalli 砍下 22 分，讓我方在第 12 天的淨負 107 分把總落差推至 190.5 分，成為全週最大的單日分差。\n\n之後的第 13 天與第 14 天，雖然我方的 Jackson Merrill、Shane Bieber 等人各自拿下兩位數得分，但仍無法阻止對手持續擴大領先，最終以 220 分的最大落差收場。\n\n### 本週雙方 MVP\n\n- **我方 MVP：Zack Wheeler**（57 分，出賽 2 場），在第 2 天投出 7 局、4 安、0 保送、14 K 的優質先發，成為我方的關鍵得分來源。\n- **對手 MVP：Tarik Skubal**（55 分，出賽 3 場），第 13 天斬獲 27 分，成為對手全週最高單日得分者，帶領 🚧in TSGH 持續壓制我方。\n\n### 扯後腿\n\n我方本週的「扯後腿」相當嚴重，負分總計 -118 分，負分場次高達 40 次。最慘的兩場投手分別是 **Trevor McDonald**（第 2 天 -14 分，2.1 局、11 安、8 責失）與 **Zebby Matthews**（第 14 天 -8 分，3 局、9 安、8 責失）。此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。\n\n對手方面，雖然也有 **Hurston Waldrep**（第 2 天 -8 分）與 **Drew Rasmussen**（第 4 天 -5 分）等負分投手，但負分總計僅 -49 分，且三振扣分僅 28.5 分。對手的「吞 K 王」是 **Jake Bauers**，整週被三振 10 次，三振被扣 15 分。\n\n---\n\n儘管本週在第 5 天曾短暫縮小差距，Merrill Madness 仍未能扭轉頹勢。若未來能減少投手大爆炸與關鍵三振失分，或許能在接下來的對決中重新找回競爭力。祝各位球員在下週再接再厲，期待更精彩的對戰！",
- "final_program_notes": [
-  "「此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
- ],
+ "final": "**Merrill Madness 失利於 🚧in TSGH，最終 405 : 625 落後 220 分**\n\n本週第 15 週的對決，Merrill Madness 以 405 分慘敗給 🚧in TSGH 的 625 分，最終以 220 分的差距落敗。雙方的 MVP 分別由 Zack Wheeler（我方）與 Tarik Skubal（對手）奪得。\n\n---\n\n### 逆風開局與落差擴大\n比賽伊始於第 1 天（7/6 週一），我方僅拿到 20 分，對手則以 28.5 分領先 8.5 分。Geraldo Perdomo 為我方貢獻 11 分，但對手的 Brandon Pfaadt 斬獲 17 分，奠定了先發的劣勢。第 2 天（7/7 週二）情勢更為不利，落後擴大至 31 分；Zack Wheeler 雖然拿下 31 分的高分，仍無法抵消對手 Tarik Skubal 的 15 分。第 3 天（7/8 週三）與第 4 天（7/9 週四）持續擴大落後，分別以 46.5 分與 72.5 分的差距收場，Dylan Cease 的 33 分與 Ben Rice 的 19.5 分讓對手在先發投手端佔盡上風。\n\n### 首度縮小與短暫追分\n第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。Aaron Nola 為我方貢獻 15 分，對手的 Sandy Alcantara 仍以 22 分領先。第 6 天（7/11 週六）與第 7 天（7/12 週日）再次被對手拉開差距，累計落後回到 96 分。\n\n### 後期無緣追分\n第 11 天（7/16 週四）雖然 Aaron Nola 再度發威，拿下 10 分，且我方單日淨勝 12.5 分，累計落差僅剩 83.5 分，但第 12 天（7/17 週五）對手的 Cade Cavalli 轟下 22 分，並讓對手單日得分高達 105 分，造成我方落差瞬間飆升至 190.5 分。最後兩天（第 13、14 天）雖有 Shane Bieber 與 Jackson Merrill 的亮眼表現，仍無力阻止對手以 10.5 分、19 分的單日淨勝將差距定格在 220 分。\n\n---\n\n### 本週雙方 MVP\n- **我方**：Zack Wheeler（57.0 分，出賽 2 場）\n- **對手**：Tarik Skubal（55.0 分，出賽 3 場）\n\n---\n\n### 扯後腿\n本週我方的「扯後腿」主要來自負分投手與三振損失。負分總計 -118 分，其中 Trevor McDonald（第 2 天 -14 分）與 Zebby Matthews（第 14 天 -8 分）因大量失分成為最大災星。Shea Langeliers 與 Kyle Stowers 各被三振 15 次，分別扣除 22.5 分。\n\n對手方面，Hurston Waldrep（第 2 天 -8 分）與 Drew Rasmussen（第 4 天 -5 分）是最大的負分來源。Jake Bauers 整週被三振 10 次，扣除 15 分；Ben Rice 被三振 9 次，扣除 13.5 分。\n\n---\n\nMerrill Madness 雖在第 5 天與第 11 天展現短暫的追分勢頭，仍未能扭轉局勢。期待下週調整先發陣容，減少負分投手的出現，讓隊伍重新回到競爭的節奏。",
+ "final_program_notes": [],
  "history": [
   {
    "step": "程式核對＋LLM 查核",
-   "draft": "**Merrill Madness 失守 405‑625　🚧in TSGH 取勝**  \n\n本週對決最終以我方 405 分慘敗給對手 625 分，落後 220 分，結束於第 14 天（7/19 週日）。雙方 MVP 分別是 Zack Wheeler（我方 57 分）與 Tarik Skubal（對手 55 分），兩位先發皆在本週展現了「優質先發」的水準。\n\n### 先發局勢的起伏\n\n- **第 1 天（7/6 週一）** 開局即落後 8.5 分，對手的 Brandon Pfaadt 斬獲 17 分，成為全場最高得分者，我方則由 Geraldo Perdomo 只拿到 11 分，開局即顯示出雙方先發火力的差距。  \n- **第 5 天（7/10 週五）** 我方終於在第 5 天縮小分差，單日淨勝 7.5 分，Aaron Nola 斬下 15 分，對手的 Sandy Alcantara 仍以 22 分領跑。這是本週唯一一次我方單日得分超過對手，暫時止住頹勢。  \n- **第 12 天（7/17 週五）** 形勢急轉直下，對手單日狂拿 105 分，Cade Cavalli 砍下 22 分，讓我方在第 12 天的淨負 107 分把總落差推至 190.5 分，成為全週最大的單日分差。  \n\n之後的第 13 天與第 14 天，雖然我方的 Jackson Merrill、Shane Bieber 等人各自拿下兩位數得分，但仍無法阻止對手持續擴大領先，最終以 220 分的最大落差收場。\n\n### 本週雙方 MVP\n\n- **我方 MVP：Zack Wheeler**（57 分，出賽 2 場），在第 2 天與第 7 天皆有出色表現，尤其第 2 天投出 7.1 局、4 安、0 保送、14 K 的優質先發，成為我方唯一的「最佳單日先發」。\n- **對手 MVP：Tarik Skubal**（55 分，出賽 3 場），第 13 天斬獲 27 分，成為對手全週最高單日得分者，帶領 🚧in TSGH 持續壓制我方。\n\n### 扯後腿\n\n我方本週的「扯後腿」相當嚴重，負分總計 -118 分，負分場次高達 40 次。最慘的兩場投手分別是 **Trevor McDonald**（第 2 天 -14 分，投出 2.1 局、11 安、8 責失）與 **Zebby Matthews**（第 14 天 -8 分，投出 3 局、9 安、8 責失）。此外，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分，對我方得分形成雙重打擊。\n\n對手方面，雖然也有 **Hurston Waldrep**（第 2 天 -8 分）與 **Drew Rasmussen**（第 4 天 -5 分）等負分投手，但負分總計僅 -49 分，且三振扣分僅 28.5 分，對手的「扯後腿」相對較輕。\n\n---\n\n儘管本週在第 5 天曾短暫縮小差距，Merrill Madness 仍未能扭轉頹勢。若未來能減少投手大爆炸與關鍵三振失分，或許能在接下來的對決中重新找回競爭力。祝各位球員在下週再接再厲，期待更精彩的對戰！",
+   "draft": "**Merrill Madness 失利於 🚧in TSGH，最終 405 : 625 落後 220 分**  \n\n本週第 15 週的對決，Merrill Madness 以 405 分慘敗給 🚧in TSGH 的 625 分，最終以 220 分的差距落敗。雙方的 MVP 分別由 Zack Wheeler（我方 57 分）與 Tarik Skubal（對手 55 分）奪得。\n\n---\n\n### 逆風開局與落差擴大  \n比賽伊始於第 1 天（7/6 週一），Merrill Madness 只拿到 20 分，對手則以 28.5 分領先 8.5 分。雖然 Geraldo Perdomo 為我方貢獻 11 分，但對手的 Brandon Pfaadt 斬獲 17 分，奠定了先發的劣勢。接下來的第 2 天（7/7 週二）更是讓劣勢擴大至 31 分，Zack Wheeler 雖然個人拿下 31 分的高分，卻仍無法抵消對手 Tarik Skubal 的 15 分，讓差距瞬間拉至 31 分。第 3 天（7/8 週三）與第 4 天（7/9 週四）持續擴大落後，分別以 46.5 分與 72.5 分的差距結束，Dylan Cease 的 33 分與 Ben Rice 的 19.5 分讓對手在先發投手端佔盡上風。\n\n### 首度縮小與短暫反擊  \n第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分逆轉取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。Aaron Nola 為我方貢獻 15 分，對手的 Sandy Alcantara 仍以 22 分領先。此後第 6 天（7/11 週六）與第 7 天（7/12 週日）又再次被對手拉開差距，最終累計落後回到 96 分。\n\n### 後期無緣翻盤  \n第 11 天（7/16 週四）雖然 Aaron Nola 再度發威，拿下 10 分，且我方單日淨勝 12.5 分，累計落差僅剩 83.5 分，但第 12 天（7/17 週五）對手的 Cade Cavalli 轟下 22 分，並讓對手單日得分高達 105 分，造成我方落差瞬間飆升至 190.5 分。最後三天（第 13、14 天）雖有 Shane Bieber 與 Jackson Merrill 的亮眼表現，仍無力阻止對手最終以 46.5 分、19 分的單日淨勝將差距定格在 220 分。\n\n---\n\n**本週雙方 MVP**  \n- **我方**：Zack Wheeler（兩場合計 57 分）  \n- **對手**：Tarik Skubal（三場合計 55 分）\n\n---\n\n### 扯後腿  \n本週我方的「扯後腿」主要來自負分投手與三振損失。負分總計 -118 分，其中 Trevor McDonald（第 2 天 -14 分）與 Zebby Matthews（第 14 天 -8 分）分別因大量失分成為最大災星。再者，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分。對手方面，Hurston Waldrep（第 2 天 -8 分）與 Drew Rasmussen（第 4 天 -5 分）是最大的負分來源，且 Jake Bauers 與 Ben Rice 的三振也分別扣掉 15 分與 13.5 分。\n\n---\n\n---  \n\n雖然 Merrill Madness 在本週的對決中屢次被對手擴大領先，仍在第 5 天與第 11 天展現出短暫的追分勢頭。期待下週能夠調整先發陣容，減少負分投手的出現，讓隊伍重新回到競爭的節奏。",
    "program_notes": [
-    "「- **我方 MVP：Zack Wheeler**（57 分，出賽 2 場），在第 2 天與第 7 天皆有出色表現，尤其第 2 天投出 7.1 局、4 安、0 保送、14 K 的優質先發，成為我方唯一的「最佳單日先發」。」裡的數字 7.1 不在事實裡（可能是自己加總或配錯人），請改用事實裡的數字或刪掉這句",
+    "「第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分逆轉取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。」用了「逆轉」，但第 5 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "本週沒有任何一天換人領先，不能用「翻盤、逆轉」（標題也一樣）",
+    "「- **對手**：Tarik Skubal（三場合計 55 分）」的「合計 55」不是 Python 算好的總和，可能是自己加總；請改用事實裡的合計欄位或刪掉",
     "扯後腿要寫到對手的吞 K 王：Jake Bauers 整週被三振 10 次，三振被扣 15 分（名字和三振次數寫在同一句）",
-    "「此外，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分，對我方得分形成雙重打擊。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
+    "「再者，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
    ],
    "problems": [
     {
-     "quote": "我方 MVP：Zack Wheeler（57 分，出賽 2 場），在第 2 天與第 7 天皆有出色表現，尤其第 2 天投出 7.1 局、4 安、0 保送、14 K 的優質先發，成為我方唯一的「最佳單日先發」。",
-     "issue": "第 2 天的投球局數「7.1 局」不在事實 JSON 中，事實只記載「7 局」",
-     "fix": "改為「第 2 天投出 7 局、4 安、0 保送、14 K 的優質先發」"
+     "quote": "第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分逆轉取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。",
+     "issue": "使用了「逆轉」但我方從未領先，僅是縮小落差，違反事實。",
+     "fix": "第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。"
     },
     {
-     "quote": "此外，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分，對我方得分形成雙重打擊。",
-     "issue": "「合計扣除 45 分」的說法與事實不符，45 分是兩位球員各被扣的 22.5 分之和，與 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的得分無關",
-     "fix": "改為「此外，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊」"
+     "quote": "Jake Bauers 與 Ben Rice 的三振也分別扣掉 15 分與 13.5 分。",
+     "issue": "未同時寫出 Jake Bauers 的三振次數，違反「名字和三振次數寫在同一句」的要求。",
+     "fix": "Jake Bauers 整週被三振 10 次，三振被扣 15 分；Ben Rice 被三振 9 次，三振被扣 13.5 分。"
+    },
+    {
+     "quote": "再者，Shea Langeliers 與 Kyle Stowers 各被三振 15 次，合計扣除 45 分。",
+     "issue": "「合計扣除 45 分」的說法與事實不符，45 分是兩人各自被扣的點數總和，未列出其他相關球員的合計說明。",
+     "fix": "Shea Langeliers 與 Kyle Stowers 各被三振 15 次，分別扣除 22.5 分，合計扣除 45 分。"
     }
    ],
    "dropped": [
     {
-     "quote": "（全文未提及）",
-     "issue": "報告未提到對手的「吞 K 王」 Jake Bauers（整週被三振 10 次，三振被扣 15 分），違反了「扯後腿」段落需同時寫出對手的三振扣分資訊的規則",
-     "fix": "在「扯後腿」段落加入「對手方面，Jake Bauers 整週被三振 10 次，三振被扣 15 分」",
+     "quote": "本週沒有任何一天換人領先，不能用「翻盤、逆轉」（標題也一樣）",
+     "issue": "報告標題或敘述中使用了「翻盤、逆轉」等詞彙，與事實不符。",
+     "fix": "將標題及相關敘述中的「翻盤、逆轉」字樣改為「縮小落差」或類似描述。",
      "dropped_because": "引用不在戰報裡"
     }
    ]
   },
   {
    "step": "修改後程式核對 1",
-   "draft": "**Merrill Madness 失守 405‑625　🚧in TSGH 取勝**  \n\n本週對決最終以我方 405 分慘敗給對手 625 分，落後 220 分，結束於第 14 天（7/19 週日）。雙方 MVP 分別是 Zack Wheeler（我方 57 分）與 Tarik Skubal（對手 55 分），兩位先發皆在本週展現了「優質先發」的水準。\n\n### 先發局勢的起伏\n\n- **第 1 天（7/6 週一）** 開局即落後 8.5 分，對手的 Brandon Pfaadt 斬獲 17 分，成為全場最高得分者，我方則由 Geraldo Perdomo 只拿到 11 分，顯示出雙方先發火力的差距。  \n- **第 5 天（7/10 週五）** 我方終於在第 5 天縮小分差，單日淨勝 7.5 分，Aaron Nola 斬下 15 分，對手的 Sandy Alcantara 仍以 22 分領跑。這是本週唯一一次我方單日得分超過對手，暫時止住頹勢。  \n- **第 12 天（7/17 週五）** 形勢急轉直下，對手單日狂拿 105 分，Cade Cavalli 砍下 22 分，讓我方在第 12 天的淨負 107 分把總落差推至 190.5 分，成為全週最大的單日分差。  \n\n之後的第 13 天與第 14 天，雖然我方的 Jackson Merrill、Shane Bieber 等人各自拿下兩位數得分，但仍無法阻止對手持續擴大領先，最終以 220 分的最大落差收場。\n\n### 本週雙方 MVP\n\n- **我方 MVP：Zack Wheeler**（57 分，出賽 2 場），在第 2 天投出 7 局、4 安、0 保送、14 K 的優質先發，成為我方的關鍵得分來源。  \n- **對手 MVP：Tarik Skubal**（55 分，出賽 3 場），第 13 天斬獲 27 分，成為對手全週最高單日得分者，帶領 🚧in TSGH 持續壓制我方。\n\n### 扯後腿\n\n我方本週的「扯後腿」相當嚴重，負分總計 -118 分，負分場次高達 40 次。最慘的兩場投手分別是 **Trevor McDonald**（第 2 天 -14 分，2.1 局、11 安、8 責失）與 **Zebby Matthews**（第 14 天 -8 分，3 局、9 安、8 責失）。此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。\n\n對手方面，雖然也有 **Hurston Waldrep**（第 2 天 -8 分）與 **Drew Rasmussen**（第 4 天 -5 分）等負分投手，但負分總計僅 -49 分，且三振扣分僅 28.5 分。對手的「吞 K 王」是 **Jake Bauers**，整週被三振 10 次，三振被扣 15 分。\n\n---\n\n儘管本週在第 5 天曾短暫縮小差距，Merrill Madness 仍未能扭轉頹勢。若未來能減少投手大爆炸與關鍵三振失分，或許能在接下來的對決中重新找回競爭力。祝各位球員在下週再接再厲，期待更精彩的對戰！",
+   "draft": "**Merrill Madness 失利於 🚧in TSGH，最終 405 : 625 落後 220 分**  \n\n本週第 15 週的對決，Merrill Madness 以 405 分慘敗給 🚧in TSGH 的 625 分，最終以 220 分的差距落敗。雙方的 MVP 分別由 Zack Wheeler（我方）與 Tarik Skubal（對手）奪得。\n\n---\n\n### 逆風開局與落差擴大  \n比賽伊始於第 1 天（7/6 週一），Merrill Madness 只拿到 20 分，對手則以 28.5 分領先 8.5 分。Geraldo Perdomo 為我方貢獻 11 分，但對手的 Brandon Pfaadt 斬獲 17 分，奠定了先發的劣勢。第 2 天（7/7 週二）情勢更為不利，落後擴大至 31 分；Zack Wheeler 雖然拿下 31 分的高分，仍無法抵消對手 Tarik Skubal 的 15 分。第 3 天（7/8 週三）與第 4 天（7/9 週四）持續擴大落後，分別以 46.5 分與 72.5 分的差距收場，Dylan Cease 的 33 分與 Ben Rice 的 19.5 分讓對手在先發投手端佔盡上風。\n\n### 首度縮小與短暫追分  \n第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。Aaron Nola 為我方貢獻 15 分，對手的 Sandy Alcantara 仍以 22 分領先。第 6 天（7/11 週六）與第 7 天（7/12 週日）再次被對手拉開差距，累計落後回到 96 分。\n\n### 後期無緣翻盤  \n第 11 天（7/16 週四）雖然 Aaron Nola 再度發威，拿下 10 分，且我方單日淨勝 12.5 分，累計落差僅剩 83.5 分，但第 12 天（7/17 週五）對手的 Cade Cavalli 轟下 22 分，並讓對手單日得分高達 105 分，造成我方落差瞬間飆升至 190.5 分。最後兩天（第 13、14 天）雖有 Shane Bieber 與 Jackson Merrill 的亮眼表現，仍無力阻止對手以 10.5 分、19 分的單日淨勝將差距定格在 220 分。\n\n---\n\n### 本週雙方 MVP  \n- **我方**：Zack Wheeler  \n- **對手**：Tarik Skubal  \n\n---\n\n### 扯後腿  \n本週我方的「扯後腿」主要來自負分投手與三振損失。負分總計 -118 分，其中 Trevor McDonald（第 2 天 -14 分）與 Zebby Matthews（第 14 天 -8 分）因大量失分成為最大災星。Shea Langeliers 與 Kyle Stowers 各被三振 15 次，分別扣除 22.5 分，合計扣除 45 分。  \n\n對手方面，Hurston Waldrep（第 2 天 -8 分）與 Drew Rasmussen（第 4 天 -5 分）是最大的負分來源。Jake Bauers 整週被三振 10 次，三振被扣 15 分；Ben Rice 被三振 9 次，三振被扣 13.5 分。\n\n---\n\nMerrill Madness 雖在第 5 天與第 11 天展現短暫的追分勢頭，仍未能扭轉局勢。期待下週調整先發陣容，減少負分投手的出現，讓隊伍重新回到競爭的節奏。",
    "program_notes": [
-    "「此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
+    "本週沒有任何一天換人領先，不能用「翻盤」（標題也一樣）",
+    "「Shea Langeliers 與 Kyle Stowers 各被三振 15 次，分別扣除 22.5 分，合計扣除 45 分。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
    ]
   },
   {
    "step": "修改後程式核對 2",
-   "draft": "**Merrill Madness 失守 405‑625　🚧in TSGH 取勝**  \n\n本週對決最終以我方 405 分慘敗給對手 625 分，落後 220 分，結束於第 14 天（7/19 週日）。雙方 MVP 分別是 Zack Wheeler（我方 57 分）與 Tarik Skubal（對手 55 分），兩位先發皆在本週展現了「優質先發」的水準。\n\n### 先發局勢的起伏  \n\n- **第 1 天（7/6 週一）** 開局即落後 8.5 分，對手的 Brandon Pfaadt 斬獲 17 分，成為全場最高得分者，我方則由 Geraldo Perdomo 只拿到 11 分，顯示出雙方先發火力的差距。  \n- **第 5 天（7/10 週五）** 我方終於在第 5 天縮小分差，單日淨勝 7.5 分，Aaron Nola 斬下 15 分，對手的 Sandy Alcantara 仍以 22 分領跑。這是本週唯一一次我方單日得分超過對手，暫時止住頹勢。  \n- **第 12 天（7/17 週五）** 形勢急轉直下，對手單日狂拿 105 分，Cade Cavalli 砍下 22 分，讓我方在第 12 天的淨負 107 分把總落差推至 190.5 分，成為全週最大的單日分差。  \n\n之後的第 13 天與第 14 天，雖然我方的 Jackson Merrill、Shane Bieber 等人各自拿下兩位數得分，但仍無法阻止對手持續擴大領先，最終以 220 分的最大落差收場。\n\n### 本週雙方 MVP  \n\n- **我方 MVP：Zack Wheeler**（57 分，出賽 2 場），在第 2 天投出 7 局、4 安、0 保送、14 K 的優質先發，成為我方的關鍵得分來源。  \n- **對手 MVP：Tarik Skubal**（55 分，出賽 3 場），第 13 天斬獲 27 分，成為對手全週最高單日得分者，帶領 🚧in TSGH 持續壓制我方。\n\n### 扯後腿  \n\n我方本週的「扯後腿」相當嚴重，負分總計 -118 分，負分場次高達 40 次。最慘的兩場投手分別是 **Trevor McDonald**（第 2 天 -14 分，2.1 局、11 安、8 責失）與 **Zebby Matthews**（第 14 天 -8 分，3 局、9 安、8 責失）。此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。  \n\n對手方面，雖然也有 **Hurston Waldrep**（第 2 天 -8 分）與 **Drew Rasmussen**（第 4 天 -5 分）等負分投手，但負分總計僅 -49 分，且三振扣分僅 28.5 分。對手的「吞 K 王」是 **Jake Bauers**，整週被三振 10 次，三振被扣 15 分。\n\n---\n\n儘管本週在第 5 天曾短暫縮小差距，Merrill Madness 仍未能扭轉頹勢。若未來能減少投手大爆炸與關鍵三振失分，或許能在接下來的對決中重新找回競爭力。祝各位球員在下週再接再厲，期待更精彩的對戰！",
-   "program_notes": [
-    "「此外，**Shea Langeliers** 與 **Kyle Stowers** 各被三振 15 次，合計扣除 45 分（各 22.5 分），對我方得分形成雙重打擊。」的合計 45 分是 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes 的合計，少寫了 Jackson Merrill、Jac Caglianone、Geraldo Perdomo、Grant Holmes"
-   ]
+   "draft": "**Merrill Madness 失利於 🚧in TSGH，最終 405 : 625 落後 220 分**  \n\n本週第 15 週的對決，Merrill Madness 以 405 分慘敗給 🚧in TSGH 的 625 分，最終以 220 分的差距落敗。雙方的 MVP 分別由 Zack Wheeler（我方）與 Tarik Skubal（對手）奪得。\n\n---\n\n### 逆風開局與落差擴大  \n比賽伊始於第 1 天（7/6 週一），我方僅拿到 20 分，對手則以 28.5 分領先 8.5 分。Geraldo Perdomo 為我方貢獻 11 分，但對手的 Brandon Pfaadt 斬獲 17 分，奠定了先發的劣勢。第 2 天（7/7 週二）情勢更為不利，落後擴大至 31 分；Zack Wheeler 雖然拿下 31 分的高分，仍無法抵消對手 Tarik Skubal 的 15 分。第 3 天（7/8 週三）與第 4 天（7/9 週四）持續擴大落後，分別以 46.5 分與 72.5 分的差距收場，Dylan Cease 的 33 分與 Ben Rice 的 19.5 分讓對手在先發投手端佔盡上風。\n\n### 首度縮小與短暫追分  \n第 5 天（7/10 週五）是本週唯一的轉折點，我方以 64 分取得單日淨勝 7.5 分，將累計落差從 72.5 分縮小至 65 分。Aaron Nola 為我方貢獻 15 分，對手的 Sandy Alcantara 仍以 22 分領先。第 6 天（7/11 週六）與第 7 天（7/12 週日）再次被對手拉開差距，累計落後回到 96 分。\n\n### 後期無緣追分  \n第 11 天（7/16 週四）雖然 Aaron Nola 再度發威，拿下 10 分，且我方單日淨勝 12.5 分，累計落差僅剩 83.5 分，但第 12 天（7/17 週五）對手的 Cade Cavalli 轟下 22 分，並讓對手單日得分高達 105 分，造成我方落差瞬間飆升至 190.5 分。最後兩天（第 13、14 天）雖有 Shane Bieber 與 Jackson Merrill 的亮眼表現，仍無力阻止對手以 10.5 分、19 分的單日淨勝將差距定格在 220 分。\n\n---\n\n### 本週雙方 MVP  \n- **我方**：Zack Wheeler（57.0 分，出賽 2 場）  \n- **對手**：Tarik Skubal（55.0 分，出賽 3 場）\n\n---\n\n### 扯後腿  \n本週我方的「扯後腿」主要來自負分投手與三振損失。負分總計 -118 分，其中 Trevor McDonald（第 2 天 -14 分）與 Zebby Matthews（第 14 天 -8 分）因大量失分成為最大災星。Shea Langeliers 與 Kyle Stowers 各被三振 15 次，分別扣除 22.5 分。  \n\n對手方面，Hurston Waldrep（第 2 天 -8 分）與 Drew Rasmussen（第 4 天 -5 分）是最大的負分來源。Jake Bauers 整週被三振 10 次，扣除 15 分；Ben Rice 被三振 9 次，扣除 13.5 分。\n\n---\n\nMerrill Madness 雖在第 5 天與第 11 天展現短暫的追分勢頭，仍未能扭轉局勢。期待下週調整先發陣容，減少負分投手的出現，讓隊伍重新回到競爭的節奏。",
+   "program_notes": []
   }
  ],
  "calls": 4,
- "tokens": 27483
+ "tokens": 28169
 }
