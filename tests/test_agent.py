@@ -136,3 +136,21 @@ def test_point_value_tool():
 def test_latex_is_caught():
     from fbb.agent import answer_problems
     assert any("LaTeX" in n for n in answer_problems("公式：\\[ a ÷ b \\]", "xwOBA", []))
+
+
+def test_planning_step():
+    """Planning：第一步先列計畫，之後照計畫呼叫工具；plan 只能在第一步。"""
+    chat = fake_llm([J("plan", steps=["1. my_roster 看弱點", "2. free_agents 找投手"]),
+                     J("my_roster", as_of="week_18"), J("free_agents", as_of="week_18", kind="投手"), J("finish")])
+    t = run_agent("回到第 18 週，我該撿哪個投手？", chat=chat)
+    assert [s["kind"] for s in t["steps"]] == ["plan", "tool", "tool", "finish"]
+    assert t["steps"][2]["result"]["as_of"] == "2026-08-03" or t["steps"][2]["result"]["as_of"].startswith("2026-")
+    late = run_agent("x", chat=fake_llm([J("luck_check", name="witt"), J("plan", steps=["a"]), J("finish")]))
+    assert late["steps"][1]["kind"] == "error"
+
+
+def test_resolve_date():
+    from fbb.agent import resolve_date
+    from fbb.data import load_season
+    assert resolve_date("week_18") == load_season().weeks[18]["start"]
+    assert resolve_date("2026-07-20") == "2026-07-20"

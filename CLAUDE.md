@@ -65,6 +65,7 @@ python -m venv .venv
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
 | `app.py` | Gradio 介面：① 球員分析（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報（讀已產生的戰報，可重新產生）。`python app.py` |
+| `fbb/moves.py` | ② 交易／撿人（回測）：`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
@@ -128,6 +129,17 @@ python -m venv .venv
 
 結果：第 3 輪後 10 題中 9 題正確、1 題小瑕疵；刁難題（夾帶「打擊率 .350」）會主動查證並比較 Soto、Trout、Judge。一題約 3,500～9,700 tokens。
 
+## ② 交易／撿人：預估方法與回測（2026-11-12）
+
+- **預估方法是比較過的**（5,136 個「球員×日期」，預測之後兩週每場分數，MAE 越小越準）：
+  打者 整季 1.166／近 30 天 1.287／**近 14 天 1.470（最差）**；投手 整季 3.035／近 14 天 3.776（最差）。
+  → 短期手感會回歸平均。最後採用：打者整季平均往同期平均收縮 20 場（MAE 1.124）；投手 0.7 整季＋0.3 近 30 天、收縮 5 場（MAE 3.335）。
+  每週預估 = 每場預估 × 近 28 天每週出賽數。
+- **撿人回測**（2026-05-04～08-24 每兩週一次、共 9 次，每次挑 5 位自由球員，看之後 4 週實際每週分數）：
+  我們的預估 **10.2 分**／近 14 天手感最熱 8.2 分／全部候選平均 7.1 分。9 次中 7 次贏「追熱門」。
+- 回測**不能用 2026 整季 Statcast 預期數據**（等於偷看未來）；`luck_check` 只用在 ① 的球季回顧。
+- Agent 加了 **Planning**：交易／撿人第一步先輸出 `{"tool": "plan", ...}` 計畫，再照計畫呼叫工具（`MAX_STEPS = 7`）；日期用 `week_18` 由 Python 換算。
+
 ## 長期規劃（使用者想在課程結束後繼續自己用；2026-11-09 討論）
 
 - 核心程式都在 `fbb/`，Colab、Gradio、排程、聊天機器人都只是「外殼」，共用同一份核心。不要把邏輯寫死在 notebook 裡。
@@ -161,7 +173,7 @@ python -m venv .venv
 
 1. 戰報已測過：逆轉勝、平手、大敗、季軍戰、大勝、整週落後、開季 12 天、有明星賽空檔的 14 天週。批次已寫好，每天跑 8 篇把第 9～25 週補完，抽查幾篇。
 2. ① 球員分析 agent 已用真的 Groq 測 3 輪（見上方改良紀錄）。下一步：使用者自己在 Gradio 試用找 bug；Gradio 介面實際點一輪（含圖表顯示）。
-   之後做 ② 交易／撿人評估（Planning）：可用 `fantasy_summary`、`compare_players`、`availability`、`mlb.py`。
+   ② 交易／撿人工具與 Planning 已接進 agent（假 LLM 測過），下一步用真的 Groq 測幾題（撿人、二換一交易、沒給日期）。
    也可以做「其他隊伍視角」的戰報（例如冠軍戰 Yunlin Bear vs 🚧in TSGH），目前「我方」的稱呼是寫死給 teamId 那隊的。
 3. 依時程：12/08 起做 ① 球員分析（Tool Use＋RAG）、② 交易／撿人評估（Planning）；12/22 起回測與 Gradio；最後做 Colab notebook（讀快照、全部執行）、測試集、簡報。
 4. 使用者想到的戰報點子要加進 `drag` 或 `highlights`（例如 0 安天數、救援失敗）。

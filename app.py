@@ -1,7 +1,7 @@
 """Fantasy Baseball 軍師：Gradio 介面。
 
 本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
-分頁：① 球員分析（Agent：Tool Use＋RAG）　③ 對戰戰報（讀已產生的戰報；可重新產生）
+分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報（讀已產生的戰報；可重新產生）
 """
 import json
 from pathlib import Path
@@ -19,7 +19,8 @@ season = load_season()
 
 EXAMPLES = ["Bobby Witt Jr. 今年是不是運氣不好？", "Zack Wheeler 下半季表現怎麼樣？畫個走勢圖",
             "比較 Kyle Stowers 和 Jonathan Aranda 下半季誰比較值得留", "xwOBA 是什麼？跟 wOBA 差在哪？",
-            "我們聯盟一支全壘打值幾分？"]
+            "我們聯盟一支全壘打值幾分？", "回到第 18 週，我該撿哪個投手？",
+            "第 16 週如果我用 Jonathan Aranda 和 Kyle Stowers 換 Bobby Witt Jr.，划算嗎？"]
 
 
 def format_step(step):
@@ -29,6 +30,8 @@ def format_step(step):
     head = f"第 {step['step']} 步｜{req['tool']}　{json.dumps(req['arguments'], ensure_ascii=False)}"
     if req["why"]:
         head += f"\n　理由：{req['why']}"
+    if step["kind"] == "plan":
+        return f"第 {step['step']} 步｜📋 Planning：先列計畫\n　" + "\n　".join(step["result"]["plan"])
     if step["kind"] == "finish":
         return head + "\n　→ 資料夠了，交給回答階段"
     r = step["result"] or {}
@@ -83,7 +86,7 @@ def regenerate(week):
 with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
     gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}（{SEASON} 球季，ESPN H2H 積分制）。"
                 "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
-    with gr.Tab("① 球員分析"):
+    with gr.Tab("①② 球員分析／交易撿人"):
         q = gr.Textbox(label="問題", placeholder="例如：Bobby Witt Jr. 今年是不是運氣不好？", lines=2)
         gr.Examples(EXAMPLES, inputs=q)
         btn = gr.Button("問軍師", variant="primary")
