@@ -180,3 +180,11 @@ def test_detect_dates():
     assert detect_dates("回到第 18 週，我該撿哪個投手？") == {"week_18": "第 18 週"}
     assert detect_dates("7/20 那時候我該撿誰") == {"2026-07-20": "7/20"}
     assert detect_dates("我該撿誰？") == {}
+
+
+def test_review_trade_routing_and_date_note():
+    chat = fake_llm([J("review_trade", give=["Jonathan Aranda", "Grant Holmes"], get=["Blake Snell"], date="2026-08-09"),
+                     J("finish")], answer="事後看划算，多拿 67 分。")
+    t = run_agent("我在8/9拿Jonathan Aranda和Grant Holmes換Blake Snell，回過頭看划算嗎", chat=chat)
+    assert t["steps"][0]["result"]["trade_date"] == "2026-08-09"
+    assert "比較期間（程式附上）" in t["answer"] and "2026-08-09～2026-09-27" in t["answer"]

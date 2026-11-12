@@ -12,3 +12,4 @@ cache_raw/
 .venv/
 data/glossary/index_vectors.npy
 data/glossary/index_meta.json
+Screenshot*.png

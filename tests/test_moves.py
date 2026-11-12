@@ -38,3 +38,19 @@ def test_date_must_be_in_season():
 def test_roster_and_outlook():
     assert my_roster("2026-07-20")["players"][0]["weekly_projection"] <= my_roster("2026-07-20")["players"][-1]["weekly_projection"]
     assert player_outlook("Zack Wheeler", "2026-07-20")["team_on_date"].endswith("（你的隊伍）")
+
+
+def test_review_completed_trade():
+    """使用者截圖回報：8/9 拿 Aranda、Holmes 換 Snell，工具卻說「8/9 不在你的隊伍」（那天交易已生效），
+    agent 改用整季分數比較。→ 新工具 review_trade：自動找生效日、只看交易後、找出空位撿了誰。"""
+    from fbb.moves import review_trade
+    r = review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-09")
+    assert r["trade_date"] == "2026-08-09" and r["other_team"] == "成功遞補本屆賽會"
+    assert [x["name"] for x in r["filled_open_roster_spot"]] == ["Sam Antonacci"]      # 不是 8/12 換掉 Irvin 的 Quantrill
+    assert r["after_trade_net"] == round(r["after_trade_total_you_got"] - r["after_trade_total_you_gave"], 1)
+    assert review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-10")["trade_date"] == "2026-08-09"
+
+
+def test_evaluate_trade_hints_review():
+    t = evaluate_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-09")
+    assert t["ok"] is False and "review_trade" in t["error"]

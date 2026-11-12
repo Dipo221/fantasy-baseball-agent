@@ -65,7 +65,7 @@ python -m venv .venv
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
 | `app.py` | Gradio 介面：① 球員分析（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報（讀已產生的戰報，可重新產生）。`python app.py` |
-| `fbb/moves.py` | ② 交易／撿人（回測）：`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
+| `fbb/moves.py` | ② 交易／撿人（回測）：`review_trade`（回顧已完成的交易，只看交易後）、`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
@@ -127,6 +127,7 @@ python -m venv .venv
 | 第 2 輪 | 調度員把 name 填成陣列，程式當掉；「第 246 位」「差 .033 低於 .020 門檻」；全壘打拆解錯（3＋得分＋打點＋長打 1）；SF 翻成「犧牲觸擊」、出現 LaTeX；沒有 8 月數據卻建議撿 Judge | 參數型別檢查（`ARG_TYPES`）；`luck_summary` 由 Python 寫好整句；**新工具 `point_value`**：事件值幾分由 Python 依聯盟設定拆解；縮寫保留英文、LaTeX 由程式擋；沒數據不建議撿 |
 | 第 4 輪（②） | 第 1 步格式錯→第 2 步 plan 被「只能第一步」擋→重複 plan 到用完 7 步（浪費 3 萬 tokens）；沒給日期卻自己假設第 18 週（照抄 prompt 範例）；交易算式寫反、2 打者換 1 打者卻補投手 | plan 在呼叫工具前都可用；**同樣的錯誤連續兩次就提前停**；prompt 範例改「第 N 週」；`calculation` 由 Python 寫；補人補同類型 |
 | 第 5 輪（②） | 矯枉過正：問題寫「第 18 週」還反問日期 | `detect_dates`：Python 先從問題找出時間點交給調度員。之後第 18 週撿投手題完整走 Planning：計畫→陣容→自由投手→試算「放掉 IL 的 Pivetta 撿 Blackburn」（預估 +11.8、回測 +13.2） |
+| 使用者試用（截圖） | 「我在 8/9 拿 Aranda、Holmes 換 Snell，划算嗎」：evaluate_trade 檢查 8/9 當天名單，但交易已生效 → 失敗；agent 改用整季分數比較（使用者要的是交易後） | **新工具 `review_trade`**：在使用者給的日期前後 3 天找出名單真正變化的生效日（ESPN 用美國日期）、只比交易後到季末、`fill_open_spots` 逐日看名單淨變化找出空位撿了誰（Sam Antonacci，不是 8/12 換掉 Irvin 的 Quantrill）；evaluate_trade 失敗時提示改用 review_trade；生效日由程式補上。結果：交易後 +67 分，但交易當時預估不划算（Snell 當時在傷兵名單） |
 | 第 3 輪 | 全壘打 6 分拆解正確、Judge 建議改為查其他期間；xwOBA 公式漏寫「unintentional」（小瑕疵，未處理）；出處附了不相關的 xERA | 出處只附回答裡真的提到的名詞 |
 
 結果：第 3 輪後 10 題中 9 題正確、1 題小瑕疵；刁難題（夾帶「打擊率 .350」）會主動查證並比較 Soto、Trout、Judge。一題約 3,500～9,700 tokens。
