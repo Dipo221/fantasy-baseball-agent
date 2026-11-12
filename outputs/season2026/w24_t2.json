@@ -1,0 +1,697 @@
+{
+ "version": "v15",
+ "facts": {
+  "rules": [
+   "H2H 積分制：一週內先發球員的得分加總，總分高的贏。",
+   "只有先發球員的得分計入比分；板凳（BE）和傷兵名單（IL）上的球員得分不算，所以 bench_points_not_counted 是『白白浪費的分數』。",
+   "cumulative_margin 是我方減對手的累計分差，正數代表我方領先。",
+   "situation 是 Python 判斷好的當天局勢（領先或落後、擴大或縮小、反超），描述局勢時照它寫。"
+  ],
+  "week": 24,
+  "stage": "季後賽準決賽",
+  "dates": "2026-09-14 ~ 2026-09-20",
+  "my_team": "Merrill Madness",
+  "opponent": "🚧in TSGH",
+  "season_records": {
+   "my_team": "13-8-1",
+   "opponent": "17-5-0",
+   "note": "整季例行賽最終戰績，不是當週當下的戰績"
+  },
+  "previous_meetings_this_season": [
+   {
+    "week": 4,
+    "my": 194.5,
+    "opp": 321.0,
+    "result": "我方敗"
+   },
+   {
+    "week": 15,
+    "my": 405.0,
+    "opp": 625.0,
+    "result": "我方敗"
+   }
+  ],
+  "final_standings": {
+   "my_team": 3,
+   "opponent": 2,
+   "note": "球季最終名次（季後賽打完後）"
+  },
+  "final_score": {
+   "my": 248.0,
+   "opp": 380.0,
+   "margin": -132.0,
+   "result": "我方敗"
+  },
+  "official_scoreboard": {
+   "my": 248.0,
+   "opp": 381.0,
+   "same_as_final_score": false,
+   "note": "ESPN 記分板和球員成績加總有小差異（推測是 MLB 賽後更正成績），勝負相同；戰報以球員成績加總為準"
+  },
+  "daily": [
+   {
+    "day": "第 1 天（9/14 週一）",
+    "my_points": 18.5,
+    "opp_points": 83.0,
+    "day_margin": -64.5,
+    "cumulative_margin": -64.5,
+    "leader_after_day": "對手",
+    "situation": "開始落後 64.5 分",
+    "day_summary": "我方單日得 18.5 分、對手單日得 83 分，對手單日淨勝 64.5 分",
+    "my_best_player": {
+     "name": "Corbin Burnes",
+     "points": 6.0
+    },
+    "opp_best_player": {
+     "name": "Tarik Skubal",
+     "points": 28.0
+    },
+    "best_player_both_teams": {
+     "name": "Tarik Skubal",
+     "points": 28.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 2 天（9/15 週二）",
+    "my_points": 45.5,
+    "opp_points": 24.0,
+    "day_margin": 21.5,
+    "cumulative_margin": -43.0,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 64.5 分變成落後 43 分",
+    "day_summary": "我方單日得 45.5 分、對手單日得 24 分，我方單日淨勝 21.5 分",
+    "my_best_player": {
+     "name": "Michael Soroka",
+     "points": 16.0
+    },
+    "opp_best_player": {
+     "name": "Bryce Eldridge",
+     "points": 13.5
+    },
+    "best_player_both_teams": {
+     "name": "Michael Soroka",
+     "points": 16.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 3 天（9/16 週三）",
+    "my_points": 61.0,
+    "opp_points": 27.5,
+    "day_margin": 33.5,
+    "cumulative_margin": -9.5,
+    "leader_after_day": "對手",
+    "situation": "落後縮小：從落後 43 分變成落後 9.5 分",
+    "day_summary": "我方單日得 61 分、對手單日得 27.5 分，我方單日淨勝 33.5 分",
+    "my_best_player": {
+     "name": "Zack Wheeler",
+     "points": 23.0
+    },
+    "opp_best_player": {
+     "name": "Jose Ramirez",
+     "points": 7.0
+    },
+    "best_player_both_teams": {
+     "name": "Zack Wheeler",
+     "points": 23.0,
+     "team": "我方"
+    }
+   },
+   {
+    "day": "第 4 天（9/17 週四）",
+    "my_points": 9.0,
+    "opp_points": 47.0,
+    "day_margin": -38.0,
+    "cumulative_margin": -47.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 9.5 分變成落後 47.5 分",
+    "day_summary": "我方單日得 9 分、對手單日得 47 分，對手單日淨勝 38 分",
+    "my_best_player": {
+     "name": "Jackson Merrill",
+     "points": 4.5
+    },
+    "opp_best_player": {
+     "name": "Erick Fedde",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "Erick Fedde",
+     "points": 13.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 5 天（9/18 週五）",
+    "my_points": 41.5,
+    "opp_points": 57.0,
+    "day_margin": -15.5,
+    "cumulative_margin": -63.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 47.5 分變成落後 63 分",
+    "day_summary": "我方單日得 41.5 分、對手單日得 57 分，對手單日淨勝 15.5 分",
+    "my_best_player": {
+     "name": "Ranger Suarez",
+     "points": 13.0
+    },
+    "opp_best_player": {
+     "name": "Cade Cavalli",
+     "points": 17.0
+    },
+    "best_player_both_teams": {
+     "name": "Cade Cavalli",
+     "points": 17.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 6 天（9/19 週六）",
+    "my_points": 40.5,
+    "opp_points": 91.0,
+    "day_margin": -50.5,
+    "cumulative_margin": -113.5,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 63 分變成落後 113.5 分",
+    "day_summary": "我方單日得 40.5 分、對手單日得 91 分，對手單日淨勝 50.5 分",
+    "my_best_player": {
+     "name": "Jackson Jobe",
+     "points": 20.0
+    },
+    "opp_best_player": {
+     "name": "Trevor Rogers",
+     "points": 31.0
+    },
+    "best_player_both_teams": {
+     "name": "Trevor Rogers",
+     "points": 31.0,
+     "team": "對手"
+    }
+   },
+   {
+    "day": "第 7 天（9/20 週日）",
+    "my_points": 32.0,
+    "opp_points": 50.5,
+    "day_margin": -18.5,
+    "cumulative_margin": -132.0,
+    "leader_after_day": "對手",
+    "situation": "落後擴大：從落後 113.5 分變成落後 132 分",
+    "day_summary": "我方單日得 32 分、對手單日得 50.5 分，對手單日淨勝 18.5 分",
+    "my_best_player": {
+     "name": "Patrick Sandoval",
+     "points": 14.0
+    },
+    "opp_best_player": {
+     "name": "Quinn Mathews",
+     "points": 13.0
+    },
+    "best_player_both_teams": {
+     "name": "Patrick Sandoval",
+     "points": 14.0,
+     "team": "我方"
+    }
+   }
+  ],
+  "lead_changes": {
+   "count": 0,
+   "days": []
+  },
+  "largest_deficit": {
+   "points": 132.0,
+   "after": "第 7 天（9/20 週日）"
+  },
+  "largest_lead": null,
+  "my_top3_week": [
+   {
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "games_played": 1
+   },
+   {
+    "name": "Jackson Jobe",
+    "points": 20.0,
+    "games_played": 1
+   },
+   {
+    "name": "Patrick Sandoval",
+    "points": 17.0,
+    "games_played": 2
+   }
+  ],
+  "opp_top3_week": [
+   {
+    "name": "Quinn Mathews",
+    "points": 36.0,
+    "games_played": 2
+   },
+   {
+    "name": "Fernando Tatis Jr.",
+    "points": 33.5,
+    "games_played": 7
+   },
+   {
+    "name": "Tarik Skubal",
+    "points": 31.0,
+    "games_played": 2
+   }
+  ],
+  "final_day": {
+   "day": "第 7 天（9/20 週日）",
+   "my_points": 32.0,
+   "opp_points": 50.5,
+   "my_top": [
+    {
+     "name": "Patrick Sandoval",
+     "points": 14.0,
+     "line": "7 局、4 安、5 責失、2 保送、5 K、敗投"
+    },
+    {
+     "name": "Jake Bauers",
+     "points": 6.0,
+     "line": "2 打數 1 安、1 二壘安打、2 得分、2 保送、1 盜壘失敗"
+    },
+    {
+     "name": "Geraldo Perdomo",
+     "points": 5.5,
+     "line": "4 打數 2 安、1 三壘安打、1 得分、2 打點、1 三振"
+    },
+    {
+     "name": "Ketel Marte",
+     "points": 3.0,
+     "line": "4 打數 2 安、1 得分"
+    }
+   ],
+   "my_top_combined": {
+    "players": [
+     "Patrick Sandoval",
+     "Jake Bauers",
+     "Geraldo Perdomo",
+     "Ketel Marte"
+    ],
+    "points": 28.5,
+    "note": "這是上面 4 位球員的合計，提到合計時要把這幾位都列出來"
+   }
+  },
+  "highlights": {
+   "note": "戰報裡「最大、最多、首次、最佳、最慘、唯一、MVP」這類比較，只能用這裡和 drag 裡的內容",
+   "week_mvp": {
+    "我方": {
+     "name": "Zack Wheeler",
+     "points": 23.0,
+     "games_played": 1
+    },
+    "對手": {
+     "name": "Quinn Mathews",
+     "points": 36.0,
+     "games_played": 2
+    }
+   },
+   "my_biggest_single_day_margin": {
+    "day": "第 3 天（9/16 週三）",
+    "margin": 33.5
+   },
+   "opp_biggest_single_day_margin": {
+    "day": "第 1 天（9/14 週一）",
+    "margin": 64.5
+   },
+   "first_day_my_team_won_the_day": "第 2 天（9/15 週二）",
+   "days_my_team_won": 2,
+   "days_opp_won": 5,
+   "best_single_player_day": {
+    "team": "對手",
+    "day": "第 6 天（9/19 週六）",
+    "name": "Trevor Rogers",
+    "points": 31.0,
+    "line": "8 局、3 安、1 責失、1 保送、10 K、敗投、優質先發"
+   },
+   "my_best_single_player_day": {
+    "day": "第 3 天（9/16 週三）",
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "line": "7 局、4 安、0 責失、1 保送、5 K、勝投、優質先發"
+   },
+   "opp_best_single_player_day": {
+    "day": "第 6 天（9/19 週六）",
+    "name": "Trevor Rogers",
+    "points": 31.0,
+    "line": "8 局、3 安、1 責失、1 保送、10 K、敗投、優質先發"
+   }
+  },
+  "drag": {
+   "note": "扯後腿：負分、吞三振、投手大爆炸。數字都是 Python 算好的。",
+   "我方": {
+    "negative_points_total": -25.0,
+    "negative_games": {
+     "count": 17,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（9/18 週五）",
+      "name": "Bryce Harper",
+      "points": -4.5,
+      "line": "4 打數 0 安、3 三振",
+      "summary": "Bryce Harper 第 5 天（9/18 週五）：4 打數 0 安、3 三振，得 -4.5 分"
+     },
+     {
+      "day": "第 7 天（9/20 週日）",
+      "name": "Corbin Burnes",
+      "points": -4.0,
+      "line": "2.2 局、5 安、4 責失、2 保送、2 K",
+      "summary": "Corbin Burnes 第 7 天（9/20 週日）：2.2 局、5 安、4 責失、2 保送、2 K，得 -4 分"
+     },
+     {
+      "day": "第 6 天（9/19 週六）",
+      "name": "Jackson Merrill",
+      "points": -2.5,
+      "line": "4 打數 1 安、1 保送、3 三振",
+      "summary": "Jackson Merrill 第 6 天（9/19 週六）：4 打數 1 安、1 保送、3 三振，得 -2.5 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Jackson Merrill",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Jackson Merrill 整週被三振 10 次，三振被扣 15 分"
+     },
+     {
+      "name": "Bryce Harper",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Bryce Harper 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 3 天（9/16 週三）",
+      "name": "JR Ritchie",
+      "earned_runs": 6,
+      "points": 2.0,
+      "line": "4.2 局、7 安、6 責失、2 保送、5 K、敗投",
+      "summary": "JR Ritchie 第 3 天（9/16 週三）：4.2 局、7 安、6 責失、2 保送、5 K、敗投，得 2 分"
+     },
+     {
+      "day": "第 7 天（9/20 週日）",
+      "name": "Rhett Lowder",
+      "earned_runs": 5,
+      "points": -2.0,
+      "line": "3 局、6 安、5 責失、3 保送、3 K、敗投",
+      "summary": "Rhett Lowder 第 7 天（9/20 週日）：3 局、6 安、5 責失、3 保送、3 K、敗投，得 -2 分"
+     },
+     {
+      "day": "第 5 天（9/18 週五）",
+      "name": "David Sandlin",
+      "earned_runs": 5,
+      "points": 3.0,
+      "line": "4 局、7 安、5 責失、1 保送、4 K",
+      "summary": "David Sandlin 第 5 天（9/18 週五）：4 局、7 安、5 責失、1 保送、4 K，得 3 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Rhett Lowder",
+     "points": -2.0,
+     "games_played": 1
+    }
+   },
+   "對手": {
+    "negative_points_total": -27.5,
+    "negative_games": {
+     "count": 17,
+     "note": "先發球員負分出賽的次數（一位球員一天算一次），不是天數"
+    },
+    "worst_single_days": [
+     {
+      "day": "第 5 天（9/18 週五）",
+      "name": "Jeremy Pena",
+      "points": -4.0,
+      "line": "4 打數 0 安、2 三振、1 守備失誤",
+      "summary": "Jeremy Pena 第 5 天（9/18 週五）：4 打數 0 安、2 三振、1 守備失誤，得 -4 分"
+     },
+     {
+      "day": "第 3 天（9/16 週三）",
+      "name": "Corbin Carroll",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Corbin Carroll 第 3 天（9/16 週三）：4 打數 0 安、2 三振，得 -3 分"
+     },
+     {
+      "day": "第 7 天（9/20 週日）",
+      "name": "Shea Langeliers",
+      "points": -3.0,
+      "line": "4 打數 0 安、2 三振",
+      "summary": "Shea Langeliers 第 7 天（9/20 週日）：4 打數 0 安、2 三振，得 -3 分"
+     }
+    ],
+    "strikeout_leaders": [
+     {
+      "name": "Seiya Suzuki",
+      "strikeouts": 10,
+      "points_lost_to_strikeouts": -15.0,
+      "summary": "Seiya Suzuki 整週被三振 10 次，三振被扣 15 分"
+     },
+     {
+      "name": "Fernando Tatis Jr.",
+      "strikeouts": 7,
+      "points_lost_to_strikeouts": -10.5,
+      "summary": "Fernando Tatis Jr. 整週被三振 7 次，三振被扣 10.5 分"
+     }
+    ],
+    "pitcher_blowups_4_or_more_earned_runs": [
+     {
+      "day": "第 6 天（9/19 週六）",
+      "name": "Tarik Skubal",
+      "earned_runs": 4,
+      "points": 3.0,
+      "line": "5 局、8 安、4 責失、2 保送、3 K、勝投",
+      "summary": "Tarik Skubal 第 6 天（9/19 週六）：5 局、8 安、4 責失、2 保送、3 K、勝投，得 3 分"
+     },
+     {
+      "day": "第 1 天（9/14 週一）",
+      "name": "Sandy Alcantara",
+      "earned_runs": 4,
+      "points": 7.0,
+      "line": "5 局、7 安、4 責失、2 保送、6 K",
+      "summary": "Sandy Alcantara 第 1 天（9/14 週一）：5 局、7 安、4 責失、2 保送、6 K，得 7 分"
+     },
+     {
+      "day": "第 7 天（9/20 週日）",
+      "name": "Sandy Alcantara",
+      "earned_runs": 4,
+      "points": 7.0,
+      "line": "6 局、8 安、4 責失、1 保送、3 K、敗投",
+      "summary": "Sandy Alcantara 第 7 天（9/20 週日）：6 局、8 安、4 責失、1 保送、3 K、敗投，得 7 分"
+     }
+    ],
+    "lowest_week_total": {
+     "name": "Xavier Edwards",
+     "points": -2.0,
+     "games_played": 2
+    }
+   }
+  },
+  "single_day_at_least_20_points": [
+   {
+    "team": "對手",
+    "day": "第 1 天（9/14 週一）",
+    "name": "Tarik Skubal",
+    "points": 28.0,
+    "line": "7 局、3 安、0 責失、1 保送、9 K、勝投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 1 天（9/14 週一）",
+    "name": "Quinn Mathews",
+    "points": 23.0,
+    "line": "6.2 局、4 安、1 責失、2 保送、8 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 3 天（9/16 週三）",
+    "name": "Zack Wheeler",
+    "points": 23.0,
+    "line": "7 局、4 安、0 責失、1 保送、5 K、勝投、優質先發"
+   },
+   {
+    "team": "我方",
+    "day": "第 6 天（9/19 週六）",
+    "name": "Jackson Jobe",
+    "points": 20.0,
+    "line": "6 局、4 安、3 責失、1 保送、9 K、敗投、優質先發"
+   },
+   {
+    "team": "對手",
+    "day": "第 6 天（9/19 週六）",
+    "name": "Trevor Rogers",
+    "points": 31.0,
+    "line": "8 局、3 安、1 責失、1 保送、10 K、敗投、優質先發"
+   }
+  ],
+  "single_day_minus_5_or_worse": [],
+  "bench_points_not_counted": {
+   "total": 0,
+   "items": []
+  },
+  "roster_names": [
+   "Alec Bohm",
+   "Andrew Painter",
+   "Anthony Molina",
+   "Ben Rice",
+   "Blade Tidwell",
+   "Blake Snell",
+   "Brandon Pfaadt",
+   "Brett Baty",
+   "Bryan Baker",
+   "Bryce Eldridge",
+   "Bryce Harper",
+   "Cade Cavalli",
+   "Cal Quantrill",
+   "Corbin Burnes",
+   "Corbin Carroll",
+   "Corey Seager",
+   "Cristian Javier",
+   "David Sandlin",
+   "Drew Rasmussen",
+   "Dylan Cease",
+   "Emerson Hancock",
+   "Emilio Pagan",
+   "Erick Fedde",
+   "Fernando Tatis Jr.",
+   "George Kirby",
+   "Geraldo Perdomo",
+   "JR Ritchie",
+   "Jackson Jobe",
+   "Jackson Merrill",
+   "Jacob Lopez",
+   "Jake Bauers",
+   "Jared Jones",
+   "Jeremy Pena",
+   "Joe Ryan",
+   "Jose Ramirez",
+   "Ketel Marte",
+   "Kevin Gausman",
+   "Kris Bubic",
+   "Kyle Stowers",
+   "MacKenzie Gore",
+   "Mason Montgomery",
+   "Michael Soroka",
+   "Nick Pivetta",
+   "Patrick Sandoval",
+   "Quinn Mathews",
+   "Rafael Devers",
+   "Ranger Suarez",
+   "Rhett Lowder",
+   "Sandy Alcantara",
+   "Seiya Suzuki",
+   "Shea Langeliers",
+   "Steven Kwan",
+   "Tarik Skubal",
+   "Trevor Rogers",
+   "Troy Melton",
+   "Ty France",
+   "Tyler Holton",
+   "Wyatt Langford",
+   "Xavier Edwards",
+   "Yusei Kikuchi",
+   "Zack Wheeler"
+  ],
+  "player_week_points": {
+   "Zack Wheeler": 23.0,
+   "Jackson Jobe": 20.0,
+   "Patrick Sandoval": 17.0,
+   "Alec Bohm": 16.5,
+   "Michael Soroka": 16.0,
+   "Kevin Gausman": 15.0,
+   "Jackson Merrill": 13.0,
+   "Jared Jones": 13.0,
+   "Ranger Suarez": 13.0,
+   "Nick Pivetta": 12.0,
+   "Emilio Pagan": 11.0,
+   "Ketel Marte": 10.0,
+   "Joe Ryan": 9.0,
+   "Geraldo Perdomo": 9.0,
+   "Jake Bauers": 8.5,
+   "Brett Baty": 7.5,
+   "Corey Seager": 6.0,
+   "Bryce Harper": 5.5,
+   "Kyle Stowers": 4.0,
+   "Cal Quantrill": 4.0,
+   "Tyler Holton": 4.0,
+   "MacKenzie Gore": 3.0,
+   "Blake Snell": 3.0,
+   "David Sandlin": 3.0,
+   "Corbin Burnes": 2.0,
+   "JR Ritchie": 2.0,
+   "Rafael Devers": 0.0,
+   "Rhett Lowder": -2.0,
+   "Quinn Mathews": 36.0,
+   "Fernando Tatis Jr.": 33.5,
+   "Tarik Skubal": 31.0,
+   "Trevor Rogers": 31.0,
+   "Jose Ramirez": 29.0,
+   "Ben Rice": 25.5,
+   "Corbin Carroll": 23.0,
+   "Wyatt Langford": 21.0,
+   "Mason Montgomery": 19.0,
+   "Cade Cavalli": 17.0,
+   "Steven Kwan": 14.5,
+   "Sandy Alcantara": 14.0,
+   "Bryce Eldridge": 13.5,
+   "Erick Fedde": 13.0,
+   "Andrew Painter": 12.0,
+   "Drew Rasmussen": 12.0,
+   "Brandon Pfaadt": 10.0,
+   "Jeremy Pena": 8.5,
+   "Cristian Javier": 7.0,
+   "George Kirby": 6.0,
+   "Bryan Baker": 4.0,
+   "Seiya Suzuki": 3.0,
+   "Dylan Cease": 1.0,
+   "Troy Melton": 0.0,
+   "Anthony Molina": 0.0,
+   "Blade Tidwell": 0.0,
+   "Shea Langeliers": -1.0,
+   "Ty France": -1.5,
+   "Xavier Edwards": -2.0
+  }
+ },
+ "final": "**Merrill Madness 於季後賽準決賽第 24 週慘敗 🚧in TSGH，最終 248 分對 380 分，落差 132 分**\n\n開局不利，第 1 天（9/14 週一）我方僅得 18.5 分，對手狂砍 83 分，直接落後 64.5 分，且此日差距為全週最大。第 2 天（9/15 週二）Michael Soroka 為我方送上 16 分，當日淨勝 21.5 分，累計落差縮小至 43 分。第 3 天（9/16 週三）Zack Wheeler 單日 23 分、全隊 61 分，將累計差距縮至僅 9.5 分，創下我方本週最大單日淨勝 33.5 分的紀錄。\n\n然而好景不長，第 4 天（9/17 週四）我方僅得 9 分，對手 47 分，差距瞬間擴大至 47.5 分。第 5 天（9/18 週五）與第 6 天（9/19 週六）對手分別再拿 57 分與 91 分，我方只能回應 41.5 分與 40.5 分，累計落差持續擴大。第 6 天更出現對手投手大爆炸：Tarik Skubal 雖取得 3 K，卻送出 4 自責分，仍讓對手拿下 57 分。最終第 7 天（9/20 週日）對手再添 50.5 分，我方僅得 32 分，最終以 132 分之差落敗。\n\n本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內累積 36 分，成為對手最高單週得分手。\n\n**扯後腿**：我方負分總計 -25 分，最糟糕的兩天表現分別來自 Bryce Harper（-4.5 分）與 Corbin Burnes（-4 分）。Jackson Merrill 全週被三振 10 次，扣除 15 分。投手方面，JR Ritchie 雖只得 2 分卻送出 6 分自責，Rhett Lowder 因 5 分自責僅得 -2 分。對手方面，負分 -27.5 分，Jeremy Pena（-4 分）與 Corbin Carroll（-3 分）是主要拖累；Seiya Suzuki 亦因 10 次三振被扣 15 分。更值得一提的是，Tarik Skubal 在第 6 天的先發雖拿下勝投，卻讓對手得分高達 57，算是本週對手的投手大爆炸。\n\n儘管第 3 天我方將落差縮小至 9.5 分，仍未能領先，最終無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。",
+ "final_program_notes": [],
+ "history": [
+  {
+   "step": "程式核對＋LLM 查核",
+   "draft": "**Merrill Madness 於季後賽準決賽第 24 週慘敗 🚧in TSGH，最終 248 分對 380 分，落差 132 分。**  \n\n開局不利，第 1 天（9/14 週一）我方僅得 18.5 分，對手狂砍 83 分，直接開始落後 64.5 分。此番差距在全週最大，對手的 Tarik Skubal 斬獲 28 分成為全場最高得分者。第 2 天（9/15 週二）雖然 Michael Soroka 為我方送上 16 分，讓當日淨勝 21.5 分，累計落差縮小至 43 分，但仍未翻盤。第 3 天（9/16 週三）成為本週唯一的轉捩點，Zack Wheeler 單日 23 分、全隊 61 分，將累計差距縮至僅 9.5 分，創下「我方最大單日淨勝 33.5 分」的紀錄。  \n\n然而好景不長，第 4 天（9/17 週四）我方僅得 9 分，對手 47 分，差距瞬間擴大至 47.5 分。之後的第 5、6、7 天，對手分別以 57、91、50.5 分持續壓制，我方僅能貢獻 41.5、40.5、32 分，最終累計落後 132 分。  \n\n本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內合計 36 分，成為對手最高單週得分手。  \n\n**扯後腿**：我方負分總計 -25 分，其中 Bryce Harper（-4.5 分）與 Corbin Burnes（-4 分）是最糟糕的兩天表現；Jackson Merrill 被三振 10 次，扣掉 15 分。投手方面，JR Ritchie 雖然只得 2 分卻送出 6 分自責分，Rhett Lowder 更是因 5 分自責只拿 -2 分。對手方面，負分 -27.5 分，Jeremy Pena（-4 分）與 Corbin Carroll（-3 分）是最大拖累；Seiya Suzuki 亦因 10 次三振被扣 15 分。  \n\n儘管第 3 天的反超短暫亮眼，Merrill Madness 最終仍無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。",
+   "program_notes": [
+    "「儘管第 3 天的反超短暫亮眼，Merrill Madness 最終仍無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。」用了「反超」，但第 3 天結束後領先的是對手（前一天是對手），沒有換人領先",
+    "本週沒有任何一天換人領先，不能用「反超」（標題也一樣）",
+    "「本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內合計 36 分，成為對手最高單週得分手。」的「合計 36」不是 Python 算好的總和，可能是自己加總；請改用事實裡的合計欄位或刪掉"
+   ],
+   "problems": [
+    {
+     "quote": "儘管第 3 天的反超短暫亮眼，Merrill Madness 最終仍無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。",
+     "issue": "事實顯示第 3 天結束後我方仍落後 9.5 分，從未領先過，使用「反超」不符合事實。",
+     "fix": "改為「儘管第 3 天我方將落差縮小至 9.5 分，仍未能領先，最終無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。」"
+    },
+    {
+     "quote": "本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內合計 36 分，成為對手最高單週得分手。",
+     "issue": "「合計 36 分」的說法未直接取自事實 JSON 中的已計算欄位，屬於自行加總的描述。",
+     "fix": "改為「本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內得到 36 分，成為對手最高單週得分手。」"
+    }
+   ],
+   "dropped": []
+  },
+  {
+   "step": "修改後程式核對 1",
+   "draft": "**Merrill Madness 於季後賽準決賽第 24 週慘敗 🚧in TSGH，最終 248 分對 380 分，落差 132 分**  \n\n開局不利，第 1 天（9/14 週一）我方僅得 18.5 分，對手狂砍 83 分，直接落後 64.5 分，且此日差距為全週最大。第 2 天（9/15 週二）Michael Soroka 為我方送上 16 分，當日淨勝 21.5 分，累計落差縮小至 43 分。第 3 天（9/16 週三）Zack Wheeler 單日 23 分、全隊 61 分，將累計差距縮至僅 9.5 分，創下我方本週最大單日淨勝 33.5 分的紀錄。  \n\n然而好景不長，第 4 天（9/17 週四）我方僅得 9 分，對手 47 分，差距瞬間擴大至 47.5 分。第 5 天（9/18 週五）與第 6 天（9/19 週六）對手分別再拿 57 分與 91 分，我方只能回應 41.5 分與 40.5 分，累計落差持續擴大。最終第 7 天（9/20 週日）對手再添 50.5 分，我方僅得 32 分，最終以 132 分之差落敗。  \n\n本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內得到 36 分，成為對手最高單週得分手。  \n\n**扯後腿**：我方負分總計 -25 分，最糟糕的兩天表現分別來自 Bryce Harper（-4.5 分）與 Corbin Burnes（-4 分）。Jackson Merrill 全週被三振 10 次，扣除 15 分。投手方面，JR Ritchie 雖只得 2 分卻送出 6 分自責，Rhett Lowder 因 5 分自責僅得 -2 分。對手方面，負分 -27.5 分，Jeremy Pena（-4 分）與 Corbin Carroll（-3 分）是主要拖累；Seiya Suzuki 亦因 10 次三振被扣 15 分。  \n\n儘管第 3 天我方將落差縮小至 9.5 分，仍未能領先，最終無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。",
+   "program_notes": [
+    "扯後腿要寫到對手的投手大爆炸 Tarik Skubal（第 6 天（9/19 週六） 5 局、8 安、4 責失、2 保送、3 K、勝投）"
+   ]
+  },
+  {
+   "step": "修改後程式核對 2",
+   "draft": "**Merrill Madness 於季後賽準決賽第 24 週慘敗 🚧in TSGH，最終 248 分對 380 分，落差 132 分**  \n\n開局不利，第 1 天（9/14 週一）我方僅得 18.5 分，對手狂砍 83 分，直接落後 64.5 分，且此日差距為全週最大。第 2 天（9/15 週二）Michael Soroka 為我方送上 16 分，當日淨勝 21.5 分，累計落差縮小至 43 分。第 3 天（9/16 週三）Zack Wheeler 單日 23 分、全隊 61 分，將累計差距縮至僅 9.5 分，創下我方本週最大單日淨勝 33.5 分的紀錄。  \n\n然而好景不長，第 4 天（9/17 週四）我方僅得 9 分，對手 47 分，差距瞬間擴大至 47.5 分。第 5 天（9/18 週五）與第 6 天（9/19 週六）對手分別再拿 57 分與 91 分，我方只能回應 41.5 分與 40.5 分，累計落差持續擴大。第 6 天更出現對手投手大爆炸：Tarik Skubal 雖取得 3 K，卻送出 4 自責分，仍讓對手拿下 57 分。最終第 7 天（9/20 週日）對手再添 50.5 分，我方僅得 32 分，最終以 132 分之差落敗。  \n\n本週雙方 MVP 分別是 Zack Wheeler（23 分）與 Quinn Mathews（36 分），後者在兩天內累積 36 分，成為對手最高單週得分手。  \n\n**扯後腿**：我方負分總計 -25 分，最糟糕的兩天表現分別來自 Bryce Harper（-4.5 分）與 Corbin Burnes（-4 分）。Jackson Merrill 全週被三振 10 次，扣除 15 分。投手方面，JR Ritchie 雖只得 2 分卻送出 6 分自責，Rhett Lowder 因 5 分自責僅得 -2 分。對手方面，負分 -27.5 分，Jeremy Pena（-4 分）與 Corbin Carroll（-3 分）是主要拖累；Seiya Suzuki 亦因 10 次三振被扣 15 分。更值得一提的是，Tarik Skubal 在第 6 天的先發雖拿下勝投，卻讓對手得分高達 57，算是本週對手的投手大爆炸。  \n\n儘管第 3 天我方將落差縮小至 9.5 分，仍未能領先，最終無法抵擋 🚧in TSGH 的持續火力，季後賽之路就此止步。",
+   "program_notes": []
+  }
+ ],
+ "calls": 4,
+ "tokens": 22138
+}
