@@ -68,6 +68,7 @@ python -m venv .venv
 | `fbb/moves.py` | ② 交易／撿人（回測）：`review_trade`（回顧已完成的交易，只看交易後）、`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
+| `scripts/fetch_transactions.py` | ESPN 正式異動紀錄（交易、撿人、釋出）快照，需要 `.espn_cookies` |
 | `scripts/build_mlb_snapshot.py` | 主要球員的 MLB 逐場紀錄快照 `data/season2026/mlb_logs.json.gz`；ESPN 球員用「同名候選人逐一算分比對 ESPN」選對人 |
 | `fbb/names.py` | 球員名字正規化（ESPN／MLB／Statcast 寫法不同）|
 | `fbb/recap.py` | ③ 戰報：`build_facts` → 寫手 → Reflection（`program_checks` 程式核對＋LLM 查核＋`verify_checker` 驗證查核意見）→ 修改 → 簡轉繁、清特殊空白 |
@@ -128,6 +129,7 @@ python -m venv .venv
 | 第 4 輪（②） | 第 1 步格式錯→第 2 步 plan 被「只能第一步」擋→重複 plan 到用完 7 步（浪費 3 萬 tokens）；沒給日期卻自己假設第 18 週（照抄 prompt 範例）；交易算式寫反、2 打者換 1 打者卻補投手 | plan 在呼叫工具前都可用；**同樣的錯誤連續兩次就提前停**；prompt 範例改「第 N 週」；`calculation` 由 Python 寫；補人補同類型 |
 | 第 5 輪（②） | 矯枉過正：問題寫「第 18 週」還反問日期 | `detect_dates`：Python 先從問題找出時間點交給調度員。之後第 18 週撿投手題完整走 Planning：計畫→陣容→自由投手→試算「放掉 IL 的 Pivetta 撿 Blackburn」（預估 +11.8、回測 +13.2） |
 | 使用者試用（截圖） | 「我在 8/9 拿 Aranda、Holmes 換 Snell，划算嗎」：evaluate_trade 檢查 8/9 當天名單，但交易已生效 → 失敗；agent 改用整季分數比較（使用者要的是交易後） | **新工具 `review_trade`**：在使用者給的日期前後 3 天找出名單真正變化的生效日（ESPN 用美國日期）、只比交易後到季末、`fill_open_spots` 逐日看名單淨變化找出空位撿了誰（Sam Antonacci，不是 8/12 換掉 Irvin 的 Quantrill）；evaluate_trade 失敗時提示改用 review_trade；生效日由程式補上。結果：交易後 +67 分，但交易當時預估不划算（Snell 當時在傷兵名單） |
+| 使用者提問「回顧 Zack Wheeler 交易案」 | 只給球員、不給日期就找不到交易；用名單變化推交易會誤判（6/22 Gasser 是釋出後被撿走）；漏算交易時順便釋出的人；結論理由寫死「傷兵回歸」；季後交易沒提；日期出現特殊連字號 | `scripts/fetch_transactions.py` 抓 ESPN 正式異動紀錄（`data/season2026/transactions.json`，1,230 筆、交易 4 筆，含台灣時間處理時間與是否季後）；新工具 `find_trades(name)`；review_trade 用正式紀錄、交易時釋出的人算代價、理由由 Python 依資料寫（「Wheeler 交易前還沒有出賽紀錄」）；季後交易由程式補註；`normalize_text`。4/21 Freeman 換 Wheeler＋Devers：交易後淨 +288 分 |
 | 第 3 輪 | 全壘打 6 分拆解正確、Judge 建議改為查其他期間；xwOBA 公式漏寫「unintentional」（小瑕疵，未處理）；出處附了不相關的 xERA | 出處只附回答裡真的提到的名詞 |
 
 結果：第 3 輪後 10 題中 9 題正確、1 題小瑕疵；刁難題（夾帶「打擊率 .350」）會主動查證並比較 Soto、Trout、Judge。一題約 3,500～9,700 tokens。
@@ -166,6 +168,8 @@ python -m venv .venv
   第 25 週（季軍戰，366.5 : 310 勝，最終第 3 名）v12 定稿程式核對全過、人工對照正確（只剩「單日貢獻 48 分」用詞）。
   第 1、23 週套用 v12 程式處理後也全過。outputs 裡的定稿是當時版本的實際輸出，沒有事後修改。
 - 第 24 週準決賽輸給 🚧in TSGH；冠軍是 Yunlin Bear（第 25 週 322 : 291.5 勝 🚧in TSGH）。使用者一開始以為自己打冠軍戰，已說明。
+- **交易時間**：ESPN 日期是美國日期。8/9 那筆是台灣時間 8/9 16:20 處理、ESPN 8/9 開始計分；季後有 2 筆交易（台灣時間 9/30），之後沒有比賽。
+- 使用者這季的交易：4/21 Freeman → Wheeler＋Devers（同時釋出 Colt Keith、Javier Assad）、8/9 Aranda＋Holmes → Snell，兩筆都是買在對方傷兵／低潮時，事後都大賺。
 - 球員所屬隊伍以「球季最後一天的名單」為準；不在名單上的寫「自由球員」並註明最後待過哪隊、到哪天（例：Aaron Judge 最後在傷兵名單、最後一週被釋出）。
 - 球季分段（快照驗證）：明星賽休兵 7/13～7/15，上半季到 7/12、下半季 7/16 起。
 - 使用者回饋：戰報很刺激；想看「誰在扯後腿」（吞 K、投手大爆炸）→ 已做成 `drag`。
@@ -176,6 +180,8 @@ python -m venv .venv
 1. 戰報已測過：逆轉勝、平手、大敗、季軍戰、大勝、整週落後、開季 12 天、有明星賽空檔的 14 天週。批次已寫好，每天跑 8 篇把第 9～25 週補完，抽查幾篇。
 2. ① 球員分析 agent 已用真的 Groq 測 3 輪（見上方改良紀錄）。下一步：使用者自己在 Gradio 試用找 bug；Gradio 介面實際點一輪（含圖表顯示）。
    ② 交易／撿人＋Planning 已用真的 Groq 測 2 輪（見改良紀錄）。待改：撿人題一題約 2.3 萬 tokens（my_roster、free_agents 資料量大，可精簡）。
+   **待實測**：「回顧Zack Wheeler交易案」在加上季後交易註記、「這筆交易的啟示」之後還沒用真的 Groq 跑完（2026-11-12 額度用完）。
+   問交易的建議問法（已告訴使用者）：回顧用「我在 8/9 拿 A 換 B」或「回顧 X 交易案」；假設用「如果第 N 週用 A 換 B」。
    也可以做「其他隊伍視角」的戰報（例如冠軍戰 Yunlin Bear vs 🚧in TSGH），目前「我方」的稱呼是寫死給 teamId 那隊的。
 3. 依時程：12/08 起做 ① 球員分析（Tool Use＋RAG）、② 交易／撿人評估（Planning）；12/22 起回測與 Gradio；最後做 Colab notebook（讀快照、全部執行）、測試集、簡報。
 4. 使用者想到的戰報點子要加進 `drag` 或 `highlights`（例如 0 安天數、救援失敗）。

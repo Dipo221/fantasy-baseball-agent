@@ -196,3 +196,20 @@ def test_review_trade_by_week_searches_whole_week():
     from fbb.data import load_season
     w = next(w for w, v in load_season().weeks.items() if v["start"] <= "2026-08-09" <= v["end"])
     assert tool_review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], f"week_{w}")["trade_date"] == "2026-08-09"
+
+
+def test_find_trades_then_review():
+    chat = fake_llm([J("find_trades", name="Zack Wheeler"),
+                     J("review_trade", give=["Freddie Freeman"], get=["Zack Wheeler", "Rafael Devers"], date="2026-04-21"),
+                     J("finish")])
+    t = run_agent("回顧Zack Wheeler交易案", chat=chat)
+    assert t["steps"][0]["result"]["count"] == 2 and t["steps"][1]["result"]["ok"] is True
+
+
+def test_after_season_trade_note_and_hyphen():
+    """「回顧 Wheeler 交易案」實測：沒提到 9/30 季後那筆；日期用了特殊連字號 2026‑04‑21。"""
+    from fbb.agent import normalize_text
+    chat = fake_llm([J("find_trades", name="Zack Wheeler"), J("finish")], answer="4/21 那筆划算。")
+    t = run_agent("回顧Zack Wheeler交易案", chat=chat)
+    assert "球季結束後的交易" in t["answer"] and "Casey Mize" in t["answer"]
+    assert normalize_text("2026‑04‑21") == "2026-04-21"

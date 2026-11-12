@@ -54,3 +54,23 @@ def test_review_completed_trade():
 def test_evaluate_trade_hints_review():
     t = evaluate_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-09")
     assert t["ok"] is False and "review_trade" in t["error"]
+
+
+def test_find_trades_official_records():
+    """用球員找交易（使用者問「回顧 Zack Wheeler 交易案」）。用 ESPN 正式紀錄，不用名單變化猜：
+    6/22 Robert Gasser 是釋出後被別隊撿走，名單上像交易但不是。"""
+    from fbb.moves import find_trades
+    all_trades = find_trades()["trades"]
+    assert not any("Robert Gasser" in t["you_gave"] for t in all_trades)
+    w = find_trades("Zack Wheeler")["trades"]
+    assert [t["effective_date"] for t in w] == ["2026-04-21", None]
+    assert w[0]["you_released_in_trade"] == ["Colt Keith", "Javier Assad"] and w[1]["after_season"] is True
+
+
+def test_review_trade_counts_released_players():
+    from fbb.moves import review_trade
+    r = review_trade(["Freddie Freeman"], ["Zack Wheeler", "Rafael Devers"], "2026-04-21")
+    assert [x["name"] for x in r["you_released_in_trade"]] == ["Colt Keith", "Javier Assad"]
+    assert r["after_trade_total_you_gave"] == round(sum(x["after_trade_points"] for x in r["you_gave"] + r["you_released_in_trade"]), 1)
+    assert "Zack Wheeler 交易前還沒有出賽紀錄" in r["verdict"]
+    assert review_trade(["Zack Wheeler", "Bryce Harper"], ["Casey Mize"], "2026-09-30")["ok"] is False
