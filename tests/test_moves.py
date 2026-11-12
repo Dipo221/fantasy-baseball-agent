@@ -56,15 +56,23 @@ def test_evaluate_trade_hints_review():
     assert t["ok"] is False and "review_trade" in t["error"]
 
 
-def test_find_trades_official_records():
-    """用球員找交易（使用者問「回顧 Zack Wheeler 交易案」）。用 ESPN 正式紀錄，不用名單變化猜：
-    6/22 Robert Gasser 是釋出後被別隊撿走，名單上像交易但不是。"""
-    from fbb.moves import find_trades
-    all_trades = find_trades()["trades"]
-    assert not any("Robert Gasser" in t["you_gave"] for t in all_trades)
+def test_find_trades_league_wide():
+    """使用者：「整季不是只有我做交易」——ESPN 正式交易紀錄只看得到自己參與的，改用名單快照偵測全聯盟交易（16 筆），
+    排除「釋出後被撿走」（6/22 Robert Gasser）；季後交易（使用者說是好玩做的）不列。"""
+    from fbb.moves import find_trades, league_trades
+    assert len(league_trades()) == 16
+    assert not any("Robert Gasser" in str(t) for t in league_trades())
     w = find_trades("Zack Wheeler")["trades"]
-    assert [t["effective_date"] for t in w] == ["2026-04-21", None]
-    assert w[0]["you_released_in_trade"] == ["Colt Keith", "Javier Assad"] and w[1]["after_season"] is True
+    assert len(w) == 1 and w[0]["date"] == "2026-04-21" and w[0]["released_in_trade"] == ["Colt Keith", "Javier Assad"]
+    c = find_trades("Corbin Carroll")["trades"][0]
+    assert c["involves_you"] is False and c["review_args"]["team"] == "🚧in TSGH"
+
+
+def test_review_other_teams_trade():
+    from fbb.moves import find_trades, review_trade
+    args = find_trades("Corbin Carroll")["trades"][0]["review_args"]
+    r = review_trade(args["give"], args["get"], args["date"], team=args["team"])
+    assert r["ok"] and r["perspective"] == "🚧in TSGH" and r["trade_date"] == "2026-07-24"
 
 
 def test_review_trade_counts_released_players():
@@ -73,4 +81,4 @@ def test_review_trade_counts_released_players():
     assert [x["name"] for x in r["you_released_in_trade"]] == ["Colt Keith", "Javier Assad"]
     assert r["after_trade_total_you_gave"] == round(sum(x["after_trade_points"] for x in r["you_gave"] + r["you_released_in_trade"]), 1)
     assert "Zack Wheeler 交易前還沒有出賽紀錄" in r["verdict"]
-    assert review_trade(["Zack Wheeler", "Bryce Harper"], ["Casey Mize"], "2026-09-30")["ok"] is False
+    assert review_trade(["Zack Wheeler", "Bryce Harper"], ["Casey Mize"], "2026-09-27")["ok"] is False   # 季後交易不列入

@@ -179,22 +179,20 @@ def tool_evaluate_trade(give, get, as_of):
     return evaluate_trade(give, get, resolve_date(as_of))
 
 
-def tool_review_trade(give, get, date):
+def tool_review_trade(give, get, date, team=None):
     from .moves import review_trade
     if not (isinstance(give, list) and isinstance(get, list) and give and get):
         return {"ok": False, "error": "give、get 都要是球員名字的陣列"}
     if str(date).startswith("week_"):                    # 只說第幾週：從那週週中往前後各找 4 天，整週都涵蓋
         start = resolve_date(date)
         mid = str(dt.date.fromisoformat(start) + dt.timedelta(days=3))
-        return review_trade(give, get, mid, window=4)
-    return review_trade(give, get, resolve_date(date))
+        return review_trade(give, get, mid, window=4, team=team)
+    return review_trade(give, get, resolve_date(date), team=team)
 
 
-def tool_find_trades(name=None):
+def tool_find_trades(name=None, team=None):
     from .moves import find_trades
-    if name is not None and not lookup(name):
-        return {"ok": False, "error": f"找不到「{name}」"}
-    return find_trades(name)
+    return find_trades(name, team)
 
 
 CHARTS = []                                   # 這一題畫出來的圖（Gradio 顯示用）
@@ -208,7 +206,7 @@ REQUIRED = {"find_player": {"name"}, "fantasy_points": {"name"}, "luck_check": {
             "free_agents": {"as_of"}, "player_outlook": {"name", "as_of"}, "my_roster": {"as_of"},
             "evaluate_trade": {"give", "get", "as_of"}, "review_trade": {"give", "get", "date"}, "find_trades": set()}
 OPTIONAL = {"fantasy_points": {"period"}, "luck_check": {"year"}, "compare_players": {"period"}, "weekly_chart": {"period"},
-            "free_agents": {"kind"}, "find_trades": {"name"}}
+            "free_agents": {"kind"}, "find_trades": {"name", "team"}, "review_trade": {"team"}}
 
 ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN H2H 積分制聯盟，2026 球季已結束）。你不回答問題、不自己算數字；每次只輸出一個 JSON，決定下一步要用哪個工具。
 
@@ -227,13 +225,12 @@ ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN 
 9. free_agents：那天的自由球員，依每週預估排序。arguments：as_of、kind（選填：all、打者、投手）。
 10. player_outlook：某位球員在那天的近況、每週預估、屬於哪一隊。arguments：name、as_of。
 11. evaluate_trade：「假設」的交易（如果我用 A 換 B 會怎樣），用當時的預估評估，人數不同會自動補人或釋出。arguments：give（陣列）、get（陣列）、as_of。
-12. review_trade：回顧「已經做過」的交易（使用者說「我在 8/9 拿 A 換 B」「回過頭看」）。程式會自動找出交易生效日，
-    比較交易「之後」到球季結束雙方球員的實際分數（不是整季），也會找出二換一空出的位子後來撿了誰。arguments：give、get、date（使用者說的日期）。
+12. review_trade：回顧「已經做過」的交易，比較交易「之後」到球季結束雙方球員的實際分數（不是整季），程式會自動找出生效日、
+    交易時順便釋出的人、二換一空出的位子後來撿了誰。arguments：give、get、date（使用者說的日期）、team（選填：從哪一隊的角度，預設使用者的隊伍）。
     已經做過的交易一定用 review_trade，不要用 compare_players 或 fantasy_points 拿整季分數來比。
-13. find_trades：查我方這季做過的正式交易（ESPN 紀錄）。arguments：name（選填，只列跟這位球員有關的）。
-    使用者只說球員（「回顧 Wheeler 的交易案」）或問「我這季做了哪些交易」時，先用 find_trades，
-    再對每一筆 after_season=false 的交易呼叫 review_trade（give=you_gave、get=you_got、date=effective_date）。
-    after_season=true 的是球季結束後才完成的交易，不要 review，直接說明沒有比賽可以比較。
+13. find_trades：查這季全聯盟的交易（不含季後交易）。arguments：name（選填，只列跟這位球員有關的）、team（選填，只列這一隊的）。
+    使用者只說球員（「回顧 Wheeler 的交易案」）或隊伍（「Ozuna 那隊做了哪些交易」）時先用 find_trades，
+    再把每一筆的 review_args 原封不動交給 review_trade（give、get、date、team 照抄）。
 as_of 只能填 week_N（第 N 週第一天，例如 week_12）或 2026-07-20 這種日期；使用者沒說時間點就用 clarify 問「想回到哪一週」。
 
 Planning（規劃）：交易、撿人這種要好幾步的問題，第一步先輸出計畫，不要直接呼叫工具：
@@ -330,8 +327,8 @@ def execute_request(req):
 
 
 ARG_TYPES = {"name": str, "names": list, "period": str, "question": str, "year": (int, str), "event": str,
-             "as_of": str, "kind": str, "give": list, "get": list, "date": str}
-TYPE_NAMES = {str: "文字", list: "陣列", (int, str): "年份數字"}
+             "as_of": str, "kind": str, "give": list, "get": list, "date": str, "team": (str, type(None))}
+TYPE_NAMES = {str: "文字", list: "陣列", (int, str): "年份數字", (str, type(None)): "隊名文字"}
 
 
 def compact_steps(steps):

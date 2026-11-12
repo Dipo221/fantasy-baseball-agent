@@ -2,6 +2,7 @@
 
 為什麼不用「名單變化」推交易：6/22 Robert Gasser 被釋出、同一天被別隊撿走，名單上看起來像交易，其實不是；
 而且正式紀錄才看得到交易時順便釋出了誰（例如 4/21 換來 2 人，同時釋出 Colt Keith、Javier Assad）。
+注意：這個接口只看得到「自己參與」的交易細節；全聯盟的交易由 fbb/moves.py 的 league_trades 用名單快照偵測。
 """
 import json
 import sys

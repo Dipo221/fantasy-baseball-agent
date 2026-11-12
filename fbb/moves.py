@@ -205,17 +205,34 @@ def evaluate_trade(give, get, as_of, with_actual=True):
     return out
 
 
+def _roster_ids(team, date):
+    return set(rosters_on(date).get(team, {}))
+
+
 def _my_roster_ids(date):
-    return set(rosters_on(date)[MY_TEAM_ID])
+    return _roster_ids(MY_TEAM_ID, date)
 
 
 def _shift(date, days):
     return str(D(date) + dt.timedelta(days=days))
 
 
-def find_trade_date(give_ids, get_ids, around, window=3):
-    """在 around 前後 window 天內，找出我方名單「送出 give、換來 get」真的發生變化的那一天（交易生效日）。
-    ESPN 的日期是美國時間：台灣 8/9 早上按下交易，美國還是 8/8，交易從美國 8/9 那天開始計分。"""
+def _team_id(team):
+    """隊名或 id → id；None 代表我方。"""
+    if team is None:
+        return MY_TEAM_ID
+    season = load_season()
+    if isinstance(team, int) or str(team).isdigit():
+        return int(team)
+    hits = [tid for tid, t in season.teams.items() if str(team).strip().lower() in t["name"].lower()]
+    if len(hits) != 1:
+        raise ValueError(f"找不到隊伍「{team}」（可用：{'、'.join(t['name'] for t in season.teams.values())}）")
+    return hits[0]
+
+
+def find_trade_date(give_ids, get_ids, around, window=3, team=MY_TEAM_ID):
+    """在 around 前後 window 天內，找出 team 名單「送出 give、換來 get」真的發生變化的那一天（交易生效日）。
+    ESPN 的日期是美國時間：台灣 8/9 下午按下交易，ESPN 從 8/9 開始計分。"""
     season = load_season()
     dates = sorted(d["date"] for d in season.days.values())
     for i in range(-window, window + 1):
@@ -223,7 +240,7 @@ def find_trade_date(give_ids, get_ids, around, window=3):
         prev = _shift(day, -1)
         if day not in dates or prev not in dates:
             continue
-        before, after = _my_roster_ids(prev), _my_roster_ids(day)
+        before, after = _roster_ids(team, prev), _roster_ids(team, day)
         if set(give_ids) <= before and not set(give_ids) & after and not set(get_ids) & before and set(get_ids) <= after:
             return day
     return None
@@ -243,8 +260,8 @@ def _points_for_team(mid, team_id, start, end):
     return round(total, 1)
 
 
-def fill_open_spots(day, give_ids, get_ids, open_spots, window=3):
-    """二換一空出的位子後來補了誰：從交易當天起逐日看我方名單的淨變化，
+def fill_open_spots(day, give_ids, get_ids, open_spots, window=3, team=MY_TEAM_ID):
+    """二換一空出的位子後來補了誰：從交易當天起逐日看名單的淨變化，
     只有「加入比離開多」的那天，多出來的人才算補空位（同一天一換一的異動不算），補滿就停。
     例：8/9 交易當天同時撿了 Sam Antonacci → 他才是補空位的人；8/12 撿 Cal Quantrill 是換掉 Jake Irvin，不算。"""
     filled = []
@@ -253,7 +270,7 @@ def fill_open_spots(day, give_ids, get_ids, open_spots, window=3):
             break
         d = _shift(day, i)
         try:
-            prev, cur = _my_roster_ids(_shift(d, -1)), _my_roster_ids(d)
+            prev, cur = _roster_ids(team, _shift(d, -1)), _roster_ids(team, d)
         except StopIteration:
             continue
         adds = sorted(cur - prev - set(get_ids))
@@ -263,94 +280,7 @@ def fill_open_spots(day, give_ids, get_ids, open_spots, window=3):
     return filled
 
 
-def review_trade(give, get, around, window=3):
-    """回顧一筆已經做完的交易：找出生效日，比較交易「之後」雙方球員的實際表現（不是整季）。
-    window：在 around 前後幾天內找生效日（使用者只說「第 18 週」時，整週都要找）。"""
-    season = load_season()
-    ids = {}
-    for n in list(give) + list(get):
-        p = lookup(n)
-        if not p:
-            return {"ok": False, "error": f"找不到「{n}」"}
-        ids[n] = p["mlb_id"]
-    give_ids, get_ids = [ids[n] for n in give], [ids[n] for n in get]
-    official = next((t for t in find_trades()["trades"]
-                     if {lookup(n)["mlb_id"] for n in t["you_gave"] if lookup(n)} == set(give_ids)
-                     and {lookup(n)["mlb_id"] for n in t["you_got"] if lookup(n)} == set(get_ids)), None)
-    if official and official["after_season"]:
-        return {"ok": False, "error": f"這筆交易在球季結束後才完成（台灣時間 {official['processed_taipei']}），之後沒有比賽，無法回顧表現"}
-    released_names = official["you_released_in_trade"] if official else []
-    released_ids = [lookup(n)["mlb_id"] for n in released_names if lookup(n)]
-    day = official["effective_date"] if official else find_trade_date(give_ids, get_ids, around, window)
-    if day is None:
-        return {"ok": False, "error": f"{around} 前後 {window} 天內，找不到你的名單「送出 {'、'.join(give)}、換來 {'、'.join(get)}」的變化，"
-                                      "請確認日期和球員名字"}
-    end = max(d["date"] for d in season.days.values())
-    other = owner_on(give_ids[0], day)
-    weeks = (D(end) - D(day)).days / 7 + 1 / 7
-
-    def side(names, mids, team):
-        rows = []
-        for n, m in zip(names, mids):
-            a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
-            rows.append({"name": lookup(n)["name"], "projection_at_trade": project(m, day)["weekly_projection"],
-                         "after_trade_games": a["games"], "after_trade_points": a["points"],
-                         "after_trade_per_week": round(a["points"] / weeks, 1),
-                         "points_as_starter_for_team": _points_for_team(m, team, day, end)})
-        return rows
-
-    got = side(get, get_ids, MY_TEAM_ID)
-    gave = side(give, give_ids, other)
-    released = []
-    for n, m in zip(released_names, released_ids):                 # 交易時順便釋出的人：他們之後的分數算進代價
-        a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
-        released.append({"name": lookup(n)["name"], "after_trade_points": a["points"]})
-    players, _ = _snapshot()
-    filled = []
-    for m in fill_open_spots(day, give_ids + released_ids, get_ids, len(give) + len(released_ids) - len(get)):
-        a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
-        filled.append({"name": players[m]["name"], "after_trade_points": a["points"],
-                       "points_as_starter_for_team": _points_for_team(m, MY_TEAM_ID, day, end)})
-    my_side = round(sum(r["after_trade_points"] for r in got) + sum(r["after_trade_points"] for r in filled), 1)
-    their_side = round(sum(r["after_trade_points"] for r in gave) + sum(r["after_trade_points"] for r in released), 1)
-    my_starter = round(sum(r["points_as_starter_for_team"] for r in got) + sum(r["points_as_starter_for_team"] for r in filled), 1)
-    proj_released = sum(project(m, day)["weekly_projection"] for m in released_ids)
-    proj_filled = sum(project(lookup(r["name"])["mlb_id"], day)["weekly_projection"] for r in filled)
-    proj_net = round(sum(r["projection_at_trade"] for r in got) + proj_filled
-                     - sum(r["projection_at_trade"] for r in gave) - proj_released, 1)
-    # 預估和事後結果不同時，由 Python 找出具體原因（不寫死「傷兵回歸」）
-    reasons = []
-    for r, m in zip(got + gave, get_ids + give_ids):
-        pj = project(m, day)
-        if pj["games_before"] == 0:
-            reasons.append(f"{r['name']} 交易前還沒有出賽紀錄（可能剛從傷兵名單回來）")
-        elif pj.get("games_per_week", 1) == 0:
-            reasons.append(f"{r['name']} 交易前 4 週都沒出賽（傷兵或下放）")
-        elif pj["games_before"] < 10:
-            reasons.append(f"{r['name']} 交易前只有 {pj['games_before']} 場，樣本太少")
-    net = round(my_side - their_side, 1)
-    return {"ok": True, "trade_date": day, "trade_date_note": f"交易在 ESPN 的 {day} 生效（ESPN 用美國日期）",
-            "other_team": season.team_name(other) if other else "（找不到）",
-            "period_after_trade": f"{day}～{end}（約 {weeks:.1f} 週，含季後賽）",
-            "source": "ESPN 正式交易紀錄" + (f"（台灣時間 {official['processed_taipei']} 處理）" if official else "") if official
-            else "名單變化（找不到對應的正式交易紀錄）",
-            "you_got": got, "you_gave": gave, "you_released_in_trade": released, "filled_open_roster_spot": filled,
-            "after_trade_total_you_got": my_side, "after_trade_total_you_gave": their_side,
-            "after_trade_net": net,
-            "after_trade_calculation": f"你換來的 {my_side:g}（含用空位撿的人）− 你送出的 {their_side:g}"
-            + ("（含交易時釋出的人）" if released else "") + f" ＝ {net:+g} 分（交易後到球季結束）",
-            "points_that_counted_for_you": my_starter,
-            "points_that_counted_note": "換來的人（和用空位撿的人）放在你先發欄位時真的替你拿到的分數",
-            "projection_at_trade_net_per_week": proj_net,
-            "projection_note": "交易當時的每週預估（含交易時釋出的人、用空位撿的人），只用交易前的比賽",
-            "verdict": ("事後看划算：交易後換來的人比送出的人多拿 " if net > 0 else "事後看不划算：交易後換來的人比送出的人少拿 ")
-            + f"{abs(net):g} 分"
-            + ("；但交易當時的預估是不划算" if proj_net < 0 < net else "；交易當時的預估是划算，結果卻相反" if proj_net > 0 > net
-               else "；和交易當時的預估方向一致")
-            + ("。預估只看交易前的表現：" + "；".join(reasons) if reasons and (proj_net > 0) != (net > 0) else "。")}
-
-
-# ---------------- 正式交易紀錄（ESPN mTransactions2，scripts/fetch_transactions.py 產生） ----------------
+# ---------------- 全聯盟的交易 ----------------
 @lru_cache(maxsize=1)
 def _transactions():
     import json
@@ -359,23 +289,154 @@ def _transactions():
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
 
 
-def find_trades(name=None):
-    """我方這季做過的正式交易（ESPN 紀錄，不是用名單變化猜的）。給 name 就只列跟這位球員有關的。"""
+@lru_cache(maxsize=1)
+def league_trades():
+    """全聯盟這季的交易。ESPN 的正式交易紀錄只看得到自己參與的（別隊的交易只看得到投票），所以：
+    1. 用名單快照找「同一天從 A 隊移到 B 隊」的球員；
+    2. 排除「被釋出後馬上被別隊撿走」（對照正式的撿人／waiver 紀錄，例：6/22 Robert Gasser）；
+    3. 有我方參與的，再用正式紀錄補上交易時順便釋出了誰。
+    季後交易（使用者說是好玩做的）不在名單快照裡，自然不會出現。"""
     season = load_season()
-    out = []
+    claims = {}
     for t in _transactions():
-        if t["type"] != "trade" or not any(MY_TEAM_ID in (i["from"], i["to"]) for i in t["items"]):
+        if t["type"] in ("free_agent", "waiver"):
+            for i in t["items"]:
+                if i["move"] == "ADD":
+                    claims.setdefault((i["espn_id"], i["to"]), []).append(t["scoring_period"])
+    sps = sorted(season.days)
+    owners = lambda sp: {pid: t for t, rows in season.days[sp]["teams"].items() for pid, *_ in rows}
+    prev, groups = owners(sps[0]), {}
+    for sp in sps[1:]:
+        cur = owners(sp)
+        for pid, team in cur.items():
+            old = prev.get(pid)
+            if old is not None and old != team and not any(abs(x - sp) <= 3 for x in claims.get((pid, team), [])):
+                groups.setdefault((sp, tuple(sorted((old, team)))), []).append((pid, old, team))
+        prev = cur
+    official = [t for t in _transactions() if t["type"] == "trade" and not t["after_season"]]
+    out = []
+    for (sp, (a, b)), moves in sorted(groups.items()):
+        a_gave = [season.player_name(p) for p, f, to in moves if f == a]
+        a_got = [season.player_name(p) for p, f, to in moves if to == a]
+        released, source = {a: [], b: []}, "名單變化（ESPN 只公開自己參與的交易細節）"
+        for t in official:
+            if t["scoring_period"] == sp and {i["espn_id"] for i in t["items"] if i["move"] == "TRADE"} == {p for p, *_ in moves}:
+                for i in t["items"]:
+                    if i["move"] == "DROP" and i["from"] in released:
+                        released[i["from"]].append(i["player"])
+                source = f"ESPN 正式交易紀錄（台灣時間 {t['processed_taipei']} 處理）"
+        out.append({"date": season.days[sp]["date"], "team_a": a, "team_b": b, "a_gave": a_gave, "a_got": a_got,
+                    "released": released, "source": source})
+    return out
+
+
+def find_trades(name=None, team=None):
+    """這季的交易（全聯盟，季後交易不列）。name：只列跟這位球員有關的；team：只列這一隊的。
+    有我方參與的交易一律從我方角度寫（you_gave／you_got）。"""
+    season = load_season()
+    target = lookup(name)["mlb_id"] if name and lookup(name) else None
+    if name and target is None:
+        return {"ok": False, "error": f"找不到「{name}」"}
+    tid = _team_id(team) if team is not None else None
+    out = []
+    for t in league_trades():
+        a, b = t["team_a"], t["team_b"]
+        if MY_TEAM_ID == b:                                 # 有我方的，轉成我方角度
+            a, b = b, a
+            gave, got = t["a_got"], t["a_gave"]
+        else:
+            gave, got = t["a_gave"], t["a_got"]
+        if tid is not None and tid not in (a, b):
             continue
-        give = [i["player"] for i in t["items"] if i["move"] == "TRADE" and i["from"] == MY_TEAM_ID]
-        get = [i["player"] for i in t["items"] if i["move"] == "TRADE" and i["to"] == MY_TEAM_ID]
-        released = [i["player"] for i in t["items"] if i["move"] == "DROP" and i["from"] == MY_TEAM_ID]
-        other = next((i["to"] if i["from"] == MY_TEAM_ID else i["from"] for i in t["items"] if i["move"] == "TRADE"), None)
-        row = {"effective_date": t["effective_date"], "processed_taipei": t["processed_taipei"],
-               "other_team": season.team_name(other) if other in season.teams else str(other),
-               "you_gave": give, "you_got": get, "you_released_in_trade": released, "after_season": t["after_season"]}
-        if t["after_season"]:
-            row["note"] = "球季結束後才完成的交易，之後沒有比賽，無法回顧表現"
-        if name is None or any(lookup(name) and lookup(n) and lookup(n)["mlb_id"] == lookup(name)["mlb_id"] for n in give + get + released):
-            out.append(row)
+        if target is not None and not any(lookup(n) and lookup(n)["mlb_id"] == target for n in gave + got):
+            continue
+        who = "你" if a == MY_TEAM_ID else season.team_name(a)
+        out.append({"date": t["date"], "team": season.team_name(a), "other_team": season.team_name(b),
+                    "involves_you": a == MY_TEAM_ID, f"{who}送出": gave, f"{who}換來": got,
+                    "released_in_trade": t["released"][a], "source": t["source"],
+                    "review_args": {"give": gave, "get": got, "date": t["date"], "team": None if a == MY_TEAM_ID else season.team_name(a)}})
     return {"ok": True, "trades": out, "count": len(out),
-            "note": "來源：ESPN 正式交易紀錄；processed_taipei 是台灣時間，effective_date 是開始計分的日期（ESPN 美國日期）"}
+            "note": "全聯盟這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"}
+
+
+def review_trade(give, get, around, window=3, team=None):
+    """回顧一筆已經做完的交易：找出生效日，比較交易「之後」雙方球員的實際表現（不是整季）。
+    team：從哪一隊的角度看（預設我方）；window：在 around 前後幾天內找生效日。"""
+    season = load_season()
+    tid = _team_id(team)
+    who = "你" if tid == MY_TEAM_ID else season.team_name(tid)
+    ids = {}
+    for n in list(give) + list(get):
+        p = lookup(n)
+        if not p:
+            return {"ok": False, "error": f"找不到「{n}」"}
+        ids[n] = p["mlb_id"]
+    give_ids, get_ids = [ids[n] for n in give], [ids[n] for n in get]
+    day = find_trade_date(give_ids, get_ids, around, window, tid)
+    if day is None:
+        return {"ok": False, "error": f"{around} 前後 {window} 天內，找不到{who}的名單「送出 {'、'.join(give)}、換來 {'、'.join(get)}」的變化，"
+                                      "請確認日期、球員名字和隊伍（季後交易不列入）"}
+    record = next((t for t in league_trades() if t["date"] == day and tid in (t["team_a"], t["team_b"])), None)
+    released_names = record["released"][tid] if record else []
+    released_ids = [lookup(n)["mlb_id"] for n in released_names if lookup(n)]
+    end = max(d["date"] for d in season.days.values())
+    other = owner_on(give_ids[0], day)
+    weeks = (D(end) - D(day)).days / 7 + 1 / 7
+
+    def side(names, mids, team_id):
+        rows = []
+        for n, m in zip(names, mids):
+            a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
+            rows.append({"name": lookup(n)["name"], "projection_at_trade": project(m, day)["weekly_projection"],
+                         "after_trade_games": a["games"], "after_trade_points": a["points"],
+                         "after_trade_per_week": round(a["points"] / weeks, 1),
+                         "points_as_starter_for_team": _points_for_team(m, team_id, day, end)})
+        return rows
+
+    got = side(get, get_ids, tid)
+    gave = side(give, give_ids, other)
+    released = []
+    for n, m in zip(released_names, released_ids):                 # 交易時順便釋出的人：他們之後的分數算進代價
+        a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
+        released.append({"name": lookup(n)["name"], "after_trade_points": a["points"]})
+    players, _ = _snapshot()
+    filled = []
+    for m in fill_open_spots(day, give_ids + released_ids, get_ids, len(give) + len(released_ids) - len(get), team=tid):
+        a = actual_after(m, day, days=(D(end) - D(day)).days + 1)
+        filled.append({"name": players[m]["name"], "after_trade_points": a["points"],
+                       "points_as_starter_for_team": _points_for_team(m, tid, day, end)})
+    got_total = round(sum(r["after_trade_points"] for r in got) + sum(r["after_trade_points"] for r in filled), 1)
+    gave_total = round(sum(r["after_trade_points"] for r in gave) + sum(r["after_trade_points"] for r in released), 1)
+    counted = round(sum(r["points_as_starter_for_team"] for r in got) + sum(r["points_as_starter_for_team"] for r in filled), 1)
+    proj_released = sum(project(m, day)["weekly_projection"] for m in released_ids)
+    proj_filled = sum(project(lookup(r["name"])["mlb_id"], day)["weekly_projection"] for r in filled)
+    proj_net = round(sum(r["projection_at_trade"] for r in got) + proj_filled
+                     - sum(r["projection_at_trade"] for r in gave) - proj_released, 1)
+    reasons = []                                                   # 預估和結果不同的具體原因，由 Python 依資料寫
+    for r, m in zip(got + gave, get_ids + give_ids):
+        pj = project(m, day)
+        if pj["games_before"] == 0:
+            reasons.append(f"{r['name']} 交易前還沒有出賽紀錄（可能剛從傷兵名單回來）")
+        elif pj.get("games_per_week", 1) == 0:
+            reasons.append(f"{r['name']} 交易前 4 週都沒出賽（傷兵或下放）")
+        elif pj["games_before"] < 10:
+            reasons.append(f"{r['name']} 交易前只有 {pj['games_before']} 場，樣本太少")
+    net = round(got_total - gave_total, 1)
+    return {"ok": True, "perspective": who, "trade_date": day, "trade_date_note": f"交易在 ESPN 的 {day} 生效（ESPN 用美國日期）",
+            "other_team": season.team_name(other) if other else "（找不到）",
+            "period_after_trade": f"{day}～{end}（約 {weeks:.1f} 週，含季後賽）",
+            "source": record["source"] if record else "名單變化",
+            "you_got": got, "you_gave": gave, "you_released_in_trade": released, "filled_open_roster_spot": filled,
+            "after_trade_total_you_got": got_total, "after_trade_total_you_gave": gave_total,
+            "after_trade_net": net,
+            "after_trade_calculation": f"{who}換來的 {got_total:g}（含用空位撿的人）− {who}送出的 {gave_total:g}"
+            + ("（含交易時釋出的人）" if released else "") + f" ＝ {net:+g} 分（交易後到球季結束）",
+            "points_that_counted_for_you": counted,
+            "points_that_counted_note": f"換來的人（和用空位撿的人）放在{who}先發欄位時真的拿到的分數",
+            "projection_at_trade_net_per_week": proj_net,
+            "projection_note": "交易當時的每週預估（含交易時釋出的人、用空位撿的人），只用交易前的比賽",
+            "verdict": (f"從{who}的角度事後看划算：交易後換來的人比送出的人多拿 " if net > 0
+                        else f"從{who}的角度事後看不划算：交易後換來的人比送出的人少拿 ") + f"{abs(net):g} 分"
+            + ("；但交易當時的預估是不划算" if proj_net < 0 < net else "；交易當時的預估是划算，結果卻相反" if proj_net > 0 > net
+               else "；和交易當時的預估方向一致")
+            + ("。預估只看交易前的表現：" + "；".join(reasons) if reasons and (proj_net > 0) != (net > 0) else "。")}
