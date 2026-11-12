@@ -263,8 +263,9 @@ def fill_open_spots(day, give_ids, get_ids, open_spots, window=3):
     return filled
 
 
-def review_trade(give, get, around):
-    """回顧一筆已經做完的交易：找出生效日，比較交易「之後」雙方球員的實際表現（不是整季）。"""
+def review_trade(give, get, around, window=3):
+    """回顧一筆已經做完的交易：找出生效日，比較交易「之後」雙方球員的實際表現（不是整季）。
+    window：在 around 前後幾天內找生效日（使用者只說「第 18 週」時，整週都要找）。"""
     season = load_season()
     ids = {}
     for n in list(give) + list(get):
@@ -273,9 +274,9 @@ def review_trade(give, get, around):
             return {"ok": False, "error": f"找不到「{n}」"}
         ids[n] = p["mlb_id"]
     give_ids, get_ids = [ids[n] for n in give], [ids[n] for n in get]
-    day = find_trade_date(give_ids, get_ids, around)
+    day = find_trade_date(give_ids, get_ids, around, window)
     if day is None:
-        return {"ok": False, "error": f"{around} 前後 3 天內，找不到你的名單「送出 {'、'.join(give)}、換來 {'、'.join(get)}」的變化，"
+        return {"ok": False, "error": f"{around} 前後 {window} 天內，找不到你的名單「送出 {'、'.join(give)}、換來 {'、'.join(get)}」的變化，"
                                       "請確認日期和球員名字"}
     end = max(d["date"] for d in season.days.values())
     other = owner_on(give_ids[0], day)

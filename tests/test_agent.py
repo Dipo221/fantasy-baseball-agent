@@ -188,3 +188,11 @@ def test_review_trade_routing_and_date_note():
     t = run_agent("我在8/9拿Jonathan Aranda和Grant Holmes換Blake Snell，回過頭看划算嗎", chat=chat)
     assert t["steps"][0]["result"]["trade_date"] == "2026-08-09"
     assert "比較期間（程式附上）" in t["answer"] and "2026-08-09～2026-09-27" in t["answer"]
+
+
+def test_review_trade_by_week_searches_whole_week():
+    """只說「第 N 週」時要搜尋整週（交易可能在週末才做）。"""
+    from fbb.agent import tool_review_trade
+    from fbb.data import load_season
+    w = next(w for w, v in load_season().weeks.items() if v["start"] <= "2026-08-09" <= v["end"])
+    assert tool_review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], f"week_{w}")["trade_date"] == "2026-08-09"

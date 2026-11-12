@@ -183,6 +183,10 @@ def tool_review_trade(give, get, date):
     from .moves import review_trade
     if not (isinstance(give, list) and isinstance(get, list) and give and get):
         return {"ok": False, "error": "give、get 都要是球員名字的陣列"}
+    if str(date).startswith("week_"):                    # 只說第幾週：從那週週中往前後各找 4 天，整週都涵蓋
+        start = resolve_date(date)
+        mid = str(dt.date.fromisoformat(start) + dt.timedelta(days=3))
+        return review_trade(give, get, mid, window=4)
     return review_trade(give, get, resolve_date(date))
 
 
