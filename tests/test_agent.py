@@ -154,3 +154,29 @@ def test_resolve_date():
     from fbb.data import load_season
     assert resolve_date("week_18") == load_season().weeks[18]["start"]
     assert resolve_date("2026-07-20") == "2026-07-20"
+
+
+def test_round4_planning_loop_fixed():
+    """第 4 輪：第 1 步格式錯 → 第 2 步才給 plan 被擋（舊規則「只能第一步」）→ 一直重複 plan 到用完 7 步。
+    改成：還沒呼叫工具前都能 plan；同樣的錯誤連續兩次就提前停。"""
+    plan = J("plan", steps=["1. my_roster", "2. free_agents"])
+    t = run_agent("回到第 12 週，我該撿哪個投手？", chat=fake_llm(["不是 JSON", plan, J("my_roster", as_of="week_12"), J("finish")]))
+    assert [s["kind"] for s in t["steps"]] == ["error", "plan", "tool", "finish"]
+    t = run_agent("x", chat=fake_llm([J("luck_check", name="witt"), plan, plan, J("finish")]))
+    assert [s["kind"] for s in t["steps"]] == ["tool", "error", "error"] and "連續兩次" in t["stop_reason"]
+
+
+def test_trade_fills_same_type():
+    """第 4 輪：送出 2 打者換 1 打者，空位補了投手 → 改成補同類型；算式由 Python 寫好。"""
+    from fbb.moves import evaluate_trade
+    t = evaluate_trade(["Jonathan Aranda", "Kyle Stowers"], ["Bobby Witt Jr."], "2026-07-20")
+    assert all(r["type"] == "打者" for r in t["fill_with_free_agents"])
+    assert t["calculation"].startswith("換來") and t["calculation"].endswith("分／週")
+
+
+def test_detect_dates():
+    """第 5 輪：問題寫了「第 18 週」，調度員還是反問日期 → 由 Python 先找出時間點交給它。"""
+    from fbb.agent import detect_dates
+    assert detect_dates("回到第 18 週，我該撿哪個投手？") == {"week_18": "第 18 週"}
+    assert detect_dates("7/20 那時候我該撿誰") == {"2026-07-20": "7/20"}
+    assert detect_dates("我該撿誰？") == {}

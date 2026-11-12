@@ -163,10 +163,16 @@ def evaluate_trade(give, get, as_of, with_actual=True):
     diff = len(give) - len(get)                       # >0：我方名單多出空位，可以撿自由球員
     adjust, adjust_note = 0.0, "雙方人數相同，不用補人或釋出"
     if diff > 0:
-        fa = free_agents(as_of, top=diff, with_actual=with_actual)["candidates"]
+        # 補「同類型」的自由球員：送出 2 打者換 1 打者，空出的是打者欄位，就補打者（不能拿投手補打者的位子）
+        need = {t: sum(r["type"] == t for r in sides["give"]) - sum(r["type"] == t for r in sides["get"]) for t in ("打者", "投手")}
+        fa = []
+        for t, k in need.items():
+            if k > 0:
+                fa += free_agents(as_of, kind=t, top=k, with_actual=with_actual)["candidates"]
+        fa = fa[:diff] if len(fa) >= diff else fa + free_agents(as_of, top=diff - len(fa), with_actual=with_actual)["candidates"]
         adjust = round(sum(r["weekly_projection"] for r in fa), 1)
-        adjust_note = f"送出比換來多 {diff} 人，空出的位子撿當天最好的自由球員：" + "、".join(
-            f"{r['name']}（每週預估 {r['weekly_projection']:g}）" for r in fa)
+        adjust_note = f"送出比換來多 {diff} 人，空出的位子撿當天最好的同類型自由球員：" + "、".join(
+            f"{r['name']}（{r['type']}，每週預估 {r['weekly_projection']:g}）" for r in fa)
         sides["fill_with_free_agents"] = fa
     elif diff < 0:
         bench = sorted((r for r in my_roster(as_of, with_actual)["players"] if r["name"] not in [g["name"] for g in sides["give"]]),
@@ -181,7 +187,9 @@ def evaluate_trade(give, get, as_of, with_actual=True):
     out = {"ok": True, "as_of": as_of, **sides, "give_weekly_projection": give_w, "get_weekly_projection": get_w,
            "roster_adjustment_weekly": adjust, "roster_adjustment_note": adjust_note, "net_weekly_change": net,
            "verdict": ("划算：預估每週多拿 " if net > 1 else "不划算：預估每週少拿 " if net < -1 else "差不多：每週差距在 1 分以內，")
-           + (f"{abs(net):g} 分" if abs(net) > 1 else "看位置需求決定")}
+           + (f"{abs(net):g} 分" if abs(net) > 1 else "看位置需求決定"),
+           "calculation": f"換來 {get_w:g}" + (f" ＋ 補人 {adjust:g}" if adjust > 0 else f" − 釋出 {-adjust:g}" if adjust < 0 else "")
+           + f" − 送出 {give_w:g} ＝ {net:+g} 分／週"}
     if with_actual:
         a_give = sum(r["actual_next_4_weeks"]["per_week"] for r in sides["give"])
         a_get = sum(r["actual_next_4_weeks"]["per_week"] for r in sides["get"])
