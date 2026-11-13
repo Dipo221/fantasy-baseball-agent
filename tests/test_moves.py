@@ -47,7 +47,7 @@ def test_review_completed_trade():
     r = review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-09")
     assert r["trade_date"] == "2026-08-09" and r["other_team"] == "成功遞補本屆賽會"
     assert [x["name"] for x in r["filled_open_roster_spot"]] == ["Sam Antonacci"]      # 不是 8/12 換掉 Irvin 的 Quantrill
-    assert r["after_trade_net"] == round(r["after_trade_total_you_got"] - r["after_trade_total_you_gave"], 1)
+    assert r["after_trade_net"] == round(r["after_trade_total_got"] - r["after_trade_total_gave"], 1)
     assert review_trade(["Jonathan Aranda", "Grant Holmes"], ["Blake Snell"], "2026-08-10")["trade_date"] == "2026-08-09"
 
 
@@ -78,7 +78,7 @@ def test_review_other_teams_trade():
 def test_review_trade_counts_released_players():
     from fbb.moves import review_trade
     r = review_trade(["Freddie Freeman"], ["Zack Wheeler", "Rafael Devers"], "2026-04-21")
-    assert [x["name"] for x in r["you_released_in_trade"]] == ["Colt Keith", "Javier Assad"]
-    assert r["after_trade_total_you_gave"] == round(sum(x["after_trade_points"] for x in r["you_gave"] + r["you_released_in_trade"]), 1)
+    assert [x["name"] for x in r["released_in_trade"]] == ["Colt Keith", "Javier Assad"]
+    assert r["after_trade_total_gave"] == round(sum(x["after_trade_points"] for x in r["gave"] + r["released_in_trade"]), 1)
     assert "Zack Wheeler 交易前還沒有出賽紀錄" in r["verdict"]
     assert review_trade(["Zack Wheeler", "Bryce Harper"], ["Casey Mize"], "2026-09-27")["ok"] is False   # 季後交易不列入

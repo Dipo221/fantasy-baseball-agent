@@ -332,7 +332,7 @@ def league_trades():
 
 def find_trades(name=None, team=None):
     """這季的交易（全聯盟，季後交易不列）。name：只列跟這位球員有關的；team：只列這一隊的。
-    有我方參與的交易一律從我方角度寫（you_gave／you_got）。"""
+    有我方參與的交易一律從我方角度寫（「你送出／你換來」）。"""
     season = load_season()
     target = lookup(name)["mlb_id"] if name and lookup(name) else None
     if name and target is None:
@@ -422,16 +422,18 @@ def review_trade(give, get, around, window=3, team=None):
         elif pj["games_before"] < 10:
             reasons.append(f"{r['name']} 交易前只有 {pj['games_before']} 場，樣本太少")
     net = round(got_total - gave_total, 1)
-    return {"ok": True, "perspective": who, "trade_date": day, "trade_date_note": f"交易在 ESPN 的 {day} 生效（ESPN 用美國日期）",
+    return {"ok": True, "perspective": who,
+            "perspective_note": f"這筆從「{who}」的角度看：got 是{who}換來的、gave 是{who}送出的" + ("" if who == "你" else "（不是使用者的交易，主詞用隊名，不要寫「你」）"),
+            "trade_date": day, "trade_date_note": f"交易在 ESPN 的 {day} 生效（ESPN 用美國日期）",
             "other_team": season.team_name(other) if other else "（找不到）",
             "period_after_trade": f"{day}～{end}（約 {weeks:.1f} 週，含季後賽）",
             "source": record["source"] if record else "名單變化",
-            "you_got": got, "you_gave": gave, "you_released_in_trade": released, "filled_open_roster_spot": filled,
-            "after_trade_total_you_got": got_total, "after_trade_total_you_gave": gave_total,
+            "got": got, "gave": gave, "released_in_trade": released, "filled_open_roster_spot": filled,
+            "after_trade_total_got": got_total, "after_trade_total_gave": gave_total,
             "after_trade_net": net,
             "after_trade_calculation": f"{who}換來的 {got_total:g}（含用空位撿的人）− {who}送出的 {gave_total:g}"
             + ("（含交易時釋出的人）" if released else "") + f" ＝ {net:+g} 分（交易後到球季結束）",
-            "points_that_counted_for_you": counted,
+            "points_that_counted": counted,
             "points_that_counted_note": f"換來的人（和用空位撿的人）放在{who}先發欄位時真的拿到的分數",
             "projection_at_trade_net_per_week": proj_net,
             "projection_note": "交易當時的每週預估（含交易時釋出的人、用空位撿的人），只用交易前的比賽",

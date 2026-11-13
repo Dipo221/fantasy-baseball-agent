@@ -209,3 +209,21 @@ def test_find_trades_then_review():
 def test_hyphen_normalized():
     from fbb.agent import normalize_text
     assert normalize_text("2026\u201104\u201121") == "2026-04-21"
+
+
+def test_detect_teams():
+    """第 6 輪：「Ozuna Lost The Job 那隊做了哪些交易」→ 模型把 Ozuna 當成球員。由 Python 先找出隊名。"""
+    from fbb.agent import detect_teams
+    assert detect_teams("Ozuna Lost The Job 那隊這季做了哪些交易？") == {"Ozuna Lost The Job": "聯盟隊伍"}
+    assert detect_teams("in TSGH 撿人撿得好嗎") == {"🚧in TSGH": "聯盟隊伍"}
+    assert detect_teams("Bobby Witt Jr. 運氣好嗎") == {}
+
+
+def test_other_team_trade_subject():
+    """第 6 輪：回顧 🚧in TSGH 的交易，回答卻寫「你得到的總分」→ 程式要抓出來。"""
+    from fbb.agent import answer_problems
+    steps = run_agent("x", chat=fake_llm([J("review_trade", give=["Sam Antonacci", "Kevin Gausman"], get=["Corbin Carroll"],
+                                               date="2026-07-24", team="🚧in TSGH"), J("finish")]))["steps"]
+    assert steps[0]["result"]["perspective"] == "🚧in TSGH"
+    assert any("不是使用者的" in n for n in answer_problems("交易後你得到的總分 271.5 分。", "x", steps))
+    assert not any("不是使用者的" in n for n in answer_problems("🚧in TSGH 換來的總分 271.5 分。", "x", steps))

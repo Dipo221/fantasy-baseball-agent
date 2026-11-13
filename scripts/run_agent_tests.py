@@ -24,6 +24,11 @@ TESTS = [
     ("②一般", "回到第 18 週，我該撿哪個投手？"),
     ("②一般", "第 16 週如果我用 Jonathan Aranda 和 Kyle Stowers 換 Bobby Witt Jr.，划算嗎？"),
     ("②邊界", "我該撿誰？"),
+    ("②回顧", "回顧Zack Wheeler交易案"),
+    ("②回顧", "Ozuna Lost The Job 那隊這季做了哪些交易？"),
+    ("②回顧", "回顧 Corbin Carroll 交易案"),
+    ("②撿人", "我這季撿人撿得好不好？"),
+    ("②撿人", "我最後悔放掉誰？"),
 ]
 
 name = sys.argv[1] if len(sys.argv) > 1 else "round1"
