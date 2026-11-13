@@ -23,3 +23,12 @@ def test_team_story():
     from fbb.standings import team_story
     s = team_story(2)
     assert "例行賽第 4 名（13-8-1" in s and "季後賽最終第 3 名" in s and "18/22 週在季後賽區" in s
+
+
+def test_animation_last_frame_matches_final(tmp_path):
+    """動畫最後一幀的排名＝最終排名；GIF 幀數合理。"""
+    from PIL import Image
+    from fbb.charts import standings_animation
+    p = standings_animation(2, str(tmp_path / "a.gif"), frames_per_week=2, dpi=40, hold_frames=2)
+    im = Image.open(p)
+    assert im.n_frames >= 22

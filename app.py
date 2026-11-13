@@ -84,6 +84,19 @@ def regenerate(week):
     return r["final"], matchup_chart(r["facts"]), info
 
 
+ANIM_DIR = ROOT / "outputs" / "animations"
+
+
+def make_animation(team_id):
+    """排名動畫：產生過的就直接用（存在 outputs/animations/，不上傳 GitHub）。"""
+    from fbb.charts import standings_animation
+    ANIM_DIR.mkdir(parents=True, exist_ok=True)
+    path = ANIM_DIR / f"standings_t{int(team_id)}.gif"
+    if not path.exists():
+        standings_animation(int(team_id), str(path))
+    return gr.update(value=str(path), visible=True)
+
+
 def show_standings(team_id):
     from fbb.charts import standings_bump_chart
     from fbb.standings import final_table_markdown, team_story
@@ -120,10 +133,15 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         team_choices = [(season.team_name(t), t) for t in sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])]
         team_pick = gr.Dropdown(team_choices, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
         bump = gr.Plot(label="例行賽每週排名")
+        with gr.Row():
+            anim_btn = gr.Button("▶ 播放動畫（第一次產生約 30 秒）")
+        anim = gr.Image(label="排名變化動畫", type="filepath", visible=False)
         story = gr.Markdown()
         with gr.Accordion("例行賽最終戰績", open=False):
             table = gr.Markdown()
         team_pick.change(show_standings, team_pick, [bump, story, table])
+        team_pick.change(lambda _: gr.update(visible=False), team_pick, anim)
+        anim_btn.click(make_animation, team_pick, anim)
     demo.load(show_recap, wk, [recap, recap_chart, recap_info])
     demo.load(show_standings, team_pick, [bump, story, table])
 

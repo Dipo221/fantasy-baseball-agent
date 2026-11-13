@@ -162,3 +162,75 @@ def standings_bump_chart(highlight_id, path=None):
     if path:
         fig.savefig(path, dpi=130)
     return fig
+
+
+def standings_animation(highlight_id, path, frames_per_week=6, dpi=90, hold_frames=24):
+    """排名走勢動畫（GIF）：線條逐週往右延伸，隊名跟著線頭上下滑動（週與週之間補過渡畫面），左上角大字顯示第幾週。
+    選到的隊伍用強調色，其他隊灰色。回傳 GIF 路徑。"""
+    from matplotlib.animation import FuncAnimation, PillowWriter
+
+    from .data import load_season
+    from .standings import rank_history, standings_after
+    use_cjk_font()
+    season = load_season()
+    hist = rank_history()
+    n_weeks = len(next(iter(hist.values())))
+    n_teams = len(hist)
+    cut = season.league["playoff_team_count"]
+    records = {w: {r["team_id"]: r for r in standings_after(w)} for w in range(1, n_weeks + 1)}
+    order = [t for t in hist if t != highlight_id] + [highlight_id]          # 選到的隊伍畫在最上層
+
+    fig, ax = plt.subplots(figsize=(12, 6.6))
+    ax.axhspan(0.5, cut + 0.5, color="#eef5ee", zorder=0)
+    ax.axhline(cut + 0.5, color="#8aa98a", lw=1, ls="--", zorder=1)
+    ax.text(0.2, cut + 0.5, f"季後賽門檻（前 {cut} 名）", va="bottom", ha="left", fontsize=9, color="#5c7a5c")
+    ax.set_ylim(n_teams + 0.6, 0.4)
+    ax.set_yticks(range(1, n_teams + 1), [f"第 {i} 名" for i in range(1, n_teams + 1)], fontsize=9)
+    ax.set_xlim(0.6, n_weeks + 5.2)
+    ax.set_xticks(range(1, n_weeks + 1), [str(w) for w in range(1, n_weeks + 1)], fontsize=9)
+    ax.set_xlabel("例行賽第幾週")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_title(f"{season.league['season']} 例行賽排名走勢（{no_emoji(season.team_name(highlight_id))} 以藍色標示）",
+                 fontsize=13, loc="left")
+    week_text = fig.text(0.985, 0.955, "", ha="right", va="center", fontsize=20, color="#888888", fontweight="bold")
+    lines, heads, names = {}, {}, {}
+    for t in order:
+        me = t == highlight_id
+        lines[t], = ax.plot([], [], color=ME if me else "#c4c4c4", lw=2.6 if me else 1.2, zorder=4 if me else 2)
+        heads[t], = ax.plot([], [], "o", color=ME if me else "#b0b0b0", ms=6 if me else 3.5, zorder=5 if me else 3)
+        names[t] = ax.text(0, 0, "", va="center", fontsize=10 if me else 8.5, color="#222" if me else "#8a8a8a",
+                           fontweight="bold" if me else None, zorder=6)
+    fig.text(0.01, 0.01, "排名：勝率 → 彼此對戰 → 總得分（ESPN 設定）", ha="left", fontsize=8, color="#777")
+    fig.tight_layout(rect=(0, 0.02, 1, 0.97))
+
+    total = (n_weeks - 1) * frames_per_week + 1
+
+    def draw(frame):
+        f = min(frame, total - 1)
+        pos = 1 + f / frames_per_week                                      # 目前畫到第幾週（可以是小數，代表過渡中）
+        w0 = int(pos)
+        frac = pos - w0
+        for t in order:
+            ranks = hist[t]
+            xs = list(range(1, w0 + 1))
+            ys = ranks[:w0]
+            if frac > 0 and w0 < n_weeks:                                    # 過渡：線頭在兩週之間
+                y = ranks[w0 - 1] + (ranks[w0] - ranks[w0 - 1]) * frac
+                xs, ys = xs + [pos], ys + [y]
+            lines[t].set_data(xs, ys)
+            heads[t].set_data([xs[-1]], [ys[-1]])
+            shown = min(n_weeks, w0 + (1 if frac >= 0.5 else 0))
+            r = records[shown][t]
+            label = no_emoji(season.team_name(t))
+            if t == highlight_id:
+                label = f"第{ranks[shown - 1]} {label}（{r['wins']}-{r['losses']}-{r['ties']}）"
+            names[t].set_position((xs[-1] + 0.25, ys[-1]))
+            names[t].set_text(label)
+        week_text.set_text(f"第 {min(n_weeks, round(pos))} 週")
+        return list(lines.values()) + list(heads.values()) + list(names.values()) + [week_text]
+
+    anim = FuncAnimation(fig, draw, frames=total + hold_frames, blit=False)
+    anim.save(path, writer=PillowWriter(fps=12), dpi=dpi)
+    plt.close(fig)
+    return path
