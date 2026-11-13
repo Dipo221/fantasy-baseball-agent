@@ -218,8 +218,8 @@ def _shift(date, days):
 
 
 def _team_id(team):
-    """隊名或 id → id；None 代表我方。"""
-    if team is None:
+    """隊名或 id → id；None、空字串、「我／我方／我的隊」都代表使用者的隊伍（調度員常傳空字串）。"""
+    if team is None or str(team).strip() in ("", "我", "我方", "我的隊", "我的隊伍", "me", "my team"):
         return MY_TEAM_ID
     season = load_season()
     if isinstance(team, int) or str(team).isdigit():
@@ -331,8 +331,8 @@ def league_trades():
 
 
 def find_trades(name=None, team=None):
-    """這季的交易（全聯盟，季後交易不列）。name：只列跟這位球員有關的；team：只列這一隊的。
-    有我方參與的交易一律從我方角度寫（「你送出／你換來」）。"""
+    """這季的交易（全聯盟，季後交易不列）。name：只列跟這位球員有關的；team：只列這一隊的，而且從這一隊的角度寫。
+    沒指定 team 時，有使用者參與的交易從使用者角度寫（「你送出／你換來」）。"""
     season = load_season()
     target = lookup(name)["mlb_id"] if name and lookup(name) else None
     if name and target is None:
@@ -341,12 +341,11 @@ def find_trades(name=None, team=None):
     out = []
     for t in league_trades():
         a, b = t["team_a"], t["team_b"]
-        if MY_TEAM_ID == b:                                 # 有我方的，轉成我方角度
-            a, b = b, a
-            gave, got = t["a_got"], t["a_gave"]
-        else:
-            gave, got = t["a_gave"], t["a_got"]
-        if tid is not None and tid not in (a, b):
+        gave, got = t["a_gave"], t["a_got"]
+        focus = tid if tid is not None else MY_TEAM_ID          # 問哪一隊就從那一隊的角度寫；沒指定就從使用者角度
+        if focus == b:
+            a, b, gave, got = b, a, got, gave
+        if tid is not None and tid != a:
             continue
         if target is not None and not any(lookup(n) and lookup(n)["mlb_id"] == target for n in gave + got):
             continue

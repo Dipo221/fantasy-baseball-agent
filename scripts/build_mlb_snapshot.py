@@ -50,16 +50,22 @@ def match_rate(mlb_id, days):
     return ok / len(days), logs
 
 
-mapping, logs_by_id, report = {}, {}, {"ok": 0, "low": [], "missing": []}
-espn_ids = sorted(espn_days)
+mapping, logs_by_id, report = {}, {}, {"ok": 0, "low": [], "missing": [], "no_games": []}
+# 所有在聯盟名單上出現過的球員（包括一整季都在傷兵名單、沒有出賽的人，例如 Quinn Priester——他們一樣會被交易）
+on_rosters = {pid for d in season.days.values() for rows in d["teams"].values() for pid, *_ in rows}
+espn_ids = sorted(on_rosters)
 for i, pid in enumerate(espn_ids, 1):
-    name, days = season.player_name(pid), espn_days[pid]
+    name, days = season.player_name(pid), espn_days.get(pid, {})
     is_pitcher = season.players[pid]["pos"] in PITCHER_POS
     best = (-1, None, None)
     for c in candidates(name)[:6]:
         pos = c.get("primaryPosition", {}).get("abbreviation")
         if is_pitcher != (pos == "P") and pos != "TWP":    # 投手只比投手、打者只比打者（大谷是 TWP）
             continue
+        if not days:                                        # 沒有出賽紀錄可比對：取第一位同類型、現役的候選人
+            best = (None, c, game_logs(c["id"], SEASON))
+            report["no_games"].append(name)
+            break
         rate, logs = match_rate(c["id"], days)
         if rate > best[0]:
             best = (rate, c, logs)
@@ -69,9 +75,9 @@ for i, pid in enumerate(espn_ids, 1):
     if c is None:
         report["missing"].append(name)
     else:
-        mapping[str(pid)] = {"mlb_id": c["id"], "match_rate": round(rate, 3)}
+        mapping[str(pid)] = {"mlb_id": c["id"], "match_rate": round(rate, 3) if rate is not None else None}
         logs_by_id[c["id"]] = {"name": c["fullName"], "espn_name": name, "pitcher": is_pitcher, "logs": logs}
-        if rate >= 0.95:
+        if rate is None or rate >= 0.95:
             report["ok"] += 1
         else:
             report["low"].append((name, c["fullName"], round(rate, 3), len(days)))
@@ -100,4 +106,5 @@ path.write_bytes(gzip.compress(json.dumps(out, ensure_ascii=False, separators=("
 print(f"ESPN 球員 {len(espn_ids)} 位：一致率 ≥ 95% 的 {report['ok']} 位、偏低 {len(report['low'])} 位、找不到 {len(report['missing'])} 位")
 print("偏低：", report["low"][:20])
 print("找不到：", report["missing"][:20])
+print("沒有出賽紀錄、直接取同名同類型的：", report["no_games"])
 print(f"另外加入 Statcast 球員 {added} 位；共 {len(logs_by_id)} 位，檔案 {path.stat().st_size / 1e6:.1f} MB")

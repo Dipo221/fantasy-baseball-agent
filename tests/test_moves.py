@@ -82,3 +82,24 @@ def test_review_trade_counts_released_players():
     assert r["after_trade_total_gave"] == round(sum(x["after_trade_points"] for x in r["gave"] + r["released_in_trade"]), 1)
     assert "Zack Wheeler 交易前還沒有出賽紀錄" in r["verdict"]
     assert review_trade(["Zack Wheeler", "Bryce Harper"], ["Casey Mize"], "2026-09-27")["ok"] is False   # 季後交易不列入
+
+
+def test_find_trades_by_team_perspective_and_empty_team():
+    """第 7 輪：問「Ozuna 那隊做了哪些交易」卻從交易對手的角度寫；撿人回顧時調度員傳 team=''，被當成找不到隊伍。"""
+    from fbb.moves import _team_id, find_trades
+    from fbb.constants import MY_TEAM_ID
+    r = find_trades(team="Ozuna Lost The Job")
+    assert r["count"] == 5 and all(t["team"] == "Ozuna Lost The Job" for t in r["trades"])
+    assert all(t["review_args"]["team"] == "Ozuna Lost The Job" for t in r["trades"])
+    assert _team_id("") == MY_TEAM_ID and _team_id("我") == MY_TEAM_ID
+
+
+def test_players_without_games_are_found():
+    """第 7 輪：Quinn Priester 整季在傷兵名單、沒出賽，MLB 快照漏掉他 → 交易回顧卡住。"""
+    from fbb.players import lookup
+    assert lookup("Quinn Priester") is not None
+    from fbb.moves import review_trade
+    t = next(t for t in __import__("fbb.moves", fromlist=["x"]).find_trades(team="Ozuna Lost The Job")["trades"]
+             if "Steven Kwan" in str(t))
+    a = t["review_args"]
+    assert review_trade(a["give"], a["get"], a["date"], team=a["team"])["ok"]
