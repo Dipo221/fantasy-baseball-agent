@@ -20,7 +20,8 @@ season = load_season()
 EXAMPLES = ["Bobby Witt Jr. 今年是不是運氣不好？", "Zack Wheeler 下半季表現怎麼樣？畫個走勢圖",
             "比較 Kyle Stowers 和 Jonathan Aranda 下半季誰比較值得留", "xwOBA 是什麼？跟 wOBA 差在哪？",
             "我們聯盟一支全壘打值幾分？", "回到第 18 週，我該撿哪個投手？",
-            "第 16 週如果我用 Jonathan Aranda 和 Kyle Stowers 換 Bobby Witt Jr.，划算嗎？"]
+            "第 16 週如果我用 Jonathan Aranda 和 Kyle Stowers 換 Bobby Witt Jr.，划算嗎？",
+            "回顧Zack Wheeler交易案", "我這季撿人撿得好不好？", "我最後悔放掉誰？"]
 
 
 def format_step(step):
