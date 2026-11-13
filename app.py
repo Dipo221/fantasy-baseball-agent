@@ -135,7 +135,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         gr.Examples(EXAMPLES, inputs=q)
         btn = gr.Button("問軍師", variant="primary")
         ans = gr.Markdown()
-        chart = gr.Plot(label="圖表")
+        chart = gr.Plot(label="圖表", show_label=False)
         with gr.Accordion("Agent 每一步做了什麼", open=False):
             steps = gr.Textbox(lines=12, show_label=False)
         foot = gr.Markdown()
@@ -148,7 +148,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
             show = gr.Button("看戰報", variant="primary")
             again = gr.Button("重新產生（會用掉約 2 萬 tokens）")
         recap = gr.Markdown()
-        recap_chart = gr.Plot(label="每日得分與累計分差")
+        recap_chart = gr.Plot(label="每日得分與累計分差", show_label=False)
         recap_info = gr.Markdown()
         show.click(show_recap, wk, [recap, recap_chart, recap_info])
         wk.change(show_recap, wk, [recap, recap_chart, recap_info])
@@ -156,7 +156,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
     with gr.Tab("④ 聯盟排名走勢"):
         team_choices = [(season.team_name(t), t) for t in sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])]
         team_pick = gr.Dropdown(team_choices, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
-        bump = gr.Plot(label="例行賽每週排名")
+        bump = gr.Plot(label="例行賽每週排名", show_label=False)
         with gr.Row():
             anim_btn = gr.Button("▶ 播放動畫（第一次產生約 30 秒）")
         anim = gr.Image(label="排名變化動畫", type="filepath", visible=False)
@@ -170,9 +170,9 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         gr.Markdown("期望勝場：每週拿分數跟全聯盟另外 11 隊比，贏幾隊就算幾成勝場，代表實力。運氣 ＝ 實際勝場 − 期望勝場（和局算半勝）。")
         luck_pick = gr.Dropdown(team_choices, value=MY_TEAM_ID, label="要看哪一隊")
         luck_text = gr.Markdown()
-        luck_sc = gr.Plot(label="運氣 vs 實力")
-        luck_run = gr.Plot(label="逐週累計運氣")
-        luck_hm = gr.Plot(label="換賽程矩陣")
+        luck_sc = gr.Plot(label="運氣 vs 實力", show_label=False)
+        luck_run = gr.Plot(label="逐週累計運氣", show_label=False)
+        luck_hm = gr.Plot(label="換賽程矩陣", show_label=False)
         with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
             luck_tbl = gr.Markdown()
         luck_pick.change(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
@@ -183,18 +183,18 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
             draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + team_choices, value=MY_TEAM_ID, label="隊伍")
             draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示")
         draft_text = gr.Markdown()
-        draft_plot = gr.Plot(label="成交價 vs 整季分數")
+        draft_plot = gr.Plot(label="成交價 vs 整季分數", show_label=False)
         with gr.Accordion("這隊的選秀板", open=False):
             draft_board = gr.Markdown()
         gr.Markdown("### 競標做得好，最後就會贏嗎？")
         comeback_text = gr.Markdown()
-        slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次")
-        sources_plot = gr.Plot(label="分數從哪裡來")
+        slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次", show_label=False)
+        sources_plot = gr.Plot(label="分數從哪裡來", show_label=False)
         with gr.Accordion("各隊競標成績（和最終名次對照）", open=False):
             draft_league = gr.Markdown()
         gr.Markdown("### 錢該花在哪裡？")
         tier_text = gr.Markdown()
-        tier_plot = gr.Plot(label="各價位的整季分數分佈")
+        tier_plot = gr.Plot(label="各價位的整季分數分佈", show_label=False)
         outs = [draft_text, draft_plot, draft_board, draft_league, comeback_text, slope_plot, sources_plot, tier_text, tier_plot]
         for comp in (draft_pick, draft_mode):
             comp.change(show_draft, [draft_pick, draft_mode], outs)
