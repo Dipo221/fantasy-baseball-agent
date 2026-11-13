@@ -106,3 +106,59 @@ def player_trend_chart(name, weekly, path=None):
     if path:
         fig.savefig(path, dpi=130)
     return fig
+
+
+def standings_bump_chart(highlight_id, path=None):
+    """聯盟排名走勢（例行賽每週排名）。選到的隊伍用強調色，其他隊灰色；前 6 名區域淡色底＋門檻線。
+    排名規則照 ESPN 這個聯盟的設定（勝率 → 彼此對戰成績 → 總得分），見 fbb/standings.py。"""
+    from .data import load_season
+    from .standings import rank_history, standings_after
+    use_cjk_font()
+    season = load_season()
+    hist = rank_history()
+    weeks = list(range(1, len(next(iter(hist.values()))) + 1))
+    n_teams = len(hist)
+    cut = season.league["playoff_team_count"]
+    fig, ax = plt.subplots(figsize=(12, 6.6))
+    ax.axhspan(0.5, cut + 0.5, color="#eef5ee", zorder=0)
+    ax.axhline(cut + 0.5, color="#8aa98a", lw=1, ls="--", zorder=1)
+    ax.text(weeks[0] - 0.3, cut + 0.5, f"季後賽門檻（前 {cut} 名）", va="bottom", ha="left", fontsize=9, color="#5c7a5c")
+    final = {r["team_id"]: r for r in standings_after(weeks[-1])}
+    for tid, ranks in hist.items():
+        if tid == highlight_id:
+            continue
+        ax.plot(weeks, ranks, color="#c4c4c4", lw=1.2, zorder=2)
+        ax.text(weeks[-1] + 0.25, ranks[-1], no_emoji(season.team_name(tid)), va="center", fontsize=8.5, color="#8a8a8a")
+    ranks = hist[highlight_id]
+    ax.plot(weeks, ranks, color=ME, lw=2.6, marker="o", ms=5, zorder=4)
+    # 標籤位置避開線條：第 1 週放左邊；最高排名放上方、最低排名放下方；最後一週併進右邊的隊名
+    best_i, worst_i = ranks.index(min(ranks)), ranks.index(max(ranks))
+    labels = {0: ("left", f"第{ranks[0]}")}
+    if best_i not in (0, len(ranks) - 1):
+        labels[best_i] = ("above", f"最高第{ranks[best_i]}")
+    if worst_i not in (0, len(ranks) - 1):
+        labels[worst_i] = ("below", f"最低第{ranks[worst_i]}")
+    offsets = {"left": ((-9, 0), "right", "center"), "above": ((0, 9), "center", "bottom"), "below": ((0, -9), "center", "top")}
+    for i, (where, text) in labels.items():
+        (dx, dy), ha, va = offsets[where]
+        ax.annotate(text, (weeks[i], ranks[i]), textcoords="offset points", xytext=(dx, dy), ha=ha, va=va,
+                    fontsize=9, color="#222", zorder=5)
+    r = final[highlight_id]
+    ax.text(weeks[-1] + 0.25, ranks[-1], f"第{ranks[-1]} {no_emoji(season.team_name(highlight_id))}（{r['wins']}-{r['losses']}-{r['ties']}）",
+            va="center", fontsize=10, fontweight="bold", color="#222")
+    ax.set_ylim(n_teams + 0.6, 0.4)
+    ax.set_yticks(range(1, n_teams + 1), [f"第 {i} 名" for i in range(1, n_teams + 1)], fontsize=9)
+    ax.set_xlim(weeks[0] - 0.4, weeks[-1] + 4.2)
+    ax.set_xticks(weeks, [f"{w}" for w in weeks], fontsize=9)
+    ax.set_xlabel("例行賽第幾週（每週結束後的排名）")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    playoff_weeks = sum(x <= cut for x in ranks)
+    ax.set_title(f"{no_emoji(season.team_name(highlight_id))}：{season.league['season']} 例行賽排名走勢"
+                 f"｜最高第 {min(ranks)}、最低第 {max(ranks)}、{playoff_weeks}/{len(ranks)} 週在季後賽區", fontsize=13)
+    ax.set_xlim(weeks[0] - 1.1, weeks[-1] + 4.6)
+    fig.text(0.01, 0.01, "排名：勝率 → 彼此對戰 → 總得分（ESPN 設定），最終與 ESPN 種子一致", ha="left", fontsize=8, color="#777")
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig

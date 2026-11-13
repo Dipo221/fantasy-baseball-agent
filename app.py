@@ -1,7 +1,7 @@
 """Fantasy Baseball 軍師：Gradio 介面。
 
 本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
-分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報（讀已產生的戰報；可重新產生）
+分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢（讀已產生的戰報；可重新產生）
 """
 import json
 from pathlib import Path
@@ -84,6 +84,12 @@ def regenerate(week):
     return r["final"], matchup_chart(r["facts"]), info
 
 
+def show_standings(team_id):
+    from fbb.charts import standings_bump_chart
+    from fbb.standings import final_table_markdown, team_story
+    return standings_bump_chart(int(team_id)), team_story(int(team_id)), final_table_markdown(int(team_id))
+
+
 with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
     gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}（{SEASON} 球季，ESPN H2H 積分制）。"
                 "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
@@ -110,7 +116,16 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         show.click(show_recap, wk, [recap, recap_chart, recap_info])
         wk.change(show_recap, wk, [recap, recap_chart, recap_info])
         again.click(regenerate, wk, [recap, recap_chart, recap_info])
+    with gr.Tab("④ 聯盟排名走勢"):
+        team_choices = [(season.team_name(t), t) for t in sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])]
+        team_pick = gr.Dropdown(team_choices, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
+        bump = gr.Plot(label="例行賽每週排名")
+        story = gr.Markdown()
+        with gr.Accordion("例行賽最終戰績", open=False):
+            table = gr.Markdown()
+        team_pick.change(show_standings, team_pick, [bump, story, table])
     demo.load(show_recap, wk, [recap, recap_chart, recap_info])
+    demo.load(show_standings, team_pick, [bump, story, table])
 
 if __name__ == "__main__":
     demo.launch()

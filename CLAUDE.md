@@ -64,8 +64,9 @@ python -m venv .venv
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
-| `app.py` | Gradio 介面：① 球員分析（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報（讀已產生的戰報，可重新產生）。`python app.py` |
+| `app.py` | Gradio 介面：①② 球員分析／交易撿人（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報、④ 聯盟排名走勢（下拉選隊伍，其他隊灰色）。`python app.py` |
 | `fbb/moves.py` | ② 交易／撿人（回測）：`review_trade`（回顧已完成的交易，只看交易後）、`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
+| `fbb/standings.py` | 每週排名（勝率 → 彼此對戰 → 總得分，照 ESPN `playoffSeedingRule=H2H_RECORD`；最終排名＝ESPN 種子）、`team_story` 摘要 |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/fetch_transactions.py` | ESPN 正式異動紀錄（交易、撿人、釋出）快照，需要 `.espn_cookies` |
@@ -154,6 +155,12 @@ python -m venv .venv
   冠軍 Yunlin Bear 只撿 67 次、總分 3,811。最成功：Emerson Hancock（291）、Jared Jones（276）；最後悔：5/11 放掉 Cade Cavalli（之後 388 分，被 🚧in TSGH 撿走）。
 - Ozuna Lost The Job 5 筆交易：划算 2、不划算 3，合計 +221.5；其中用 Steven Kwan 換整季沒出賽的 Quinn Priester（-265.5）。
 
+## ④ 聯盟排名走勢（2026-11-13，使用者要求）
+
+- 使用者選了「排名走勢圖」（bump chart），**不要標註交易事件**（太複雜），要能**選擇看哪一隊**（其他隊灰色）。
+- 冠軍 Yunlin Bear：例行賽第 6 種子（12-10）勉強進季後賽，第 1 週墊底、21/22 週在季後賽區。使用者：第 4 種子、最終第 3，第 5 週起連續 18 週在季後賽區。
+- 討論過但還沒做的點子：運氣分析（實際勝場 vs 每週跟全聯盟比的期望勝場，hong −2.9 最衰）、冷熱熱力圖、球季總回顧（冠軍之路＋LLM 敘事）、動畫版。
+
 ## 長期規劃（使用者想在課程結束後繼續自己用；2026-11-09 討論）
 
 - 核心程式都在 `fbb/`，Colab、Gradio、排程、聊天機器人都只是「外殼」，共用同一份核心。不要把邏輯寫死在 notebook 裡。
@@ -177,6 +184,9 @@ python -m venv .venv
   第 25 週（季軍戰，366.5 : 310 勝，最終第 3 名）v12 定稿程式核對全過、人工對照正確（只剩「單日貢獻 48 分」用詞）。
   第 1、23 週套用 v12 程式處理後也全過。outputs 裡的定稿是當時版本的實際輸出，沒有事後修改。
 - 第 24 週準決賽輸給 🚧in TSGH；冠軍是 Yunlin Bear（第 25 週 322 : 291.5 勝 🚧in TSGH）。使用者一開始以為自己打冠軍戰，已說明。
+- **排名規則**：勝率（和局算半勝）→ 同勝率比彼此對戰成績 → 總得分。三隊 8-14 同分時 Ozuna（對另兩隊 3-1）> hong（2-2）> 成功遞補（1-3）。
+  寫排名時踩過的坑：`list.sort(key=…)` 排序中清單會暫時清空，比較函式不能讀同一個清單。
+- **交易否決門檻**：要 5 張否決票（`tradeSettings.vetoVotesRequired`）；4/21 那筆只有 3 張否決票所以成立。
 - **交易時間**：ESPN 日期是美國日期。8/9 那筆是台灣時間 8/9 16:20 處理、ESPN 8/9 開始計分。
 - **全聯盟交易 16 筆**（`moves.league_trades`）：ESPN 正式交易紀錄（mTransactions2）**只看得到自己參與的交易細節**，別隊的交易只看得到投票
   （聯盟有交易投票：TRADE_UPHOLD／TRADE_VETO 是各隊的票，不是交易本身）。所以改用名單快照找「同一天 A 隊→B 隊」，
