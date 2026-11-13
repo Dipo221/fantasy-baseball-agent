@@ -330,7 +330,7 @@ def league_trades():
     return out
 
 
-def find_trades(name=None, team=None):
+def find_trades(name=None, team=None, review=False):
     """這季的交易（全聯盟，季後交易不列）。name：只列跟這位球員有關的；team：只列這一隊的，而且從這一隊的角度寫。
     沒指定 team 時，有使用者參與的交易從使用者角度寫（「你送出／你換來」）。"""
     season = load_season()
@@ -354,8 +354,20 @@ def find_trades(name=None, team=None):
                     "involves_you": a == MY_TEAM_ID, f"{who}送出": gave, f"{who}換來": got,
                     "released_in_trade": t["released"][a], "source": t["source"],
                     "review_args": {"give": gave, "get": got, "date": t["date"], "team": None if a == MY_TEAM_ID else season.team_name(a)}})
-    return {"ok": True, "trades": out, "count": len(out),
-            "note": "全聯盟這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"}
+    result = {"ok": True, "trades": out, "count": len(out),
+              "note": "全聯盟這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"}
+    if review and out:                                   # 一次回顧全部（一隊做了好幾筆時，不用叫好幾次工具）
+        for t in out:
+            a = t["review_args"]
+            r = review_trade(a["give"], a["get"], a["date"], team=a["team"])
+            t["review"] = ({k: r[k] for k in ("after_trade_total_got", "after_trade_total_gave", "after_trade_net", "verdict")}
+                           if r["ok"] else {"error": r["error"]})
+        nets = [t["review"]["after_trade_net"] for t in out if "after_trade_net" in t["review"]]
+        who = out[0]["team"] if tid is not None else "各筆交易的主角"
+        result["summary"] = (f"{who}這季 {len(out)} 筆交易：事後看划算 {sum(n > 0 for n in nets)} 筆、不划算 {sum(n < 0 for n in nets)} 筆，"
+                             f"合計交易後淨 {round(sum(nets), 1):+g} 分")
+        result["note"] = "每一筆都已經回顧好了（review），不用再呼叫 review_trade"
+    return result
 
 
 def review_trade(give, get, around, window=3, team=None):

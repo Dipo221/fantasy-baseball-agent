@@ -103,3 +103,13 @@ def test_players_without_games_are_found():
              if "Steven Kwan" in str(t))
     a = t["review_args"]
     assert review_trade(a["give"], a["get"], a["date"], team=a["team"])["ok"]
+
+
+def test_find_trades_review_all():
+    """第 8 輪：問「Ozuna 那隊做了哪些交易」，5 筆只回顧 3 筆、用了 2.3 萬 tokens → 一次由 Python 回顧全部。"""
+    from fbb.moves import find_trades
+    r = find_trades(team="Ozuna Lost The Job", review=True)
+    assert r["count"] == 5 and all("after_trade_net" in t["review"] for t in r["trades"])
+    assert r["summary"].startswith("Ozuna Lost The Job這季 5 筆交易")
+    kwan = next(t for t in r["trades"] if "Steven Kwan" in str(t))
+    assert kwan["review"]["after_trade_total_got"] == 0          # Quinn Priester 整季沒出賽

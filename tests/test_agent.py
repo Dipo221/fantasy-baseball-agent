@@ -227,3 +227,12 @@ def test_other_team_trade_subject():
     assert steps[0]["result"]["perspective"] == "🚧in TSGH"
     assert any("不是使用者的" in n for n in answer_problems("交易後你得到的總分 271.5 分。", "x", steps))
     assert not any("不是使用者的" in n for n in answer_problems("🚧in TSGH 換來的總分 271.5 分。", "x", steps))
+
+
+def test_review_heading_by_program():
+    """第 9 輪：prompt 要求回顧類問題寫「啟示」，模型還是寫「建議」→ 程式換標題。"""
+    t = run_agent("我這季撿人撿得好不好？", chat=fake_llm([J("review_pickups"), J("finish")],
+                                                    answer="**結論**：不錯。\n\n**建議**：少串流投手。"))
+    assert "**啟示**" in t["answer"] and "**建議**" not in t["answer"]
+    t = run_agent("Witt 運氣", chat=fake_llm([J("luck_check", name="witt"), J("finish")], answer="**建議**：趁低買。"))
+    assert "**建議**" in t["answer"]                          # 一般問題不換
