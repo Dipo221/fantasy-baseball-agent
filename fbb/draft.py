@@ -200,3 +200,43 @@ def comeback_summary(team_id):
         f"- 例行賽先發分數來源：競標 {s['競標']:.0%}（全聯盟第 {rank_of('競標')} 高）、撿人 {s['撿人']:.0%}（第 {rank_of('撿人')} 高）、"
         f"交易 {s['交易']:.0%}（第 {rank_of('交易')} 高）",
     ])
+
+
+TIERS = ((1, 1, "$1"), (2, 9, "$2～9"), (10, 29, "$10～29"), (30, 10 ** 6, "$30 以上"))
+BUST, BOOM = 150, 400                     # 地雷：整季 < 150 分；大爆發：≥ 400 分
+
+
+def tier_stats():
+    """各價位 × 打者／投手：人數、中位數、地雷率、大爆發率、超值比例。"""
+    out = []
+    for lo, hi, label in TIERS:
+        for kind, is_p in (("打者", False), ("投手", True)):
+            g = [p for p in picks() if lo <= p["price"] <= hi and p["pitcher"] is is_p]
+            if not g:
+                continue
+            pts = sorted(p["season_points"] for p in g)
+            out.append({"tier": label, "kind": kind, "n": len(g), "median": float(np.median(pts)),
+                        "bust_rate": sum(x < BUST for x in pts) / len(g), "boom_rate": sum(x >= BOOM for x in pts) / len(g),
+                        "beat_expected": sum(p["value"] > 0 for p in g) / len(g)})
+    return out
+
+
+def tier_takeaways():
+    """「錢該花在哪裡」：由數據挑出最明顯的幾點（Python 寫好的句子）。"""
+    s = {(r["tier"], r["kind"]): r for r in tier_stats()}
+    top = TIERS[-1][2]
+    lines = []
+    tp, th = s.get((top, "投手")), s.get((top, "打者"))
+    if tp:
+        lines.append(f"- **頂級投手最值得花大錢**：{top}的投手 {tp['boom_rate']:.0%} 拿到 {BOOM} 分以上、"
+                     f"{tp['beat_expected']:.0%} 超出這價錢的預期")
+    cheap_p = [r for r in tier_stats() if r["kind"] == "投手" and r["tier"] in ("$1", "$2～9")]
+    if cheap_p:
+        n = sum(r["n"] for r in cheap_p)
+        bust = sum(r["bust_rate"] * r["n"] for r in cheap_p) / n
+        lines.append(f"- **便宜投手是地雷區**：$9 以下的投手 {bust:.0%} 整季拿不到 {BUST} 分")
+    if th:
+        lines.append(f"- **貴的打者很穩但少超值**：{top}的打者地雷率 {th['bust_rate']:.0%}，但只有 {th['beat_expected']:.0%} 超出預期")
+    best_h = max((r for r in tier_stats() if r["kind"] == "打者"), key=lambda r: r["beat_expected"])
+    lines.append(f"- **打者的甜蜜點在 {best_h['tier']}**：{best_h['beat_expected']:.0%} 超出這價錢的預期（打者各價位最高）")
+    return "\n".join(lines)

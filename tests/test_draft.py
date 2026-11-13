@@ -40,3 +40,13 @@ def test_comeback_summary():
     from fbb.draft import comeback_summary
     s = comeback_summary(2)
     assert "競標第 12 → 最終第 3（往上翻身 9 名，翻身幅度全聯盟第 1）" in s
+
+
+def test_tier_stats():
+    """各價位 × 打者／投手的人數加起來 = 276；結論句由數據產生。"""
+    from fbb.draft import tier_stats, tier_takeaways
+    rows = tier_stats()
+    assert sum(r["n"] for r in rows) == 276
+    top_p = next(r for r in rows if r["tier"] == "$30 以上" and r["kind"] == "投手")
+    assert round(top_p["boom_rate"], 2) == 0.58 and top_p["median"] > max(r["median"] for r in rows if r is not top_p)
+    assert "打者的甜蜜點在 $2～9" in tier_takeaways()

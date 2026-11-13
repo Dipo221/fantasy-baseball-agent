@@ -147,3 +147,46 @@ def score_sources_bar(team_id=None):
                       yaxis=dict(autorange="reversed"), legend=dict(orientation="h", y=-0.15, traceorder="normal"),
                       margin=dict(l=210, r=20, t=60, b=80))
     return fig
+
+
+KIND_COLORS = {"打者": "#2a78d6", "投手": "#eb6834"}
+
+
+def price_tier_strip(team_id=None):
+    """錢該花在哪裡：各價位 × 打者／投手的整季分數分佈（每位一點，左右散開）、中位數線、地雷／大爆發參考線與比例。"""
+    from .draft import BOOM, BUST, TIERS, tier_stats
+    rows = picks()
+    stats = {(r["tier"], r["kind"]): r for r in tier_stats()}
+    rng = np.random.default_rng(7)                       # 固定亂數種子：每次畫出來的位置都一樣
+    fig = go.Figure()
+    cols = [(label, kind) for _, _, label in TIERS for kind in ("打者", "投手")]
+    for i, (label, kind) in enumerate(cols):
+        lo, hi = next((a, b) for a, b, lab in TIERS if lab == label)
+        g = [p for p in rows if lo <= p["price"] <= hi and p["pitcher"] is (kind == "投手")]
+        x = i + rng.uniform(-0.28, 0.28, len(g))
+        mine = [p["team"] == team_id for p in g]
+        fig.add_trace(go.Scatter(
+            x=x, y=[p["season_points"] for p in g], mode="markers", name=kind, legendgroup=kind, showlegend=i < 2,
+            marker=dict(color=KIND_COLORS[kind], size=[11 if m else 7 for m in mine], opacity=0.75,
+                        line=dict(color=["#111" if m else "white" for m in mine], width=[2 if m else 1 for m in mine])),
+            customdata=_custom(g), hovertemplate=HOVER))
+        st = stats[(label, kind)]
+        fig.add_shape(type="line", x0=i - 0.35, x1=i + 0.35, y0=st["median"], y1=st["median"], line=dict(color="#222", width=2.5))
+        fig.add_annotation(x=i, y=1.0, yref="paper", yanchor="bottom", showarrow=False, align="center",
+                           text=f"地雷 {st['bust_rate']:.0%}<br>爆發 {st['boom_rate']:.0%}<br>n={st['n']}", font=dict(size=11, color="#444"))
+    for y, text in ((BUST, f"地雷線 {BUST} 分"), (BOOM, f"大爆發 {BOOM} 分")):
+        fig.add_hline(y=y, line=dict(color="#999", dash="dot", width=1), annotation_text=text,
+                      annotation_position="right", annotation_font=dict(size=10, color="#777"))
+    if team_id:
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=f"{no_emoji(load_season().team_name(team_id))} 的球員（黑框）",
+                                 marker=dict(size=11, color="white", line=dict(color="#111", width=2))))
+    fig.add_trace(go.Scatter(x=[None], y=[None], mode="lines", name="中位數", line=dict(color="#222", width=2.5)))
+    for k in range(1, len(TIERS)):
+        fig.add_vline(x=2 * k - 0.5, line=dict(color="#e5e5e5", width=1))
+    fig.update_layout(title=dict(text="錢該花在哪裡？各價位的整季分數分佈（每點一位球員）", x=0.01, y=0.98),
+                      template="plotly_white", height=640, font=dict(family=FONT, size=13),
+                      xaxis=dict(tickvals=list(range(len(cols))), ticktext=[f"{lab}<br>{k}" for lab, k in cols], range=[-0.6, len(cols) - 0.4],
+                                 showgrid=False, zeroline=False),
+                      yaxis=dict(title="整季 Fantasy 分數（聯盟規則）", range=[-40, max(p["season_points"] for p in rows) * 1.05]),
+                      legend=dict(orientation="h", y=-0.14), margin=dict(l=70, r=110, t=120, b=90))
+    return fig
