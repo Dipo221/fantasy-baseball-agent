@@ -1,7 +1,8 @@
 """Fantasy Baseball 軍師：Gradio 介面。
 
 本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
-分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢　⑤ 運氣分析　⑥ 競標選秀（讀已產生的戰報；可重新產生）
+分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報（讀已產生的戰報；可重新產生）
+　　　④ 聯盟排名走勢（含動畫）　⑤ 運氣分析　⑥ 競標選秀（Plotly 互動圖）
 """
 import json
 from pathlib import Path
