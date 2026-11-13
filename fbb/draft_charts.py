@@ -1,4 +1,4 @@
-"""拍賣選秀的互動圖（Plotly）：價格 vs 整季分數。
+"""競標選秀的互動圖（Plotly）：價格 vs 整季分數。
 - 全聯盟模式：276 位都是小點（滑鼠移上去看是誰），選定隊伍用藍色，最超值／最虧各 5 位標名字。
 - 單隊模式：只放這隊 23 位的圓形頭像，背景保留全聯盟淡灰點與趨勢線當參考。
 X 軸用對數刻度：$1～$10 擠了將近三分之二的球員。"""
@@ -72,7 +72,7 @@ def draft_scatter(team_id=None, mode="league"):
                 fig.add_layout_image(source=headshot_data_uri(p["mlb_id"]), x=pos[p["player"]], y=p["season_points"],
                                      xref="x", yref="y", sizex=0.13, sizey=60, xanchor="center", yanchor="middle",
                                      sizing="contain", layer="above")
-    title = "拍賣選秀：成交價 vs 整季分數（虛線以上 = 超值，以下 = 買貴）"
+    title = "競標選秀：成交價 vs 整季分數（虛線以上 = 超值，以下 = 買貴）"
     if team_id:
         title = f"{no_emoji(season.team_name(team_id))}｜" + title
     fig.update_layout(title=dict(text=title, x=0.01), template="plotly_white", height=640,

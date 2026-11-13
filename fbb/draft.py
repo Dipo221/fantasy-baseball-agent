@@ -1,7 +1,7 @@
-"""拍賣選秀回顧（這個聯盟是 AUCTION，每隊 $280）。全部由 Python 計算。
+"""競標選秀回顧（這個聯盟是 AUCTION，每隊 $280）。全部由 Python 計算。
 
 - 預期分數：用全聯盟 276 筆成交，擬合「分數 = a + b × √價格」（比過直線、log，√價格的 R² 最高，但也只有 0.13：
-  成交價只能解釋一成多的分數差異，受傷、爆發讓拍賣很像在賭）。
+  成交價只能解釋一成多的分數差異，受傷、爆發讓競標很像在賭）。
 - 超值分數 = 整季實際分數 − 這個價錢的預期分數。
 - 替原隊拿的分數：球員留在「買下他的隊伍」、而且放先發欄位時拿的分數（看有沒有留得住、用得好）。
 - 頭像：MLB 官方圖片，執行時下載、裁成圓形，暫存在 cache_raw/headshots/（不上傳 GitHub）。
@@ -69,7 +69,7 @@ def trend():
 
 
 def team_summary(team_id):
-    """一隊的拍賣成績（Python 寫好的摘要）。"""
+    """一隊的競標成績（Python 寫好的摘要）。"""
     season = load_season()
     mine = [p for p in picks() if p["team"] == team_id]
     league = {}
@@ -126,7 +126,7 @@ def draft_board_markdown(team_id):
 
 
 def league_draft_table_markdown():
-    """各隊拍賣成績：超值分數合計，和最終名次並列（看拍賣做得好是不是真的會贏）。"""
+    """各隊競標成績：超值分數合計，和最終名次並列（看競標做得好是不是真的會贏）。"""
     season = load_season()
     agg = {}
     for p in picks():
@@ -134,7 +134,7 @@ def league_draft_table_markdown():
         a["value"] += p["value"]
         a["points"] += p["season_points"]
         a["for_team"] += p["points_for_team"]
-    out = ["| 拍賣排名 | 隊伍 | 超值分數合計 | 選來的人整季合計 | 替原隊先發拿 | 最終名次 |", "|---|---|---|---|---|---|"]
+    out = ["| 競標排名 | 隊伍 | 超值分數合計 | 選來的人整季合計 | 替原隊先發拿 | 最終名次 |", "|---|---|---|---|---|---|"]
     for i, (t, a) in enumerate(sorted(agg.items(), key=lambda kv: -kv[1]["value"]), 1):
         out.append(f"| {i} | {season.team_name(t)} | {a['value']:+.1f} | {a['points']:.1f} | {a['for_team']:.1f} | 第 {season.teams[t]['final_rank']} |")
     return "\n".join(out)

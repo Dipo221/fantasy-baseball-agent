@@ -35,7 +35,7 @@ for sp in range(1, max(season.days) + 2):
         print("scoringPeriod", sp, "累計", len(out), flush=True)
 out.sort(key=lambda t: (t["scoring_period"], t["id"]))
 
-# 拍賣選秀（這個聯盟是 AUCTION，每隊 $280）：bidAmount 是成交價、overallPickNumber 是第幾個被提名
+# 競標選秀（這個聯盟是 AUCTION，每隊 $280）：bidAmount 是成交價、overallPickNumber 是第幾個被提名
 draft = {}
 for sp in range(1, max(season.days) + 2):
     for t in espn.get(["mTransactions2"], params={"scoringPeriodId": sp}, cache_name=f"tx_sp{sp}").get("transactions", []):
@@ -46,7 +46,7 @@ for sp in range(1, max(season.days) + 2):
                                         "keeper": i["isKeeper"]}
 draft = sorted(draft.values(), key=lambda d: d["nomination"])
 (DATA / "draft.json").write_text(json.dumps(draft, ensure_ascii=False, indent=0), encoding="utf-8")
-print(f"拍賣選秀 {len(draft)} 位，總成交 ${sum(d['price'] for d in draft)}")
+print(f"競標選秀 {len(draft)} 位，總成交 ${sum(d['price'] for d in draft)}")
 (DATA / "transactions.json").write_text(json.dumps(out, ensure_ascii=False, indent=0), encoding="utf-8")
 trades = [t for t in out if t["type"] == "trade"]
 print(f"共 {len(out)} 筆異動，其中交易 {len(trades)} 筆")

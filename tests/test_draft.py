@@ -1,4 +1,4 @@
-"""拍賣選秀回顧：只讀快照（頭像需要網路，不在這裡測）。"""
+"""競標選秀回顧：只讀快照（頭像需要網路，不在這裡測）。"""
 from fbb.data import load_season
 from fbb.draft import picks, team_summary, trend
 
