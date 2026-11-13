@@ -64,10 +64,11 @@ python -m venv .venv
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
-| `app.py` | Gradio 介面：①② 球員分析／交易撿人、③ 對戰戰報、④ 聯盟排名走勢（下拉選隊伍＋動畫 GIF，存 `outputs/animations/` 不上傳）、⑤ 運氣分析。`python app.py` |
+| `app.py` | Gradio 介面：①② 球員分析／交易撿人、③ 對戰戰報、④ 聯盟排名走勢（下拉選隊伍＋動畫 GIF，存 `outputs/animations/` 不上傳）、⑤ 運氣分析、⑥ 拍賣選秀（Plotly 互動圖）。`python app.py` |
 | `fbb/moves.py` | ② 交易／撿人（回測）：`review_trade`（回顧已完成的交易，只看交易後）、`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
 | `fbb/standings.py` | 每週排名（勝率 → 彼此對戰 → 總得分，照 ESPN `playoffSeedingRule=H2H_RECORD`；最終排名＝ESPN 種子）、`team_story` 摘要 |
 | `fbb/luck.py` | 運氣分析：期望勝場（all-play）、換賽程矩陣、逐週累計運氣、慘輸／偷贏；和局算半勝 |
+| `fbb/draft.py`、`fbb/draft_charts.py` | 拍賣選秀回顧：預期分數（a+b√價格）、超值分數、替原隊拿的分數、選秀板；Plotly 互動圖（全聯盟小點／單隊圓形頭像） |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/fetch_transactions.py` | ESPN 正式異動紀錄（交易、撿人、釋出）快照，需要 `.espn_cookies` |
@@ -168,6 +169,16 @@ python -m venv .venv
 - 散佈圖原本畫「實際 vs 期望」加 45 度線，運氣只差 ±1～3 場、點都黏在線上 → 改畫 Y = 實際 − 期望。
 - 結果：使用者 −0.09 場（幾乎符合實力），慘輸 2 次（第 9 週 408 分第 3 高輸 YU's、第 14 週 381 分第 3 高輸 Yunlin），換成「富邦」的賽程會 16.5 勝。
   hong 最衰 −2.9（沒有慘輸，是一路小輸累積），「富邦」對手碰到他們平均少拿 17.6 分。Ozuna 被偷贏 3 次（第 20 週 239:240）。
+
+## ⑥ 拍賣選秀回顧（2026-11-13，使用者要求）
+
+- 聯盟是 **AUCTION（每隊 $280）**，不是蛇形選秀；資料 `data/season2026/draft.json`（276 位、總 $3,330，由 fetch_transactions.py 產生）。
+- 使用者決定：做「價格 vs 分數」散佈圖，**互動圖（Plotly）**，兩種模式：全聯盟 276 小點（hover 看是誰）／只看一隊（**圓形頭像**，背景保留全聯盟淡灰點）。
+  頭像是 MLB 官方圖片（img.mlbstatic.com，用 MLB id），執行時下載裁圓、暫存 `cache_raw/headshots/`，**不上傳 GitHub**。
+- 趨勢線比過直線／log／√價格，√價格 R² 最高但只有 0.132：成交價只能解釋一成多分數差異。
+- 結果：使用者拍賣超值分數**全聯盟最後一名（−956.9）**、最終卻第 3（靠撿人與交易翻盤）；最超值 Harper $12（+144）、最虧 Rooker $29（−271.8）。
+  拍賣第 1 的 Linling Team 最終第 8。全聯盟最超值 Cam Schlittler $12、最虧 Garrett Crochet $46；大谷 $109 拿 659 分（全場最高）。
+- 版面：單隊模式頭像太近會左右錯開（`_dodge`，垂直間距要含名字標籤），hover 顯示的是實際價格。
 
 ## 長期規劃（使用者想在課程結束後繼續自己用；2026-11-09 討論）
 

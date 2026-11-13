@@ -1,0 +1,2210 @@
+[
+{
+"espn_id": 4719507,
+"player": "Paul Skenes",
+"team": 8,
+"price": 77,
+"nomination": 1,
+"keeper": false
+},
+{
+"espn_id": 33192,
+"player": "Aaron Judge",
+"team": 10,
+"price": 94,
+"nomination": 2,
+"keeper": false
+},
+{
+"espn_id": 42403,
+"player": "Bobby Witt Jr.",
+"team": 1,
+"price": 81,
+"nomination": 3,
+"keeper": false
+},
+{
+"espn_id": 42404,
+"player": "Corbin Carroll",
+"team": 12,
+"price": 42,
+"nomination": 4,
+"keeper": false
+},
+{
+"espn_id": 39832,
+"player": "Shohei Ohtani",
+"team": 4,
+"price": 109,
+"nomination": 5,
+"keeper": false
+},
+{
+"espn_id": 35983,
+"player": "Fernando Tatis Jr.",
+"team": 11,
+"price": 45,
+"nomination": 6,
+"keeper": false
+},
+{
+"espn_id": 4629089,
+"player": "Bryan Woo",
+"team": 11,
+"price": 42,
+"nomination": 7,
+"keeper": false
+},
+{
+"espn_id": 4730225,
+"player": "Mason Miller",
+"team": 12,
+"price": 29,
+"nomination": 8,
+"keeper": false
+},
+{
+"espn_id": 36969,
+"player": "Juan Soto",
+"team": 6,
+"price": 79,
+"nomination": 9,
+"keeper": false
+},
+{
+"espn_id": 42409,
+"player": "Tarik Skubal",
+"team": 3,
+"price": 65,
+"nomination": 10,
+"keeper": false
+},
+{
+"espn_id": 41292,
+"player": "Cal Raleigh",
+"team": 12,
+"price": 58,
+"nomination": 11,
+"keeper": false
+},
+{
+"espn_id": 34967,
+"player": "Kyle Tucker",
+"team": 7,
+"price": 47,
+"nomination": 12,
+"keeper": false
+},
+{
+"espn_id": 42359,
+"player": "Cristopher Sanchez",
+"team": 8,
+"price": 47,
+"nomination": 13,
+"keeper": false
+},
+{
+"espn_id": 4297835,
+"player": "Garrett Crochet",
+"team": 9,
+"price": 46,
+"nomination": 14,
+"keeper": false
+},
+{
+"espn_id": 32801,
+"player": "Jose Ramirez",
+"team": 3,
+"price": 72,
+"nomination": 15,
+"keeper": false
+},
+{
+"espn_id": 5134581,
+"player": "Cam Schlittler",
+"team": 5,
+"price": 12,
+"nomination": 16,
+"keeper": false
+},
+{
+"espn_id": 40939,
+"player": "Andres Munoz",
+"team": 11,
+"price": 21,
+"nomination": 17,
+"keeper": false
+},
+{
+"espn_id": 36185,
+"player": "Ronald Acuna Jr.",
+"team": 8,
+"price": 53,
+"nomination": 18,
+"keeper": false
+},
+{
+"espn_id": 34943,
+"player": "Dylan Cease",
+"team": 3,
+"price": 22,
+"nomination": 19,
+"keeper": false
+},
+{
+"espn_id": 37498,
+"player": "Pete Alonso",
+"team": 7,
+"price": 22,
+"nomination": 20,
+"keeper": false
+},
+{
+"espn_id": 32512,
+"player": "Ketel Marte",
+"team": 2,
+"price": 50,
+"nomination": 21,
+"keeper": false
+},
+{
+"espn_id": 4872587,
+"player": "Yoshinobu Yamamoto",
+"team": 5,
+"price": 42,
+"nomination": 22,
+"keeper": false
+},
+{
+"espn_id": 33712,
+"player": "Kyle Schwarber",
+"team": 12,
+"price": 40,
+"nomination": 23,
+"keeper": false
+},
+{
+"espn_id": 32685,
+"player": "Max Fried",
+"team": 11,
+"price": 33,
+"nomination": 24,
+"keeper": false
+},
+{
+"espn_id": 4905921,
+"player": "Junior Caminero",
+"team": 9,
+"price": 42,
+"nomination": 25,
+"keeper": false
+},
+{
+"espn_id": 42507,
+"player": "Gunnar Henderson",
+"team": 11,
+"price": 42,
+"nomination": 26,
+"keeper": false
+},
+{
+"espn_id": 41216,
+"player": "Logan Webb",
+"team": 4,
+"price": 39,
+"nomination": 27,
+"keeper": false
+},
+{
+"espn_id": 5016968,
+"player": "Ben Rice",
+"team": 3,
+"price": 18,
+"nomination": 28,
+"keeper": false
+},
+{
+"espn_id": 38309,
+"player": "Will Smith",
+"team": 8,
+"price": 21,
+"nomination": 29,
+"keeper": false
+},
+{
+"espn_id": 5132014,
+"player": "Agustin Ramirez",
+"team": 5,
+"price": 11,
+"nomination": 30,
+"keeper": false
+},
+{
+"espn_id": 41044,
+"player": "Julio Rodriguez",
+"team": 7,
+"price": 36,
+"nomination": 31,
+"keeper": false
+},
+{
+"espn_id": 35002,
+"player": "Vladimir Guerrero Jr.",
+"team": 7,
+"price": 37,
+"nomination": 32,
+"keeper": false
+},
+{
+"espn_id": 41221,
+"player": "Logan Gilbert",
+"team": 7,
+"price": 49,
+"nomination": 33,
+"keeper": false
+},
+{
+"espn_id": 4717803,
+"player": "Hunter Brown",
+"team": 6,
+"price": 39,
+"nomination": 34,
+"keeper": false
+},
+{
+"espn_id": 4109109,
+"player": "Vinnie Pasquantino",
+"team": 1,
+"price": 19,
+"nomination": 35,
+"keeper": false
+},
+{
+"espn_id": 32767,
+"player": "Matt Olson",
+"team": 1,
+"price": 20,
+"nomination": 36,
+"keeper": false
+},
+{
+"espn_id": 4917869,
+"player": "Jackson Chourio",
+"team": 10,
+"price": 25,
+"nomination": 37,
+"keeper": false
+},
+{
+"espn_id": 30948,
+"player": "Chris Sale",
+"team": 7,
+"price": 24,
+"nomination": 38,
+"keeper": false
+},
+{
+"espn_id": 4977664,
+"player": "Luke Keaschall",
+"team": 3,
+"price": 10,
+"nomination": 39,
+"keeper": false
+},
+{
+"espn_id": 42450,
+"player": "Joe Ryan",
+"team": 2,
+"price": 33,
+"nomination": 40,
+"keeper": false
+},
+{
+"espn_id": 5080761,
+"player": "Jacob Misiorowski",
+"team": 5,
+"price": 21,
+"nomination": 41,
+"keeper": false
+},
+{
+"espn_id": 31174,
+"player": "Nathan Eovaldi",
+"team": 5,
+"price": 22,
+"nomination": 42,
+"keeper": false
+},
+{
+"espn_id": 31097,
+"player": "Manny Machado",
+"team": 1,
+"price": 32,
+"nomination": 43,
+"keeper": false
+},
+{
+"espn_id": 4966637,
+"player": "Nick Kurtz",
+"team": 5,
+"price": 44,
+"nomination": 44,
+"keeper": false
+},
+{
+"espn_id": 31127,
+"player": "Salvador Perez",
+"team": 11,
+"price": 10,
+"nomination": 45,
+"keeper": false
+},
+{
+"espn_id": 40926,
+"player": "Brent Rooker",
+"team": 2,
+"price": 29,
+"nomination": 46,
+"keeper": false
+},
+{
+"espn_id": 36018,
+"player": "Yordan Alvarez",
+"team": 1,
+"price": 32,
+"nomination": 47,
+"keeper": false
+},
+{
+"espn_id": 35066,
+"player": "Josh Naylor",
+"team": 8,
+"price": 14,
+"nomination": 48,
+"keeper": false
+},
+{
+"espn_id": 5080767,
+"player": "Roman Anthony",
+"team": 1,
+"price": 22,
+"nomination": 49,
+"keeper": false
+},
+{
+"espn_id": 32796,
+"player": "Jacob deGrom",
+"team": 7,
+"price": 31,
+"nomination": 50,
+"keeper": false
+},
+{
+"espn_id": 41610,
+"player": "Jarren Duran",
+"team": 2,
+"price": 24,
+"nomination": 51,
+"keeper": false
+},
+{
+"espn_id": 40944,
+"player": "Edward Cabrera",
+"team": 8,
+"price": 7,
+"nomination": 52,
+"keeper": false
+},
+{
+"espn_id": 42598,
+"player": "Shea Langeliers",
+"team": 2,
+"price": 22,
+"nomination": 53,
+"keeper": false
+},
+{
+"espn_id": 4416591,
+"player": "Hunter Goodman",
+"team": 7,
+"price": 13,
+"nomination": 54,
+"keeper": false
+},
+{
+"espn_id": 41179,
+"player": "Brice Turang",
+"team": 6,
+"price": 17,
+"nomination": 55,
+"keeper": false
+},
+{
+"espn_id": 38904,
+"player": "Bo Bichette",
+"team": 12,
+"price": 17,
+"nomination": 56,
+"keeper": false
+},
+{
+"espn_id": 32367,
+"player": "Eugenio Suarez",
+"team": 11,
+"price": 18,
+"nomination": 57,
+"keeper": false
+},
+{
+"espn_id": 36071,
+"player": "Nick Pivetta",
+"team": 2,
+"price": 25,
+"nomination": 58,
+"keeper": false
+},
+{
+"espn_id": 36581,
+"player": "Framber Valdez",
+"team": 6,
+"price": 26,
+"nomination": 59,
+"keeper": false
+},
+{
+"espn_id": 30442,
+"player": "Aroldis Chapman",
+"team": 5,
+"price": 11,
+"nomination": 60,
+"keeper": false
+},
+{
+"espn_id": 4719300,
+"player": "Jacob Wilson",
+"team": 5,
+"price": 7,
+"nomination": 61,
+"keeper": false
+},
+{
+"espn_id": 33039,
+"player": "Mookie Betts",
+"team": 4,
+"price": 27,
+"nomination": 62,
+"keeper": false
+},
+{
+"espn_id": 33710,
+"player": "Trea Turner",
+"team": 11,
+"price": 16,
+"nomination": 63,
+"keeper": false
+},
+{
+"espn_id": 33912,
+"player": "Cody Bellinger",
+"team": 6,
+"price": 24,
+"nomination": 64,
+"keeper": false
+},
+{
+"espn_id": 4666100,
+"player": "Zach Neto",
+"team": 1,
+"price": 8,
+"nomination": 65,
+"keeper": false
+},
+{
+"espn_id": 39895,
+"player": "William Contreras",
+"team": 6,
+"price": 30,
+"nomination": 66,
+"keeper": false
+},
+{
+"espn_id": 39825,
+"player": "Freddy Peralta",
+"team": 10,
+"price": 27,
+"nomination": 67,
+"keeper": false
+},
+{
+"espn_id": 4345070,
+"player": "Alec Burleson",
+"team": 9,
+"price": 13,
+"nomination": 68,
+"keeper": false
+},
+{
+"espn_id": 42179,
+"player": "Riley Greene",
+"team": 8,
+"price": 17,
+"nomination": 69,
+"keeper": false
+},
+{
+"espn_id": 4872691,
+"player": "Jackson Merrill",
+"team": 2,
+"price": 19,
+"nomination": 70,
+"keeper": false
+},
+{
+"espn_id": 32129,
+"player": "Francisco Lindor",
+"team": 9,
+"price": 17,
+"nomination": 71,
+"keeper": false
+},
+{
+"espn_id": 33804,
+"player": "Gleyber Torres",
+"team": 10,
+"price": 13,
+"nomination": 72,
+"keeper": false
+},
+{
+"espn_id": 35394,
+"player": "Edwin Diaz",
+"team": 12,
+"price": 18,
+"nomination": 73,
+"keeper": false
+},
+{
+"espn_id": 34886,
+"player": "Alex Bregman",
+"team": 9,
+"price": 17,
+"nomination": 74,
+"keeper": false
+},
+{
+"espn_id": 32667,
+"player": "Kevin Gausman",
+"team": 4,
+"price": 19,
+"nomination": 75,
+"keeper": false
+},
+{
+"espn_id": 39667,
+"player": "Jesus Luzardo",
+"team": 6,
+"price": 27,
+"nomination": 76,
+"keeper": false
+},
+{
+"espn_id": 33224,
+"player": "Devin Williams",
+"team": 12,
+"price": 12,
+"nomination": 77,
+"keeper": false
+},
+{
+"espn_id": 42406,
+"player": "George Kirby",
+"team": 12,
+"price": 23,
+"nomination": 78,
+"keeper": false
+},
+{
+"espn_id": 42242,
+"player": "Kai-Wei Teng",
+"team": 5,
+"price": 4,
+"nomination": 79,
+"keeper": false
+},
+{
+"espn_id": 4686066,
+"player": "Tyler Soderstrom",
+"team": 5,
+"price": 13,
+"nomination": 80,
+"keeper": false
+},
+{
+"espn_id": 4917888,
+"player": "Louis Varland",
+"team": 8,
+"price": 8,
+"nomination": 81,
+"keeper": false
+},
+{
+"espn_id": 41219,
+"player": "Nico Hoerner",
+"team": 9,
+"price": 17,
+"nomination": 82,
+"keeper": false
+},
+{
+"espn_id": 32078,
+"player": "George Springer",
+"team": 9,
+"price": 12,
+"nomination": 83,
+"keeper": false
+},
+{
+"espn_id": 32691,
+"player": "Corey Seager",
+"team": 12,
+"price": 11,
+"nomination": 84,
+"keeper": false
+},
+{
+"espn_id": 4717833,
+"player": "Pete Crow-Armstrong",
+"team": 5,
+"price": 25,
+"nomination": 85,
+"keeper": false
+},
+{
+"espn_id": 4917694,
+"player": "Elly De La Cruz",
+"team": 5,
+"price": 19,
+"nomination": 86,
+"keeper": false
+},
+{
+"espn_id": 4208281,
+"player": "Ryan Pepiot",
+"team": 9,
+"price": 15,
+"nomination": 87,
+"keeper": false
+},
+{
+"espn_id": 41054,
+"player": "Cole Ragans",
+"team": 1,
+"price": 25,
+"nomination": 88,
+"keeper": false
+},
+{
+"espn_id": 40429,
+"player": "Michael King",
+"team": 10,
+"price": 12,
+"nomination": 89,
+"keeper": false
+},
+{
+"espn_id": 32082,
+"player": "Sonny Gray",
+"team": 9,
+"price": 12,
+"nomination": 90,
+"keeper": false
+},
+{
+"espn_id": 31267,
+"player": "Zack Wheeler",
+"team": 4,
+"price": 10,
+"nomination": 91,
+"keeper": false
+},
+{
+"espn_id": 35124,
+"player": "Luis Castillo",
+"team": 11,
+"price": 10,
+"nomination": 92,
+"keeper": false
+},
+{
+"espn_id": 42468,
+"player": "Andy Pages",
+"team": 12,
+"price": 9,
+"nomination": 93,
+"keeper": false
+},
+{
+"espn_id": 41996,
+"player": "Steven Kwan",
+"team": 10,
+"price": 19,
+"nomination": 94,
+"keeper": false
+},
+{
+"espn_id": 31662,
+"player": "Jose Altuve",
+"team": 4,
+"price": 12,
+"nomination": 95,
+"keeper": false
+},
+{
+"espn_id": 33190,
+"player": "Tyler Glasnow",
+"team": 8,
+"price": 9,
+"nomination": 96,
+"keeper": false
+},
+{
+"espn_id": 38303,
+"player": "David Bednar",
+"team": 11,
+"price": 10,
+"nomination": 97,
+"keeper": false
+},
+{
+"espn_id": 41109,
+"player": "Jhoan Duran",
+"team": 9,
+"price": 11,
+"nomination": 98,
+"keeper": false
+},
+{
+"espn_id": 42178,
+"player": "Adley Rutschman",
+"team": 3,
+"price": 10,
+"nomination": 99,
+"keeper": false
+},
+{
+"espn_id": 41433,
+"player": "Jazz Chisholm Jr.",
+"team": 6,
+"price": 7,
+"nomination": 100,
+"keeper": false
+},
+{
+"espn_id": 4810190,
+"player": "Drake Baldwin",
+"team": 9,
+"price": 11,
+"nomination": 101,
+"keeper": false
+},
+{
+"espn_id": 33696,
+"player": "Carlos Rodon",
+"team": 11,
+"price": 6,
+"nomination": 102,
+"keeper": false
+},
+{
+"espn_id": 5134638,
+"player": "Roki Sasaki",
+"team": 8,
+"price": 2,
+"nomination": 103,
+"keeper": false
+},
+{
+"espn_id": 30193,
+"player": "Freddie Freeman",
+"team": 11,
+"price": 11,
+"nomination": 104,
+"keeper": false
+},
+{
+"espn_id": 4422899,
+"player": "Matt McLain",
+"team": 11,
+"price": 5,
+"nomination": 105,
+"keeper": false
+},
+{
+"espn_id": 41355,
+"player": "Geraldo Perdomo",
+"team": 2,
+"price": 16,
+"nomination": 106,
+"keeper": false
+},
+{
+"espn_id": 4781491,
+"player": "Yainer Diaz",
+"team": 10,
+"price": 9,
+"nomination": 107,
+"keeper": false
+},
+{
+"espn_id": 34401,
+"player": "Matthew Boyd",
+"team": 8,
+"price": 6,
+"nomination": 108,
+"keeper": false
+},
+{
+"espn_id": 38980,
+"player": "Bryan Reynolds",
+"team": 4,
+"price": 5,
+"nomination": 109,
+"keeper": false
+},
+{
+"espn_id": 33783,
+"player": "Ozzie Albies",
+"team": 5,
+"price": 2,
+"nomination": 110,
+"keeper": false
+},
+{
+"espn_id": 4719324,
+"player": "Wyatt Langford",
+"team": 3,
+"price": 12,
+"nomination": 111,
+"keeper": false
+},
+{
+"espn_id": 36429,
+"player": "Garrett Cleavinger",
+"team": 1,
+"price": 1,
+"nomination": 112,
+"keeper": false
+},
+{
+"espn_id": 5330833,
+"player": "Tatsuya Imai",
+"team": 10,
+"price": 10,
+"nomination": 113,
+"keeper": false
+},
+{
+"espn_id": 32175,
+"player": "Robbie Ray",
+"team": 10,
+"price": 6,
+"nomination": 114,
+"keeper": false
+},
+{
+"espn_id": 40810,
+"player": "Jonathan Aranda",
+"team": 3,
+"price": 5,
+"nomination": 115,
+"keeper": false
+},
+{
+"espn_id": 39572,
+"player": "Luis Arraez",
+"team": 9,
+"price": 5,
+"nomination": 116,
+"keeper": false
+},
+{
+"espn_id": 41208,
+"player": "Bryan Abreu",
+"team": 2,
+"price": 5,
+"nomination": 117,
+"keeper": false
+},
+{
+"espn_id": 32655,
+"player": "Byron Buxton",
+"team": 5,
+"price": 10,
+"nomination": 118,
+"keeper": false
+},
+{
+"espn_id": 33859,
+"player": "Rafael Devers",
+"team": 4,
+"price": 11,
+"nomination": 119,
+"keeper": false
+},
+{
+"espn_id": 4692526,
+"player": "Cade Horton",
+"team": 10,
+"price": 7,
+"nomination": 120,
+"keeper": false
+},
+{
+"espn_id": 30836,
+"player": "Mike Trout",
+"team": 5,
+"price": 3,
+"nomination": 121,
+"keeper": false
+},
+{
+"espn_id": 31283,
+"player": "Christian Yelich",
+"team": 9,
+"price": 4,
+"nomination": 122,
+"keeper": false
+},
+{
+"espn_id": 39910,
+"player": "Zac Gallen",
+"team": 4,
+"price": 6,
+"nomination": 123,
+"keeper": false
+},
+{
+"espn_id": 4905884,
+"player": "Maikel Garcia",
+"team": 2,
+"price": 12,
+"nomination": 124,
+"keeper": false
+},
+{
+"espn_id": 34982,
+"player": "Austin Riley",
+"team": 3,
+"price": 6,
+"nomination": 125,
+"keeper": false
+},
+{
+"espn_id": 32968,
+"player": "Merrill Kelly",
+"team": 5,
+"price": 2,
+"nomination": 126,
+"keeper": false
+},
+{
+"espn_id": 32827,
+"player": "Clay Holmes",
+"team": 10,
+"price": 4,
+"nomination": 127,
+"keeper": false
+},
+{
+"espn_id": 4927516,
+"player": "Chase Burns",
+"team": 9,
+"price": 7,
+"nomination": 128,
+"keeper": false
+},
+{
+"espn_id": 4987382,
+"player": "Ceddanne Rafaela",
+"team": 9,
+"price": 5,
+"nomination": 129,
+"keeper": false
+},
+{
+"espn_id": 30951,
+"player": "Bryce Harper",
+"team": 2,
+"price": 12,
+"nomination": 130,
+"keeper": false
+},
+{
+"espn_id": 42081,
+"player": "Alejandro Kirk",
+"team": 4,
+"price": 4,
+"nomination": 131,
+"keeper": false
+},
+{
+"espn_id": 39640,
+"player": "Trevor Rogers",
+"team": 5,
+"price": 7,
+"nomination": 132,
+"keeper": false
+},
+{
+"espn_id": 32177,
+"player": "J.T. Realmuto",
+"team": 5,
+"price": 1,
+"nomination": 133,
+"keeper": false
+},
+{
+"espn_id": 4987924,
+"player": "Cade Smith",
+"team": 9,
+"price": 14,
+"nomination": 134,
+"keeper": false
+},
+{
+"espn_id": 4905919,
+"player": "Ezequiel Tovar",
+"team": 8,
+"price": 3,
+"nomination": 135,
+"keeper": false
+},
+{
+"espn_id": 5125167,
+"player": "Robert Garcia",
+"team": 9,
+"price": 2,
+"nomination": 136,
+"keeper": false
+},
+{
+"espn_id": 4148749,
+"player": "Robert Suarez",
+"team": 10,
+"price": 7,
+"nomination": 137,
+"keeper": false
+},
+{
+"espn_id": 39817,
+"player": "Ranger Suarez",
+"team": 2,
+"price": 8,
+"nomination": 138,
+"keeper": false
+},
+{
+"espn_id": 4307825,
+"player": "Spencer Strider",
+"team": 4,
+"price": 2,
+"nomination": 139,
+"keeper": false
+},
+{
+"espn_id": 4669425,
+"player": "Ian Seymour",
+"team": 10,
+"price": 6,
+"nomination": 140,
+"keeper": false
+},
+{
+"espn_id": 42470,
+"player": "Michael Harris II",
+"team": 3,
+"price": 4,
+"nomination": 141,
+"keeper": false
+},
+{
+"espn_id": 34945,
+"player": "Ian Happ",
+"team": 6,
+"price": 10,
+"nomination": 142,
+"keeper": false
+},
+{
+"espn_id": 5134621,
+"player": "Jung Hoo Lee",
+"team": 12,
+"price": 3,
+"nomination": 143,
+"keeper": false
+},
+{
+"espn_id": 41201,
+"player": "Kris Bubic",
+"team": 3,
+"price": 4,
+"nomination": 144,
+"keeper": false
+},
+{
+"espn_id": 4917865,
+"player": "Abner Uribe",
+"team": 5,
+"price": 3,
+"nomination": 145,
+"keeper": false
+},
+{
+"espn_id": 34923,
+"player": "Taylor Ward",
+"team": 4,
+"price": 8,
+"nomination": 146,
+"keeper": false
+},
+{
+"espn_id": 4142424,
+"player": "Seiya Suzuki",
+"team": 3,
+"price": 7,
+"nomination": 147,
+"keeper": false
+},
+{
+"espn_id": 4683349,
+"player": "Austin Wells",
+"team": 2,
+"price": 2,
+"nomination": 148,
+"keeper": false
+},
+{
+"espn_id": 4414528,
+"player": "Andrew Abbott",
+"team": 10,
+"price": 5,
+"nomination": 149,
+"keeper": false
+},
+{
+"espn_id": 42433,
+"player": "Nick Lodolo",
+"team": 4,
+"price": 3,
+"nomination": 150,
+"keeper": false
+},
+{
+"espn_id": 4917854,
+"player": "Eury Perez",
+"team": 5,
+"price": 9,
+"nomination": 151,
+"keeper": false
+},
+{
+"espn_id": 4311625,
+"player": "Kyle Bradish",
+"team": 1,
+"price": 10,
+"nomination": 152,
+"keeper": false
+},
+{
+"espn_id": 4917919,
+"player": "Lawrence Butler",
+"team": 1,
+"price": 4,
+"nomination": 153,
+"keeper": false
+},
+{
+"espn_id": 4345278,
+"player": "Tanner Bibee",
+"team": 8,
+"price": 6,
+"nomination": 154,
+"keeper": false
+},
+{
+"espn_id": 35241,
+"player": "Sandy Alcantara",
+"team": 3,
+"price": 3,
+"nomination": 155,
+"keeper": false
+},
+{
+"espn_id": 33841,
+"player": "Jeff Hoffman",
+"team": 2,
+"price": 2,
+"nomination": 156,
+"keeper": false
+},
+{
+"espn_id": 33403,
+"player": "Emilio Pagan",
+"team": 4,
+"price": 6,
+"nomination": 157,
+"keeper": false
+},
+{
+"espn_id": 4918256,
+"player": "James Wood",
+"team": 9,
+"price": 8,
+"nomination": 158,
+"keeper": false
+},
+{
+"espn_id": 4142421,
+"player": "Kodai Senga",
+"team": 3,
+"price": 9,
+"nomination": 159,
+"keeper": false
+},
+{
+"espn_id": 37515,
+"player": "Brandon Woodruff",
+"team": 3,
+"price": 9,
+"nomination": 160,
+"keeper": false
+},
+{
+"espn_id": 42180,
+"player": "Pete Fairbanks",
+"team": 7,
+"price": 2,
+"nomination": 161,
+"keeper": false
+},
+{
+"espn_id": 36052,
+"player": "Zack Littell",
+"team": 7,
+"price": 1,
+"nomination": 162,
+"keeper": false
+},
+{
+"espn_id": 33748,
+"player": "Blake Snell",
+"team": 12,
+"price": 4,
+"nomination": 163,
+"keeper": false
+},
+{
+"espn_id": 42464,
+"player": "Gabriel Moreno",
+"team": 9,
+"price": 1,
+"nomination": 164,
+"keeper": false
+},
+{
+"espn_id": 40854,
+"player": "Jo Adell",
+"team": 4,
+"price": 2,
+"nomination": 165,
+"keeper": false
+},
+{
+"espn_id": 39636,
+"player": "MacKenzie Gore",
+"team": 2,
+"price": 8,
+"nomination": 166,
+"keeper": false
+},
+{
+"espn_id": 39706,
+"player": "Isaac Paredes",
+"team": 4,
+"price": 1,
+"nomination": 167,
+"keeper": false
+},
+{
+"espn_id": 4417208,
+"player": "Noah Cameron",
+"team": 9,
+"price": 2,
+"nomination": 168,
+"keeper": false
+},
+{
+"espn_id": 39909,
+"player": "Ryan Helsley",
+"team": 10,
+"price": 4,
+"nomination": 169,
+"keeper": false
+},
+{
+"espn_id": 41287,
+"player": "Ernie Clement",
+"team": 9,
+"price": 8,
+"nomination": 170,
+"keeper": false
+},
+{
+"espn_id": 42584,
+"player": "Drew Rasmussen",
+"team": 3,
+"price": 3,
+"nomination": 171,
+"keeper": false
+},
+{
+"espn_id": 35292,
+"player": "Brad Keller",
+"team": 6,
+"price": 2,
+"nomination": 172,
+"keeper": false
+},
+{
+"espn_id": 41773,
+"player": "Brendan Donovan",
+"team": 1,
+"price": 2,
+"nomination": 173,
+"keeper": false
+},
+{
+"espn_id": 4417795,
+"player": "Sal Frelick",
+"team": 7,
+"price": 1,
+"nomination": 174,
+"keeper": false
+},
+{
+"espn_id": 39712,
+"player": "Oneil Cruz",
+"team": 12,
+"price": 1,
+"nomination": 175,
+"keeper": false
+},
+{
+"espn_id": 4433874,
+"player": "Nolan McLean",
+"team": 9,
+"price": 8,
+"nomination": 176,
+"keeper": false
+},
+{
+"espn_id": 34995,
+"player": "Trent Grisham",
+"team": 11,
+"price": 1,
+"nomination": 177,
+"keeper": false
+},
+{
+"espn_id": 34984,
+"player": "Michael Soroka",
+"team": 2,
+"price": 1,
+"nomination": 178,
+"keeper": false
+},
+{
+"espn_id": 42415,
+"player": "Michael Busch",
+"team": 6,
+"price": 3,
+"nomination": 179,
+"keeper": false
+},
+{
+"espn_id": 34861,
+"player": "Carlos Estevez",
+"team": 9,
+"price": 3,
+"nomination": 180,
+"keeper": false
+},
+{
+"espn_id": 4872683,
+"player": "Andrew Painter",
+"team": 5,
+"price": 3,
+"nomination": 181,
+"keeper": false
+},
+{
+"espn_id": 36488,
+"player": "Randy Arozarena",
+"team": 4,
+"price": 4,
+"nomination": 182,
+"keeper": false
+},
+{
+"espn_id": 4345076,
+"player": "Gavin Williams",
+"team": 7,
+"price": 5,
+"nomination": 183,
+"keeper": false
+},
+{
+"espn_id": 42604,
+"player": "Griffin Jax",
+"team": 3,
+"price": 2,
+"nomination": 184,
+"keeper": false
+},
+{
+"espn_id": 41326,
+"player": "Xavier Edwards",
+"team": 10,
+"price": 1,
+"nomination": 185,
+"keeper": false
+},
+{
+"espn_id": 32159,
+"player": "Brandon Nimmo",
+"team": 12,
+"price": 3,
+"nomination": 186,
+"keeper": false
+},
+{
+"espn_id": 4417806,
+"player": "Emmet Sheehan",
+"team": 1,
+"price": 2,
+"nomination": 187,
+"keeper": false
+},
+{
+"espn_id": 42714,
+"player": "Kerry Carpenter",
+"team": 11,
+"price": 1,
+"nomination": 188,
+"keeper": false
+},
+{
+"espn_id": 4875225,
+"player": "Daniel Palencia",
+"team": 10,
+"price": 4,
+"nomination": 189,
+"keeper": false
+},
+{
+"espn_id": 33618,
+"player": "Raisel Iglesias",
+"team": 4,
+"price": 1,
+"nomination": 190,
+"keeper": false
+},
+{
+"espn_id": 34873,
+"player": "Seth Lugo",
+"team": 6,
+"price": 1,
+"nomination": 191,
+"keeper": false
+},
+{
+"espn_id": 40080,
+"player": "Trevor Megill",
+"team": 3,
+"price": 2,
+"nomination": 192,
+"keeper": false
+},
+{
+"espn_id": 33857,
+"player": "Matt Chapman",
+"team": 12,
+"price": 2,
+"nomination": 193,
+"keeper": false
+},
+{
+"espn_id": 4866735,
+"player": "Jakob Marsee",
+"team": 3,
+"price": 1,
+"nomination": 194,
+"keeper": false
+},
+{
+"espn_id": 35135,
+"player": "Tanner Scott",
+"team": 1,
+"price": 1,
+"nomination": 195,
+"keeper": false
+},
+{
+"espn_id": 33481,
+"player": "Yandy Diaz",
+"team": 10,
+"price": 3,
+"nomination": 196,
+"keeper": false
+},
+{
+"espn_id": 41917,
+"player": "Otto Lopez",
+"team": 7,
+"price": 1,
+"nomination": 197,
+"keeper": false
+},
+{
+"espn_id": 32146,
+"player": "Marcus Semien",
+"team": 12,
+"price": 1,
+"nomination": 198,
+"keeper": false
+},
+{
+"espn_id": 41199,
+"player": "Shane McClanahan",
+"team": 1,
+"price": 4,
+"nomination": 199,
+"keeper": false
+},
+{
+"espn_id": 41169,
+"player": "Alec Bohm",
+"team": 2,
+"price": 3,
+"nomination": 200,
+"keeper": false
+},
+{
+"espn_id": 32640,
+"player": "Michael Wacha",
+"team": 4,
+"price": 1,
+"nomination": 201,
+"keeper": false
+},
+{
+"espn_id": 36020,
+"player": "TJ Friedl",
+"team": 6,
+"price": 1,
+"nomination": 202,
+"keeper": false
+},
+{
+"espn_id": 5134636,
+"player": "Kazuma Okamoto",
+"team": 10,
+"price": 8,
+"nomination": 203,
+"keeper": false
+},
+{
+"espn_id": 5007615,
+"player": "Caleb Durbin",
+"team": 10,
+"price": 2,
+"nomination": 204,
+"keeper": false
+},
+{
+"espn_id": 41273,
+"player": "Jeremy Pena",
+"team": 3,
+"price": 5,
+"nomination": 205,
+"keeper": false
+},
+{
+"espn_id": 4863321,
+"player": "Connelly Early",
+"team": 1,
+"price": 1,
+"nomination": 206,
+"keeper": false
+},
+{
+"espn_id": 4990055,
+"player": "Wilyer Abreu",
+"team": 3,
+"price": 3,
+"nomination": 207,
+"keeper": false
+},
+{
+"espn_id": 32150,
+"player": "Trevor Story",
+"team": 7,
+"price": 1,
+"nomination": 208,
+"keeper": false
+},
+{
+"espn_id": 5134630,
+"player": "Shota Imanaga",
+"team": 11,
+"price": 2,
+"nomination": 209,
+"keeper": false
+},
+{
+"espn_id": 32081,
+"player": "Gerrit Cole",
+"team": 4,
+"price": 2,
+"nomination": 210,
+"keeper": false
+},
+{
+"espn_id": 40917,
+"player": "Adrian Morejon",
+"team": 2,
+"price": 1,
+"nomination": 211,
+"keeper": false
+},
+{
+"espn_id": 32760,
+"player": "Josh Hader",
+"team": 4,
+"price": 3,
+"nomination": 212,
+"keeper": false
+},
+{
+"espn_id": 33675,
+"player": "Willy Adames",
+"team": 6,
+"price": 1,
+"nomination": 213,
+"keeper": false
+},
+{
+"espn_id": 4872595,
+"player": "Munetaka Murakami",
+"team": 5,
+"price": 1,
+"nomination": 214,
+"keeper": false
+},
+{
+"espn_id": 4917889,
+"player": "Daylen Lile",
+"team": 8,
+"price": 1,
+"nomination": 215,
+"keeper": false
+},
+{
+"espn_id": 39674,
+"player": "Garrett Whitlock",
+"team": 3,
+"price": 3,
+"nomination": 216,
+"keeper": false
+},
+{
+"espn_id": 4926296,
+"player": "Jac Caglianone",
+"team": 1,
+"price": 1,
+"nomination": 217,
+"keeper": false
+},
+{
+"espn_id": 35183,
+"player": "Ryan O'Hearn",
+"team": 10,
+"price": 1,
+"nomination": 218,
+"keeper": false
+},
+{
+"espn_id": 42453,
+"player": "Miguel Vargas",
+"team": 7,
+"price": 1,
+"nomination": 219,
+"keeper": false
+},
+{
+"espn_id": 33837,
+"player": "Jack Flaherty",
+"team": 12,
+"price": 1,
+"nomination": 220,
+"keeper": false
+},
+{
+"espn_id": 33377,
+"player": "Teoscar Hernandez",
+"team": 6,
+"price": 2,
+"nomination": 221,
+"keeper": false
+},
+{
+"espn_id": 33860,
+"player": "Reynaldo Lopez",
+"team": 2,
+"price": 1,
+"nomination": 222,
+"keeper": false
+},
+{
+"espn_id": 4424286,
+"player": "Spencer Torkelson",
+"team": 4,
+"price": 1,
+"nomination": 223,
+"keeper": false
+},
+{
+"espn_id": 41606,
+"player": "Will Vest",
+"team": 6,
+"price": 1,
+"nomination": 224,
+"keeper": false
+},
+{
+"espn_id": 41014,
+"player": "Jeremiah Estrada",
+"team": 5,
+"price": 1,
+"nomination": 225,
+"keeper": false
+},
+{
+"espn_id": 42402,
+"player": "CJ Abrams",
+"team": 8,
+"price": 1,
+"nomination": 226,
+"keeper": false
+},
+{
+"espn_id": 39639,
+"player": "Shane Baz",
+"team": 3,
+"price": 1,
+"nomination": 227,
+"keeper": false
+},
+{
+"espn_id": 39801,
+"player": "Dennis Santana",
+"team": 1,
+"price": 1,
+"nomination": 228,
+"keeper": false
+},
+{
+"espn_id": 33244,
+"player": "Sean Manaea",
+"team": 10,
+"price": 5,
+"nomination": 229,
+"keeper": false
+},
+{
+"espn_id": 31258,
+"player": "Jameson Taillon",
+"team": 7,
+"price": 1,
+"nomination": 230,
+"keeper": false
+},
+{
+"espn_id": 29630,
+"player": "Kenley Jansen",
+"team": 6,
+"price": 2,
+"nomination": 231,
+"keeper": false
+},
+{
+"espn_id": 41172,
+"player": "Brady Singer",
+"team": 11,
+"price": 1,
+"nomination": 232,
+"keeper": false
+},
+{
+"espn_id": 4718970,
+"player": "Mick Abel",
+"team": 2,
+"price": 1,
+"nomination": 233,
+"keeper": false
+},
+{
+"espn_id": 30583,
+"player": "Giancarlo Stanton",
+"team": 4,
+"price": 1,
+"nomination": 234,
+"keeper": false
+},
+{
+"espn_id": 33709,
+"player": "Aaron Nola",
+"team": 6,
+"price": 1,
+"nomination": 235,
+"keeper": false
+},
+{
+"espn_id": 42417,
+"player": "Bryson Stott",
+"team": 7,
+"price": 2,
+"nomination": 236,
+"keeper": false
+},
+{
+"espn_id": 4308037,
+"player": "Cade Cavalli",
+"team": 1,
+"price": 1,
+"nomination": 237,
+"keeper": false
+},
+{
+"espn_id": 40921,
+"player": "David Peterson",
+"team": 10,
+"price": 1,
+"nomination": 238,
+"keeper": false
+},
+{
+"espn_id": 33950,
+"player": "Colin Rea",
+"team": 7,
+"price": 1,
+"nomination": 239,
+"keeper": false
+},
+{
+"espn_id": 41415,
+"player": "Yusei Kikuchi",
+"team": 12,
+"price": 1,
+"nomination": 240,
+"keeper": false
+},
+{
+"espn_id": 41253,
+"player": "Francisco Alvarez",
+"team": 11,
+"price": 1,
+"nomination": 241,
+"keeper": false
+},
+{
+"espn_id": 4720856,
+"player": "Brayan Bello",
+"team": 2,
+"price": 1,
+"nomination": 242,
+"keeper": false
+},
+{
+"espn_id": 4683325,
+"player": "Bubba Chandler",
+"team": 6,
+"price": 1,
+"nomination": 243,
+"keeper": false
+},
+{
+"espn_id": 39961,
+"player": "Brandon Lowe",
+"team": 8,
+"price": 1,
+"nomination": 244,
+"keeper": false
+},
+{
+"espn_id": 4917646,
+"player": "Samuel Basallo",
+"team": 1,
+"price": 1,
+"nomination": 245,
+"keeper": false
+},
+{
+"espn_id": 35007,
+"player": "Luis Carpio",
+"team": 7,
+"price": 1,
+"nomination": 246,
+"keeper": false
+},
+{
+"espn_id": 40973,
+"player": "Jose Soriano",
+"team": 12,
+"price": 1,
+"nomination": 247,
+"keeper": false
+},
+{
+"espn_id": 4721302,
+"player": "Brandon Pfaadt",
+"team": 11,
+"price": 1,
+"nomination": 248,
+"keeper": false
+},
+{
+"espn_id": 5201814,
+"player": "Shane Smith",
+"team": 2,
+"price": 3,
+"nomination": 249,
+"keeper": false
+},
+{
+"espn_id": 34999,
+"player": "Cody Ponce",
+"team": 1,
+"price": 2,
+"nomination": 250,
+"keeper": false
+},
+{
+"espn_id": 33900,
+"player": "Jeff McNeil",
+"team": 8,
+"price": 1,
+"nomination": 251,
+"keeper": false
+},
+{
+"espn_id": 4941056,
+"player": "JJ Wetherholt",
+"team": 1,
+"price": 1,
+"nomination": 252,
+"keeper": false
+},
+{
+"espn_id": 39642,
+"player": "Heliot Ramos",
+"team": 7,
+"price": 1,
+"nomination": 253,
+"keeper": false
+},
+{
+"espn_id": 3107919,
+"player": "Bailey Ober",
+"team": 12,
+"price": 1,
+"nomination": 254,
+"keeper": false
+},
+{
+"espn_id": 41939,
+"player": "Eduard Bazardo",
+"team": 11,
+"price": 1,
+"nomination": 255,
+"keeper": false
+},
+{
+"espn_id": 41167,
+"player": "Casey Mize",
+"team": 6,
+"price": 2,
+"nomination": 256,
+"keeper": false
+},
+{
+"espn_id": 28976,
+"player": "Max Scherzer",
+"team": 6,
+"price": 1,
+"nomination": 257,
+"keeper": false
+},
+{
+"espn_id": 31261,
+"player": "Nolan Arenado",
+"team": 8,
+"price": 1,
+"nomination": 258,
+"keeper": false
+},
+{
+"espn_id": 4949041,
+"player": "Trey Yesavage",
+"team": 1,
+"price": 1,
+"nomination": 259,
+"keeper": false
+},
+{
+"espn_id": 40950,
+"player": "Tony Santillan",
+"team": 7,
+"price": 1,
+"nomination": 260,
+"keeper": false
+},
+{
+"espn_id": 32758,
+"player": "Christian Walker",
+"team": 12,
+"price": 1,
+"nomination": 261,
+"keeper": false
+},
+{
+"espn_id": 32525,
+"player": "Jorge Polanco",
+"team": 11,
+"price": 1,
+"nomination": 262,
+"keeper": false
+},
+{
+"espn_id": 4916269,
+"player": "Ryne Nelson",
+"team": 2,
+"price": 2,
+"nomination": 263,
+"keeper": false
+},
+{
+"espn_id": 41178,
+"player": "Ryan Weathers",
+"team": 6,
+"price": 1,
+"nomination": 264,
+"keeper": false
+},
+{
+"espn_id": 42796,
+"player": "Kyle Stowers",
+"team": 8,
+"price": 1,
+"nomination": 265,
+"keeper": false
+},
+{
+"espn_id": 33499,
+"player": "Shawn Armstrong",
+"team": 7,
+"price": 1,
+"nomination": 266,
+"keeper": false
+},
+{
+"espn_id": 40626,
+"player": "Luis Gil",
+"team": 12,
+"price": 1,
+"nomination": 267,
+"keeper": false
+},
+{
+"espn_id": 41307,
+"player": "Noelvi Marte",
+"team": 11,
+"price": 1,
+"nomination": 268,
+"keeper": false
+},
+{
+"espn_id": 5000950,
+"player": "Ryan Walker",
+"team": 6,
+"price": 1,
+"nomination": 269,
+"keeper": false
+},
+{
+"espn_id": 34895,
+"player": "Dansby Swanson",
+"team": 8,
+"price": 1,
+"nomination": 270,
+"keeper": false
+},
+{
+"espn_id": 33770,
+"player": "Luke Weaver",
+"team": 7,
+"price": 1,
+"nomination": 271,
+"keeper": false
+},
+{
+"espn_id": 40459,
+"player": "Luis Garcia Jr.",
+"team": 12,
+"price": 1,
+"nomination": 272,
+"keeper": false
+},
+{
+"espn_id": 36618,
+"player": "Lucas Erceg",
+"team": 11,
+"price": 1,
+"nomination": 273,
+"keeper": false
+},
+{
+"espn_id": 33210,
+"player": "J.P. Crawford",
+"team": 8,
+"price": 1,
+"nomination": 274,
+"keeper": false
+},
+{
+"espn_id": 4326697,
+"player": "Reid Detmers",
+"team": 8,
+"price": 1,
+"nomination": 275,
+"keeper": false
+},
+{
+"espn_id": 42488,
+"player": "Joey Cantillo",
+"team": 8,
+"price": 1,
+"nomination": 276,
+"keeper": false
+}
+]

@@ -1,0 +1,140 @@
+"""拍賣選秀回顧（這個聯盟是 AUCTION，每隊 $280）。全部由 Python 計算。
+
+- 預期分數：用全聯盟 276 筆成交，擬合「分數 = a + b × √價格」（比過直線、log，√價格的 R² 最高，但也只有 0.13：
+  成交價只能解釋一成多的分數差異，受傷、爆發讓拍賣很像在賭）。
+- 超值分數 = 整季實際分數 − 這個價錢的預期分數。
+- 替原隊拿的分數：球員留在「買下他的隊伍」、而且放先發欄位時拿的分數（看有沒有留得住、用得好）。
+- 頭像：MLB 官方圖片，執行時下載、裁成圓形，暫存在 cache_raw/headshots/（不上傳 GitHub）。
+"""
+import base64
+import io
+import json
+from functools import lru_cache
+
+import numpy as np
+
+from .constants import BENCH_SLOTS
+from .data import DATA, load_season
+from .moves import _daily_points
+from .players import _snapshot
+
+
+@lru_cache(maxsize=1)
+def picks():
+    season = load_season()
+    players, e2m = _snapshot()
+    pts = _daily_points()
+    raw = json.loads((DATA / "draft.json").read_text(encoding="utf-8"))
+    # 每位被選的球員，從開季起連續待在買下他的隊伍幾天、放先發拿了幾分
+    out = []
+    for d in raw:
+        mid = e2m.get(d["espn_id"])
+        season_pts = round(sum(pts[mid].values()), 1) if mid in pts else 0.0
+        games = len(pts[mid]) if mid in pts else 0
+        kept, counted, sp = 0, 0.0, min(season.days)
+        while sp in season.days:
+            row = next((r for r in season.days[sp]["teams"].get(d["team"], []) if r[0] == d["espn_id"]), None)
+            if row is None:
+                break
+            kept += 1
+            if row[1] not in BENCH_SLOTS:
+                counted += row[2]
+            sp += 1
+        out.append({**d, "team_name": season.team_name(d["team"]), "mlb_id": mid,
+                    "pitcher": players[mid]["pitcher"] if mid in players else None,
+                    "season_points": season_pts, "games": games, "days_kept": kept,
+                    "kept_all_season": sp > max(season.days), "points_for_team": round(counted, 1)})
+    a, b = _fit(out)
+    for p in out:
+        p["expected_points"] = round(float(a + b * np.sqrt(p["price"])), 1)
+        p["value"] = round(float(p["season_points"] - p["expected_points"]), 1)
+    return out
+
+
+def _fit(rows):
+    x = np.sqrt([r["price"] for r in rows])
+    y = np.array([r["season_points"] for r in rows])
+    b, a = np.polyfit(x, y, 1)
+    return float(a), float(b)
+
+
+def trend():
+    """趨勢線參數與解釋力。"""
+    rows = picks()
+    a, b = _fit(rows)
+    y = np.array([r["season_points"] for r in rows])
+    pred = np.array([r["expected_points"] for r in rows])
+    r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+    return {"a": a, "b": b, "r2": round(float(r2), 3)}
+
+
+def team_summary(team_id):
+    """一隊的拍賣成績（Python 寫好的摘要）。"""
+    season = load_season()
+    mine = [p for p in picks() if p["team"] == team_id]
+    league = {}
+    for p in picks():
+        league[p["team"]] = league.get(p["team"], 0) + p["value"]
+    rank = sorted(league, key=lambda t: -league[t]).index(team_id) + 1
+    best = max(mine, key=lambda p: p["value"])
+    worst = min(mine, key=lambda p: p["value"])
+    kept = sum(p["kept_all_season"] for p in mine)
+    fmt = lambda x: f"{x:g}"
+    return "\n".join([
+        f"**{season.team_name(team_id)}**：花 ${sum(p['price'] for p in mine)} 買 {len(mine)} 位，整季合計 {fmt(round(sum(p['season_points'] for p in mine), 1))} 分，"
+        f"超值分數合計 {round(league[team_id], 1):+g}（全聯盟第 {rank}）。",
+        f"- 最超值：{best['player']}（${best['price']}，{fmt(best['season_points'])} 分，比這價錢的預期多 {best['value']:+g}）",
+        f"- 最虧：{worst['player']}（${worst['price']}，{fmt(worst['season_points'])} 分，比預期 {worst['value']:+g}）",
+        f"- 留到球季結束的有 {kept}/{len(mine)} 位；選來的人留在隊上、放先發時替這隊拿了 {fmt(round(sum(p['points_for_team'] for p in mine), 1))} 分",
+    ])
+
+
+HEADSHOT_URL = ("https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/"
+                "w_120,q_auto:best/v1/people/{}/headshot/67/current")
+
+
+def headshot_data_uri(mlb_id, size=120):
+    """MLB 官方頭像 → 裁成圓形 → data URI（Plotly 可以直接放）。下載過的暫存在 cache_raw/headshots/。"""
+    import httpx
+    from PIL import Image, ImageDraw
+    cache = DATA.parent.parent / "cache_raw" / "headshots"
+    cache.mkdir(parents=True, exist_ok=True)
+    path = cache / f"{mlb_id}_circle.png"
+    if not path.exists():
+        r = httpx.get(HEADSHOT_URL.format(mlb_id), timeout=20, follow_redirects=True)
+        r.raise_for_status()
+        img = Image.open(io.BytesIO(r.content)).convert("RGBA")
+        side = min(img.size)
+        img = img.crop(((img.width - side) // 2, 0, (img.width + side) // 2, side)).resize((size, size))
+        mask = Image.new("L", (size, size), 0)
+        ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+        img.putalpha(mask)
+        ring = ImageDraw.Draw(img)
+        ring.ellipse((1, 1, size - 2, size - 2), outline=(255, 255, 255, 255), width=4)
+        img.save(path)
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def draft_board_markdown(team_id):
+    """選秀板：這隊 23 位，依成交價排序。"""
+    rows = sorted((p for p in picks() if p["team"] == team_id), key=lambda p: -p["price"])
+    out = ["| 成交價 | 球員 | 整季分數 | 這價錢預期 | 超值 | 留在隊上 | 替這隊先發拿 |", "|---|---|---|---|---|---|---|"]
+    for p in rows:
+        kept = "整季" if p["kept_all_season"] else f"{p['days_kept']} 天"
+        out.append(f"| ${p['price']} | {p['player']} | {p['season_points']:g} | {p['expected_points']:g} | {p['value']:+g} | {kept} | {p['points_for_team']:g} |")
+    return "\n".join(out)
+
+
+def league_draft_table_markdown():
+    """各隊拍賣成績：超值分數合計，和最終名次並列（看拍賣做得好是不是真的會贏）。"""
+    season = load_season()
+    agg = {}
+    for p in picks():
+        a = agg.setdefault(p["team"], {"value": 0.0, "points": 0.0, "for_team": 0.0})
+        a["value"] += p["value"]
+        a["points"] += p["season_points"]
+        a["for_team"] += p["points_for_team"]
+    out = ["| 拍賣排名 | 隊伍 | 超值分數合計 | 選來的人整季合計 | 替原隊先發拿 | 最終名次 |", "|---|---|---|---|---|---|"]
+    for i, (t, a) in enumerate(sorted(agg.items(), key=lambda kv: -kv[1]["value"]), 1):
+        out.append(f"| {i} | {season.team_name(t)} | {a['value']:+.1f} | {a['points']:.1f} | {a['for_team']:.1f} | 第 {season.teams[t]['final_rank']} |")
+    return "\n".join(out)

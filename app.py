@@ -1,7 +1,7 @@
 """Fantasy Baseball 軍師：Gradio 介面。
 
 本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
-分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢　⑤ 運氣分析（讀已產生的戰報；可重新產生）
+分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢　⑤ 運氣分析　⑥ 拍賣選秀（讀已產生的戰報；可重新產生）
 """
 import json
 from pathlib import Path
@@ -97,6 +97,17 @@ def make_animation(team_id):
     return gr.update(value=str(path), visible=True)
 
 
+def show_draft(team_id, mode):
+    from fbb.draft import draft_board_markdown, league_draft_table_markdown, team_summary, trend
+    from fbb.draft_charts import draft_scatter
+    t = int(team_id) or None
+    if t is None and mode == "team":
+        mode = "league"
+    head = (team_summary(t) if t else
+            f"全聯盟 276 位、總成交 $3330。成交價只能解釋約 {trend()['r2'] * 100:.0f}% 的分數差異（R²={trend()['r2']}），受傷、爆發讓拍賣很像在賭。")
+    return head, draft_scatter(t, mode), draft_board_markdown(t) if t else "（請選一隊）", league_draft_table_markdown()
+
+
 def show_luck(team_id):
     from fbb.charts import luck_scatter, running_luck_chart, schedule_swap_heatmap
     from fbb.luck import beats_table_markdown, luck_story
@@ -159,7 +170,22 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
             luck_tbl = gr.Markdown()
         luck_pick.change(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
+    with gr.Tab("⑥ 拍賣選秀"):
+        gr.Markdown("這個聯盟是拍賣選秀（每隊 $280）。虛線是「這個價錢的預期分數」（用全聯盟 276 筆成交擬合），"
+                    "點在虛線以上 = 超值、以下 = 買貴。滑鼠移到點上可以看是誰。")
+        with gr.Row():
+            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + team_choices, value=MY_TEAM_ID, label="隊伍")
+            draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示")
+        draft_text = gr.Markdown()
+        draft_plot = gr.Plot(label="成交價 vs 整季分數")
+        with gr.Accordion("這隊的選秀板", open=False):
+            draft_board = gr.Markdown()
+        with gr.Accordion("各隊拍賣成績（和最終名次對照）", open=False):
+            draft_league = gr.Markdown()
+        for comp in (draft_pick, draft_mode):
+            comp.change(show_draft, [draft_pick, draft_mode], [draft_text, draft_plot, draft_board, draft_league])
     demo.load(show_recap, wk, [recap, recap_chart, recap_info])
+    demo.load(show_draft, [draft_pick, draft_mode], [draft_text, draft_plot, draft_board, draft_league])
     demo.load(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
     demo.load(show_standings, team_pick, [bump, story, table])
 

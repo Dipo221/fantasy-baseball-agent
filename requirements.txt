@@ -12,3 +12,5 @@ transformers==5.20.1
 faiss-cpu==1.15.1
 torch
 torchvision
+plotly
+# 匯出 Plotly 圖檔（報告用，選用）：kaleido
