@@ -1,7 +1,7 @@
 """Fantasy Baseball 軍師：Gradio 介面。
 
 本機執行：GROQ_API_KEY="$(cat .groq_key)" .venv/bin/python app.py   → 瀏覽器打開 http://127.0.0.1:7860
-分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢（讀已產生的戰報；可重新產生）
+分頁：①② 球員分析＋交易撿人（Agent：Tool Use＋RAG＋Planning）　③ 對戰戰報　④ 聯盟排名走勢　⑤ 運氣分析（讀已產生的戰報；可重新產生）
 """
 import json
 from pathlib import Path
@@ -97,6 +97,13 @@ def make_animation(team_id):
     return gr.update(value=str(path), visible=True)
 
 
+def show_luck(team_id):
+    from fbb.charts import luck_scatter, running_luck_chart, schedule_swap_heatmap
+    from fbb.luck import beats_table_markdown, luck_story
+    t = int(team_id)
+    return luck_story(t), luck_scatter(t), running_luck_chart(t), schedule_swap_heatmap(t), beats_table_markdown()
+
+
 def show_standings(team_id):
     from fbb.charts import standings_bump_chart
     from fbb.standings import final_table_markdown, team_story
@@ -142,7 +149,18 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         team_pick.change(show_standings, team_pick, [bump, story, table])
         team_pick.change(lambda _: gr.update(visible=False), team_pick, anim)
         anim_btn.click(make_animation, team_pick, anim)
+    with gr.Tab("⑤ 運氣分析"):
+        gr.Markdown("期望勝場：每週拿分數跟全聯盟另外 11 隊比，贏幾隊就算幾成勝場，代表實力。運氣 ＝ 實際勝場 − 期望勝場（和局算半勝）。")
+        luck_pick = gr.Dropdown(team_choices, value=MY_TEAM_ID, label="要看哪一隊")
+        luck_text = gr.Markdown()
+        luck_sc = gr.Plot(label="運氣 vs 實力")
+        luck_run = gr.Plot(label="逐週累計運氣")
+        luck_hm = gr.Plot(label="換賽程矩陣")
+        with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
+            luck_tbl = gr.Markdown()
+        luck_pick.change(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
     demo.load(show_recap, wk, [recap, recap_chart, recap_info])
+    demo.load(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
     demo.load(show_standings, team_pick, [bump, story, table])
 
 if __name__ == "__main__":

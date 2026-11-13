@@ -64,9 +64,10 @@ python -m venv .venv
 | `scripts/run_season.py` | 批次產生全季戰報到 `outputs/season2026/`（跳過同版本已產生的週、每日額度用完自動停、產生 README 總覽表）|
 | `fbb/players.py` | ① 球員分析工具：`lookup`（容許只打姓、拼錯）、`fantasy_summary`（聯盟分數、每月、分數來源拆解）、`luck_check`（Statcast 實際 vs 預期，結論由 Python 依 ±0.020 門檻判定）、`weekly_points` |
 | `fbb/agent.py` | ① 球員分析 Agent（沿用 HW08）：調度員 JSON 選工具 → Python 執行 → 回答者；期間代碼由 Python 換算（`resolve_period`）、沒用工具由程式回覆、數字核對、RAG 出處由程式附上 |
-| `app.py` | Gradio 介面：①② 球員分析／交易撿人（逐步顯示 agent 動作、圖表、數字核對）、③ 對戰戰報、④ 聯盟排名走勢（下拉選隊伍，其他隊灰色）。`python app.py` |
+| `app.py` | Gradio 介面：①② 球員分析／交易撿人、③ 對戰戰報、④ 聯盟排名走勢（下拉選隊伍＋動畫 GIF，存 `outputs/animations/` 不上傳）、⑤ 運氣分析。`python app.py` |
 | `fbb/moves.py` | ② 交易／撿人（回測）：`review_trade`（回顧已完成的交易，只看交易後）、`project`（只用 as_of 以前的比賽）、`free_agents`、`my_roster`、`player_outlook`、`evaluate_trade`（人數不同自動補自由球員或釋出）、`actual_after`（事後 4 週實際） |
 | `fbb/standings.py` | 每週排名（勝率 → 彼此對戰 → 總得分，照 ESPN `playoffSeedingRule=H2H_RECORD`；最終排名＝ESPN 種子）、`team_story` 摘要 |
+| `fbb/luck.py` | 運氣分析：期望勝場（all-play）、換賽程矩陣、逐週累計運氣、慘輸／偷贏；和局算半勝 |
 | `fbb/rag.py` | 名詞解釋＋聯盟規則 RAG：EmbeddingGemma-2 向量＋名稱／標籤關鍵字，RRF 合併（沿用 HW07）。資料在 `data/glossary/` |
 | `fbb/rules_doc.py` | 由聯盟設定產生中文規則文件 `data/glossary/league_rules.md`（全壘打實際值 6 分等由 Python 算）|
 | `scripts/fetch_transactions.py` | ESPN 正式異動紀錄（交易、撿人、釋出）快照，需要 `.espn_cookies` |
@@ -159,7 +160,14 @@ python -m venv .venv
 
 - 使用者選了「排名走勢圖」（bump chart），**不要標註交易事件**（太複雜），要能**選擇看哪一隊**（其他隊灰色）。
 - 冠軍 Yunlin Bear：例行賽第 6 種子（12-10）勉強進季後賽，第 1 週墊底、21/22 週在季後賽區。使用者：第 4 種子、最終第 3，第 5 週起連續 18 週在季後賽區。
-- 討論過但還沒做的點子：運氣分析（實際勝場 vs 每週跟全聯盟比的期望勝場，hong −2.9 最衰）、冷熱熱力圖、球季總回顧（冠軍之路＋LLM 敘事）、動畫版。
+- 排名動畫（使用者要求）：GIF，線條逐週延伸、隊名跟著滑動、右上角大字週數；一隊約 28 秒、2.8 MB，Gradio 按鈕產生並快取。
+- 討論過但還沒做的點子：冷熱熱力圖、球季總回顧（冠軍之路＋LLM 敘事）、動畫加「拖拉週次」滑桿。
+
+## ⑤ 運氣分析（2026-11-13，使用者選：散佈圖＋換賽程矩陣＋逐週累計＋慘輸偷贏表）
+
+- 散佈圖原本畫「實際 vs 期望」加 45 度線，運氣只差 ±1～3 場、點都黏在線上 → 改畫 Y = 實際 − 期望。
+- 結果：使用者 −0.09 場（幾乎符合實力），慘輸 2 次（第 9 週 408 分第 3 高輸 YU's、第 14 週 381 分第 3 高輸 Yunlin），換成「富邦」的賽程會 16.5 勝。
+  hong 最衰 −2.9（沒有慘輸，是一路小輸累積），「富邦」對手碰到他們平均少拿 17.6 分。Ozuna 被偷贏 3 次（第 20 週 239:240）。
 
 ## 長期規劃（使用者想在課程結束後繼續自己用；2026-11-09 討論）
 

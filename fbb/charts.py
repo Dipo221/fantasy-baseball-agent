@@ -234,3 +234,113 @@ def standings_animation(highlight_id, path, frames_per_week=6, dpi=90, hold_fram
     anim.save(path, writer=PillowWriter(fps=12), dpi=dpi)
     plt.close(fig)
     return path
+
+
+def luck_scatter(highlight_id, path=None):
+    """運氣 vs 實力：X = 期望勝場（實力），Y = 實際 − 期望（運氣）。0 以上運氣好、以下被賽程坑。
+    （原本畫「實際 vs 期望」加 45 度線，但運氣只差 ±1～3 場，點都黏在線上看不出差別，改畫差值。）"""
+    from .luck import luck_table
+    use_cjk_font()
+    rows = luck_table()
+    fig, ax = plt.subplots(figsize=(10, 6.2))
+    span = max(abs(r["luck"]) for r in rows) * 1.35
+    x_hi = max(r["expected_wins"] for r in rows) + 2.5
+    ax.axhspan(0, span, color="#eef5ee", zorder=0)
+    ax.axhspan(-span, 0, color="#f6ece7", zorder=0)
+    ax.axhline(0, color="#999", lw=1, zorder=1)
+    ax.text(0.3, span * 0.93, "運氣好：實際贏得比實力多", fontsize=9, color="#5c7a5c", va="top")
+    ax.text(0.3, -span * 0.93, "被賽程坑：實際贏得比實力少", fontsize=9, color="#8a6a5c", va="bottom")
+    placed = []                                             # 標籤避免重疊：太近就往下錯開
+    for r in sorted(rows, key=lambda r: (-r["luck"], r["expected_wins"])):
+        me = r["team_id"] == highlight_id
+        x, y = r["expected_wins"], r["luck"]
+        ax.plot(x, y, "o", ms=11 if me else 7, color=ME if me else "#b5b5b5", markeredgecolor="white",
+                markeredgewidth=2, zorder=4 if me else 3)
+        text = f"{no_emoji(r['team'])}（{r['luck']:+.1f}）"
+        ty = y
+        while any(abs(ty - py) < span * 0.07 and abs(x - px) < 3.2 for px, py in placed):
+            ty -= span * 0.07
+        placed.append((x, ty))
+        ax.annotate(text, (x, y), xytext=(x + 0.25, ty), textcoords="data", va="center",
+                    fontsize=10 if me else 8.5, color="#222" if me else "#666", fontweight="bold" if me else None,
+                    arrowprops=dict(arrowstyle="-", color="#bbb", lw=0.6) if abs(ty - y) > 1e-9 else None, zorder=5)
+    ax.set_xlim(0, x_hi)
+    ax.set_ylim(-span, span)
+    ax.set_xlabel("期望勝場（每週跟全聯盟 11 隊比分數，代表實力）")
+    ax.set_ylabel("運氣（實際勝場 − 期望勝場，場）")
+    ax.set_title("例行賽運氣 vs 實力（和局算半勝）", fontsize=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig
+
+
+def schedule_swap_heatmap(highlight_id, path=None):
+    """換賽程矩陣：第 A 列第 B 欄 = A 隊分數不變、改打 B 隊的賽程會贏幾場。對角線（框起來）= 實際戰績。"""
+    import numpy as np
+    from .data import load_season
+    from .luck import schedule_swap
+    use_cjk_font()
+    season = load_season()
+    order = sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])
+    swap = schedule_swap()
+    m = np.array([[swap[(a, b)] for b in order] for a in order])
+    fig, ax = plt.subplots(figsize=(11, 8.2))
+    im = ax.imshow(m, cmap="Blues", vmin=m.min() - 2, vmax=m.max())
+    for i in range(len(order)):
+        for j in range(len(order)):
+            v = m[i, j]
+            dark = (v - (m.min() - 2)) / (m.max() - m.min() + 2) > 0.6
+            ax.text(j, i, f"{v:g}", ha="center", va="center", fontsize=8.5, color="white" if dark else "#222",
+                    fontweight="bold" if i == j else None)
+        ax.add_patch(plt.Rectangle((i - 0.5, i - 0.5), 1, 1, fill=False, ec="#222", lw=1.2))
+    hi = order.index(highlight_id)
+    ax.add_patch(plt.Rectangle((-0.5, hi - 0.5), len(order), 1, fill=False, ec=OPP, lw=2.2))
+    names = [no_emoji(season.team_name(t)) for t in order]
+    ax.set_xticks(range(len(order)), names, rotation=40, ha="right", fontsize=8.5)
+    ax.set_yticks(range(len(order)), names, fontsize=8.5)
+    ax.get_yticklabels()[hi].set_fontweight("bold")
+    ax.set_xlabel("改打這一隊的賽程")
+    ax.set_ylabel("這一隊（每週分數不變）")
+    ax.set_title("換賽程矩陣：如果改打別隊的賽程，會贏幾場？（黑框 = 實際戰績，橘框 = 選定隊伍）", fontsize=12)
+    fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02, label="勝場（和局算半勝）")
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig
+
+
+def running_luck_chart(team_id, path=None):
+    """逐週累計運氣（實際勝場 − 期望勝場）。▲ 慘輸（分數全聯盟前 3 卻輸）、▼ 偷贏（分數倒數 3 卻贏）。"""
+    from .data import load_season
+    from .luck import running_luck
+    use_cjk_font()
+    season = load_season()
+    data = running_luck(team_id)
+    weeks = [d[0] for d in data]
+    cum = [d[1] for d in data]
+    n = len(season.teams)
+    fig, ax = plt.subplots(figsize=(11, 4.2))
+    ax.axhline(0, color="#999", lw=1)
+    ax.fill_between(weeks, cum, 0, where=[c >= 0 for c in cum], color="#e3efe3", interpolate=True)
+    ax.fill_between(weeks, cum, 0, where=[c < 0 for c in cum], color="#f3e6e0", interpolate=True)
+    ax.plot(weeks, cum, color=ME, lw=2.2, marker="o", ms=4)
+    for wk, c, rank, res in data:
+        if rank <= 3 and res == "敗":
+            ax.plot(wk, c, "^", ms=11, color=OPP, markeredgecolor="white", zorder=5)
+            ax.annotate(f"慘輸：第 {rank} 高分還是輸", (wk, c), textcoords="offset points", xytext=(-8, -14), ha="right", fontsize=8.5)
+        if rank > n - 3 and res == "勝":
+            ax.plot(wk, c, "v", ms=11, color="#2f855a", markeredgecolor="white", zorder=5)
+            ax.annotate(f"偷贏：倒數第 {n - rank + 1} 也贏", (wk, c), textcoords="offset points", xytext=(-8, 12), ha="right", fontsize=8.5)
+    ax.set_xticks(weeks, [str(w) for w in weeks], fontsize=9)
+    ax.set_xlabel("例行賽第幾週")
+    ax.set_ylabel("累計運氣（場）")
+    ax.set_title(f"{no_emoji(season.team_name(team_id))}：逐週累計運氣（正 = 贏得比實力多）", fontsize=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    span = max(1.0, max(abs(c) for c in cum)) * 1.4
+    ax.set_ylim(-span, span)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig
