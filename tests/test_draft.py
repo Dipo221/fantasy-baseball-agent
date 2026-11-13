@@ -24,3 +24,19 @@ def test_known_values():
     assert p["Aaron Judge"]["value"] < -250
     s = team_summary(2)
     assert "全聯盟第 12" in s and "Bryce Harper" in s and "Brent Rooker" in s
+
+
+def test_score_sources_sum_to_regular_season_points():
+    """三種來源加起來 = 各隊例行賽總分（容許 ESPN 記分板和球員成績已知的 1～2 分差異）。"""
+    from fbb.draft import score_sources
+    from fbb.standings import standings_after
+    pf = {r["team_id"]: r["points_for"] for r in standings_after(22)}
+    for t, s in score_sources().items():
+        assert abs(sum(s.values()) - pf[t]) <= 2.01
+    assert score_sources()[next(t for t, v in load_season().teams.items() if v["name"] == "Yunlin Bear")]["交易"] == 0
+
+
+def test_comeback_summary():
+    from fbb.draft import comeback_summary
+    s = comeback_summary(2)
+    assert "競標第 12 → 最終第 3（往上翻身 9 名，翻身幅度全聯盟第 1）" in s

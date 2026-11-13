@@ -106,7 +106,10 @@ def show_draft(team_id, mode):
         mode = "league"
     head = (team_summary(t) if t else
             f"全聯盟 276 位、總成交 $3330。成交價只能解釋約 {trend()['r2'] * 100:.0f}% 的分數差異（R²={trend()['r2']}），受傷、爆發讓競標很像在賭。")
-    return head, draft_scatter(t, mode), draft_board_markdown(t) if t else "（請選一隊）", league_draft_table_markdown()
+    from fbb.draft import comeback_summary
+    from fbb.draft_charts import draft_vs_final_slope, score_sources_bar
+    return (head, draft_scatter(t, mode), draft_board_markdown(t) if t else "（請選一隊）", league_draft_table_markdown(),
+            comeback_summary(t) if t else "選一隊就會用藍色標出來。", draft_vs_final_slope(t), score_sources_bar(t))
 
 
 def show_luck(team_id):
@@ -181,12 +184,17 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         draft_plot = gr.Plot(label="成交價 vs 整季分數")
         with gr.Accordion("這隊的選秀板", open=False):
             draft_board = gr.Markdown()
+        gr.Markdown("### 競標做得好，最後就會贏嗎？")
+        comeback_text = gr.Markdown()
+        slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次")
+        sources_plot = gr.Plot(label="分數從哪裡來")
         with gr.Accordion("各隊競標成績（和最終名次對照）", open=False):
             draft_league = gr.Markdown()
+        outs = [draft_text, draft_plot, draft_board, draft_league, comeback_text, slope_plot, sources_plot]
         for comp in (draft_pick, draft_mode):
-            comp.change(show_draft, [draft_pick, draft_mode], [draft_text, draft_plot, draft_board, draft_league])
+            comp.change(show_draft, [draft_pick, draft_mode], outs)
     demo.load(show_recap, wk, [recap, recap_chart, recap_info])
-    demo.load(show_draft, [draft_pick, draft_mode], [draft_text, draft_plot, draft_board, draft_league])
+    demo.load(show_draft, [draft_pick, draft_mode], outs)
     demo.load(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
     demo.load(show_standings, team_pick, [bump, story, table])
 

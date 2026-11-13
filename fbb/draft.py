@@ -138,3 +138,65 @@ def league_draft_table_markdown():
     for i, (t, a) in enumerate(sorted(agg.items(), key=lambda kv: -kv[1]["value"]), 1):
         out.append(f"| {i} | {season.team_name(t)} | {a['value']:+.1f} | {a['points']:.1f} | {a['for_team']:.1f} | 第 {season.teams[t]['final_rank']} |")
     return "\n".join(out)
+
+
+@lru_cache(maxsize=1)
+def score_sources():
+    """每隊例行賽先發分數，依「這位球員是怎麼來的」拆成：競標、撿人（自由球員／waiver）、交易。
+    一位球員每次加入一隊算一段「待在隊上的期間」：開季第一天就在、而且是這隊競標買的 → 競標；
+    加入那天剛好是一筆交易的生效日、他在交易裡被換到這隊 → 交易；其他 → 撿人。
+    回傳 {隊伍 id: {"競標": 分, "撿人": 分, "交易": 分}}。"""
+    from .moves import league_trades
+    season = load_season()
+    reg_weeks = season.league["regular_season_weeks"]
+    reg_sps = sorted(sp for sp, d in season.days.items() if d["week"] <= reg_weeks)
+    first = reg_sps[0]
+    drafted = {(p["team"], p["espn_id"]) for p in picks()}
+    traded_in = set()
+    for t in league_trades():
+        sp = next(sp for sp, d in season.days.items() if d["date"] == t["date"])
+        for name in t["a_got"]:
+            traded_in.add((t["team_a"], name, sp))
+        for name in t["a_gave"]:
+            traded_in.add((t["team_b"], name, sp))
+    out = {t: {"競標": 0.0, "撿人": 0.0, "交易": 0.0} for t in season.teams}
+    source = {}                                           # (隊伍, 球員) → 目前這段期間的來源
+    prev = {}
+    for sp in reg_sps:
+        for tid, rows in season.days[sp]["teams"].items():
+            ids = {r[0] for r in rows}
+            for pid, slot, pts, st in rows:
+                if pid not in prev.get(tid, set()):          # 這一天才加入（或開季第一天）
+                    name = season.player_name(pid)
+                    if sp == first and (tid, pid) in drafted:
+                        source[(tid, pid)] = "競標"
+                    elif (tid, name, sp) in traded_in:
+                        source[(tid, pid)] = "交易"
+                    else:
+                        source[(tid, pid)] = "撿人"
+                if slot not in BENCH_SLOTS:
+                    out[tid][source[(tid, pid)]] += pts
+            prev[tid] = ids
+    return {t: {k: round(v, 1) for k, v in s.items()} for t, s in out.items()}
+
+
+def comeback_summary(team_id):
+    """翻身摘要：競標排名 → 最終名次、分數來源比例（全部由 Python 算）。"""
+    season = load_season()
+    agg = {}
+    for p in picks():
+        agg[p["team"]] = agg.get(p["team"], 0) + p["value"]
+    draft_rank = {t: i for i, t in enumerate(sorted(agg, key=lambda t: -agg[t]), 1)}
+    jump = {t: draft_rank[t] - season.teams[t]["final_rank"] for t in season.teams}     # 正 = 往上翻身
+    jump_rank = sorted(jump, key=lambda t: -jump[t]).index(team_id) + 1
+    src = score_sources()
+    share = {t: {k: v / sum(s.values()) for k, v in s.items()} for t, s in src.items()}
+    rank_of = lambda kind: sorted(share, key=lambda t: -share[t][kind]).index(team_id) + 1
+    j = jump[team_id]
+    move = f"往上翻身 {j} 名" if j > 0 else f"往下掉 {-j} 名" if j < 0 else "名次不變"
+    s = share[team_id]
+    return "\n".join([
+        f"**{season.team_name(team_id)}**：競標第 {draft_rank[team_id]} → 最終第 {season.teams[team_id]['final_rank']}（{move}，翻身幅度全聯盟第 {jump_rank}）。",
+        f"- 例行賽先發分數來源：競標 {s['競標']:.0%}（全聯盟第 {rank_of('競標')} 高）、撿人 {s['撿人']:.0%}（第 {rank_of('撿人')} 高）、"
+        f"交易 {s['交易']:.0%}（第 {rank_of('交易')} 高）",
+    ])
