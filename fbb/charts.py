@@ -1,9 +1,12 @@
 """圖表：對戰週每日得分與累計分差。數字全部來自 Python 事實，不經過 LLM。"""
 import re
 
+import sys
+
 import matplotlib
 
-matplotlib.use("Agg")
+if "ipykernel" not in sys.modules:          # 伺服器（Gradio）／腳本不需要顯示視窗；notebook 裡要保留 inline 顯示，不能強制 Agg
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 
