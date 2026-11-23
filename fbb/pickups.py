@@ -145,10 +145,14 @@ def review_pickups(team=None, top=5):
         if rs:
             league.append((t2, len(rs), round(st.mean(r["points_as_starter"] for r in rs), 2),
                            round(sum(r["points_as_starter"] for r in rs), 1)))
+    pick = lambda r: {**{k: r[k] for k in ("date", "player") if k in r},
+                      **({"role": "投手" if r["pitcher"] else "打者"} if r.get("pitcher") is not None else {}),
+                      **{k: r[k] for k in ("days_on_roster", "points_as_starter", "dropped", "net_vs_dropped") if k in r}}
+    best_league = sorted(({"team": season.team_name(t2), **pick(r)} for t2 in season.teams for r in pickups(t2)),
+                         key=lambda r: -r["points_as_starter"])
     rank_of = lambda key: sorted(league, key=lambda x: -x[key]).index(next(x for x in league if x[0] == tid)) + 1
     rank, count_rank, total_rank = rank_of(2), rank_of(1), rank_of(3)
     avg = lambda rs: round(st.mean(r["points_as_starter"] for r in rs), 2) if rs else None
-    pick = lambda r: {k: r[k] for k in ("date", "player", "days_on_roster", "points_as_starter", "dropped", "net_vs_dropped") if k in r}
     return {
         "ok": True, "perspective": who, "season": "2026 例行賽＋季後賽（季後異動不列）",
         "pickups": len(rows), "pickups_rank_in_league": f"撿人次數全聯盟第 {count_rank}（共 {len(league)} 隊）",
@@ -168,5 +172,7 @@ def review_pickups(team=None, top=5):
         "best_swaps_vs_dropped": [pick(r) for r in sorted((r for r in rows if r.get("net_vs_dropped") is not None),
                                                          key=lambda r: -r["net_vs_dropped"])[:3]],
         "most_regretted_drops": regrets[:top],
+        "league_best_pickups": best_league[:top],
+        "best_pickups_other_teams": [r for r in best_league if r["team"] != season.team_name(tid)][:top],
         "note": "points_as_starter：撿來之後待在隊上期間、放先發欄位真的拿到的分數；net_vs_dropped：同一段期間減掉被放掉那位的分數",
     }

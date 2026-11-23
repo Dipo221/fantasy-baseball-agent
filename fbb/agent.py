@@ -9,11 +9,13 @@
 - 用到名詞解釋（RAG）時，出處連結由程式附上
 """
 import datetime as dt
+import difflib
 import json
 import re
 
 from . import llm as _llm
 from .charts import player_trend_chart
+from .constants import MY_TEAM_ID
 from .data import load_season
 from .players import fantasy_summary, lookup, luck_check, weekly_points
 
@@ -99,13 +101,74 @@ def tool_weekly_chart(name, period="season"):
     weekly = weekly_points(name, start, end)
     if not weekly:
         return {"ok": False, "error": "這段期間沒有出賽紀錄"}
-    fig = player_trend_chart(p["name"], weekly)
-    CHARTS.append(fig)
+    CHART_PLAYERS[p["name"]] = weekly
+    if len(CHART_PLAYERS) > 1:                       # 同一題畫第二位球員 → 由程式合成一張比較圖（介面只顯示一張圖）
+        CHARTS[:] = [_compare_figure()]
+    else:
+        CHARTS.append(player_trend_chart(p["name"], weekly))
     best = max(weekly, key=lambda w: w[1])
     worst = min(weekly, key=lambda w: w[1])
     return {"ok": True, "name": p["name"], "availability": p["availability"], "period_label": label, "weeks_played": len(weekly),
             "best_week": {"week_of": best[0], "points": best[1]}, "worst_week": {"week_of": worst[0], "points": worst[1]},
-            "note": "圖已畫好，會顯示在回答下方"}
+            "note": "圖已畫好，會顯示在回答下方" + ("（已和前面的球員合成一張比較圖）" if len(CHART_PLAYERS) > 1 else "")}
+
+
+def _compare_figure():
+    from .charts import compare_trend_chart
+    series = list(CHART_PLAYERS.items())[:4]
+    mixed = len({lookup(n)["type"] for n, _ in series}) > 1
+    return compare_trend_chart(series, note="先發投手一週只投 1～2 場，週分數起伏比打者大" if mixed else "")
+
+
+def compare_story(series):
+    """比較圖的重點由 Python 算好：累計總分誰領先、領先換人的週、近 4 週平均的高峰。"""
+    from .charts import _weekly_grid, rolling_played
+    mondays, grid = _weekly_grid(series)
+    cum = {n: [] for n, _ in series}
+    for n, _ in series:
+        t = 0.0
+        for v in grid[n]:
+            t += v or 0
+            cum[n].append(round(t, 1))
+    leader = lambda i: max(cum, key=lambda n: cum[n][i])
+    changes, prev = [], leader(0)
+    for i in range(1, len(mondays)):
+        now = leader(i)
+        if now != prev and cum[now][i] != cum[prev][i]:
+            changes.append(f"{mondays[i]} 那週起 {now} 超前 {prev}")
+            prev = now
+    out = {"weeks_compared": f"{mondays[0]}～{mondays[-1]} 那週，共 {len(mondays)} 週（週一開始）",
+           "final_totals": {n: cum[n][-1] for n in cum},
+           "total_leader_changes": changes or [f"累計總分整段期間都是 {leader(0)} 領先，沒有換人"],
+           "players": {}}
+    for n, _ in series:
+        avg = rolling_played(grid[n])
+        peak = max((a, mondays[i]) for i, a in enumerate(avg) if a is not None)
+        missed = sum(v is None for v in grid[n])
+        out["players"][n] = {"weeks_played": len(mondays) - missed, "weeks_missed": missed,
+                             "peak_4wk_avg": {"points": peak[0], "week_of": peak[1]},
+                             "last_4wk_avg": next(a for a in reversed(avg) if a is not None)}
+    out["chart_note"] = "上半張：累計總分（持平＝沒出賽）；下半張：近 4 個出賽週的平均（斷開＝沒出賽）"
+    return out
+
+
+def tool_compare_chart(names, period="season"):
+    """2～4 位球員的得分比較圖（一張）＋重點。"""
+    start, end, label = resolve_period(period)
+    if not 2 <= len(names) <= 4:
+        return {"ok": False, "error": "比較圖要 2～4 位球員；一位球員請用 weekly_chart"}
+    series, missing = [], []
+    for n in names:
+        p = lookup(n)
+        w = weekly_points(n, start, end) if p else []
+        (series.append((p["name"], w)) if w else missing.append(n))
+    if len(series) < 2:
+        return {"ok": False, "error": f"找不到或這段期間沒有出賽紀錄：{'、'.join(missing)}"}
+    CHART_PLAYERS.clear()
+    CHART_PLAYERS.update(series)
+    CHARTS[:] = [_compare_figure()]
+    return {"ok": True, "period_label": label, **compare_story(series),
+            "not_found": missing, "note": "比較圖已畫好，會顯示在回答下方"}
 
 
 # 一個事件在聯盟裡會同時累加哪些計分項目（statId）。例如全壘打 = 安打 + 長打 + 全壘打。
@@ -200,19 +263,36 @@ def tool_review_pickups(team=None):
     return review_pickups(team)
 
 
+def tool_season_leaders(role="all", period="season"):
+    from .leaders import season_leaders
+    start, end, label = resolve_period(period)
+    return {**season_leaders(role, start, end), "period_label": label}
+
+
+def tool_team_leaders(team=None, kind="week"):
+    from .leaders import team_leaders
+    return team_leaders(team, kind)
+
+
 CHARTS = []                                   # 這一題畫出來的圖（Gradio 顯示用）
+CHART_PLAYERS = {}                            # 這一題畫過圖的球員（畫第二位時合成比較圖）
 TOOLS = {"find_player": tool_find_player, "fantasy_points": tool_fantasy_points, "luck_check": tool_luck_check,
          "compare_players": tool_compare_players, "explain_term": tool_explain_term, "weekly_chart": tool_weekly_chart,
          "point_value": tool_point_value, "free_agents": tool_free_agents, "player_outlook": tool_player_outlook,
          "my_roster": tool_my_roster, "evaluate_trade": tool_evaluate_trade, "review_trade": tool_review_trade,
-         "find_trades": tool_find_trades, "review_pickups": tool_review_pickups}
+         "find_trades": tool_find_trades, "review_pickups": tool_review_pickups,
+         "team_leaders": tool_team_leaders, "season_leaders": tool_season_leaders,
+         "compare_chart": tool_compare_chart}
 REQUIRED = {"find_player": {"name"}, "fantasy_points": {"name"}, "luck_check": {"name"}, "compare_players": {"names"},
             "explain_term": {"question"}, "weekly_chart": {"name"}, "point_value": {"event"},
             "free_agents": {"as_of"}, "player_outlook": {"name", "as_of"}, "my_roster": {"as_of"},
             "evaluate_trade": {"give", "get", "as_of"}, "review_trade": {"give", "get", "date"}, "find_trades": set(),
-            "review_pickups": set()}
+            "review_pickups": set(), "team_leaders": set(),
+            "season_leaders": set(), "compare_chart": {"names"}}
 OPTIONAL = {"fantasy_points": {"period"}, "luck_check": {"year"}, "compare_players": {"period"}, "weekly_chart": {"period"},
-            "free_agents": {"kind"}, "find_trades": {"name", "team", "review"}, "review_trade": {"team"}, "review_pickups": {"team"}}
+            "free_agents": {"kind"}, "find_trades": {"name", "team", "review"}, "review_trade": {"team"}, "review_pickups": {"team"},
+            "team_leaders": {"team", "kind"}, "season_leaders": {"role", "period"},
+            "compare_chart": {"period"}}
 
 ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN H2H 積分制聯盟，2026 球季已結束）。你不回答問題、不自己算數字；每次只輸出一個 JSON，決定下一步要用哪個工具。
 
@@ -222,7 +302,8 @@ ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN 
 3. luck_check：Statcast 實際 vs 預期數據（wOBA、打擊率、長打率），判斷運氣好壞、會不會回升或下滑。arguments：name、year（選填，2025 或 2026，預設 2026）。
 4. compare_players：2～4 位球員比較同一段期間的聯盟分數。arguments：names（陣列）、period（選填）。
 5. explain_term：查數據名詞或聯盟規則的官方解釋（例如 xwOBA、Barrel、FIP、三振扣幾分）。arguments：question（使用者想問的名詞或規則）。
-6. weekly_chart：畫球員每週分數趨勢圖。arguments：name、period（選填）。使用者想「看趨勢、看走勢、畫圖」時用。
+6. weekly_chart：畫「一位」球員每週分數趨勢圖。arguments：name、period（選填）。使用者想「看趨勢、看走勢、畫圖」時用。
+   兩位以上球員要畫圖、比較圖 → 用 compare_chart（一張圖），不要用 weekly_chart 各畫一張。
 7. point_value：某個事件在我們聯盟值幾分（含拆解）。arguments：event，只能填：一壘安打、二壘安打、三壘安打、全壘打、保送、得分、打點、盜壘成功、盜壘失敗、打者被三振、完全打擊、打者守備失誤、投手一個出局數、投手投一局、投手三振、投手被安打、投手保送、自責分、被全壘打、救援成功、救援失敗、中繼成功、完投、優質先發。
    問「X 值幾分、扣幾分」一定用 point_value（可以呼叫多次），不要用 explain_term。
 
@@ -240,9 +321,20 @@ ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN 
     只說球員（「回顧 Wheeler 的交易案」）→ find_trades(name=…)，再把那一筆的 review_args 原封不動交給 review_trade。
 14. review_pickups：撿人回顧（整季撿的自由球員／waiver：撿最成功的、最後悔放掉的、串流先發投手、和全聯盟比）。arguments：team（選填，預設使用者的隊伍）。
     「我這季撿人撿得好不好」「最後悔放掉誰」「串流投手值不值得」都用它。
+    問全聯盟或其他隊「誰撿到最好的球員」也用它（不填 team），結果裡有 league_best_pickups（全聯盟）和 best_pickups_other_teams（不含使用者）。
+15. team_leaders：某一隊（或全聯盟）這季的最高得分球員，只算真的計入比分的分數。arguments：team（選填，預設使用者的隊伍；全聯盟填 "all"）、
+    kind（選填：week 單週最高（預設）、day 單日最高、season 整季替這隊拿最多分）。
+    「某隊今年單週最高得分的球員是誰」「我隊上誰整季貢獻最多」「全聯盟單日最高」都用它，不用問是哪一週。
+16. season_leaders：依聯盟計分規則的 MLB 球員排行榜（不管在哪一隊、有沒有放先發），可以篩選類型。arguments：
+    role（選填，只能填中文：all（預設）、打者、投手、先發投手、後援投手）、period（選填，同上面的期間代碼）。
+    「今年聯盟分數最高的後援投手」「8 月最強的打者」「哪個先發投手分數最高」都用它；結果有球員季末在哪一隊。
+    問「某一隊替那隊拿了幾分」用 team_leaders，問「球員本身的分數排行」用 season_leaders。
+17. compare_chart：2～4 位球員的得分比較圖（上：累計總分、下：近 4 個出賽週平均），並由程式算好誰在什麼時候超前。
+    arguments：names（陣列）、period（選填）。「A 跟 B 得分比較、畫圖比較一下」用它；要總分、每場平均再加 compare_players。
 
 detected_teams 是程式從問題裡找到的聯盟隊名（例如 {"Ozuna Lost The Job": "聯盟隊伍"}）：這些是隊伍，不是球員，
-要當 team 參數用（例如 find_trades 的 team、review_pickups 的 team），不要拿去 find_player。
+要當 team 參數用（例如 find_trades、review_pickups、team_leaders 的 team），不要拿去 find_player。
+標成「使用者自己的隊伍」的，team 可以不填（預設就是使用者的隊伍）。
 as_of 只能填 week_N（第 N 週第一天，例如 week_12）或 2026-07-20 這種日期；使用者沒說時間點就用 clarify 問「想回到哪一週」。
 
 Planning（規劃）：交易、撿人這種要好幾步的問題，第一步先輸出計畫，不要直接呼叫工具：
@@ -290,11 +382,18 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    計分問題照 point_value 的 breakdown 寫，不要自己拆解或加總。
 5. 工具回傳 ok=false 或有沒查到的部分：直接說明，不要猜。
 6. 撿人回顧（review_pickups）：撿人次數、總分、平均都照工具結果寫；比較撿人整體貢獻時用總分排名（total_rank_in_league），
-   並照 rank_note 說明串流投手會拉低平均；最成功、最後悔照 best_pickups、most_regretted_drops。
+   並照 rank_note 說明串流投手會拉低平均；最成功、最後悔照 best_pickups、most_regretted_drops；
+   問全聯盟或其他隊誰撿得最好時照 league_best_pickups、best_pickups_other_teams（附隊名）。
+   team_leaders：照 leaders 的順序寫，球員、分數、哪一週（或哪天）、哪一隊都照抄（提到其他名次時也寫出球員名字）；比較單週分數時照 week_note 提醒天數不同。
+   team_leaders、season_leaders 的排行照 ranking_lines 一行一位照抄（不要只列分數不寫名字）；
+   compare_chart：誰超前照 total_leader_changes 寫、手感照 peak_4wk_avg、last_4wk_avg 寫；說明圖時照 chart_note（「近 4 個出賽週平均」＝最近 4 個有出賽的週的平均，沒出賽的週跳過）。
+   season_leaders：照 leaders 的順序寫，標明 period_label 和類型（role）；後援投手有 role_detail（搖擺人）要說明；
+   role 是球員類型，「先發投手」和「放在先發欄位」是兩回事，打者不要寫成「先發」。
+   回顧類的問題包括 team_leaders、season_leaders；撿人（review_pickups）不是交易，不要寫成「這筆交易」。
    交易／撿人：結論照 evaluate_trade、review_trade 的 verdict 或 free_agents 的排序寫；算式照 calculation、after_trade_calculation 寫，不要自己列算式；
    review_trade 要寫出交易生效日（trade_date_note）、交易後的期間，以及換來的人真的替那一隊拿了幾分（points_that_counted）；
    主詞照 perspective：使用者自己的交易寫「你」，別隊的交易一律寫隊名；
-   回顧類的問題（review_trade、find_trades、review_pickups）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
+   回顧類的問題（review_trade、find_trades、review_pickups、team_leaders、season_leaders）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
    串流投手的取捨），不要寫「留著、交易、撿起來、觀望、等賽季結束再看」——球季已經結束了；
    find_trades 有 summary 時，結論照 summary 寫，每一筆照 review 寫；預估（weekly_projection）和事後實際（actual_next_4_weeks、backtest_note）
    要分開寫清楚，事後實際的部分標明「回測：之後 4 週實際」。說明預估方法時只能說「整季平均為主、往聯盟平均收縮、乘上近 4 週出賽數」。
@@ -384,7 +483,17 @@ def detect_teams(question):
     season = load_season()
     strip = lambda t: re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]", "", t).strip().lower()
     q = strip(question)
-    found = {t["name"]: "聯盟隊伍" for t in season.teams.values() if strip(t["name"]) and strip(t["name"]) in q}
+    found = {}
+    for tid, t in season.teams.items():
+        name = strip(t["name"])
+        if not name:
+            continue
+        hit = name in q
+        if not hit and len(name) >= 8:                          # 拼錯一兩個字（「merril madness」）也認得；短隊名只認完全相符
+            hit = any(difflib.SequenceMatcher(None, name, q[i:i + n]).ratio() >= 0.85
+                      for n in (len(name) - 1, len(name), len(name) + 1) for i in range(0, max(1, len(q) - n + 1)))
+        if hit:
+            found[t["name"]] = "使用者自己的隊伍" if tid == MY_TEAM_ID else "聯盟隊伍"
     return found
 
 
@@ -487,10 +596,77 @@ def extreme_errors(answer, steps):
 
 def field_name_errors(answer, steps):
     """回答裡不能出現工具結果的英文欄位名稱（verdict、luck_rank…）。"""
+    return [f"不要寫出欄位名稱「{k}」，改用中文" for k in sorted(_field_names(steps))
+            if re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", answer)]
+
+
+def _field_names(steps):
+    """工具結果裡所有的英文欄位名稱（包括清單裡每一筆的欄位，例如 league_best_pickups 裡的 points_as_starter）。"""
     keys = set()
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if re.fullmatch(r"[a-z_A-Z]+", k) and ("_" in k or k in ("verdict", "availability", "ok")):
+                    keys.add(k)
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
     for r in _results(steps):
-        keys |= {k for k in r if re.fullmatch(r"[a-z_A-Z]+", k) and ("_" in k or k in ("verdict", "availability", "ok"))}
-    return [f"不要寫出欄位名稱「{k}」，改用中文" for k in sorted(keys) if re.search(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", answer)]
+        walk(r)
+    return keys
+
+
+ADVICE_WORDS = r"留著|拿去交易|交易爭取|爭取|撿起來|趁低買|趁高賣|觀望|等賽季結束|加入你的(球)?隊"
+
+
+def _review_only(steps):
+    used = {s["request"]["tool"] for s in steps if s["kind"] == "tool" and s["request"]}
+    return bool(used) and used <= REVIEW_TOOLS | {"find_player"}
+
+
+def review_advice_errors(answer, steps):
+    """回顧類的問題（球季已經結束）：不能建議「留著、交易爭取、撿起來」；只用撿人回顧時，不能把撿人寫成交易。"""
+    if not _review_only(steps):
+        return []
+    errors = [f"「{sent.strip()}」：球季已經結束，回顧題不要建議{m.group()}，改寫從結果學到什麼"
+              for sent in re.split(r"(?<=[。！？\n])", answer) for m in [re.search(ADVICE_WORDS, sent)] if m]
+    used = {s["request"]["tool"] for s in steps if s["kind"] == "tool" and s["request"]}
+    if "review_pickups" in used and not used & {"review_trade", "find_trades"}:
+        errors += [f"「{sent.strip()}」：這是撿自由球員／waiver，不是交易，不要寫成「交易」"
+                   for sent in re.split(r"(?<=[。！？\n])", answer) if re.search(r"(這|此|該)筆交易|交易(同時|時)", sent)]
+    return errors
+
+
+def leader_name_errors(answer, steps):
+    """排行榜題：回答裡出現某位球員的分數，同一行就要有他的名字（防止「其餘分別為 357、349…」只列分數）。"""
+    errors = []
+    for r in _results(steps):
+        for x in r.get("leaders", []) if isinstance(r.get("leaders"), list) else []:
+            pts = f"{x['points']:g}"
+            for line in answer.splitlines():
+                if re.search(rf"(?<![\d.]){re.escape(pts)}(\.0)?(?![\d])", line) and x["player"].split()[-1] not in line:
+                    errors.append(f"「{line.strip()}」寫了 {pts} 分卻沒寫是誰；排行榜請照 ranking_lines 一行一位寫出名字")
+                    break
+    return sorted(set(errors))
+
+
+def final_cleanup(answer, steps):
+    """最後防線（程式保證，不靠模型）：括號裡的英文欄位名稱直接拿掉；回顧題還在建議「留著、交易爭取」的句子刪掉。"""
+    for k in _field_names(steps):
+        answer = re.sub(rf"\s*[（(]\s*{re.escape(k)}\s*[）)]", "", answer)
+    removed = []
+    if _review_only(steps):
+        for sent in re.split(r"(?<=[。！？\n])", answer):
+            if re.search(ADVICE_WORDS, sent):
+                head = re.match(r"\s*\*\*[^*]{1,6}\*\*[:：]?\s*", sent)           # 「**啟示**：……」只刪標題後面的句子
+                answer = answer.replace(sent, head.group().rstrip() + "\n" if head else "", 1)
+                removed.append(sent[head.end():] if head else sent)
+        answer = re.sub(r"\n*\*\*[^*]{1,6}\*\*[:：]?\s*$", "", answer.strip())       # 段落整段刪光，標題也拿掉
+    answer = re.sub(r"\n[ \t]+(?=\n)", "\n", answer)                                  # 只有空白的行（刪句後留下的）
+    answer = re.sub(r"\n{3,}", "\n\n", answer)
+    return answer.strip(), [x.strip() for x in removed]
 
 
 def answer_problems(answer, question, steps):
@@ -500,7 +676,8 @@ def answer_problems(answer, question, steps):
             notes.append(f"這筆是「{r['perspective']}」的交易，不是使用者的；主詞要寫隊名，不要寫「你換來、你送出、你得到」")
     if re.search(r"\\[\[\(]|\$[^$]+\$|\\frac|\\times", answer):
         notes.append("不要用 LaTeX（例如 \\[ \\] 或 $…$），公式用一般文字寫")
-    return notes + extreme_errors(answer, steps) + field_name_errors(answer, steps)
+    return (notes + extreme_errors(answer, steps) + field_name_errors(answer, steps) + review_advice_errors(answer, steps)
+            + leader_name_errors(answer, steps))
 
 
 def drop_unchecked_sentences(answer, question, steps):
@@ -540,13 +717,12 @@ def add_trade_date(answer, steps):
     return answer
 
 
-REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups"}
+REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders", "season_leaders"}
 
 
 def review_heading(answer, steps):
     """回顧已經發生的交易／撿人：最後一段的標題由程式換成「啟示」（prompt 寫了，模型還是常常寫「建議」）。"""
-    used = {s["request"]["tool"] for s in steps if s["kind"] == "tool" and s["request"]}
-    if used and used <= REVIEW_TOOLS | {"find_player"}:
+    if _review_only(steps):
         answer = re.sub(r"\*\*建議\*\*", "**啟示**", answer)
     return answer
 
@@ -561,6 +737,7 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None):
     """完整流程，每完成一步就 yield 一次目前紀錄（Gradio 即時顯示用）。chat 可換成假的 LLM 測流程。"""
     chat = chat or (lambda system, user, temperature=0.0: _llm.chat(system, user, temperature, max_tokens=1500))
     CHARTS.clear()
+    CHART_PLAYERS.clear()
     start_tokens = _llm.USAGE["tokens"]
     trace = {"question": question, "steps": [], "answer": "", "stop_reason": "", "status": "", "unchecked_numbers": []}
     if not isinstance(question, str) or not question.strip() or len(question) > 1000:
@@ -596,6 +773,9 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None):
                               packet + "\n\n原稿：\n" + answer + "\n\n要改的地方：\n" + "\n".join(problems), 0.2)
                 answer, removed = drop_unchecked_sentences(normalize_text(answer), question, trace["steps"])
                 trace["reflection"].update(after_revision=answer_problems(answer, question, trace["steps"]), removed=removed)
+            answer, dropped = final_cleanup(answer, trace["steps"])
+            if dropped:
+                trace["reflection"]["dropped_advice"] = dropped
             trace["answer"] = add_trade_date(add_sources(review_heading(answer, trace["steps"]), trace["steps"]), trace["steps"])
         trace["unchecked_numbers"] = check_numbers(trace["answer"], question, trace["steps"])
         trace["status"] = "完成"

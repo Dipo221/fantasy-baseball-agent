@@ -81,7 +81,7 @@ def _convert(group, s):
                 30: cycle}
     if group == "pitching":
         qs = int(g("gamesStarted") > 0 and g("outs") >= 18 and g("earnedRuns") <= 3)
-        return {34: g("outs"), 35: g("battersFaced"), 37: g("hits"), 39: g("baseOnBalls"), 45: g("earnedRuns"),
+        return {33: g("gamesStarted"), 34: g("outs"), 35: g("battersFaced"), 37: g("hits"), 39: g("baseOnBalls"), 45: g("earnedRuns"),
                 46: g("homeRuns"), 48: g("strikeOuts"), 53: g("wins"), 54: g("losses"), 57: g("saves"),
                 58: g("blownSaves"), 60: g("holds"), 62: g("completeGames"), 63: qs}
     if group == "fielding":

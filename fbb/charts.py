@@ -111,6 +111,78 @@ def player_trend_chart(name, weekly, path=None):
     return fig
 
 
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]      # dataviz 驗證過的分類色前 4 格（固定順序，跟著球員走）
+
+
+def _weekly_grid(series):
+    """多位球員對齊到同一組週一日期。series：[(名字, [(週一, 分數)])] → (週一清單, {名字: [分數或 None]})。"""
+    import datetime as dt
+    all_days = sorted({d for _, w in series for d, _ in w})
+    first, last = dt.date.fromisoformat(all_days[0]), dt.date.fromisoformat(all_days[-1])
+    mondays = [str(first + dt.timedelta(weeks=i)) for i in range((last - first).days // 7 + 1)]
+    return mondays, {n: [dict(w).get(d) for d in mondays] for n, w in series}
+
+
+def rolling_played(pts, k=4):
+    """近 k 個「有出賽」週的平均；沒出賽的週回傳 None（線會斷開，不當成 0 分）。"""
+    out, seen = [], []
+    for v in pts:
+        if v is not None:
+            seen.append(v)
+        out.append(round(sum(seen[-k:]) / len(seen[-k:]), 1) if v is not None else None)
+    return out
+
+
+def compare_trend_chart(series, path=None, note=""):
+    """2～4 位球員的得分比較：上＝累計總分（看誰在什麼時候超前），下＝近 4 個出賽週平均（看誰手感熱）。
+    沒出賽的週：累計線持平、平均線斷開。series：[(名字, [(週一, 分數)])]。"""
+    use_cjk_font()
+    mondays, grid = _weekly_grid(series)
+    labels = [f"{int(d[5:7])}/{int(d[8:])}" for d in mondays]
+    xs = list(range(len(mondays)))
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 7.2), sharex=True, gridspec_kw={"height_ratios": [1.15, 1]})
+    ends = []                                                     # 線尾直接標名字＋總分（顏色以外的辨識方式）
+    for i, (name, _) in enumerate(series):
+        color, short = SERIES[i], no_emoji(name)
+        cum, total = [], 0.0
+        for v in grid[name]:
+            total += v or 0
+            cum.append(total)
+        ax1.plot(xs, cum, color=color, lw=2, label=short)
+        ends.append([cum[-1], cum[-1], f"{short} {total:g}"])
+        avg = rolling_played(grid[name])
+        ax2.plot(xs, [float("nan") if a is None else a for a in avg], color=color, lw=2, marker="o", ms=4, label=short)
+    top = max(e[0] for e in ends) or 1
+    gap = top * 0.06                                              # 名字太近就往上下推開，避免重疊
+    ends.sort(key=lambda e: e[0])
+    for a, b in zip(ends, ends[1:]):
+        if b[1] - a[1] < gap:
+            b[1] = a[1] + gap
+    for y, ylab, text in ends:
+        ax1.annotate(text, (xs[-1], y), xytext=(xs[-1] + 0.4, ylab), textcoords="data", va="center", fontsize=9,
+                     color="#333", annotation_clip=False)
+    ax1.set_title("累計 Fantasy 分數（線持平＝那週沒出賽）", fontsize=11, loc="left")
+    ax2.set_title("近 4 個出賽週的平均分數（看手感；線斷開＝那週沒出賽）", fontsize=11, loc="left")
+    for ax in (ax1, ax2):
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+        ax.set_axisbelow(True)
+    ax2.axhline(0, color="#999", lw=0.8)
+    ax1.legend(frameon=False, loc="upper left")
+    step = max(1, len(labels) // 13)
+    ax2.set_xticks(range(0, len(labels), step), labels[::step], fontsize=9)
+    ax1.margins(x=0.02)
+    fig.subplots_adjust(right=0.86)
+    names = "、".join(no_emoji(n) for n, _ in series)
+    fig.suptitle(f"{names}：每週 Fantasy 分數比較（週一開始的那週）", fontsize=13)
+    foot = "資料：MLB Stats API 逐場紀錄，依聯盟計分規則以 Python 計算" + (f"｜{note}" if note else "")
+    fig.text(0.99, 0.005, foot, ha="right", fontsize=8, color="#777")
+    fig.tight_layout(rect=(0, 0.02, 0.93, 1))
+    if path:
+        fig.savefig(path, dpi=130)
+    return fig
+
+
 def standings_bump_chart(highlight_id, path=None):
     """聯盟排名走勢（例行賽每週排名）。選到的隊伍用強調色，其他隊灰色；前 6 名區域淡色底＋門檻線。
     排名規則照 ESPN 這個聯盟的設定（勝率 → 彼此對戰成績 → 總得分），見 fbb/standings.py。"""

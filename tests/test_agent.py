@@ -236,3 +236,84 @@ def test_review_heading_by_program():
     assert "**啟示**" in t["answer"] and "**建議**" not in t["answer"]
     t = run_agent("Witt 運氣", chat=fake_llm([J("luck_check", name="witt"), J("finish")], answer="**建議**：趁低買。"))
     assert "**建議**" in t["answer"]                          # 一般問題不換
+
+
+def test_team_typo_and_leaders():
+    """使用者試用：「merril madness今年單週最高得分球員是誰」→ 隊名拼錯沒認出來、也沒有工具，只好反問哪一週。"""
+    from fbb.agent import detect_teams
+    from fbb.moves import _team_id
+    from fbb.leaders import team_leaders
+    assert detect_teams("merril madness今年單週最高得分球員是誰") == {"Merrill Madness": "使用者自己的隊伍"}
+    assert detect_teams("hing 撿人") == {}                       # 短隊名不做模糊比對
+    assert _team_id("merril madness") == 2
+    r = team_leaders(None, "week")
+    assert r["leaders"][0]["player"] == "Ketel Marte" and r["leaders"][0]["points"] == 62.5
+    assert "第 8 週" in r["leaders"][0]["week"] and "14 天" in r["week_note"]   # 第 15 週含明星賽 14 天
+    assert team_leaders("all", "week")["leaders"][0]["team"] == "富邦總冠軍看來下半季烙賽了"
+    t = run_agent("merril madness今年單週最高得分球員是誰", chat=fake_llm([J("team_leaders"), J("finish")]))
+    assert t["steps"][0]["result"]["ok"]
+
+
+def test_league_best_pickups():
+    """使用者試用：「除了我之外，誰撿到最好的球員」→ 工具只有自己隊的資料。加上全聯盟與「不含我」的清單。"""
+    from fbb.pickups import review_pickups
+    r = review_pickups(None)
+    assert r["league_best_pickups"][0]["player"] == "Parker Messick"
+    assert all(x["team"] != "Merrill Madness" for x in r["best_pickups_other_teams"])
+    pts = [x["points_as_starter"] for x in r["league_best_pickups"]]
+    assert pts == sorted(pts, reverse=True)
+
+
+def test_review_answers_no_advice_no_fields():
+    """使用者試用：回顧題寫「留著或拿去交易」、撿人寫成「這筆交易」、括號寫出 points_as_starter → 程式核對＋最後防線。"""
+    from fbb.agent import answer_problems, final_cleanup
+    steps = run_agent("x", chat=fake_llm([J("review_pickups"), J("finish")]))["steps"]
+    bad = "- Messick 拿 492.0 分（points_as_starter）。\n- 這筆交易同時放掉 Landen Roupp。\n\n**啟示**：請留著或拿去交易。"
+    notes = answer_problems(bad, "x", steps)
+    assert any("points_as_starter" in n for n in notes) and any("不是交易" in n for n in notes) and any("留著" in n for n in notes)
+    clean, dropped = final_cleanup(bad, steps)
+    assert "points_as_starter" not in clean and "留著" not in clean and "**啟示**" not in clean and dropped
+    steps2 = run_agent("x", chat=fake_llm([J("luck_check", name="witt"), J("finish")]))["steps"]
+    assert final_cleanup("**建議**：趁低買。", steps2)[0] == "**建議**：趁低買。"     # 一般問題可以建議
+
+
+def test_reliever_leaders():
+    """使用者試用：「今年聯盟分數最高的後援投手是誰」→ 沒有可篩選類型的工具，拿全聯盟前 5 名回答，還把打者標成「先發」。
+    ESPN 登記守位也不準（Reid Detmers 登記 RP、實際先發 32 場），改用 MLB 官方 gamesStarted。"""
+    from fbb.leaders import season_leaders, pitcher_role
+    from fbb.players import lookup
+    r = season_leaders("後援投手")
+    assert r["leaders"][0]["player"] == "Mason Miller" and r["leaders"][0]["saves"] == 38
+    assert all(x["role"] == "後援投手" for x in r["leaders"])
+    assert pitcher_role(lookup("Reid Detmers")["mlb_id"])[0] == "先發投手"
+    assert season_leaders("all")["leaders"][0]["player"] == "Shohei Ohtani"
+    t = run_agent("今年聯盟分數最高的後援投手是誰", chat=fake_llm([J("season_leaders", role="後援投手"), J("finish")]))
+    assert t["steps"][0]["result"]["ok"] and t["steps"][0]["result"]["period_label"] == "2026 整季"
+
+
+def test_leader_lines_need_names():
+    """使用者試用（後援投手）：調度員填英文 relief pitcher 浪費一步；回答「其餘分別為 357.0、349.0…」只列分數沒寫名字。"""
+    from fbb.agent import answer_problems, final_cleanup
+    from fbb.leaders import season_leaders
+    assert season_leaders("relief pitcher")["role"] == "後援投手"
+    steps = run_agent("x", chat=fake_llm([J("season_leaders", role="後援投手"), J("finish")]))["steps"]
+    assert steps[0]["result"]["ranking_lines"][0].startswith("第 1 名 Mason Miller（後援投手）365.0 分")
+    notes = answer_problems("- Mason Miller 365.0 分\n- 其餘分別為 357.0、349.0 分", "x", steps)
+    assert any("357" in n for n in notes) and not any("Mason Miller 365" in n for n in notes)
+    assert final_cleanup("**啟示**\n  \n- 多一點。", steps)[0] == "**啟示**\n\n- 多一點。"
+
+
+def test_compare_chart():
+    """使用者試用：「pete-crow armstrong 跟 Yordan Alvarez 得分比較，畫個圖」→ 畫了兩張單人圖，介面只顯示最後一張。
+    改成一張比較圖（上：累計、下：近 4 個出賽週平均），誰超前由 Python 算。"""
+    from fbb.charts import rolling_played
+    assert rolling_played([10, None, 20, 30, 40, 50]) == [10.0, None, 15.0, 20.0, 25.0, 35.0]   # 沒出賽的週跳過、不當 0 分
+    t = run_agent("x", chat=fake_llm([J("compare_chart", names=["pete-crow armstrong", "Yordan Alvarez"]), J("finish")]))
+    r = t["steps"][0]["result"]
+    assert r["ok"] and r["final_totals"] == {"Pete Crow-Armstrong": 538.5, "Yordan Alvarez": 598.0}
+    assert "Yordan Alvarez 領先" in r["total_leader_changes"][0] and len(t["charts"]) == 1
+    r = run_agent("x", chat=fake_llm([J("compare_chart", names=["Aaron Judge", "Zack Wheeler"]), J("finish")]))["steps"][0]["result"]
+    assert r["total_leader_changes"] == ["2026-06-15 那週起 Zack Wheeler 超前 Aaron Judge"]
+    # 模型還是用 weekly_chart 各畫一張 → 程式合成一張比較圖
+    t = run_agent("x", chat=fake_llm([J("weekly_chart", name="Aaron Judge"), J("weekly_chart", name="Kyle Stowers"), J("finish")]))
+    assert len(t["charts"]) == 1 and "合成" in t["steps"][1]["result"]["note"]

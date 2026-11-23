@@ -225,6 +225,11 @@ def _team_id(team):
     if isinstance(team, int) or str(team).isdigit():
         return int(team)
     hits = [tid for tid, t in season.teams.items() if str(team).strip().lower() in t["name"].lower()]
+    if not hits:                                                # 拼錯一兩個字（「merril madness」）→ 找最像的隊名
+        import difflib
+        names = {t["name"].lower(): tid for tid, t in season.teams.items()}
+        close = difflib.get_close_matches(str(team).strip().lower(), list(names), n=1, cutoff=0.85)
+        hits = [names[close[0]]] if close else []
     if len(hits) != 1:
         raise ValueError(f"找不到隊伍「{team}」（可用：{'、'.join(t['name'] for t in season.teams.values())}）")
     return hits[0]
