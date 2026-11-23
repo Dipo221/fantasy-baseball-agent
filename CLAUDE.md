@@ -199,7 +199,7 @@ python -m venv .venv
 **資料保密**：Space 要設公開（私人 Space 聯盟成員進不去）＋ Gradio 密碼；公開 Space 的檔案任何人都能下載，
 所以**聯盟資料不能放在 Space repo**，要放私人 HF Dataset，Space 用 Secrets 裡的 token 讀。
 
-順序：① 多人可用（✅ 核心完成）→ ② 模型切換（先 Groq、Gemini，再 GPT、Claude，每個跑測試題）→ ③ 上線（私人 Dataset＋密碼）→ ④ 其他隊戰報（中立視角＋共用存檔）
+順序：① 多人可用（✅ 完成）→ ② 模型切換（先 Groq、Gemini，再 GPT、Claude，每個跑測試題）→ ③ 上線（私人 Dataset＋密碼）→ ④ 其他隊戰報（中立視角＋共用存檔）
 
 ① 已完成（2026-11-23）：
 - `fbb/session.py`：每次請求一份 `Session`（team、llm=`LLMConfig(model, api_key)`、charts、chart_players、usage），用 contextvars 綁定；
@@ -210,7 +210,19 @@ python -m venv .venv
   用量同時記全域 `USAGE` 和 `current().usage`；錯誤訊息遮蔽 Session 的 key＋常見格式；401／402 轉中文說明。`reasoning_effort` 目前只對 gpt-oss 傳。
 - `charts.py`：`@figure` 鎖住 pyplot（不能多執行緒同時畫）、畫完 `plt.close`（記憶體）；notebook 裡不關。排名動畫約 28 秒會佔住鎖 → 上線時要預先產生。
 - `tests/test_session.py`：兩人同時問各畫各的圖、各算各的 tokens、隊伍視角、key 遮蔽（測試共 123 項）。真的 Groq 實測：Session 帶 key（環境變數沒有 key）、以 Ozuna 身分問撿人回顧 → 「你」＝Ozuna。
-- 還沒做：`app_league.py`（我是哪一隊、模型＋key 輸入、複製／下載按鈕、密碼）。
+- ✅ `app_league.py`（2026-11-23）：本機 `LEAGUE_PASSWORD=… .venv/bin/python app_league.py` → http://127.0.0.1:7861（沒設密碼＝本機測試模式；有 `SPACE_ID` 卻沒密碼就拒絕啟動）。
+  - 最上方「我是哪一隊」（`gr.BrowserState` 記在瀏覽器，只記隊伍、不記 key）；換隊時戰報週次、排名／運氣／選秀的隊伍跟著換。
+  - 🔑 AI 設定：模型下拉（`llm.MODELS`，目前只有 Groq）＋ `type="password"` 的 key 輸入框；key 只隨那次請求送出。
+    **`launch(run_history=False)`**：Gradio 6 預設會把每次的輸入存在瀏覽器（可能含 key）。`footer_links` 拿掉 API 連結。
+  - 複製／下載：`gr.Markdown(buttons=["copy"])`＋`gr.DownloadButton`（.md）；matplotlib 圖改成 PNG 用 `gr.Image(buttons=["download","fullscreen"])`；Plotly 圖右上角本來就能存圖。
+  - 戰報：先找網站上產生的（`outputs/league/recaps/`，不上傳；第 3、4 步改存私人 Dataset）→ 預先產生的 → 對手（Merrill）視角並標明；「用我的 key 產生」＝這隊視角。
+  - **回顧模式** `Session.retrospective`（聯盟版開）：沒用回測工具（my_roster、free_agents、player_outlook、evaluate_trade）的題目都當回顧 →
+    回答資料包加 `RETRO_NOTE`、程式刪括號裡的建議（運氣結論的「可以考慮趁低買進」）與建議句、「建議」「啟示」都有時整段拿掉「建議」。課程版不開（照發想設計給趁低買／趁高賣）。
+  - `luck_story` 的「你」改成 `my_team()`（以前寫死 team == 2）；`show_luck(team, me)`。
+  - 手機版：分頁名稱縮短（5 個才排得下，不然藏在「⋯」）、沒圖時不顯示圖框、範例 6 個。截圖工具：scratchpad 的 `tools/shoot.py`（DevTools 模擬 390px 手機；
+    新版無頭 Chrome 視窗最小約 500px，用 `--window-size=390` 截圖會假裝被切掉）。已知：運氣、排名的 matplotlib 圖在手機上字很小，要點全螢幕放大看。
+  - 實測（真的 Groq，經過網站）：Ozuna 身分問「整季貢獻最多＋畫圖」→「你隊」＝Ozuna、只寫啟示；產生 Ozuna 第 20 週戰報（239:240）程式核對全過；
+    伺服器紀錄沒有 key；密碼：沒登入 401、錯密碼擋下、API 也要登入。測試共 130 項（`tests/test_app_league.py`）。
 
 ## 聯盟版規劃（2026-11-14 討論）
 

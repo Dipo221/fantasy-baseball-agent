@@ -1,0 +1,316 @@
+"""Fantasy Baseball 軍師：聯盟版網站（給聯盟成員回顧 2026 球季）。
+
+和 app.py（課程版）共用 fbb/ 核心，差別：
+- 最上方選「我是哪一隊」：回答裡的「你」、戰報的「我方」都跟著這隊走（記在這個瀏覽器，下次打開還在）。
+- AI 用每個人自己的模型和 API key：key 只放在這個分頁的輸入框裡，按按鈕時才跟著那一次請求送出，
+  伺服器不儲存（不寫檔、不寫 log、不放環境變數）。不用 AI 的內容（排名、運氣、選秀、已產生的戰報）不需要 key。
+- 文字有複製、下載按鈕；圖有下載、全螢幕按鈕（互動圖右上角也能存成圖片）。
+- 全站共用一組密碼：環境變數 LEAGUE_PASSWORD（Hugging Face 上放 Space Secrets）。帳號隨便填。
+
+本機執行：LEAGUE_PASSWORD=自己設 .venv/bin/python app_league.py   → http://127.0.0.1:7861
+"""
+import datetime as dt
+import hmac
+import json
+import os
+from pathlib import Path
+
+import gradio as gr
+
+from fbb.agent import run_agent_iter
+from fbb.constants import MY_TEAM_ID, SEASON
+from fbb.data import load_season
+from fbb.llm import MODELS
+from fbb.session import LLMConfig, Session, use
+from fbb.webui import fig_png, footer, steps_text, text_file
+
+ROOT = Path(__file__).resolve().parent
+PRESET_RECAPS = ROOT / "outputs" / f"season{SEASON}"          # 已經產生好的戰報（目前是 Merrill Madness 視角 25 篇）
+NEW_RECAPS = ROOT / "outputs" / "league" / "recaps"            # 網站上用自己的 key 產生的（第 3、4 步改存到私人 Dataset）
+ANIM_DIR = ROOT / "outputs" / "animations"
+TW = dt.timezone(dt.timedelta(hours=8))
+season = load_season()
+
+TEAMS = sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])
+TEAM_CHOICES = [(season.team_name(t), t) for t in TEAMS]
+MODEL_CHOICES = [(label, model) for label, model, _ in MODELS]
+KEY_URL = {model: url for _, model, url in MODELS}
+
+EXAMPLES = ["我這季撿人撿得好不好？", "我這季做了哪些交易？做得好嗎？", "我隊上單週最高得分的球員是誰？",
+            "今年聯盟分數最高的後援投手是誰？", "比較 Pete Crow-Armstrong 和 Yordan Alvarez，畫圖比較一下",
+            "xwOBA 是什麼？跟 wOBA 差在哪？"]
+
+NEED_KEY = "這個功能要用 AI：請先打開上方的「🔑 AI 設定」，選模型並貼上你自己的 API key。"
+
+
+def _team(team):
+    return int(team) if team not in (None, "") else MY_TEAM_ID
+
+
+def _session(team, model, key):
+    """聯盟版：回顧模式（球季已結束，回答寫「啟示」不寫操作建議）。"""
+    return Session(team=_team(team), llm=LLMConfig(model, (key or "").strip()), retrospective=True)
+
+
+# ---------- ①② 問軍師 ----------
+def ask(question, team, model, key):
+    hidden = gr.update(visible=False)
+    if not (key or "").strip():
+        yield NEED_KEY, "", "", hidden, hidden
+        return
+    chart_png, last_fig = None, None
+    for t in run_agent_iter(question, session=_session(team, model, key)):
+        charts = t.get("charts") or []
+        if charts and charts[-1] is not last_fig:              # 圖換了才重新存 PNG
+            last_fig = charts[-1]
+            chart_png = fig_png(last_fig, "chart.png")
+        done = t["status"] == "完成" and t["answer"]
+        dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
+            if done else hidden
+        chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
+        yield t["answer"] or "（思考中…）", steps_text(t), footer(t), chart, dl
+
+
+# ---------- ③ 對戰戰報 ----------
+def week_choices(team):
+    t, out = _team(team), []
+    for w in sorted(season.weeks):
+        try:
+            opp, m = season.matchup(w, t)
+        except KeyError:                                      # 季後賽被淘汰、沒有比賽的週
+            continue
+        if opp is None:
+            continue
+        me, op = ("home", "away") if m["home"] == t else ("away", "home")
+        out.append((f"第 {w} 週　{m[me + '_points']:g} : {m[op + '_points']:g}　{season.team_name(opp)}", w))
+    return out
+
+
+def find_recap(week, team):
+    """(戰報 dict, 說明)：先找網站上產生的最新版，再找預先產生的；都沒有就看對手視角的版本。"""
+    t, week = _team(team), int(week)
+    made = sorted(NEW_RECAPS.glob(f"w{week:02d}_t{t}_*.json"))
+    if made:
+        r = json.loads(made[-1].read_text(encoding="utf-8"))
+        return r, f"{season.team_name(t)} 視角｜{r.get('generated_at', '')} 用 {r.get('model_label', '?')} 產生"
+    p = PRESET_RECAPS / f"w{week:02d}_t{t}.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8")), f"{season.team_name(t)} 視角｜預先產生"
+    opp, _ = season.matchup(week, t)
+    p = PRESET_RECAPS / f"w{week:02d}_t{opp}.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8")), \
+            f"⚠️ 這是對手 {season.team_name(opp)} 視角的戰報（文中的「我方」是對手）。要你這隊視角的版本可以按「用我的 key 產生」"
+    return None, ""
+
+
+def _recap_outputs(r, note, week, team):
+    from fbb.charts import matchup_chart
+    if r is None:
+        return ("這一週還沒有戰報。可以打開「🔑 AI 設定」貼上 key，再按「用我的 key 產生」（約 2 萬 tokens、1～2 分鐘）。",
+                None, "", gr.update(visible=False))
+    checks = "全部通過 ✅" if not r["final_program_notes"] else "⚠️ " + "；".join(r["final_program_notes"])
+    info = f"{note}｜程式核對：{checks}"
+    md = text_file(r["final"] + "\n", f"recap_w{int(week):02d}_t{_team(team)}.md")
+    return r["final"], fig_png(matchup_chart(r["facts"]), f"recap_w{int(week):02d}.png"), info, \
+        gr.update(visible=True, value=md)
+
+
+def show_recap(team, week):
+    if week in (None, ""):
+        return "這一隊沒有對戰紀錄。", None, "", gr.update(visible=False)
+    r, note = find_recap(week, team)
+    return _recap_outputs(r, note, week, team)
+
+
+def generate_recap(team, week, model, key):
+    from fbb.recap import write_recap
+    if not (key or "").strip():
+        return NEED_KEY, None, "", gr.update(visible=False)
+    t = _team(team)
+    try:
+        with use(_session(team, model, key)):
+            r = write_recap(season, int(week), t, log=lambda m: None)
+    except RuntimeError as exc:
+        return f"產生失敗：{exc}", None, "", gr.update(visible=False)
+    now = dt.datetime.now(TW)
+    r.update(model=model, model_label=next(lbl for lbl, m in MODEL_CHOICES if m == model),
+             generated_at=now.strftime("%Y-%m-%d %H:%M"), team=t)
+    NEW_RECAPS.mkdir(parents=True, exist_ok=True)
+    (NEW_RECAPS / f"w{int(week):02d}_t{t}_{now:%Y%m%d%H%M%S}.json").write_text(
+        json.dumps(r, ensure_ascii=False), encoding="utf-8")
+    return _recap_outputs(r, f"{season.team_name(t)} 視角｜剛剛用 {r['model_label']} 產生（{r['tokens']:,} tokens）", week, t)
+
+
+# ---------- ④ 排名、⑤ 運氣、⑥ 選秀（不用 AI） ----------
+def show_standings(team):
+    from fbb.charts import standings_bump_chart
+    from fbb.standings import final_table_markdown, team_story
+    t = _team(team)
+    return fig_png(standings_bump_chart(t), "standings.png"), team_story(t), final_table_markdown(t)
+
+
+def make_animation(team):
+    """排名動畫：產生過的就直接用（上線前會先把 12 隊都產生好）。"""
+    from fbb.charts import standings_animation
+    ANIM_DIR.mkdir(parents=True, exist_ok=True)
+    path = ANIM_DIR / f"standings_t{_team(team)}.gif"
+    if not path.exists():
+        standings_animation(_team(team), str(path))
+    return gr.update(value=str(path), visible=True)
+
+
+def show_luck(team, me):
+    """team：要看哪一隊；me：使用者自己是哪一隊（文字裡的「你」）。"""
+    from fbb.charts import luck_scatter, running_luck_chart, schedule_swap_heatmap
+    from fbb.luck import beats_table_markdown, luck_story
+    t = _team(team)
+    with use(Session(team=_team(me))):
+        story = luck_story(t)
+    return (story, fig_png(luck_scatter(t), "luck.png"), fig_png(running_luck_chart(t), "luck_by_week.png"),
+            fig_png(schedule_swap_heatmap(t), "schedule_swap.png"), beats_table_markdown())
+
+
+def show_draft(team, mode):
+    from fbb.draft import (comeback_summary, draft_board_markdown, league_draft_table_markdown, team_summary,
+                           tier_takeaways, trend)
+    from fbb.draft_charts import draft_scatter, draft_vs_final_slope, price_tier_strip, score_sources_bar
+    t = int(team) or None if team not in (None, "") else None
+    if t is None and mode == "team":
+        mode = "league"
+    head = (team_summary(t) if t else
+            f"全聯盟 276 位、總成交 $3330。成交價只能解釋約 {trend()['r2'] * 100:.0f}% 的分數差異（R²={trend()['r2']}），受傷、爆發讓競標很像在賭。")
+    return (head, draft_scatter(t, mode), draft_board_markdown(t) if t else "（請選一隊）", league_draft_table_markdown(),
+            comeback_summary(t) if t else "選一隊就會用藍色標出來。", draft_vs_final_slope(t), score_sources_bar(t),
+            tier_takeaways() + "\n\n（選了隊伍的話，這隊的球員會加黑框。地雷：整季 < 150 分；大爆發：≥ 400 分）",
+            price_tier_strip(t))
+
+
+# ---------- 版面 ----------
+IMG = dict(type="filepath", buttons=["download", "fullscreen"], show_label=False, interactive=False)
+
+with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 86400)) as demo:
+    gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}　{SEASON} 球季回顧。"
+                "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
+    team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（回答裡的「你」會跟著這隊；會記在這個瀏覽器）")
+    saved_team = gr.BrowserState(None, storage_key="fbb_league_team")
+    with gr.Accordion("🔑 AI 設定（問軍師、產生戰報才需要；看其他內容不用）", open=False):
+        model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型")
+        key = gr.Textbox(type="password", label="你的 API key",
+                         placeholder="貼上 key：只留在這個分頁，按按鈕時才送出，伺服器不會儲存；關掉分頁就消失")
+        key_help = gr.Markdown(f"還沒有 key？到 {KEY_URL[MODEL_CHOICES[0][1]]} 申請。")
+        model.change(lambda m: f"還沒有 key？到 {KEY_URL[m]} 申請。", model, key_help)
+
+    with gr.Tab("問軍師"):
+        q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
+        gr.Examples(EXAMPLES, inputs=q)
+        btn = gr.Button("問軍師", variant="primary")
+        ans = gr.Markdown(buttons=["copy"])
+        ans_dl = gr.DownloadButton("下載回答（.md）", visible=False, size="sm")
+        chart = gr.Image(label="圖表", visible=False, **IMG)
+        with gr.Accordion("Agent 每一步做了什麼", open=False):
+            steps = gr.Textbox(lines=12, show_label=False)
+        foot = gr.Markdown()
+        for trigger in (btn.click, q.submit):
+            trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4)
+
+    with gr.Tab("戰報"):
+        first_weeks = week_choices(MY_TEAM_ID)
+        wk = gr.Dropdown(first_weeks, value=first_weeks[0][1], label="對戰週（我方 : 對手）")
+        with gr.Row():
+            show_btn = gr.Button("看戰報", variant="primary")
+            gen_btn = gr.Button("用我的 key 產生（約 2 萬 tokens）")
+        recap_info = gr.Markdown()
+        recap = gr.Markdown(buttons=["copy"])
+        recap_dl = gr.DownloadButton("下載戰報（.md）", visible=False, size="sm")
+        recap_chart = gr.Image(label="每日得分與累計分差", **IMG)
+        recap_outs = [recap, recap_chart, recap_info, recap_dl]
+        show_btn.click(show_recap, [team, wk], recap_outs)
+        wk.change(show_recap, [team, wk], recap_outs)
+        gen_btn.click(generate_recap, [team, wk, model, key], recap_outs, concurrency_limit=4)
+
+    with gr.Tab("排名"):
+        team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
+        bump = gr.Image(label="例行賽每週排名", **IMG)
+        anim_btn = gr.Button("▶ 播放動畫（第一次產生約 30 秒）")
+        anim = gr.Image(label="排名變化動畫", visible=False, **IMG)
+        story = gr.Markdown()
+        with gr.Accordion("例行賽最終戰績", open=False):
+            table = gr.Markdown()
+        team_pick.change(show_standings, team_pick, [bump, story, table])
+        team_pick.change(lambda _: gr.update(visible=False), team_pick, anim)
+        anim_btn.click(make_animation, team_pick, anim)
+
+    with gr.Tab("運氣"):
+        gr.Markdown("期望勝場：每週拿分數跟全聯盟另外 11 隊比，贏幾隊就算幾成勝場，代表實力。運氣 ＝ 實際勝場 − 期望勝場（和局算半勝）。")
+        luck_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊")
+        luck_text = gr.Markdown()
+        luck_sc = gr.Image(label="運氣 vs 實力", **IMG)
+        luck_run = gr.Image(label="逐週累計運氣", **IMG)
+        luck_hm = gr.Image(label="換賽程矩陣", **IMG)
+        with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
+            luck_tbl = gr.Markdown()
+        luck_outs = [luck_text, luck_sc, luck_run, luck_hm, luck_tbl]
+        luck_pick.change(show_luck, [luck_pick, team], luck_outs)
+
+    with gr.Tab("選秀"):
+        gr.Markdown("這個聯盟是競標選秀（每隊 $280）。虛線是「這個價錢的預期分數」（用全聯盟 276 筆成交擬合），"
+                    "點在虛線以上 = 超值、以下 = 買貴。點一下（手機）或滑過（電腦）可以看是誰；圖右上角可以存成圖片。")
+        with gr.Row():
+            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + TEAM_CHOICES, value=MY_TEAM_ID, label="隊伍")
+            draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示")
+        draft_text = gr.Markdown()
+        draft_plot = gr.Plot(label="成交價 vs 整季分數", show_label=False)
+        with gr.Accordion("這隊的選秀板", open=False):
+            draft_board = gr.Markdown()
+        gr.Markdown("### 競標做得好，最後就會贏嗎？")
+        comeback_text = gr.Markdown()
+        slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次", show_label=False)
+        sources_plot = gr.Plot(label="分數從哪裡來", show_label=False)
+        with gr.Accordion("各隊競標成績（和最終名次對照）", open=False):
+            draft_league = gr.Markdown()
+        gr.Markdown("### 錢該花在哪裡？")
+        tier_text = gr.Markdown()
+        tier_plot = gr.Plot(label="各價位的整季分數分佈", show_label=False)
+        draft_outs = [draft_text, draft_plot, draft_board, draft_league, comeback_text, slope_plot, sources_plot,
+                      tier_text, tier_plot]
+        for comp in (draft_pick, draft_mode):
+            comp.change(show_draft, [draft_pick, draft_mode], draft_outs)
+
+    gr.Markdown("<small>資料：ESPN 聯盟 2026 快照、MLB Stats API、Baseball Savant。API key 只用在你按下按鈕的那一次請求，不會被儲存。</small>")
+
+    # 「我是哪一隊」：記在瀏覽器；換隊時，戰報的週次和各分頁的隊伍跟著換
+    def restore_team(saved):
+        return saved if saved in TEAMS else MY_TEAM_ID
+
+    def on_team(t):
+        weeks = week_choices(t)
+        return t, gr.update(choices=weeks, value=weeks[0][1] if weeks else None), t, t, t
+
+    demo.load(restore_team, saved_team, team)
+    team.change(on_team, team, [saved_team, wk, team_pick, luck_pick, draft_pick])
+    demo.load(show_standings, team_pick, [bump, story, table])
+    demo.load(show_luck, [luck_pick, team], luck_outs)
+    demo.load(show_recap, [team, wk], recap_outs)
+    demo.load(show_draft, [draft_pick, draft_mode], draft_outs)
+
+
+PASSWORD = os.environ.get("LEAGUE_PASSWORD", "")
+
+
+def check_login(username, password):
+    """全聯盟共用一組密碼，帳號隨便填。用 compare_digest 比對（不讓人用回應時間猜密碼）。"""
+    return bool(PASSWORD) and hmac.compare_digest((password or "").encode(), PASSWORD.encode())
+
+
+if __name__ == "__main__":
+    if not PASSWORD:
+        if os.environ.get("SPACE_ID"):                       # 在 Hugging Face 上沒設密碼 → 不准啟動
+            raise SystemExit("沒有設定 LEAGUE_PASSWORD（Space Secrets），為了保護聯盟資料，不啟動。")
+        print("⚠️ 沒有設定 LEAGUE_PASSWORD：本機測試模式，不需要密碼。")
+    demo.queue(default_concurrency_limit=8)
+    demo.launch(auth=check_login if PASSWORD else None,
+                auth_message="Fantasy Baseball 軍師（聯盟版）：帳號隨便填（例如你的隊名），密碼請問聯盟管理員。",
+                server_port=None if os.environ.get("GRADIO_SERVER_PORT") else 7861,
+                footer_links=["gradio", "settings"],
+                run_history=False)       # Gradio 6 預設會把每次的輸入存在瀏覽器（可能包含 API key）→ 關掉

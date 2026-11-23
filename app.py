@@ -13,6 +13,7 @@ from fbb.agent import run_agent_iter
 from fbb.charts import matchup_chart
 from fbb.constants import MY_TEAM_ID, SEASON
 from fbb.data import load_season
+from fbb.webui import footer, steps_text
 
 ROOT = Path(__file__).resolve().parent
 RECAPS = ROOT / "outputs" / f"season{SEASON}"
@@ -25,35 +26,10 @@ EXAMPLES = ["Bobby Witt Jr. 今年是不是運氣不好？", "Zack Wheeler 下�
             "回顧Zack Wheeler交易案", "我這季撿人撿得好不好？", "我最後悔放掉誰？"]
 
 
-def format_step(step):
-    req = step["request"]
-    if req is None:
-        return f"第 {step['step']} 步｜模型輸出格式不對，下一步讓它修正"
-    head = f"第 {step['step']} 步｜{req['tool']}　{json.dumps(req['arguments'], ensure_ascii=False)}"
-    if req["why"]:
-        head += f"\n　理由：{req['why']}"
-    if step["kind"] == "plan":
-        return f"第 {step['step']} 步｜📋 Planning：先列計畫\n　" + "\n　".join(step["result"]["plan"])
-    if step["kind"] == "finish":
-        return head + "\n　→ 資料夠了，交給回答階段"
-    r = step["result"] or {}
-    if step["kind"] == "tool" and r.get("ok") is False:
-        return head + f"\n　Python：失敗（{r.get('error', '')}）"
-    return head + "\n　Python：完成"
-
-
 def ask(question):
     for t in run_agent_iter(question):
-        steps = "\n\n".join(format_step(s) for s in t["steps"])
-        foot = []
-        if t["status"] == "完成":
-            foot.append(f"停止原因：{t['stop_reason']}｜本題用了 {t.get('tokens', 0):,} tokens")
-            foot.append("數字核對：" + ("全部數字都查得到來源 ✅" if not t["unchecked_numbers"] else
-                                      f"⚠️ 這些數字在工具結果裡找不到，請小心：{'、'.join(t['unchecked_numbers'])}"))
-        else:
-            foot.append(t["status"])
         charts = t.get("charts") or []
-        yield t["answer"] or "（思考中…）", steps, "\n".join(foot), (charts[-1] if charts else None)
+        yield t["answer"] or "（思考中…）", steps_text(t), footer(t), (charts[-1] if charts else None)
 
 
 def week_choices():

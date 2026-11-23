@@ -96,3 +96,33 @@ def test_charts_closed_but_still_render():
     buf = io.BytesIO()
     fig.savefig(buf, format="png")
     assert buf.tell() > 10_000
+
+
+def test_retrospective_mode_turns_advice_into_lessons():
+    """聯盟版（回顧 2026）：比較圖這類題目也不給「留著、交易爭取」；但回測工具（站在第 N 週）的建議保留。"""
+    from fbb.agent import final_cleanup, review_heading
+    from tests.test_agent import fake_llm
+    ans = ("**結論**：Witt 明顯運氣不好（可以考慮趁低買進）。\n\n**數據**\n- 393.5 分\n\n"
+           "**建議**\n- 留著或交易爭取。\n\n**啟示**\n- 穩定出賽最重要。")
+    for retro in (False, True):
+        t = run_agent("x", chat=fake_llm([J("compare_chart", names=["Aaron Judge", "Kyle Stowers"]), J("finish")]),
+                      session=Session(retrospective=retro))
+        steps = t["steps"]
+        with use(Session(retrospective=retro)):
+            out = review_heading(final_cleanup(ans, steps)[0], steps)
+        if retro:
+            assert "建議" not in out and "交易爭取" not in out and "趁低買" not in out
+            assert "**結論**：Witt 明顯運氣不好。" in out and out.count("**啟示**") == 1
+        else:
+            assert "**建議**" in out                          # 課程版：球員分析照原本的設計可以給建議
+    with use(Session(retrospective=True)):                    # 回測（站在第 18 週）→ 建議保留
+        steps = run_agent("x", chat=fake_llm([J("free_agents", as_of="week_18"), J("finish")]))["steps"]
+        assert "**建議**" in review_heading(final_cleanup("**建議**：撿起來。", steps)[0], steps)
+
+
+def test_run_restores_outer_session():
+    from fbb.session import bound
+    from tests.test_agent import fake_llm
+    assert bound() is None
+    run_agent("x", chat=fake_llm([J("finish")]), session=Session(team=7, retrospective=True))
+    assert bound() is None and current().team == 2 and not current().retrospective

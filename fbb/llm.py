@@ -14,6 +14,10 @@ import aisuite as ai
 from .session import current
 
 MODEL = "groq:openai/gpt-oss-120b"
+# 網站版可以選的模型：(顯示名稱, AISuite 模型字串, 去哪裡申請 key)。每個都要實測過（測試題＋戰報）才加進來。
+MODELS = [
+    ("Groq｜gpt-oss-120b（有免費額度）", MODEL, "https://console.groq.com/keys"),
+]
 MAX_WAIT_SECONDS = 65      # 每分鐘的限制等一下就好；要等更久（每日額度用完）就直接報錯
 MAX_ATTEMPTS = 6          # 每分鐘 8,000 tokens 很容易撞到，多試幾次
 USAGE = {"calls": 0, "tokens": 0}

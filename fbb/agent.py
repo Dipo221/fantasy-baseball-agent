@@ -15,7 +15,7 @@ import re
 
 from . import llm as _llm
 from .charts import player_trend_chart
-from .session import Session, bind, current, my_team
+from .session import Session, bind, bound, current, my_team
 from .data import load_season
 from .players import fantasy_summary, lookup, luck_check, weekly_points
 
@@ -621,9 +621,22 @@ def _field_names(steps):
 ADVICE_WORDS = r"留著|拿去交易|交易爭取|爭取|撿起來|趁低買|趁高賣|觀望|等賽季結束|加入你的(球)?隊"
 
 
+BACKTEST_TOOLS = {"my_roster", "free_agents", "player_outlook", "evaluate_trade"}   # 站在球季中某一天的回測：可以給當時的建議
+
+
 def _review_only(steps):
+    """這題是不是「回顧」：是的話不給操作建議（球季已結束），最後一段改成「啟示」。
+    一般：只用了回顧類工具才算。回顧模式（聯盟版）：只要沒用回測工具都算（例如球員分析、比較圖）。"""
     used = {s["request"]["tool"] for s in steps if s["kind"] == "tool" and s["request"]}
-    return bool(used) and used <= REVIEW_TOOLS | {"find_player"}
+    if not used:
+        return False
+    if current().retrospective:
+        return not used & BACKTEST_TOOLS
+    return used <= REVIEW_TOOLS | {"find_player"}
+
+
+RETRO_NOTE = ("這是 2026 球季回顧（球季已經結束）：最後一段標題寫「**啟示**」，寫從這些結果學到什麼；"
+              "不要寫「建議」段落，也不要寫操作建議（趁低買、趁高賣、留著、交易爭取、撿起來、觀望）。")
 
 
 def review_advice_errors(answer, steps):
@@ -658,6 +671,7 @@ def final_cleanup(answer, steps):
         answer = re.sub(rf"\s*[（(]\s*{re.escape(k)}\s*[）)]", "", answer)
     removed = []
     if _review_only(steps):
+        answer = re.sub(rf"[（(][^（）()]*(?:{ADVICE_WORDS}|買進|賣出)[^（）()]*[）)]", "", answer)
         for sent in re.split(r"(?<=[。！？\n])", answer):
             if re.search(ADVICE_WORDS, sent):
                 head = re.match(r"\s*\*\*[^*]{1,6}\*\*[:：]?\s*", sent)           # 「**啟示**：……」只刪標題後面的句子
@@ -723,6 +737,8 @@ REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders",
 def review_heading(answer, steps):
     """回顧已經發生的交易／撿人：最後一段的標題由程式換成「啟示」（prompt 寫了，模型還是常常寫「建議」）。"""
     if _review_only(steps):
+        if "**啟示**" in answer:                   # 兩段都寫了：「建議」那段整段拿掉（球季已結束，內容是操作建議）
+            answer = re.sub(r"\*\*建議\*\*.*?(?=\n\s*\*\*[^*\n]{1,6}\*\*|\Z)", "", answer, flags=re.S).strip()
         answer = re.sub(r"\*\*建議\*\*", "**啟示**", answer)
     return answer
 
@@ -738,7 +754,15 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None, session=None):
     session：這個使用者是哪一隊、用哪個模型和 key（網站版每個人各一份）；沒給就沿用目前的設定。
     每一題都開一份新的 Session 放這題的圖和用量；產生器每次 yield 之後可能換執行緒，所以要重新 bind。"""
     base = session or current()
-    run = Session(team=base.team, llm=base.llm)
+    run = Session(team=base.team, llm=base.llm, retrospective=base.retrospective)
+    outer = bound()
+    try:
+        yield from _run_agent_steps(question, max_steps, chat, run)
+    finally:
+        bind(outer)                                  # 跑完還原，不讓這題的設定留給後面的程式
+
+
+def _run_agent_steps(question, max_steps, chat, run):
     bind(run)
     chat = chat or (lambda system, user, temperature=0.0: _llm.chat(system, user, temperature, max_tokens=1500))
     trace = {"question": question, "steps": [], "answer": "", "stop_reason": "", "status": "", "unchecked_numbers": []}
@@ -766,8 +790,11 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None, session=None):
             trace["answer"] = NO_TOOL_REPLY
             trace["stop_reason"] += "；沒有用到任何工具，由程式直接回覆"
         else:
-            packet = json.dumps({"original_question": question, "steps": compact_steps(trace["steps"]),
-                                 "stopped_because": trace["stop_reason"]}, ensure_ascii=False)
+            packet = {"original_question": question, "steps": compact_steps(trace["steps"]),
+                      "stopped_because": trace["stop_reason"]}
+            if _review_only(trace["steps"]) and run.retrospective:
+                packet["mode_note"] = RETRO_NOTE
+            packet = json.dumps(packet, ensure_ascii=False)
             answer = normalize_text(chat(ANSWER_PROMPT, packet, 0.3))
             problems = answer_problems(answer, question, trace["steps"])        # Reflection：程式核對
             trace["reflection"] = {"first_draft": answer, "program_notes": problems}

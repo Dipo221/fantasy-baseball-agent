@@ -8,6 +8,7 @@
 from functools import lru_cache
 
 from .data import load_season
+from .session import my_team
 from .standings import weekly_results
 
 
@@ -117,7 +118,7 @@ def luck_story(team):
     fmt = lambda x: f"{x:g}"
     lines = [f"**{season.team_name(team)}**：實際 {fmt(r['actual_wins'])} 勝、期望 {fmt(r['expected_wins'])} 勝，"
              f"運氣 {r['luck']:+g} 場（全聯盟運氣第 {rank} 好）。",
-             f"- 對手碰到{'你' if team == 2 else '他們'}時，平均比自己整季平均{'多' if r['opp_extra_vs_you'] >= 0 else '少'}拿 "
+             f"- 對手碰到{'你' if team == my_team() else '他們'}時，平均比自己整季平均{'多' if r['opp_extra_vs_you'] >= 0 else '少'}拿 "
              f"{abs(r['opp_extra_vs_you']):g} 分",
              f"- 換賽程：用自己的賽程 {fmt(own)} 勝；換成 {season.team_name(best_b)} 的賽程最多 {fmt(swap[(team, best_b)])} 勝、"
              f"換成 {season.team_name(worst_b)} 的賽程最少 {fmt(swap[(team, worst_b)])} 勝",

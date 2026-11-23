@@ -11,6 +11,7 @@ if "ipykernel" not in sys.modules:          # 伺服器（Gradio）／腳本不�
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
 
 ME, OPP, FILL = "#2b6cb0", "#c05621", "#f6e3da"
 
@@ -26,10 +27,17 @@ def figure(fn):
     def wrapper(*args, **kwargs):
         with _PLOT_LOCK:
             fig = fn(*args, **kwargs)
-            if fig is not None and "ipykernel" not in sys.modules:
+            if isinstance(fig, Figure) and "ipykernel" not in sys.modules:
                 plt.close(fig)
         return fig
     return wrapper
+
+
+def save_png(fig, path, dpi=130):
+    """存成 PNG（網站的下載按鈕用）。存圖也會用到 matplotlib 的共用字型快取，一樣要鎖住。"""
+    with _PLOT_LOCK:
+        fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    return path
 
 
 def use_cjk_font():

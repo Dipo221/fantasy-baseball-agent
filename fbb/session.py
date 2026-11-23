@@ -29,6 +29,7 @@ class LLMConfig:
 class Session:
     team: int = MY_TEAM_ID                                       # 「我」是哪一隊
     llm: LLMConfig | None = None                                 # None → 用環境變數／Colab Secrets 的 Groq key（課程版、本機）
+    retrospective: bool = False                                  # 回顧模式（聯盟版）：球季已結束，沒用回測工具的題目不給操作建議
     charts: list = field(default_factory=list)                   # 這一題畫出來的圖
     chart_players: dict = field(default_factory=dict)            # 這一題畫過圖的球員（畫第二位時合成比較圖）
     usage: dict = field(default_factory=lambda: {"calls": 0, "tokens": 0})
@@ -43,9 +44,14 @@ def current():
 
 
 def bind(session):
-    """把 session 綁到目前的 context（產生器每次 yield 之後要再呼叫一次）。"""
+    """把 session 綁到目前的 context（產生器每次 yield 之後要再呼叫一次）。傳 None 表示解除綁定。"""
     _current.set(session)
     return session
+
+
+def bound():
+    """目前綁定的 session（沒有綁定是 None；跟 current() 不同，不會退回預設值）。"""
+    return _current.get()
 
 
 @contextmanager
