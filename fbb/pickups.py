@@ -6,10 +6,11 @@
 import statistics as st
 from functools import lru_cache
 
-from .constants import BENCH_SLOTS, MY_TEAM_ID
+from .constants import BENCH_SLOTS
 from .data import load_season
 from .moves import _daily_points, _transactions
 from .players import _snapshot
+from .session import my_team
 
 
 @lru_cache(maxsize=1)
@@ -59,9 +60,13 @@ def _raw_points(espn_id, sps):
     return round(sum(pts.get(season.days[sp]["date"], 0) for sp in sps), 1)
 
 
+def pickups(team=None):
+    """這一隊每一次撿人的明細（team 沒給 → 這個使用者選的隊伍）。"""
+    return _pickups(my_team() if team is None else team)
+
+
 @lru_cache(maxsize=16)
-def pickups(team=MY_TEAM_ID):
-    """這一隊每一次撿人的明細。"""
+def _pickups(team):
     season = load_season()
     players, e2m = _snapshot()
     final = max(season.days)
@@ -109,7 +114,7 @@ def review_pickups(team=None, top=5):
     from .moves import _team_id
     season = load_season()
     tid = _team_id(team)
-    who = "你" if tid == MY_TEAM_ID else season.team_name(tid)
+    who = "你" if tid == my_team() else season.team_name(tid)
     rows = pickups(tid)
     if not rows:
         return {"ok": False, "error": f"{who}這季沒有撿人紀錄"}

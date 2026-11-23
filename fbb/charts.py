@@ -1,5 +1,7 @@
 """圖表：對戰週每日得分與累計分差。數字全部來自 Python 事實，不經過 LLM。"""
+import functools
 import re
+import threading
 
 import sys
 
@@ -11,6 +13,23 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 
 ME, OPP, FILL = "#2b6cb0", "#c05621", "#f6e3da"
+
+
+_PLOT_LOCK = threading.RLock()
+
+
+def figure(fn):
+    """網站版會有好幾個人同時畫圖：matplotlib 的 pyplot 不能多執行緒同時用，所以一次只畫一張（鎖住）；
+    畫完從 pyplot 的清單移除（plt.close），不然伺服器開久了記憶體會一直長。關掉後 Gradio 一樣能把圖存成圖片顯示。
+    在 Jupyter／Colab 裡不關，讓圖照常顯示在格子下方。"""
+    @functools.wraps(fn)
+    def wrapper(*args, **kwargs):
+        with _PLOT_LOCK:
+            fig = fn(*args, **kwargs)
+            if fig is not None and "ipykernel" not in sys.modules:
+                plt.close(fig)
+        return fig
+    return wrapper
 
 
 def use_cjk_font():
@@ -30,6 +49,7 @@ def no_emoji(name):
     return re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]", "", name).strip()
 
 
+@figure
 def matchup_chart(facts, path=None):
     use_cjk_font()
     facts = {**facts, "my_team": no_emoji(facts["my_team"]), "opponent": no_emoji(facts["opponent"])}
@@ -71,6 +91,7 @@ def matchup_chart(facts, path=None):
     return fig
 
 
+@figure
 def player_trend_chart(name, weekly, path=None):
     """球員每週 Fantasy 分數（長條）＋ 近 4 個有出賽週的平均（折線）。沒出賽的週也留位置並標「未出賽」，
     不然受傷缺陣的那幾週會被擠掉，看起來像連續出賽。weekly：[(週一日期, 分數)]。"""
@@ -133,6 +154,7 @@ def rolling_played(pts, k=4):
     return out
 
 
+@figure
 def compare_trend_chart(series, path=None, note=""):
     """2～4 位球員的得分比較：上＝累計總分（看誰在什麼時候超前），下＝近 4 個出賽週平均（看誰手感熱）。
     沒出賽的週：累計線持平、平均線斷開。series：[(名字, [(週一, 分數)])]。"""
@@ -183,6 +205,7 @@ def compare_trend_chart(series, path=None, note=""):
     return fig
 
 
+@figure
 def standings_bump_chart(highlight_id, path=None):
     """聯盟排名走勢（例行賽每週排名）。選到的隊伍用強調色，其他隊灰色；前 6 名區域淡色底＋門檻線。
     排名規則照 ESPN 這個聯盟的設定（勝率 → 彼此對戰成績 → 總得分），見 fbb/standings.py。"""
@@ -239,6 +262,7 @@ def standings_bump_chart(highlight_id, path=None):
     return fig
 
 
+@figure
 def standings_animation(highlight_id, path, frames_per_week=6, dpi=90, hold_frames=24):
     """排名走勢動畫（GIF）：線條逐週往右延伸，隊名跟著線頭上下滑動（週與週之間補過渡畫面），左上角大字顯示第幾週。
     選到的隊伍用強調色，其他隊灰色。回傳 GIF 路徑。"""
@@ -311,6 +335,7 @@ def standings_animation(highlight_id, path, frames_per_week=6, dpi=90, hold_fram
     return path
 
 
+@figure
 def luck_scatter(highlight_id, path=None):
     """運氣 vs 實力：X = 期望勝場（實力），Y = 實際 − 期望（運氣）。0 以上運氣好、以下被賽程坑。
     （原本畫「實際 vs 期望」加 45 度線，但運氣只差 ±1～3 場，點都黏在線上看不出差別，改畫差值。）"""
@@ -351,6 +376,7 @@ def luck_scatter(highlight_id, path=None):
     return fig
 
 
+@figure
 def schedule_swap_heatmap(highlight_id, path=None):
     """換賽程矩陣：第 A 列第 B 欄 = A 隊分數不變、改打 B 隊的賽程會贏幾場。對角線（框起來）= 實際戰績。"""
     import numpy as np
@@ -386,6 +412,7 @@ def schedule_swap_heatmap(highlight_id, path=None):
     return fig
 
 
+@figure
 def running_luck_chart(team_id, path=None):
     """逐週累計運氣（實際勝場 − 期望勝場）。▲ 慘輸（分數全聯盟前 3 卻輸）、▼ 偷贏（分數倒數 3 卻贏）。"""
     from .data import load_season

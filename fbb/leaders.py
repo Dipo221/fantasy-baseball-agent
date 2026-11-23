@@ -6,8 +6,9 @@
 from collections import defaultdict
 from functools import lru_cache
 
-from .constants import BENCH_SLOTS, MY_TEAM_ID
+from .constants import BENCH_SLOTS
 from .data import load_season
+from .session import my_team
 
 KINDS = {"week": "單週", "day": "單日", "season": "整季"}
 
@@ -54,14 +55,14 @@ def team_leaders(team=None, kind="week", top=5):
         r = {"player": season.player_name(pid), "role": pitcher_role(mid)[0] if mid in players else season.position(pid),
              "points": round(pts, 1)}
         if league:
-            r["team"] = season.team_name(t) + ("（你）" if t == MY_TEAM_ID else "")
+            r["team"] = season.team_name(t) + ("（你）" if t == my_team() else "")
         if kind == "week":
             r["week"] = _week_label(season, period)
         elif kind == "day":
             d = season.days[period]
             r["date"] = f"{d['date']}（第 {d['week']} 週）"
         out.append(r)
-    who = "全聯盟" if league else ("你" if tid == MY_TEAM_ID else season.team_name(tid))
+    who = "全聯盟" if league else ("你" if tid == my_team() else season.team_name(tid))
     res = {"ok": True, "perspective": who, "kind": f"{KINDS[kind]}最高得分球員（前 {len(out)} 名）",
            "leaders": out, "ranking_lines": ranking_lines(out),
            "note": "只算放在先發欄位（不是板凳）、真的計入比分的分數（板凳、傷兵名單不算）；球員換隊前後分開算。2026 例行賽＋季後賽。"

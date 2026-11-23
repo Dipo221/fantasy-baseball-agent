@@ -742,7 +742,9 @@ def write_recap(season, week, tid, max_program_fixes=2, log=print):
     """寫手 → 程式核對＋LLM 查核（只做一次）→ 修改 → 之後只用程式核對（不花 token），還有問題才再改。"""
     facts = build_facts(season, week, tid)
     facts_json = json.dumps(llm_view(facts), ensure_ascii=False, separators=(",", ":"))
-    start = dict(llm.USAGE)
+    from .session import current
+    usage = current().usage
+    start = dict(usage)
     history = []
     revise = lambda draft, notes: postprocess(llm.chat(
         REVISE, f"事實：\n{facts_json}\n\n原稿：\n{draft}\n\n要改的地方：\n" + "\n".join(notes), temperature=0.3), facts)
@@ -769,4 +771,4 @@ def write_recap(season, week, tid, max_program_fixes=2, log=print):
     final = clean(to_traditional(draft))                             # 簡轉繁、統一特殊空白
     return {"version": RECAP_VERSION, "facts": facts, "final": final,
             "final_program_notes": program_checks(final, facts), "history": history,
-            "calls": llm.USAGE["calls"] - start["calls"], "tokens": llm.USAGE["tokens"] - start["tokens"]}
+            "calls": usage["calls"] - start["calls"], "tokens": usage["tokens"] - start["tokens"]}

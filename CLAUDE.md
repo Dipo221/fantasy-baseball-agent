@@ -189,7 +189,30 @@ python -m venv .venv
 - 還沒做：C 選秀板卡片牆（優先度低）。
 - 版面：單隊模式頭像太近會左右錯開（`_dodge`，垂直間距要含名字標籤），hover 顯示的是實際價格。
 
-## 聯盟版規劃（2026-11-14 討論，**先完成課程版，之後再做**）
+## 聯盟版進度（2026-11-23 開始；課程版等老師公布細節再做）
+
+使用者決定（11-23）：給聯盟成員用、**只回顧 2026**（不為 2027 準備）、手機隨時用（HF Spaces）、**全聯盟共用一組密碼**、
+使用者可以自己選模型＋貼自己的 API key（只測主流幾個，測試時使用者會提供自己的 key，放檔案、不要看內容）、
+產生的圖和文字要有**複製／下載**按鈕。戰報：**視角**（中立預設／站在某隊）＋**風格**（體育新聞預設／熱血轉播／輕鬆吐槽，酸數據不酸人）分開選，
+「中立＋體育新聞」先產生 150 篇（6 場 × 25 週）共用，其他組合有人要時用他的 key 產生、存起來共用（不覆蓋、存新版本）。
+使用者會自己註冊 Hugging Face 帳號。
+**資料保密**：Space 要設公開（私人 Space 聯盟成員進不去）＋ Gradio 密碼；公開 Space 的檔案任何人都能下載，
+所以**聯盟資料不能放在 Space repo**，要放私人 HF Dataset，Space 用 Secrets 裡的 token 讀。
+
+順序：① 多人可用（✅ 核心完成）→ ② 模型切換（先 Groq、Gemini，再 GPT、Claude，每個跑測試題）→ ③ 上線（私人 Dataset＋密碼）→ ④ 其他隊戰報（中立視角＋共用存檔）
+
+① 已完成（2026-11-23）：
+- `fbb/session.py`：每次請求一份 `Session`（team、llm=`LLMConfig(model, api_key)`、charts、chart_players、usage），用 contextvars 綁定；
+  `my_team()` 取代全部寫死的 `MY_TEAM_ID`（moves、pickups、leaders、players、agent）；`pickups()` 先決定隊伍再進快取（`_pickups`）。
+- **Gradio 產生器每次 yield 後可能換執行緒、context 會重來**：`run_agent_iter(..., session=)` 每題開新 Session，yield 之後重新 `bind`。
+  其他非產生器的 app 函式要用 `with use(session):` 包起來。
+- `llm.py`：Session 有 LLMConfig 就每次新建 AISuite client（key 不進環境變數），沒有就照舊讀 GROQ_API_KEY／Colab Secrets（課程版不變）；
+  用量同時記全域 `USAGE` 和 `current().usage`；錯誤訊息遮蔽 Session 的 key＋常見格式；401／402 轉中文說明。`reasoning_effort` 目前只對 gpt-oss 傳。
+- `charts.py`：`@figure` 鎖住 pyplot（不能多執行緒同時畫）、畫完 `plt.close`（記憶體）；notebook 裡不關。排名動畫約 28 秒會佔住鎖 → 上線時要預先產生。
+- `tests/test_session.py`：兩人同時問各畫各的圖、各算各的 tokens、隊伍視角、key 遮蔽（測試共 123 項）。真的 Groq 實測：Session 帶 key（環境變數沒有 key）、以 Ozuna 身分問撿人回顧 → 「你」＝Ozuna。
+- 還沒做：`app_league.py`（我是哪一隊、模型＋key 輸入、複製／下載按鈕、密碼）。
+
+## 聯盟版規劃（2026-11-14 討論）
 
 使用者想把專案分享給聯盟成員使用，做兩個版本、共用 `fbb/`：
 - **課程版**：Colab notebook、Groq（Colab Secrets）、使用者視角固定 Merrill Madness。**目前優先。**

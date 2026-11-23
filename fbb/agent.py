@@ -15,7 +15,7 @@ import re
 
 from . import llm as _llm
 from .charts import player_trend_chart
-from .constants import MY_TEAM_ID
+from .session import Session, bind, current, my_team
 from .data import load_season
 from .players import fantasy_summary, lookup, luck_check, weekly_points
 
@@ -101,21 +101,22 @@ def tool_weekly_chart(name, period="season"):
     weekly = weekly_points(name, start, end)
     if not weekly:
         return {"ok": False, "error": "這段期間沒有出賽紀錄"}
-    CHART_PLAYERS[p["name"]] = weekly
-    if len(CHART_PLAYERS) > 1:                       # 同一題畫第二位球員 → 由程式合成一張比較圖（介面只顯示一張圖）
-        CHARTS[:] = [_compare_figure()]
+    run = current()
+    run.chart_players[p["name"]] = weekly
+    if len(run.chart_players) > 1:                   # 同一題畫第二位球員 → 由程式合成一張比較圖（介面只顯示一張圖）
+        run.charts[:] = [_compare_figure()]
     else:
-        CHARTS.append(player_trend_chart(p["name"], weekly))
+        run.charts.append(player_trend_chart(p["name"], weekly))
     best = max(weekly, key=lambda w: w[1])
     worst = min(weekly, key=lambda w: w[1])
     return {"ok": True, "name": p["name"], "availability": p["availability"], "period_label": label, "weeks_played": len(weekly),
             "best_week": {"week_of": best[0], "points": best[1]}, "worst_week": {"week_of": worst[0], "points": worst[1]},
-            "note": "圖已畫好，會顯示在回答下方" + ("（已和前面的球員合成一張比較圖）" if len(CHART_PLAYERS) > 1 else "")}
+            "note": "圖已畫好，會顯示在回答下方" + ("（已和前面的球員合成一張比較圖）" if len(run.chart_players) > 1 else "")}
 
 
 def _compare_figure():
     from .charts import compare_trend_chart
-    series = list(CHART_PLAYERS.items())[:4]
+    series = list(current().chart_players.items())[:4]
     mixed = len({lookup(n)["type"] for n, _ in series}) > 1
     return compare_trend_chart(series, note="先發投手一週只投 1～2 場，週分數起伏比打者大" if mixed else "")
 
@@ -164,9 +165,10 @@ def tool_compare_chart(names, period="season"):
         (series.append((p["name"], w)) if w else missing.append(n))
     if len(series) < 2:
         return {"ok": False, "error": f"找不到或這段期間沒有出賽紀錄：{'、'.join(missing)}"}
-    CHART_PLAYERS.clear()
-    CHART_PLAYERS.update(series)
-    CHARTS[:] = [_compare_figure()]
+    run = current()
+    run.chart_players.clear()
+    run.chart_players.update(series)
+    run.charts[:] = [_compare_figure()]
     return {"ok": True, "period_label": label, **compare_story(series),
             "not_found": missing, "note": "比較圖已畫好，會顯示在回答下方"}
 
@@ -274,8 +276,6 @@ def tool_team_leaders(team=None, kind="week"):
     return team_leaders(team, kind)
 
 
-CHARTS = []                                   # 這一題畫出來的圖（Gradio 顯示用）
-CHART_PLAYERS = {}                            # 這一題畫過圖的球員（畫第二位時合成比較圖）
 TOOLS = {"find_player": tool_find_player, "fantasy_points": tool_fantasy_points, "luck_check": tool_luck_check,
          "compare_players": tool_compare_players, "explain_term": tool_explain_term, "weekly_chart": tool_weekly_chart,
          "point_value": tool_point_value, "free_agents": tool_free_agents, "player_outlook": tool_player_outlook,
@@ -493,7 +493,7 @@ def detect_teams(question):
             hit = any(difflib.SequenceMatcher(None, name, q[i:i + n]).ratio() >= 0.85
                       for n in (len(name) - 1, len(name), len(name) + 1) for i in range(0, max(1, len(q) - n + 1)))
         if hit:
-            found[t["name"]] = "使用者自己的隊伍" if tid == MY_TEAM_ID else "聯盟隊伍"
+            found[t["name"]] = "使用者自己的隊伍" if tid == my_team() else "聯盟隊伍"
     return found
 
 
@@ -733,12 +733,14 @@ def normalize_text(answer):
     return re.sub(r"[\u00a0\u202f\u2009]", " ", answer)
 
 
-def run_agent_iter(question, max_steps=MAX_STEPS, chat=None):
-    """完整流程，每完成一步就 yield 一次目前紀錄（Gradio 即時顯示用）。chat 可換成假的 LLM 測流程。"""
+def run_agent_iter(question, max_steps=MAX_STEPS, chat=None, session=None):
+    """完整流程，每完成一步就 yield 一次目前紀錄（Gradio 即時顯示用）。chat 可換成假的 LLM 測流程。
+    session：這個使用者是哪一隊、用哪個模型和 key（網站版每個人各一份）；沒給就沿用目前的設定。
+    每一題都開一份新的 Session 放這題的圖和用量；產生器每次 yield 之後可能換執行緒，所以要重新 bind。"""
+    base = session or current()
+    run = Session(team=base.team, llm=base.llm)
+    bind(run)
     chat = chat or (lambda system, user, temperature=0.0: _llm.chat(system, user, temperature, max_tokens=1500))
-    CHARTS.clear()
-    CHART_PLAYERS.clear()
-    start_tokens = _llm.USAGE["tokens"]
     trace = {"question": question, "steps": [], "answer": "", "stop_reason": "", "status": "", "unchecked_numbers": []}
     if not isinstance(question, str) or not question.strip() or len(question) > 1000:
         trace["status"] = "請輸入 1000 字以內的問題；尚未呼叫模型。"
@@ -752,7 +754,9 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None):
             trace["steps"].append(step)
             trace["stop_reason"] = stop_reason_for(step, n, max_steps, trace["steps"])
             trace["status"] = f"執行中：第 {n} 步完成"
+            trace["charts"] = list(run.charts)
             yield trace
+            bind(run)
             if trace["stop_reason"]:
                 break
         stage = "整理回答"
@@ -781,12 +785,12 @@ def run_agent_iter(question, max_steps=MAX_STEPS, chat=None):
         trace["status"] = "完成"
     except RuntimeError as exc:
         trace["status"] = f"停在「{stage}」，已保留完成的步驟。\n{exc}"
-    trace["charts"] = list(CHARTS)
-    trace["tokens"] = _llm.USAGE["tokens"] - start_tokens
+    trace["charts"] = list(run.charts)
+    trace["tokens"] = run.usage["tokens"]
     yield trace
 
 
-def run_agent(question, max_steps=MAX_STEPS, chat=None):
-    for trace in run_agent_iter(question, max_steps, chat):
+def run_agent(question, max_steps=MAX_STEPS, chat=None, session=None):
+    for trace in run_agent_iter(question, max_steps, chat, session):
         pass
     return trace

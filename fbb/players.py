@@ -8,7 +8,8 @@ import gzip
 import json
 from functools import lru_cache
 
-from .constants import MY_TEAM_ID, SEASON
+from .constants import SEASON
+from .session import my_team
 from .data import DATA, load_season
 from .names import norm
 from .scoring import player_points
@@ -80,7 +81,7 @@ def lookup(name):
 
 def availability(team):
     """這位球員對「我方」來說拿不拿得到：Python 判斷好，建議要照這個寫（不要叫使用者去撿別隊的球員）。"""
-    mine = load_season().team_name(MY_TEAM_ID)
+    mine = load_season().team_name(my_team())
     if team == mine:
         return f"已經在你的隊伍（{mine}）：建議只能是「繼續留著」或「放掉／拿去交易」"
     if team.startswith("自由球員"):

@@ -10,7 +10,7 @@
 import datetime as dt
 from functools import lru_cache
 
-from .constants import MY_TEAM_ID
+from .session import my_team
 from .data import load_season
 from .players import _snapshot, lookup
 from .scoring import player_points
@@ -93,7 +93,7 @@ def _row(mid, as_of, with_actual):
     tid = owner_on(mid, as_of)
     season = load_season()
     row = {"name": p["name"], "type": "投手" if p["pitcher"] else "打者",
-           "team_on_date": "自由球員" if tid is None else season.team_name(tid) + ("（你的隊伍）" if tid == MY_TEAM_ID else ""),
+           "team_on_date": "自由球員" if tid is None else season.team_name(tid) + ("（你的隊伍）" if tid == my_team() else ""),
            **project(mid, as_of)}
     if with_actual:
         row["actual_next_4_weeks"] = actual_after(mid, as_of)
@@ -131,7 +131,7 @@ def my_roster(as_of, with_actual=True):
     """as_of 那天我方的陣容和每個人的每週預估，依預估由低到高（最需要補強的在前面）。"""
     _check_date(as_of)
     from .constants import BENCH_SLOTS, SLOTS
-    roster = rosters_on(as_of)[MY_TEAM_ID]
+    roster = rosters_on(as_of)[my_team()]
     rows = []
     for mid, slot in roster.items():
         r = _row(mid, as_of, with_actual)
@@ -140,7 +140,7 @@ def my_roster(as_of, with_actual=True):
         r["bench"] = slot in BENCH_SLOTS
         rows.append(r)
     rows.sort(key=lambda r: r["weekly_projection"])
-    return {"ok": True, "as_of": as_of, "team": load_season().team_name(MY_TEAM_ID), "players": rows}
+    return {"ok": True, "as_of": as_of, "team": load_season().team_name(my_team()), "players": rows}
 
 
 def evaluate_trade(give, get, as_of, with_actual=True):
@@ -156,7 +156,7 @@ def evaluate_trade(give, get, as_of, with_actual=True):
                 return {"ok": False, "error": f"找不到「{n}」"}
             rows.append(_row(p["mlb_id"], as_of, with_actual))
         sides[label] = rows
-    mine = {m for m in rosters_on(as_of)[MY_TEAM_ID]}
+    mine = {m for m in rosters_on(as_of)[my_team()]}
     not_mine = [r["name"] for r in sides["give"] if lookup(r["name"])["mlb_id"] not in mine]
     if not_mine:
         before = _my_roster_ids(_shift(as_of, -1))
@@ -210,7 +210,7 @@ def _roster_ids(team, date):
 
 
 def _my_roster_ids(date):
-    return _roster_ids(MY_TEAM_ID, date)
+    return _roster_ids(my_team(), date)
 
 
 def _shift(date, days):
@@ -220,7 +220,7 @@ def _shift(date, days):
 def _team_id(team):
     """隊名或 id → id；None、空字串、「我／我方／我的隊」都代表使用者的隊伍（調度員常傳空字串）。"""
     if team is None or str(team).strip() in ("", "我", "我方", "我的隊", "我的隊伍", "me", "my team"):
-        return MY_TEAM_ID
+        return my_team()
     season = load_season()
     if isinstance(team, int) or str(team).isdigit():
         return int(team)
@@ -235,9 +235,10 @@ def _team_id(team):
     return hits[0]
 
 
-def find_trade_date(give_ids, get_ids, around, window=3, team=MY_TEAM_ID):
+def find_trade_date(give_ids, get_ids, around, window=3, team=None):
     """在 around 前後 window 天內，找出 team 名單「送出 give、換來 get」真的發生變化的那一天（交易生效日）。
     ESPN 的日期是美國時間：台灣 8/9 下午按下交易，ESPN 從 8/9 開始計分。"""
+    team = my_team() if team is None else team
     season = load_season()
     dates = sorted(d["date"] for d in season.days.values())
     for i in range(-window, window + 1):
@@ -265,10 +266,11 @@ def _points_for_team(mid, team_id, start, end):
     return round(total, 1)
 
 
-def fill_open_spots(day, give_ids, get_ids, open_spots, window=3, team=MY_TEAM_ID):
+def fill_open_spots(day, give_ids, get_ids, open_spots, window=3, team=None):
     """二換一空出的位子後來補了誰：從交易當天起逐日看名單的淨變化，
     只有「加入比離開多」的那天，多出來的人才算補空位（同一天一換一的異動不算），補滿就停。
     例：8/9 交易當天同時撿了 Sam Antonacci → 他才是補空位的人；8/12 撿 Cal Quantrill 是換掉 Jake Irvin，不算。"""
+    team = my_team() if team is None else team
     filled = []
     for i in range(window + 1):
         if len(filled) >= open_spots:
@@ -347,18 +349,18 @@ def find_trades(name=None, team=None, review=False):
     for t in league_trades():
         a, b = t["team_a"], t["team_b"]
         gave, got = t["a_gave"], t["a_got"]
-        focus = tid if tid is not None else MY_TEAM_ID          # 問哪一隊就從那一隊的角度寫；沒指定就從使用者角度
+        focus = tid if tid is not None else my_team()          # 問哪一隊就從那一隊的角度寫；沒指定就從使用者角度
         if focus == b:
             a, b, gave, got = b, a, got, gave
         if tid is not None and tid != a:
             continue
         if target is not None and not any(lookup(n) and lookup(n)["mlb_id"] == target for n in gave + got):
             continue
-        who = "你" if a == MY_TEAM_ID else season.team_name(a)
+        who = "你" if a == my_team() else season.team_name(a)
         out.append({"date": t["date"], "team": season.team_name(a), "other_team": season.team_name(b),
-                    "involves_you": a == MY_TEAM_ID, f"{who}送出": gave, f"{who}換來": got,
+                    "involves_you": a == my_team(), f"{who}送出": gave, f"{who}換來": got,
                     "released_in_trade": t["released"][a], "source": t["source"],
-                    "review_args": {"give": gave, "get": got, "date": t["date"], "team": None if a == MY_TEAM_ID else season.team_name(a)}})
+                    "review_args": {"give": gave, "get": got, "date": t["date"], "team": None if a == my_team() else season.team_name(a)}})
     result = {"ok": True, "trades": out, "count": len(out),
               "note": "全聯盟這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"}
     if review and out:                                   # 一次回顧全部（一隊做了好幾筆時，不用叫好幾次工具）
@@ -380,7 +382,7 @@ def review_trade(give, get, around, window=3, team=None):
     team：從哪一隊的角度看（預設我方）；window：在 around 前後幾天內找生效日。"""
     season = load_season()
     tid = _team_id(team)
-    who = "你" if tid == MY_TEAM_ID else season.team_name(tid)
+    who = "你" if tid == my_team() else season.team_name(tid)
     ids = {}
     for n in list(give) + list(get):
         p = lookup(n)
