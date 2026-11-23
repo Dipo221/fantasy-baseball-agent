@@ -16,3 +16,5 @@ Screenshot*.png
 outputs/animations/
 Pasted image*.png
 outputs/league/
+# 第 2 步測其他模型用的 key 檔（.gemini_key、.openai_key、.anthropic_key …）
+.*_key
