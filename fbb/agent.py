@@ -814,6 +814,7 @@ def _run_agent_steps(question, max_steps, chat, run):
         trace["status"] = f"停在「{stage}」，已保留完成的步驟。\n{exc}"
     trace["charts"] = list(run.charts)
     trace["tokens"] = run.usage["tokens"]
+    trace["usage"] = dict(run.usage)
     yield trace
 
 

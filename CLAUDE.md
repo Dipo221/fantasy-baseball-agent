@@ -224,6 +224,20 @@ python -m venv .venv
   - 實測（真的 Groq，經過網站）：Ozuna 身分問「整季貢獻最多＋畫圖」→「你隊」＝Ozuna、只寫啟示；產生 Ozuna 第 20 週戰報（239:240）程式核對全過；
     伺服器紀錄沒有 key；密碼：沒登入 401、錯密碼擋下、API 也要登入。測試共 130 項（`tests/test_app_league.py`）。
 
+② 模型切換（2026-11-24：程式完成，等使用者的 key 實測）：
+- `fbb/llm.py` 依模型前綴分四種呼叫：`groq:`（AISuite，課程版照舊）、`openai:`／`gemini:`／`anthropic:`（各家官方 SDK：openai 3.57.0、google-genai 3.6.1、anthropic 2.12.0，已寫進 requirements）。
+  - AISuite 的 Gemini 不回傳用量、不接受 timeout → 不用；Claude 5.x 送 temperature 會 400、思考一定開 → 用 `output_config.effort`；
+    OpenAI GPT-6.x 是推理模型 → 不送 temperature、用 `reasoning_effort`；Gemini 3+ 官方建議 temperature 維持預設 → 用 `thinking_level`。
+    temperature 0（調度員、查核）→ 思考深度 low，其他 → medium。思考 tokens 算在輸出上限內 → 非 Groq 上限 ×4（至少 8,000）。
+  - Claude Opus／Sonnet 5.5 預設開伺服器端備援（`client.beta.messages.create(..., betas=["server-side-fallback-2026-07-01"], fallbacks="default")`，claude-api skill 的建議；要告訴使用者）；`stop_reason == "refusal"` → 中文訊息、不重試。
+  - 錯誤：`_status` 讀各家 SDK 的狀態碼（status_code／code／訊息），429 通用等待（retry-after、Gemini「retry in Ns」），401／403／402／404／429 轉中文；
+    用假 key 實測三家都回「API key 不對」（不花錢）。用量分開記 input／output（估花費用）。
+- `llm.CANDIDATES`：待測模型與官方價格（2026-11-23）；`llm.KEY_URLS`：各家申請 key 的網址（11-24 確認可開；Anthropic 已搬到 platform.claude.com）。
+  實測通過才加進 `llm.MODELS`（網站的下拉選單）。
+- `scripts/model_eval.py 模型 key檔 [--questions] [--recaps 16,23] [--name] [--course]`：22 題（`scripts/agent_testset.py`，含第 10 輪 4 題，每題有預期工具，`route_ok` 程式判斷選對工具）＋戰報；
+  結果 `outputs/model_tests/<名稱>.json`（不含 key），可中斷續跑，總結含估計花費（美元、台幣約 ×32）。預設聯盟版回顧模式、Merrill 視角。
+- 使用者要放 key 檔（`.gemini_key`、`.openai_key`、`.anthropic_key`，已被 `.*_key` 忽略），並決定要測哪幾個模型。測試共 137 項（`tests/test_llm.py`）。
+
 ## 聯盟版規劃（2026-11-14 討論）
 
 使用者想把專案分享給聯盟成員使用，做兩個版本、共用 `fbb/`：

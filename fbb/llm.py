@@ -1,9 +1,19 @@
-"""呼叫 LLM（AISuite）。沿用第八週作業的做法：429 先等再重試、錯誤訊息遮蔽金鑰、記錄用量。
+"""呼叫 LLM。沿用第八週作業的做法：429 先等再重試、錯誤訊息遮蔽金鑰、記錄用量。
 
 兩種用法：
-- 課程版／本機：沒有指定 → Groq gpt-oss-120b，key 從環境變數 GROQ_API_KEY 或 Colab Secrets（Groq）讀。
-- 網站版：每個使用者的 Session 帶自己的 LLMConfig（模型＋key）。key 只在這次呼叫裡交給 AISuite，
+- 課程版／本機：沒有指定 → Groq gpt-oss-120b（AISuite），key 從環境變數 GROQ_API_KEY 或 Colab Secrets（Groq）讀。
+- 網站版：每個使用者的 Session 帶自己的 LLMConfig（模型＋key）。key 只在這次呼叫裡交給各家的 SDK，
   不放進環境變數（環境變數是整台伺服器共用的），錯誤訊息也會把這把 key 遮掉。
+
+模型字串的前綴決定怎麼呼叫（各家參數不一樣，2026-11 依官方文件與已安裝的 SDK 確認）：
+- groq:      AISuite。gpt-oss 可以設 temperature，reasoning_effort="low"。
+- openai:    官方 openai SDK。新模型都是推理模型 → 不送 temperature，用 reasoning_effort 控制思考深度。
+- gemini:    官方 google-genai SDK（AISuite 的 Gemini 不回傳用量、也不接受 timeout）。Gemini 3 以後官方建議 temperature
+             維持預設，用 thinking_level 控制思考。
+- anthropic: 官方 anthropic SDK。Claude 5.x 送 temperature 會 400、思考一定開著，用 output_config.effort 控制；
+             Opus／Sonnet 開伺服器端備援（拒答時自動改由其他 Claude 模型回答）。
+思考用掉的 tokens 也算在回覆上限內，所以非 Groq 的模型上限放大（不然回答會被截斷）。
+temperature 在不能設的模型上改成「思考深度」：0（調度員、查核）→ 淺；其他（寫手、回答）→ 中等。
 """
 import os
 import re
@@ -14,13 +24,29 @@ import aisuite as ai
 from .session import current
 
 MODEL = "groq:openai/gpt-oss-120b"
-# 網站版可以選的模型：(顯示名稱, AISuite 模型字串, 去哪裡申請 key)。每個都要實測過（測試題＋戰報）才加進來。
+# 網站版可以選的模型：(顯示名稱, 模型字串, 去哪裡申請 key)。每個都要實測過（測試題＋戰報）才加進來。
 MODELS = [
     ("Groq｜gpt-oss-120b（有免費額度）", MODEL, "https://console.groq.com/keys"),
 ]
+# 待測的模型：顯示名稱、每百萬 tokens 的輸入／輸出價格（美元，2026-11-23 官方頁面；None = 用免費額度）
+CANDIDATES = {
+    MODEL: ("Groq gpt-oss-120b", None, None),
+    "gemini:gemini-3.8-flash": ("Gemini 3.8 Flash", 0.75, 3.75),
+    "gemini:gemini-3.5-flash-lite": ("Gemini 3.5 Flash-Lite", 0.30, 2.50),
+    "openai:gpt-6.2-sol": ("GPT-6.2 Sol", 2.00, 10.00),
+    "openai:gpt-6-luna": ("GPT-6 Luna", 0.10, 0.50),
+    "anthropic:claude-opus-5-5": ("Claude Opus 5.5", 4.00, 20.00),
+    "anthropic:claude-sonnet-5-5": ("Claude Sonnet 5.5", 2.00, 10.00),
+    "anthropic:claude-haiku-5-5": ("Claude Haiku 5.5", 0.10, 0.50),
+}
+PROVIDER_NAMES = {"groq": "Groq", "openai": "OpenAI", "gemini": "Google Gemini", "anthropic": "Anthropic（Claude）"}
+KEY_URLS = {"groq": "https://console.groq.com/keys", "openai": "https://platform.openai.com/api-keys",       # 2026-11-24 確認可開
+            "gemini": "https://aistudio.google.com/apikey", "anthropic": "https://platform.claude.com/settings/keys"}
+CLAUDE_FALLBACK = {"claude-opus-5-5", "claude-sonnet-5-5"}     # 有伺服器端備援的 Claude 模型
 MAX_WAIT_SECONDS = 65      # 每分鐘的限制等一下就好；要等更久（每日額度用完）就直接報錯
-MAX_ATTEMPTS = 6          # 每分鐘 8,000 tokens 很容易撞到，多試幾次
-USAGE = {"calls": 0, "tokens": 0}
+MAX_ATTEMPTS = 6          # Groq 每分鐘 8,000 tokens 很容易撞到，多試幾次
+TIMEOUT = 120             # 秒
+USAGE = {"calls": 0, "tokens": 0, "input": 0, "output": 0}
 _client = None
 
 
@@ -39,64 +65,143 @@ def _get_client():
     return _client
 
 
-def _session_client():
-    """這次請求要用的 (client, 模型名稱)：Session 有帶自己的模型和 key 就用那組（每次新建 client，不共用），否則用預設 Groq。"""
+def _model_and_key():
+    """(provider, 模型名稱（不含前綴）, key)。key 是 None 表示用預設的 Groq（環境變數／Colab Secrets）。"""
     cfg = current().llm
     if cfg is None:
-        return _get_client(), MODEL
+        return "groq", MODEL.split(":", 1)[1], None
     if not cfg.api_key.strip():
         raise RuntimeError("還沒有輸入 API key：請在上方選模型並貼上自己的 key。")
-    conf = {"api_key": cfg.api_key.strip(), "timeout": 90.0, "max_retries": 0}
-    return ai.Client(provider_configs={cfg.provider: conf}), cfg.model
+    if ":" not in cfg.model:
+        raise RuntimeError(f"模型名稱要有廠商前綴（例如 gemini:gemini-3.8-flash），收到：{cfg.model}")
+    provider, name = cfg.model.split(":", 1)
+    if provider not in PROVIDER_NAMES:
+        raise RuntimeError(f"還不支援這家廠商：{provider}")
+    return provider, name, cfg.api_key.strip()
 
 
+def _depth(temperature):
+    return "low" if temperature <= 0.0 else "medium"
+
+
+# ---------- 各家的呼叫：回傳 (文字, 輸入 tokens, 輸出 tokens) ----------
+def _call_groq(name, key, system, user, temperature, max_tokens):
+    client = _get_client() if key is None else ai.Client(
+        provider_configs={"groq": {"api_key": key, "timeout": 90.0, "max_retries": 0}})
+    r = client.chat.completions.create(
+        model=f"groq:{name}", temperature=temperature, max_completion_tokens=max_tokens, reasoning_effort="low",
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+    u = getattr(r, "usage", None)
+    return r.choices[0].message.content, getattr(u, "prompt_tokens", 0) or 0, getattr(u, "completion_tokens", 0) or 0
+
+
+def _call_openai(name, key, system, user, temperature, max_tokens):
+    import openai
+    client = openai.OpenAI(api_key=key, timeout=TIMEOUT, max_retries=0)
+    r = client.chat.completions.create(
+        model=name, max_completion_tokens=max(max_tokens * 4, 8000), reasoning_effort=_depth(temperature),
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+    u = r.usage
+    return r.choices[0].message.content, u.prompt_tokens or 0, u.completion_tokens or 0
+
+
+def _call_gemini(name, key, system, user, temperature, max_tokens):
+    from google import genai
+    from google.genai import types
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=TIMEOUT * 1000))     # 毫秒
+    r = client.models.generate_content(
+        model=name, contents=user,
+        config=types.GenerateContentConfig(
+            system_instruction=system, max_output_tokens=max(max_tokens * 4, 8192),
+            thinking_config=types.ThinkingConfig(thinking_level=_depth(temperature).upper())))
+    u = r.usage_metadata
+    total = u.total_token_count or 0
+    inp = u.prompt_token_count or 0
+    return r.text, inp, total - inp                                    # 輸出含思考 tokens（照輸出計價）
+
+
+def _call_anthropic(name, key, system, user, temperature, max_tokens):
+    import anthropic
+    client = anthropic.Anthropic(api_key=key, timeout=TIMEOUT, max_retries=0)
+    req = dict(model=name, max_tokens=max(max_tokens * 4, 8000), system=system,
+               messages=[{"role": "user", "content": user}], output_config={"effort": _depth(temperature)})
+    if name in CLAUDE_FALLBACK:                                        # 拒答時由伺服器自動改用其他 Claude 模型
+        r = client.beta.messages.create(**req, betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+    else:
+        r = client.messages.create(**req)
+    if r.stop_reason == "refusal":
+        raise RuntimeError("Claude 這次拒絕回答（安全規則判斷），請換個問法或換模型再試。")
+    text = "".join(b.text for b in r.content if b.type == "text")
+    return text, r.usage.input_tokens or 0, r.usage.output_tokens or 0
+
+
+CALLERS = {"groq": _call_groq, "openai": _call_openai, "gemini": _call_gemini, "anthropic": _call_anthropic}
+
+
+# ---------- 錯誤處理 ----------
 KEY_PATTERNS = r"gsk_[A-Za-z0-9_-]+|sk-[A-Za-z0-9_-]{8,}|AIza[A-Za-z0-9_-]{20,}"     # Groq、OpenAI／Anthropic、Google
 
 
-def safe_error(error):
-    lines, seen = [], set()
-    keys = [k for k in (os.environ.get("GROQ_API_KEY", ""), getattr(current().llm, "api_key", "")) if k]
+def _status(error):
+    """HTTP 狀態碼（各家 SDK 放的地方不一樣：status_code、code，或只在訊息裡）。"""
+    for attr in ("status_code", "code"):
+        v = getattr(error, attr, None)
+        if isinstance(v, int):
+            return v
+    m = re.search(r"Error code: (\d{3})|^(\d{3}) [A-Z_]+", str(error))
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def _chain(error):
+    seen = set()
     while error is not None and id(error) not in seen:
         seen.add(id(error))
-        detail = str(error)
+        yield error
+        error = error.__cause__ or error.__context__
+
+
+def safe_error(error):
+    keys = [k for k in (os.environ.get("GROQ_API_KEY", ""), getattr(current().llm, "api_key", "")) if k]
+    lines = []
+    for e in _chain(error):
+        detail = str(e)
         for key in keys:
             detail = detail.replace(key, "[API key 已遮蔽]")
         detail = re.sub(KEY_PATTERNS, "[API key 已遮蔽]", detail)
-        lines.append(f"{type(error).__name__} / HTTP {getattr(error, 'status_code', '未提供')}: {detail[:1000]}")
-        error = error.__cause__ or error.__context__
+        lines.append(f"{type(e).__name__} / HTTP {_status(e) or '未提供'}: {detail[:1000]}")
     return "\n".join(lines)
 
 
 def rate_limit_wait(error):
-    """Groq 429 用量限制：回傳建議等幾秒；不是 429 就回傳 None。"""
-    seen = set()
-    while error is not None and id(error) not in seen:
-        seen.add(id(error))
-        if getattr(error, "status_code", None) == 429:
+    """429 用量限制：回傳建議等幾秒；不是 429 就回傳 None。"""
+    for e in _chain(error):
+        if _status(e) == 429 or "RESOURCE_EXHAUSTED" in str(e):
             try:
-                return float(getattr(error, "response").headers.get("retry-after"))
+                return float(getattr(e, "response").headers.get("retry-after"))
             except Exception:
                 pass
-            m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", str(error))
+            m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", str(e))             # Groq
             if m:
                 return int(m.group(1) or 0) * 60 + float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+            m = re.search(r"retry in ([\d.]+)s|retryDelay['\": ]+(\d+)s", str(e))        # Gemini
+            if m:
+                return float(m.group(1) or m.group(2))
             return 20.0
-        error = error.__cause__ or error.__context__
     return None
 
 
 def chat(system, user, temperature=0.3, max_tokens=2500):
-    """max_tokens 會被 Groq 算進「每分鐘用量」的預估，設太大很容易撞到 8,000 的上限。"""
-    client, model = _session_client()
-    extra = {"reasoning_effort": "low"} if model == MODEL else {}       # 其他模型的參數在第 2 步（模型切換）逐一實測後再加
+    """max_tokens 會被 Groq 算進「每分鐘用量」的預估，設太大很容易撞到 8,000 的上限（其他家會自動放大，見檔案開頭）。"""
+    provider, name, key = _model_and_key()
+    call = CALLERS[provider]
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            r = client.chat.completions.create(
-                model=model, temperature=temperature, max_completion_tokens=max_tokens, **extra,
-                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+            text, inp, out = call(name, key, system, user, temperature, max_tokens)
+        except RuntimeError:
+            raise
         except Exception as exc:
             too_big = re.search(r"Request too large.*?Limit (\d+), Requested (\d+)", safe_error(exc))
-            if too_big and attempt < MAX_ATTEMPTS:          # 413：單次請求超過每分鐘上限 → 調低回覆上限再試
+            if too_big and attempt < MAX_ATTEMPTS:          # Groq 413：單次請求超過每分鐘上限 → 調低回覆上限再試
                 limit, requested = map(int, too_big.groups())
                 new_max = max_tokens - (requested - limit) - 300
                 if new_max >= 1200:
@@ -106,23 +211,21 @@ def chat(system, user, temperature=0.3, max_tokens=2500):
             wait = rate_limit_wait(exc)
             if attempt < MAX_ATTEMPTS and wait is not None and wait <= MAX_WAIT_SECONDS:
                 wait += 2 * attempt                    # 越後面的重試等越久，避免一直剛好撞到
-                print(f"（Groq 每分鐘用量到上限，等 {wait:.0f} 秒後重試）")
+                print(f"（{PROVIDER_NAMES[provider]} 每分鐘用量到上限，等 {wait:.0f} 秒後重試）")
                 time.sleep(wait)
                 continue
-            raise RuntimeError(friendly_error(exc)) from None
-        used = getattr(getattr(r, "usage", None), "total_tokens", 0) or 0
+            raise RuntimeError(friendly_error(exc, provider)) from None
         for bag in (USAGE, current().usage):                 # 全部合計（命令列批次用）＋這個使用者這次請求的用量
-            bag["calls"] += 1
-            bag["tokens"] += used
-        text = r.choices[0].message.content
+            for k, v in (("calls", 1), ("tokens", inp + out), ("input", inp), ("output", out)):
+                bag[k] = bag.get(k, 0) + v
         if isinstance(text, str) and text.strip():
             return text.strip()
         print("（模型這次沒有回傳文字，重試一次）")
     raise RuntimeError(f"模型連續 {MAX_ATTEMPTS} 次沒有回傳文字。")
 
 
-def friendly_error(exc):
-    """把 Groq 的英文錯誤轉成看得懂的中文；原始訊息附在最後（已遮蔽金鑰）。"""
+def friendly_error(exc, provider=None):
+    """把各家的英文錯誤轉成看得懂的中文；原始訊息附在最後（已遮蔽金鑰）。"""
     detail = safe_error(exc)
     m = re.search(r"tokens per day \(TPD\): Limit (\d+), Used (\d+), Requested (\d+).*?try again in ([\dhms.]+)", detail)
     if m:
@@ -133,11 +236,17 @@ def friendly_error(exc):
                 "建議過幾個小時或明天再試。")
     if "tokens per minute" in detail or "TPM" in detail:
         return "Groq 每分鐘的用量到上限了（每分鐘 8,000 tokens），等一分鐘再試一次。"
-    cfg = current().llm
-    name = {"groq": "Groq", "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "gemini": "Gemini"}.get(
-        cfg.provider if cfg else "groq", cfg.provider if cfg else "Groq")
-    if re.search(r"Error code: 401|invalid.api.key|incorrect api key|API key not valid|authentication", detail, re.I):
+    if provider is None:
+        cfg = current().llm
+        provider = cfg.provider if cfg else "groq"
+    name = PROVIDER_NAMES.get(provider, provider)
+    status = next((s for s in map(_status, _chain(exc)) if s), None)
+    if status in (401, 403) or re.search(r"invalid.api.key|incorrect api key|API key not valid|authentication", detail, re.I):
         return f"{name} 的 API key 不對或已經失效：請確認貼上的是完整的 key、選的模型和 key 是同一家。"
-    if re.search(r"Error code: 402|insufficient_quota|billing|credit", detail, re.I):
+    if status == 402 or re.search(r"insufficient_quota|billing|credit balance", detail, re.I):
         return f"{name} 帳戶的額度或付款設定有問題（餘額不足或還沒設定付款），請到 {name} 的網站確認。"
+    if status == 429 or "RESOURCE_EXHAUSTED" in detail:
+        return f"{name} 的用量到上限了（每分鐘或每天的額度），過一段時間再試，或換一個模型。"
+    if status == 404:
+        return f"{name} 找不到這個模型：可能已經下架，或你的帳號還不能用這個模型。"
     return f"{name} 呼叫失敗：\n" + detail

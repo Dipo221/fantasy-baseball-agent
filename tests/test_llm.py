@@ -1,0 +1,72 @@
+"""多家模型的呼叫層（不連網路：用模擬的錯誤物件和假的呼叫函式）。"""
+import pytest
+
+from fbb import llm
+from fbb.session import LLMConfig, Session, use
+
+
+class FakeError(Exception):
+    def __init__(self, msg, status_code=None, code=None):
+        super().__init__(msg)
+        if status_code is not None:
+            self.status_code = status_code
+        if code is not None:
+            self.code = code
+
+
+def test_status_from_each_sdk_shape():
+    assert llm._status(FakeError("x", status_code=401)) == 401            # openai／anthropic
+    assert llm._status(FakeError("x", code=429)) == 429                   # google-genai ClientError
+    assert llm._status(FakeError("Error code: 404 - not found")) == 404   # 只在訊息裡（AISuite 包過的）
+    assert llm._status(FakeError("沒有狀態碼")) is None
+
+
+def test_rate_limit_wait_gemini_and_groq():
+    assert llm.rate_limit_wait(FakeError("429 RESOURCE_EXHAUSTED. Please retry in 23.4s.", code=429)) == 23.4
+    assert llm.rate_limit_wait(FakeError("Rate limit. Please try again in 1m2.5s", status_code=429)) == 62.5
+    assert llm.rate_limit_wait(FakeError("bad request", status_code=400)) is None
+
+
+def test_friendly_errors():
+    assert "找不到這個模型" in llm.friendly_error(FakeError("model not found", status_code=404), "openai")
+    assert "API key 不對" in llm.friendly_error(FakeError("400 API key not valid", code=400), "gemini")
+    assert "用量到上限" in llm.friendly_error(FakeError("quota", code=429), "gemini")
+    assert "付款" in llm.friendly_error(FakeError("Your credit balance is too low", status_code=400), "anthropic")
+
+
+def test_depth_from_temperature():
+    assert llm._depth(0.0) == "low" and llm._depth(0.3) == "medium" and llm._depth(0.7) == "medium"
+
+
+def test_chat_routes_by_prefix_and_counts_usage(monkeypatch):
+    seen = {}
+
+    def fake_gemini(name, key, system, user, temperature, max_tokens):
+        seen.update(name=name, key=key)
+        return "好", 100, 40
+    monkeypatch.setitem(llm.CALLERS, "gemini", fake_gemini)
+    s = Session(llm=LLMConfig("gemini:gemini-3.8-flash", "AIza-test"))
+    with use(s):
+        assert llm.chat("s", "u") == "好"
+    assert seen == {"name": "gemini-3.8-flash", "key": "AIza-test"}
+    assert s.usage["input"] == 100 and s.usage["output"] == 40 and s.usage["tokens"] == 140
+
+
+def test_refusal_is_not_retried(monkeypatch):
+    calls = []
+
+    def refuse(*a):
+        calls.append(1)
+        raise RuntimeError("Claude 這次拒絕回答")
+    monkeypatch.setitem(llm.CALLERS, "anthropic", refuse)
+    with use(Session(llm=LLMConfig("anthropic:claude-opus-5-5", "sk-ant-test"))):
+        with pytest.raises(RuntimeError, match="拒絕"):
+            llm.chat("s", "u")
+    assert len(calls) == 1
+
+
+def test_bad_model_strings():
+    for model, msg in (("gpt-6.2-sol", "前綴"), ("mistral:large", "不支援")):
+        with use(Session(llm=LLMConfig(model, "k"))):
+            with pytest.raises(RuntimeError, match=msg):
+                llm.chat("s", "u")
