@@ -174,8 +174,15 @@ def safe_error(error):
     return "\n".join(lines)
 
 
+# 也是 429，但等一下不會好：沒有餘額（OpenAI credit_balance_exhausted／insufficient_quota）、Gemini 每日額度（quotaId 含 PerDay，美西午夜才重置）。
+# Groq 的每日額度是滾動回補（訊息是小寫 per day），等得到就照常等，所以不列進來。
+NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|exceeded your current quota|PerDay"
+
+
 def rate_limit_wait(error):
-    """429 用量限制：回傳建議等幾秒；不是 429 就回傳 None。"""
+    """429 用量限制：回傳建議等幾秒；不是 429（或等了也沒用）就回傳 None。"""
+    if any(re.search(NO_RETRY, str(e)) for e in _chain(error)):
+        return None
     for e in _chain(error):
         if _status(e) == 429 or "RESOURCE_EXHAUSTED" in str(e):
             try:
@@ -245,8 +252,10 @@ def friendly_error(exc, provider=None):
     status = next((s for s in map(_status, _chain(exc)) if s), None)
     if status in (401, 403) or re.search(r"invalid.api.key|incorrect api key|API key not valid|authentication", detail, re.I):
         return f"{name} 的 API key 不對或已經失效：請確認貼上的是完整的 key、選的模型和 key 是同一家。"
-    if status == 402 or re.search(r"insufficient_quota|billing|credit balance", detail, re.I):
+    if status == 402 or re.search(r"insufficient_quota|billing|credit.balance|no credits", detail, re.I):
         return f"{name} 帳戶的額度或付款設定有問題（餘額不足或還沒設定付款），請到 {name} 的網站確認。"
+    if "PerDay" in detail:
+        return f"{name} 今天的額度用完了：每天美西午夜重置（台灣時間冬天下午 4 點、夏天下午 3 點），之後再試，或換一個模型。"
     if status == 429 or "RESOURCE_EXHAUSTED" in detail:
         return f"{name} 的用量到上限了（每分鐘或每天的額度），過一段時間再試，或換一個模型。"
     if status == 404:

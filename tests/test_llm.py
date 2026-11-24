@@ -27,6 +27,27 @@ def test_rate_limit_wait_gemini_and_groq():
     assert llm.rate_limit_wait(FakeError("bad request", status_code=400)) is None
 
 
+def test_no_retry_when_waiting_wont_help(monkeypatch):
+    """OpenAI 沒餘額也是 429：以前會當成每分鐘限制、重試等了 134 秒才放棄（2026-11-24 實測）。Gemini 每日額度同理。"""
+    no_credit = FakeError("Error code: 429 - You have no credits remaining. Add credits ... /billing/", status_code=429)
+    gemini_day = FakeError("429 RESOURCE_EXHAUSTED. quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier. Please retry in 40s.", code=429)
+    assert llm.rate_limit_wait(no_credit) is None and llm.rate_limit_wait(gemini_day) is None
+    assert llm.rate_limit_wait(FakeError("Limit 200000, Used 199000 tokens per day (TPD). Please try again in 30s", status_code=429)) == 30
+    assert "付款" in llm.friendly_error(no_credit, "openai")
+    assert "今天的額度用完" in llm.friendly_error(gemini_day, "gemini")
+    calls = []
+
+    def broke(*a):
+        calls.append(1)
+        raise no_credit
+    monkeypatch.setitem(llm.CALLERS, "openai", broke)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: pytest.fail("不該等待重試"))
+    with use(Session(llm=LLMConfig("openai:gpt-6-luna", "sk-test"))):
+        with pytest.raises(RuntimeError, match="付款"):
+            llm.chat("s", "u")
+    assert len(calls) == 1
+
+
 def test_friendly_errors():
     assert "找不到這個模型" in llm.friendly_error(FakeError("model not found", status_code=404), "openai")
     assert "API key 不對" in llm.friendly_error(FakeError("400 API key not valid", code=400), "gemini")
