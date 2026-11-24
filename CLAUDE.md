@@ -287,7 +287,7 @@ python -m venv .venv
 - `app_league.py`：在 Space 上開站前載入 RAG 向量模型（ZeroGPU 要在 launch 前）；`blocked_paths` 擋掉 fbb、data、cache_raw、app_league.py、戰報原始檔的直接下載。
 - 本機模擬（只用要上傳的檔案、從複製出來的資料夾執行）：未登入 API 401、錯密碼 400、登入後直接下載程式／資料 403；排名、動畫、運氣、戰報、選秀、公用額度問答都正常；紀錄沒有 key。
 
-④ 其他隊戰報（2026-11-24 進行中）：
+④ 其他隊戰報（✅ 2026-11-24 完成）：
 - `fbb/recap.py` v16：`write_recap(..., neutral=False, style="news")`。
   - **中立視角**：事實以主隊為 team_a，`neutral_view` 把欄位改成 team_a／team_b、「我方／對手」換成隊名、每天局勢的主詞改成領先的那隊（`neutral_situation`）；
     核對時 `to_team_view` 把兩隊隊名換回我方／對手（含拿掉表情符號的寫法）沿用全部 `program_checks`，意見再 `from_team_view` 換回隊名；
@@ -300,7 +300,9 @@ python -m venv .venv
 - 網站戰報分頁：週次 → 對戰（你那場排第一）→ 視角（中立／兩隊，**值固定 neutral／a／b**，Gradio 只認一開始的選項）→ 風格 → 版本（多於一個才顯示）；
   對戰、版本選單 `allow_custom_value`；使用者操作用 `.input`、程式連動用 `.then`（避免連環觸發）。產生按鈕＋署名放最下面（不藏在摺疊區）。
 - `scripts/run_league_recaps.py`：批次產生中立戰報（全季 149 場，已有的跳過、可續跑、`--workers 3`）；`deploy_space.py` 會把 `league_recaps/` 只新增不刪除地上傳。
-- **待使用者決定**：147 篇中立體育新聞要用哪個模型批次產生（3.8 Flash 約 US$4.4，會吃掉大部分每月支出上限）。
+- ✅ **使用者決定（11-24）：三種風格都可以；剩下的戰報不批次產生，給要看的人自己按「產生這篇戰報」**（`run_league_recaps.py` 留著備用）。
+  線上目前有 5 篇（中立第 16、20、25 週＋第 25 週熱血、Merrill 吐槽第 9 週）＋早期 Merrill 視角 25 篇。
+  程式修正：「倒扣 -42.5 分」負號重複由 `postprocess` 拿掉。試寫看到但沒處理的：偶爾漏字（「週 MVP」少了 MVP）、加一點事實外的描述（「王牌左投」）。
 
 ## 聯盟版規劃（2026-11-14 討論）
 

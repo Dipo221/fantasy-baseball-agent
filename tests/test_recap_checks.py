@@ -317,3 +317,10 @@ def test_roast_style_must_not_insult_people(w16):
     assert insult_errors("這隊真是廢物。")
     p = writer_prompt(neutral=True, style="roast")
     assert STYLES["roast"][1] in p and "不要用「我方」「對手」" in p and "用「我方」稱呼 my_team" not in p
+
+
+def test_double_negative_deduction_is_fixed(w16):
+    """試寫時出現「合計倒扣 -42.5 分」：扣就已經是負的，負號重複由程式拿掉。"""
+    from fbb.recap import postprocess
+    assert postprocess("負分出賽 19 次、合計倒扣 -42.5 分，被扣 - 13.5 分。", w16) == "負分出賽 19 次、合計倒扣 42.5 分，被扣 13.5 分。"
+    assert postprocess("單日 -9.0 分最慘。", w16) == "單日 -9.0 分最慘。"           # 一般的負分不動

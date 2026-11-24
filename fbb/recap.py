@@ -823,6 +823,7 @@ def postprocess(draft, facts, neutral=False):
         draft = draft.replace(f"「{n}」", n)
     draft = re.sub(r"「(領先擴大|領先縮小|落後擴大|落後縮小|取得領先|開始落後|被反超|反超|追平|平手)」", r"\1", draft)
     draft, _ = fix_names(draft, facts)
+    draft = re.sub(r"(倒扣|扣了|扣掉|被扣|扣除|共扣)\s*-\s*(?=\d)", r"\1 ", draft)   # 「倒扣 -42.5 分」負號重複
     benches = facts["bench_points_not_counted"]["items"] + (facts["opp_bench_points_not_counted"]["items"] if neutral else [])
     if not benches:                                                # 沒有板凳分數：提到板凳的段落整段刪掉
         paras = re.split(r"\n\s*\n", draft)
