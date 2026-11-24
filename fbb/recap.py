@@ -16,7 +16,7 @@ from opencc import OpenCC
 from . import llm
 from .constants import GAMES
 
-RECAP_VERSION = "v15"          # 改了戰報流程或檢查就加一號；批次程式會重跑舊版本產生的週
+RECAP_VERSION = "v16"          # v16：中立視角、風格選項（聯盟版）；「對手領先擴大」這種主詞是對手的寫法不再誤報          # 改了戰報流程或檢查就加一號；批次程式會重跑舊版本產生的週
 WEEKDAY = "一二三四五六日"
 _s2tw = OpenCC("s2tw")
 
@@ -80,6 +80,14 @@ def situation(prev, cum):
     return f"{side}{trend}：從{side} {f(prev)} 分變成{side} {f(cum)} 分"
 
 
+def neutral_situation(prev, cum, team_a, team_b):
+    """中立視角的當天局勢：主詞寫領先的那一隊（prev、cum 仍是 team_a − team_b）。例：「hong 領先擴大：從領先 30 分變成領先 89 分」。"""
+    if cum == 0:
+        return "兩隊追平" if prev else "兩隊平手"
+    lead, sign = (team_a, 1) if cum > 0 else (team_b, -1)
+    return f"{lead} {situation(prev * sign, cum * sign)}"
+
+
 def stage_of(season, week, match):
     """例行賽／季後賽哪一輪。最後一週用雙方最終名次判斷是第幾名決定戰（例如第 3、4 名 → 季軍戰）。"""
     if week <= season.league["regular_season_weeks"]:
@@ -113,7 +121,7 @@ def build_facts(season, week, tid):
         raise ValueError(f"第 {week} 週 {season.team_name(tid)} 輪空，沒有對手，不寫戰報。")
     sps = [sp for sp in season.weeks[week]["scoring_periods"] if sp in season.days]
     rows, cum, per_player = [], 0.0, {tid: {}, opp: {}}
-    big, bench, negative, player_days = [], [], [], []
+    big, bench, bench_opp, negative, player_days = [], [], [], [], []
     for i, sp in enumerate(sps, 1):
         label = day_label(i, season.days[sp]["date"])
         pts, tops = {}, {}
@@ -136,9 +144,9 @@ def build_facts(season, week, tid):
                 if r["points"] <= -5:
                     negative.append({"team": side, "day": label, "name": r["name"], "points": r["points"],
                                      "line": stat_line(r["stats"])})
-            if t == tid:
-                bench += [{"day": label, "name": r["name"], "points": r["points"], "line": stat_line(r["stats"])}
-                          for r in ros if not r["starter"] and r["points"] > 0]
+            (bench if t == tid else bench_opp).extend(
+                {"day": label, "name": r["name"], "points": r["points"], "line": stat_line(r["stats"])}
+                for r in ros if not r["starter"] and r["points"] > 0)
         prev, cum = cum, round(cum + pts[tid] - pts[opp], 1)
         best_both = max((tops[t] for t in (tid, opp) if tops[t]), key=lambda r: r["points"], default=None)
         rows.append({"day": label, "my_points": pts[tid], "opp_points": pts[opp],
@@ -194,6 +202,7 @@ def build_facts(season, week, tid):
         "single_day_at_least_20_points": big,
         "single_day_minus_5_or_worse": negative,
         "bench_points_not_counted": {"total": round(sum(b["points"] for b in bench), 1), "items": bench},
+        "opp_bench_points_not_counted": {"total": round(sum(b["points"] for b in bench_opp), 1), "items": bench_opp},
         "roster_names": sorted({r["name"] for sp in sps for t in (tid, opp) for r in season.roster(sp, t)}),
         "player_week_points": {p["name"]: p["points"] for t in (tid, opp) for p in weekly[t]},
     }
@@ -296,6 +305,14 @@ def _official(match, tid, my_total, opp_total):
 
 
 # ---------- 2. LLM：寫手與查核 ----------
+# 風格（聯盟版可以選）：(顯示名稱, 寫手的語氣規則)。數字、檢查都一樣，只換語氣。
+STYLES = {
+    "news": ("體育新聞", "用第三人稱的體育記者口吻，像新聞稿一樣有起伏。"),
+    "broadcast": ("熱血轉播", "用球評實況轉播的口吻：熱血、節奏快、有現場感，可以用驚嘆句；但每個數字都照事實，不要誇大成事實沒有的紀錄。"),
+    "roast": ("輕鬆吐槽", "用輕鬆幽默、愛吐槽的口吻。只酸數據不酸人：可以笑三振、笑投手被打爆的成績，"
+                       "但不要嘲笑或貶低玩家本人、隊名，不用粗話或人身攻擊。"),
+}
+
 WRITER = """你是台灣的運動記者，替一個 Fantasy Baseball（H2H 積分制）聯盟寫每週對戰戰報，讀者是聯盟裡的玩家。
 下一則訊息是 Python 整理好的事實（JSON），其中 rules 是聯盟規則，一定要遵守。寫作規則：
 1. 比分、分差、日期、球員、成績只能用事實裡有的；不要自己加總、相減或換算出新的數字。需要合計時，只能用事實裡已經算好的欄位。
@@ -310,6 +327,23 @@ WRITER = """你是台灣的運動記者，替一個 Fantasy Baseball（H2H 積�
    說「全場最高」只能用 best_player_both_teams。
 6. 不要寫出 JSON 的英文欄位名稱；不要加入事實沒有的評論（例如「本週唯一」）。用第三人稱的記者口吻。
 7. 使用台灣繁體中文。不用表格、不用 LaTeX。"""
+
+NEUTRAL_RULES = ("3. 立場中立：兩隊都用隊名稱呼（team_a、team_b 的完整隊名），不要用「我方」「對手」，不偏向任何一隊，兩隊的表現都要寫到。"
+                 "提到某一天時照 day 欄位寫（例如「第 3 天（9/9 週三）」），不要自己換算日期。",
+                 "最後一段寫「板凳上的遺憾」（兩隊的 bench_points_not_counted），兩隊都沒有內容就不要寫這段。兩隊隊名都要照 team_a、team_b 完整寫出至少一次。")
+
+
+def writer_prompt(neutral=False, style="news"):
+    """寫手的 system prompt：預設（隊伍視角、體育新聞）就是 WRITER 原文；中立視角換掉稱呼規則，風格換掉語氣規則。"""
+    p = WRITER
+    if neutral:
+        p = p.replace("3. 用「我方」稱呼 my_team，用隊名稱呼對手。提到某一天時照 day 欄位寫（例如「第 3 天（9/9 週三）」），不要自己換算日期。",
+                      NEUTRAL_RULES[0])
+        p = p.replace("最後一段寫「板凳上的遺憾」，bench_points_not_counted 沒有內容就不要寫這段。對手隊名照 opponent 完整寫出。",
+                      NEUTRAL_RULES[1])
+    if style != "news":
+        p = p.replace("用第三人稱的記者口吻。", STYLES[style][1])
+    return p
 
 CHECKER = """你是戰報的查核編輯。對照事實 JSON（含 rules 聯盟規則），逐句檢查戰報：
 - 比分、分差、日期、球員名字、成績、誰贏誰輸、誰領先，有沒有和事實不符？
@@ -382,7 +416,7 @@ def sentences_with_days(text):
     return out
 
 
-def lead_claim_errors(text, facts):
+def lead_claim_errors(text, facts, neutral=False):
     """程式核對「誰領先」：句子裡同時有「翻盤／逆轉／反超…」和「第 N 天」時，那天結束後領先的一方必須真的換人。"""
     leaders = ["平手"] + [d["leader_after_day"] for d in facts["daily"]]
     errors = []
@@ -401,13 +435,27 @@ def lead_claim_errors(text, facts):
         used = sorted({w for sn in sentences(text) for w in lead_words_in(sn)})
         if used:
             errors.append(f"本週沒有任何一天換人領先，不能用「{'、'.join(used)}」（標題也一樣）")
-    # 「領先擴大／落後縮小」要和當天的 situation 一致
+    # 「領先擴大／落後縮小」要和當天的 situation 一致。situation 是我方的角度：
+    # 同一個子句裡主詞是「對手」（「對手領先擴大」＝我方落後擴大）就反過來比；子句沒有主詞時，
+    # 隊伍視角照慣例當成我方；中立視角分不出是哪隊，兩個方向都算對（擴大／縮小還是要對）。
+    # （只看同一個子句：「我方僅得 3 分，對手輕取 57.5 分，…，最終落後擴大」的主詞是我方，不能看到前面的「對手」就反過來）
     for sent, nums in sentences_with_days(text):
         days = [n for n in nums if 1 <= n <= len(facts["daily"])]
         for w in TREND_WORDS:
-            if w in sent and days and not any(facts["daily"][n - 1]["situation"].startswith(w) for n in days):
-                errors.append(f"「{sent}」說「{w}」，但第 {days[-1]} 天的局勢是：{facts['daily'][days[-1] - 1]['situation']}")
+            for m in re.finditer(w, sent):
+                clause = re.split(r"[，,、；;：:]", sent[:m.start()])[-1]
+                if clause.rfind("對手") > clause.rfind("我方"):
+                    wants = {TREND_FLIP[w]}
+                elif "我方" in clause or not neutral:
+                    wants = {w}
+                else:
+                    wants = {w, TREND_FLIP[w]}
+                if days and not any(facts["daily"][n - 1]["situation"].startswith(x) for n in days for x in wants):
+                    errors.append(f"「{sent}」說「{w}」，但第 {days[-1]} 天的局勢是：{facts['daily'][days[-1] - 1]['situation']}")
     return errors
+
+
+TREND_FLIP = {"領先擴大": "落後擴大", "落後擴大": "領先擴大", "領先縮小": "落後縮小", "落後縮小": "領先縮小"}
 
 
 FROM_TO_RE = re.compile(r"從\D{0,6}?(\d+(?:\.\d+)?)\s*分\D{0,10}?(?:縮|擴|變|推|拉|升|降|追|回)\D{0,8}?(\d+(?:\.\d+)?)\s*分")
@@ -438,7 +486,8 @@ def allowed_totals(facts, group_only=False):
     """Python 已經算好的「總和」。group_only=True 時只算團隊／多人的總和（比分、負分總計、四人合計…），
     不包括單一球員的累計（例如某人整週三振被扣 13.5 分），避免「兩人合計 13.5」剛好借用到別人的數字。"""
     vals = {facts["final_score"]["my"], facts["final_score"]["opp"], abs(facts["final_score"]["margin"]),
-            facts["final_day"]["my_top_combined"]["points"], facts["bench_points_not_counted"]["total"]}
+            facts["final_day"]["my_top_combined"]["points"], facts["bench_points_not_counted"]["total"],
+            facts.get("opp_bench_points_not_counted", {}).get("total", 0)}
     for d in facts["daily"]:
         vals |= {d["my_points"], d["opp_points"], abs(d["cumulative_margin"])}   # 單日分差是「差距」不是「合計」，不列入
     for side in ("我方", "對手"):
@@ -642,13 +691,22 @@ def unknown_name_errors(text, facts):
             if c not in known and not any(c in k for k in known)]
 
 
-def program_checks(text, facts):
+INSULT_RE = re.compile(r"白癡|白痴|智障|廢物|垃圾隊|爛隊|笨蛋|蠢|腦殘|去死|滾|菜雞|雜魚")
+
+
+def insult_errors(text):
+    """吐槽風格也只能酸數據、不能酸人：出現罵人的字就要改。"""
+    return [f"「{sn}」有罵人的字（{m.group()}），只能吐槽數據，不能貶低玩家或隊伍" for sn in sentences(text)
+            if (m := INSULT_RE.search(sn))]
+
+
+def program_checks(text, facts, neutral=False):
     text = clean(text)
     notes = []
     for x in numbers_not_in_facts(text, facts):
         where = next((sn for sn in sentences(text) if x in numbers_not_in_facts(sn, facts)), "")
         notes.append(f"「{where}」裡的數字 {x:g} 不在事實裡（可能是自己加總或配錯人），請改用事實裡的數字或刪掉這句")
-    notes += lead_claim_errors(text, facts)
+    notes += lead_claim_errors(text, facts, neutral)
     notes += best_player_errors(text, facts)
     notes += superlative_errors(text, facts)
     notes += week_high_errors(text, facts)
@@ -660,7 +718,57 @@ def program_checks(text, facts):
     notes += team_name_errors(text, facts)
     notes += coverage_errors(text, facts)
     notes += [f"不要出現程式欄位名稱「{f}」，改用中文描述" for f in field_names_in(text)]
+    notes += insult_errors(text)
     return notes
+
+
+# ---------- 中立視角：寫手看的是兩隊隊名；核對時把隊名換回我方／對手，沿用上面所有的程式核對 ----------
+EMOJI_RE = re.compile(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]")
+
+
+def _name_forms(name):
+    """隊名的寫法：原名、拿掉表情符號（寫手常省略「🚧in TSGH」的🚧）。長的先換。"""
+    return sorted({name, EMOJI_RE.sub("", name).strip()} - {""}, key=len, reverse=True)
+
+
+def to_team_view(text, facts):
+    """中立戰報 → 我方（team_a）／對手（team_b）的寫法，給既有的程式核對用。"""
+    for name, word in ((facts["my_team"], "我方"), (facts["opponent"], "對手")):
+        for form in _name_forms(name):
+            text = re.sub(rf"(?<![A-Za-z0-9]){re.escape(form)}(?![A-Za-z0-9])", word, text)
+    return text
+
+
+def from_team_view(note, facts):
+    """核對意見 → 換回兩隊隊名，給中立視角的寫手修改。"""
+    return note.replace("我方", facts["my_team"]).replace("對手", facts["opponent"])
+
+
+def neutral_checks(text, facts):
+    text = clean(text)
+    notes = [from_team_view(n, facts) for n in program_checks(to_team_view(text, facts), facts, neutral=True)
+             if not n.startswith("對手隊名要完整寫出")]          # 換成「對手」後一定找不到隊名，改成下面兩隊都檢查
+    strip = lambda t: re.sub(r"\s", "", EMOJI_RE.sub("", t))
+    notes += [f"兩隊隊名都要完整寫出至少一次：「{n}」" for n in (facts["my_team"], facts["opponent"]) if strip(n) not in strip(text)]
+    if "我方" in text:
+        notes.append("中立視角不要用「我方」，兩隊都用隊名稱呼")
+    return notes
+
+
+def neutral_view(facts):
+    """中立視角寫手看的事實（JSON 字串）：欄位改成 team_a／team_b，「我方／對手」換成隊名，局勢的主詞改成領先的那一隊。"""
+    a, b = facts["my_team"], facts["opponent"]
+    v = llm_view(facts, neutral=True)
+    cum = [0.0] + [d["cumulative_margin"] for d in facts["daily"]]
+    v["daily"] = [{**d, "situation": neutral_situation(cum[i], cum[i + 1], a, b)} for i, d in enumerate(v["daily"])]
+    v["largest_lead_by_team"] = {a: v.pop("largest_lead"), b: v.pop("largest_deficit")}
+    v["rules"] = [r.replace("situation 是 Python 判斷好的當天局勢", "situation 是 Python 判斷好的當天局勢（主詞是當天結束後領先的隊伍）")
+                  for r in v["rules"]]
+    s = json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+    for old, new in (("my_team", "team_a"), ("days_opp_won", "days_team_b_won"), ('"bench_points_not_counted"', '"team_a_bench_points_not_counted"'),
+                     ('"my_', '"team_a_'), ('"opp_', '"team_b_'), ('"my"', '"team_a"'), ('"opp"', '"team_b"'), ('"opponent"', '"team_b"')):
+        s = s.replace(old, new)
+    return s.replace("我方", a).replace("對手", b)
 
 
 def verify_checker(check, draft, facts):
@@ -683,11 +791,12 @@ def parse_json(text):
         return None
 
 
-def llm_view(facts):
-    """送給 LLM 的精簡版事實：拿掉只有程式核對才用得到的欄位、和別處重複的資料，省 token。"""
+def llm_view(facts, neutral=False):
+    """送給 LLM 的精簡版事實：拿掉只有程式核對才用得到的欄位、和別處重複的資料，省 token。
+    隊伍視角照舊只送我方的板凳（板凳段落寫的是我方的遺憾）；中立視角兩隊都送。"""
     v = {k: x for k, x in facts.items()
          if k not in ("single_day_minus_5_or_worse", "single_day_at_least_20_points", "roster_names",
-                       "player_week_points")}
+                       "player_week_points") + (() if neutral else ("opp_bench_points_not_counted",))}
     v["daily"] = [{k: x for k, x in d.items() if k not in ("leader_after_day",)} | 
                   {"best_player_both_teams": d["best_player_both_teams"] and d["best_player_both_teams"]["name"]}
                   for d in facts["daily"]]
@@ -704,14 +813,18 @@ def llm_view(facts):
     return v
 
 
-def postprocess(draft, facts):
+def postprocess(draft, facts, neutral=False):
     """每次 LLM 寫完都先做的程式處理：清特殊空白、沒有板凳分數就刪掉板凳段落。"""
     draft = clean(draft)
-    for d in facts["daily"]:                                       # 局勢標籤被加引號照抄：拿掉引號
+    cum = [0.0] + [d["cumulative_margin"] for d in facts["daily"]]
+    for i, d in enumerate(facts["daily"]):                         # 局勢標籤被加引號照抄：拿掉引號
         draft = draft.replace(f"「{d['situation']}」", d["situation"])
+        n = neutral_situation(cum[i], cum[i + 1], facts["my_team"], facts["opponent"])
+        draft = draft.replace(f"「{n}」", n)
     draft = re.sub(r"「(領先擴大|領先縮小|落後擴大|落後縮小|取得領先|開始落後|被反超|反超|追平|平手)」", r"\1", draft)
     draft, _ = fix_names(draft, facts)
-    if not facts["bench_points_not_counted"]["items"]:            # 沒有板凳分數：提到板凳的段落整段刪掉
+    benches = facts["bench_points_not_counted"]["items"] + (facts["opp_bench_points_not_counted"]["items"] if neutral else [])
+    if not benches:                                                # 沒有板凳分數：提到板凳的段落整段刪掉
         paras = re.split(r"\n\s*\n", draft)
         keep = []
         for i, para in enumerate(paras):
@@ -738,19 +851,24 @@ def drop_unsupported_sentences(text, facts):
     return re.sub(r"[ \t]+\n", "\n", text).strip(), removed
 
 
-def write_recap(season, week, tid, max_program_fixes=2, log=print):
-    """寫手 → 程式核對＋LLM 查核（只做一次）→ 修改 → 之後只用程式核對（不花 token），還有問題才再改。"""
+def write_recap(season, week, tid, max_program_fixes=2, log=print, neutral=False, style="news"):
+    """寫手 → 程式核對＋LLM 查核（只做一次）→ 修改 → 之後只用程式核對（不花 token），還有問題才再改。
+    neutral=True：中立視角（tid 只是決定事實裡哪隊是 team_a）；style：STYLES 的 key（體育新聞／熱血轉播／輕鬆吐槽）。"""
     facts = build_facts(season, week, tid)
-    facts_json = json.dumps(llm_view(facts), ensure_ascii=False, separators=(",", ":"))
+    facts_json = neutral_view(facts) if neutral else json.dumps(llm_view(facts), ensure_ascii=False, separators=(",", ":"))
+    writer = writer_prompt(neutral, style)
+    revise_prompt = writer + "\n8. 這是修改稿：只改正下面列出的問題，其餘保持原樣。"
+    checks = (lambda t: neutral_checks(t, facts)) if neutral else (lambda t: program_checks(t, facts))
+    post = lambda d: postprocess(d, facts, neutral)
     from .session import current
     usage = current().usage
     start = dict(usage)
     history = []
-    revise = lambda draft, notes: postprocess(llm.chat(
-        REVISE, f"事實：\n{facts_json}\n\n原稿：\n{draft}\n\n要改的地方：\n" + "\n".join(notes), temperature=0.3), facts)
+    revise = lambda draft, notes: post(llm.chat(
+        revise_prompt, f"事實：\n{facts_json}\n\n原稿：\n{draft}\n\n要改的地方：\n" + "\n".join(notes), temperature=0.3))
 
-    draft = postprocess(llm.chat(WRITER, facts_json, temperature=0.7), facts)
-    py_notes = program_checks(draft, facts)
+    draft = post(llm.chat(writer, facts_json, temperature=0.7))
+    py_notes = checks(draft)
     raw = llm.chat(CHECKER, f"事實：\n{facts_json}\n\n戰報：\n{draft}\n\n程式核對已發現的問題：{py_notes or '無'}", 0.0)
     kept, dropped = verify_checker(parse_json(raw) or {"ok": False, "problems": []}, draft, facts)
     history.append({"step": "程式核對＋LLM 查核", "draft": draft, "program_notes": py_notes, "problems": kept, "dropped": dropped})
@@ -758,17 +876,21 @@ def write_recap(season, week, tid, max_program_fixes=2, log=print):
     if py_notes or kept:
         draft = revise(draft, py_notes + [f"「{p.get('quote', '')}」：{p.get('issue', '')} → {p.get('fix', '')}" for p in kept])
         for n in range(1, max_program_fixes + 1):
-            py_notes = program_checks(draft, facts)
+            py_notes = checks(draft)
             history.append({"step": f"修改後程式核對 {n}", "draft": draft, "program_notes": py_notes})
             log(f"修改後程式核對 {n}：{len(py_notes)} 條")
             if not py_notes or n == max_program_fixes:
                 break
             draft = revise(draft, py_notes)
     draft, removed = drop_unsupported_sentences(draft, facts)
+    insults = [sn for sn in sentences(draft) if INSULT_RE.search(sn)]       # 改了還在罵人：程式直接刪句
+    for sn in insults:
+        draft = draft.replace(sn, "", 1)
+    removed += insults
     if removed:
         history.append({"step": "最後防線：程式刪掉含有編造數字的句子", "removed": removed})
         log(f"最後防線：程式刪掉 {len(removed)} 句含有事實外數字的句子")
     final = clean(to_traditional(draft))                             # 簡轉繁、統一特殊空白
-    return {"version": RECAP_VERSION, "facts": facts, "final": final,
-            "final_program_notes": program_checks(final, facts), "history": history,
+    return {"version": RECAP_VERSION, "facts": facts, "final": final, "perspective": "neutral" if neutral else tid,
+            "style": style, "final_program_notes": checks(final), "history": history,
             "calls": usage["calls"] - start["calls"], "tokens": usage["tokens"] - start["tokens"]}

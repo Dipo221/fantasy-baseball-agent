@@ -58,7 +58,7 @@ def no_emoji(name):
 
 
 @figure
-def matchup_chart(facts, path=None):
+def matchup_chart(facts, path=None, neutral=False):
     use_cjk_font()
     facts = {**facts, "my_team": no_emoji(facts["my_team"]), "opponent": no_emoji(facts["opponent"])}
     rows = facts["daily"]
@@ -66,7 +66,7 @@ def matchup_chart(facts, path=None):
     labels = [r["day"].replace("（", "\n").replace("）", "").replace("第 ", "第").replace(" 天", "天") for r in rows]
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(11, 8), sharex=True, gridspec_kw={"height_ratios": [1, 1.1]})
     w = 0.38
-    b1 = a1.bar([i - w / 2 for i in x], [r["my_points"] for r in rows], w, color=ME, label=f"{facts['my_team']}（我方）")
+    b1 = a1.bar([i - w / 2 for i in x], [r["my_points"] for r in rows], w, color=ME, label=facts['my_team'] if neutral else f"{facts['my_team']}（我方）")
     b2 = a1.bar([i + w / 2 for i in x], [r["opp_points"] for r in rows], w, color=OPP, label=facts["opponent"])
     for bars in (b1, b2):
         a1.bar_label(bars, labels=[fmt(b.get_height()) for b in bars], fontsize=9, padding=2)
@@ -85,7 +85,7 @@ def matchup_chart(facts, path=None):
                     xytext=(0, 10 if c >= 0 else -18), ha="center", fontsize=10,
                     fontweight="bold" if i == len(cum) - 1 else None)
     a2.set_ylim(-span * 1.35, span * 1.35)
-    a2.set_ylabel("累計分差（我方 − 對手）")
+    a2.set_ylabel(f"累計分差（{facts['my_team']} − {facts['opponent']}）" if neutral else "累計分差（我方 − 對手）")
     a2.set_xticks(list(x), labels, fontsize=9)
     for a in (a1, a2):
         a.spines[["top", "right"]].set_visible(False)

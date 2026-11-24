@@ -263,3 +263,57 @@ def test_v15_false_alarms():
     t14 = ("局勢的關鍵轉折點出現在第 4 天被反超之後，隨後第 5 天與第 6 天持續擴大劣勢。"
            "第 7 天 Joe Ryan 與 Emerson Hancock 聯手追分，雖未翻盤，仍留下亮點。")
     assert not any("反超" in n or "翻盤" in n for n in program_checks(t14, w14))
+
+
+# ---------- 聯盟版：中立視角、風格（v16） ----------
+def test_neutral_situation_subject_is_the_leader():
+    from fbb.recap import neutral_situation
+    assert neutral_situation(-30, -89, "A", "B") == "B 領先擴大：從領先 30 分變成領先 89 分"
+    assert neutral_situation(5, -10, "A", "B") == "B 反超：從落後 5 分變成領先 10 分"
+    assert neutral_situation(10, 4, "A", "B") == "A 領先縮小：從領先 10 分變成領先 4 分"
+    assert neutral_situation(-29.5, 0, "A", "B") == "兩隊追平"
+
+
+def test_neutral_view_has_no_side_words(w16):
+    import json
+    import re
+    from fbb.recap import neutral_view
+    s = neutral_view(w16)
+    v = json.loads(s)
+    assert "我方" not in s and "對手" not in s
+    assert not re.findall(r'"(my_\w+|opp_\w+|my|opp|opponent)"', s)
+    assert v["team_a"] == w16["my_team"] and v["team_b"] == w16["opponent"]
+    assert v["daily"][1]["situation"].startswith(w16["opponent"] + " 領先擴大")
+
+
+def test_trend_subject_same_clause_only(w16):
+    """第 16 週第 2 天：我方落後擴大 30 → 89。「對手領先擴大」是對的；前面幾個子句外的「對手」不算主詞（舊戰報第 13 週誤報過）。"""
+    from fbb.recap import lead_claim_errors, to_team_view
+    ok = ["第 2 天（7/21 週二）對手領先擴大到 89 分。", "第 2 天（7/21 週二）對手狂轟，我方落後擴大至 89 分。",
+          "第 2 天（7/21 週二）我方僅得 16.5 分，對手攻下 105.5 分，最終落後擴大至 89 分。"]
+    assert all(not lead_claim_errors(t, w16) for t in ok)
+    assert lead_claim_errors("第 2 天（7/21 週二）領先縮小到 89 分。", w16)
+    b = w16["opponent"]
+    assert not lead_claim_errors(to_team_view(f"第 2 天（7/21 週二）{b} 領先擴大，差距來到 89 分。", w16), w16, neutral=True)
+    assert lead_claim_errors(to_team_view(f"第 2 天（7/21 週二）{b} 落後擴大至 89 分。", w16), w16, neutral=True)
+
+
+def test_team_names_with_emoji_round_trip():
+    from fbb.recap import from_team_view, to_team_view
+    f = build_facts(load_season(), 24, 2)                    # 對手是「🚧in TSGH」，寫手常省略表情符號
+    assert to_team_view(f"in TSGH 與 {f['opponent']} 都是 Merrill Madness 的對手", f) == "對手 與 對手 都是 我方 的對手"
+    assert from_team_view("我方贏了對手", f) == f"Merrill Madness贏了{f['opponent']}"
+
+
+def test_neutral_checks_need_both_names_and_no_my_side(w16):
+    from fbb.recap import neutral_checks
+    notes = neutral_checks("我方本週表現不錯，最終 303.5 : 303.5 平手。", w16)
+    assert any("不要用「我方」" in n for n in notes) and sum("兩隊隊名都要完整寫出" in n for n in notes) == 2
+
+
+def test_roast_style_must_not_insult_people(w16):
+    from fbb.recap import STYLES, insult_errors, writer_prompt
+    assert insult_errors("Aranda 整週被三振 11 次，三振被扣 16.5 分，手感冰冷。") == []
+    assert insult_errors("這隊真是廢物。")
+    p = writer_prompt(neutral=True, style="roast")
+    assert STYLES["roast"][1] in p and "不要用「我方」「對手」" in p and "用「我方」稱呼 my_team" not in p
