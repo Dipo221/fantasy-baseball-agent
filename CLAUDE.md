@@ -262,6 +262,17 @@ python -m venv .venv
   - `app_league.py`：key 留空 → 公用額度（AI 設定裡寫明順序、上限、「免費方案的內容可能被拿去改進產品」）；戰報按鈕改「產生這隊視角的戰報」。
   - 實測（本機，三把 key 用環境變數傳入）：key 留空問「聯盟分數最高的後援投手」→ Gemini 3.8 Flash 回答、次數扣 1、伺服器紀錄沒有 key。測試共 147 項。
   - AI Studio 每月支出上限：Spend 分頁 → Monthly spend cap（帳單資料最多延遲約 10 分鐘，可能小超）。
+  - 11-24 使用者：**不限制每隊，只限制全聯盟每天次數**（`Quota(total)`，預設 60）。
+
+③ 上線（2026-11-24 準備中，**還沒上傳**；使用者 HF 帳號 `Dipo221`，token 在 `.hf_key`（fine-grained，自己 namespace 的 repo.write））：
+- 架構：**公開 Space `Dipo221/fantasy-baseball-league` 只放 `deploy/space/`**（README 設定、`app.py` 啟動檔、CPU 版 torch 的 requirements、`packages.txt` 中文字型 fonts-noto-cjk）；
+  **程式＋聯盟資料放私人 Dataset `Dipo221/fantasy-baseball-league-data`**（GitHub repo 是私人的、程式註解有隊名，公開 Space 的檔案任何人都能下載），
+  `app.py` 啟動時用 Secrets 的 `HF_TOKEN` 下載到 `private/` 再執行 `app_league.py`。
+- `scripts/deploy_space.py`：預設只列清單（68 個檔案、約 30 MB：app_league.py、fbb/*.py、data/season2026、data/glossary、2026 Statcast CSV、25 篇預先產生的戰報 json、12 隊排名動畫）；
+  上傳前檢查檔案裡沒有任何 key 或 ESPN cookie 值；`--go` 才建立／上傳、設定 Secrets（HF_TOKEN、三把公用 key、`.league_password`）與 Variables（DATA_REPO、SHARED_TOTAL_DAILY）。
+- `scripts/make_animations.py`：預先產生 12 隊排名動畫（一隊約 28 秒、3 MB）。
+- `app_league.py`：在 Space 上背景預先載入 RAG 向量模型；`blocked_paths` 擋掉 fbb、data、cache_raw、app_league.py、戰報原始檔的直接下載。
+- 本機模擬（只用要上傳的檔案、從複製出來的資料夾執行）：未登入 API 401、錯密碼 400、登入後直接下載程式／資料 403；排名、動畫、運氣、戰報、選秀、公用額度問答都正常；紀錄沒有 key。
 
 ## 聯盟版規劃（2026-11-14 討論）
 

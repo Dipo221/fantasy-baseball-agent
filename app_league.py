@@ -4,7 +4,7 @@
 - 最上方選「我是哪一隊」：回答裡的「你」、戰報的「我方」都跟著這隊走（記在這個瀏覽器，下次打開還在）。
 - AI 用每個人自己的模型和 API key：key 只放在這個分頁的輸入框裡，按按鈕時才跟著那一次請求送出，
   伺服器不儲存（不寫檔、不寫 log、不放環境變數）。不用 AI 的內容（排名、運氣、選秀、已產生的戰報）不需要 key。
-- key 留空就用聯盟公用額度（fbb/shared.py：Gemini 3.8 Flash → Flash-Lite → Groq，每隊每天、全聯盟每天有上限）。
+- key 留空就用聯盟公用額度（fbb/shared.py：Gemini 3.8 Flash → Flash-Lite → Groq，全聯盟每天有次數上限）。
 - 文字有複製、下載按鈕；圖有下載、全螢幕按鈕（互動圖右上角也能存成圖片）。
 - 全站共用一組密碼：環境變數 LEAGUE_PASSWORD（Hugging Face 上放 Space Secrets）。帳號隨便填。
 
@@ -44,8 +44,8 @@ EXAMPLES = ["我這季撿人撿得好不好？", "我這季做了哪些交易？
 
 NEED_KEY = "這個功能要用 AI：請先打開上方的「🔑 AI 設定」，選模型並貼上你自己的 API key。"
 SHARED_NOTE = (f"**沒有 key 也能用**：key 留空就用聯盟公用額度（{' → '.join(model_label(m) for m, _ in shared.CHAIN)}，"
-               f"忙線或額度用完會自動換下一個）。每隊每天 {shared.PER_TEAM} 次（問一題 1 次、產生戰報 {shared.RECAP_COST} 次）、"
-               f"全聯盟每天 {shared.TOTAL} 次。貼上自己的 key 就用你選的模型、不受限制。\n\n"
+               f"忙線或額度用完會自動換下一個）。全聯盟每天共 {shared.TOTAL} 次（問一題 1 次、產生戰報 {shared.RECAP_COST} 次）。"
+               "貼上自己的 key 就用你選的模型、不受限制。\n\n"
                "用公用額度時，問題會送到 Google 或 Groq 產生回答；備用的免費方案，內容可能被拿去改進他們的產品。")
 
 
@@ -59,30 +59,29 @@ def _session(team, model, key):
     return Session(team=_team(team), llm=LLMConfig(model, key) if key else shared.config(), retrospective=True)
 
 
-def _take_shared(team, key, cost):
+def _take_shared(key, cost):
     """(是否用公用額度, 錯誤訊息)。有自己的 key 就不用；沒 key 又沒有公用額度、或今天用完了 → 錯誤訊息。"""
     if (key or "").strip():
         return False, ""
     if not shared.available():
         return False, NEED_KEY
-    ok, msg = shared.QUOTA.take(_team(team), cost)
-    return ok, msg
+    return shared.QUOTA.take(cost)
 
 
-def _model_footer(usage, used_shared, team):
+def _model_footer(usage, used_shared):
     lines = []
     if usage.get("model"):
         lines.append(f"模型：{model_label(usage['model'])}" + ("（聯盟公用額度）" if used_shared else ""))
     lines += [f"⚠️ {x}" for x in usage.get("fallbacks", [])]
     if used_shared:
-        lines.append(f"公用額度：這隊今天還可以用 {shared.QUOTA.left(_team(team))} 次")
+        lines.append(f"公用額度：全聯盟今天還可以用 {shared.QUOTA.left()} 次")
     return "\n".join(lines)
 
 
 # ---------- ①② 問軍師 ----------
 def ask(question, team, model, key):
     hidden = gr.update(visible=False)
-    used_shared, err = _take_shared(team, key, 1)
+    used_shared, err = _take_shared(key, 1)
     if err:
         yield err, "", "", hidden, hidden
         return
@@ -97,11 +96,11 @@ def ask(question, team, model, key):
             dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
                 if done else hidden
             chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
-            foot = "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared, team)) if x)
+            foot = "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared)) if x)
             yield t["answer"] or "（思考中…）", steps_text(t), foot, chart, dl
     finally:
         if used_shared and not done:                            # 沒有產生回答（出錯、關掉分頁）→ 次數還回去
-            shared.QUOTA.refund(_team(team), 1)
+            shared.QUOTA.refund(1)
 
 
 # ---------- ③ 對戰戰報 ----------
@@ -158,7 +157,7 @@ def show_recap(team, week):
 
 def generate_recap(team, week, model, key):
     from fbb.recap import write_recap
-    used_shared, err = _take_shared(team, key, shared.RECAP_COST)
+    used_shared, err = _take_shared(key, shared.RECAP_COST)
     if err:
         return err, None, "", gr.update(visible=False)
     t, s = _team(team), _session(team, model, key)
@@ -167,7 +166,7 @@ def generate_recap(team, week, model, key):
             r = write_recap(season, int(week), t, log=lambda m: None)
     except RuntimeError as exc:
         if used_shared:
-            shared.QUOTA.refund(t, shared.RECAP_COST)
+            shared.QUOTA.refund(shared.RECAP_COST)
         return f"產生失敗：{exc}", None, "", gr.update(visible=False)
     now = dt.datetime.now(TW)
     actual = s.usage.get("model", model)                     # 公用額度可能換過模型
@@ -348,9 +347,17 @@ if __name__ == "__main__":
         if os.environ.get("SPACE_ID"):                       # 在 Hugging Face 上沒設密碼 → 不准啟動
             raise SystemExit("沒有設定 LEAGUE_PASSWORD（Space Secrets），為了保護聯盟資料，不啟動。")
         print("⚠️ 沒有設定 LEAGUE_PASSWORD：本機測試模式，不需要密碼。")
+    if os.environ.get("SPACE_ID"):
+        # 名詞解釋的向量模型第一次要下載約 1 GB：開站時先在背景載入，第一個問名詞的人才不用等
+        import threading
+        from fbb import rag
+        threading.Thread(target=lambda: (rag._model(), rag._index()), daemon=True).start()
     demo.queue(default_concurrency_limit=8)
     demo.launch(auth=check_login if PASSWORD else None,
                 auth_message="Fantasy Baseball 軍師（聯盟版）：帳號隨便填（例如你的隊名），密碼請問聯盟管理員。",
                 server_port=None if os.environ.get("GRADIO_SERVER_PORT") else 7861,
                 footer_links=["gradio", "settings"],
+                # 程式和原始資料不能用網址直接下載（網站只給畫好的圖和文字）；多一層保護，主要還是靠密碼
+                blocked_paths=[str(ROOT / p) for p in ("fbb", "data", "cache_raw", "app_league.py", "outputs/season2026",
+                                                       "outputs/league")],
                 run_history=False)       # Gradio 6 預設會把每次的輸入存在瀏覽器（可能包含 API key）→ 關掉

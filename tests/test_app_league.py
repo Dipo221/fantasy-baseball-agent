@@ -78,12 +78,12 @@ def _fake_agent(question, session=None):
 
 
 def test_shared_quota_fallback_and_daily_limit(monkeypatch):
-    """key 留空 → 公用額度：3.8 Flash 到了支出上限就換 Groq（沒設定的免費 key 跳過）；每隊每天的次數用完就擋下；失敗會還次數。"""
+    """key 留空 → 公用額度：3.8 Flash 到了支出上限就換 Groq（沒設定的免費 key 跳過）；全聯盟每天的次數用完就擋下；失敗會還次數。"""
     from fbb import llm, shared
     _no_shared_keys(monkeypatch)
     monkeypatch.setenv("SHARED_GEMINI_PAID_KEY", "paid-test")
     monkeypatch.setenv("GROQ_API_KEY", "groq-test")
-    monkeypatch.setattr(shared, "QUOTA", shared.Quota(per_team=2, total=10))
+    monkeypatch.setattr(shared, "QUOTA", shared.Quota(total=2))
     monkeypatch.setattr(app, "run_agent_iter", _fake_agent)
     seen = []
 
@@ -100,19 +100,19 @@ def test_shared_quota_fallback_and_daily_limit(monkeypatch):
     ans, _, foot, _, _ = list(app.ask("問題", 5, app.MODEL_CHOICES[0][1], ""))[-1]
     assert ans == "Groq 的回答"
     assert seen == [("gemini-3.8-flash", "paid-test"), ("openai/gpt-oss-120b", "groq-test")]   # 支出上限不重試，直接換
-    assert "改用 Groq" in foot and "公用額度：這隊今天還可以用 1 次" in foot
-    assert shared.QUOTA.left(5) == 1
-    assert "這隊今天的公用額度用完了" in app.generate_recap(5, 16, app.MODEL_CHOICES[0][1], "")[0]   # 戰報要 2 次，只剩 1 次
+    assert "改用 Groq" in foot and "公用額度：全聯盟今天還可以用 1 次" in foot
+    assert shared.QUOTA.left() == 1
+    assert "全聯盟今天的公用額度用完了" in app.generate_recap(7, 16, app.MODEL_CHOICES[0][1], "")[0]   # 戰報要 2 次，只剩 1 次（換隊也一樣）
 
     monkeypatch.setitem(llm.CALLERS, "groq", capped)            # 全部失敗 → 次數還回去
     list(app.ask("問題", 5, app.MODEL_CHOICES[0][1], ""))
-    assert shared.QUOTA.left(5) == 1
+    assert shared.QUOTA.left() == 1
 
 
 def test_own_key_skips_shared_quota(monkeypatch):
     from fbb import llm, shared
     monkeypatch.setenv("SHARED_GEMINI_PAID_KEY", "paid-test")
-    monkeypatch.setattr(shared, "QUOTA", shared.Quota(per_team=0, total=0))
+    monkeypatch.setattr(shared, "QUOTA", shared.Quota(total=0))
     monkeypatch.setattr(app, "run_agent_iter", _fake_agent)
     seen = []
     monkeypatch.setitem(llm.CALLERS, "groq", lambda name, key, *a: (seen.append(key), ("好", 1, 1))[1])

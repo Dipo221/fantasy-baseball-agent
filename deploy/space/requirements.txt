@@ -1,0 +1,19 @@
+# Hugging Face Space（免費 CPU）用：torch 裝 CPU 版（小很多、建置快）；不含 pytest 等開發用套件
+--extra-index-url https://download.pytorch.org/whl/cpu
+huggingface_hub==1.33.0
+aisuite[groq]==0.2.0
+groq==1.7.0
+openai==3.57.0
+anthropic==2.12.0
+google-genai==3.6.1
+httpx==0.28.1
+pandas==3.1.1
+matplotlib==3.11.2
+gradio==6.31.0
+opencc-python-reimplemented==0.1.7
+sentence-transformers==6.1.0
+transformers==5.20.1
+faiss-cpu==1.15.1
+torch
+torchvision
+plotly

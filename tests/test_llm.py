@@ -129,17 +129,17 @@ def test_bad_model_strings():
                 llm.chat("s", "u")
 
 
-def test_quota_per_team_total_refund_and_new_day():
+def test_quota_total_refund_and_new_day():
     from fbb.shared import Quota
     day = {"d": 1}
-    q = Quota(per_team=3, total=4, today=lambda: day["d"])
-    assert q.take(1, 2)[0] and not q.take(1, 2)[0] and q.take(1, 1)[0]      # 每隊 3 次
-    ok, msg = q.take(2, 2)
+    q = Quota(total=4, today=lambda: day["d"])
+    assert q.take(2)[0] and q.take(1)[0]
+    ok, msg = q.take(2)
     assert not ok and "全聯盟" in msg                                          # 全聯盟 4 次：已用 3
-    q.refund(1, 1)
-    assert q.left(1) == 1 and q.take(2, 1)[0]
+    q.refund(1)
+    assert q.left() == 2 and q.take(2)[0] and q.left() == 0
     day["d"] = 2                                                               # 隔天歸零
-    assert q.left(1) == 3
+    assert q.left() == 4
 
 
 def test_shared_config_skips_missing_keys(monkeypatch):
