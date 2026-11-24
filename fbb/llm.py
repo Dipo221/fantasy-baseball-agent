@@ -27,6 +27,8 @@ MODEL = "groq:openai/gpt-oss-120b"
 # 網站版可以選的模型：(顯示名稱, 模型字串, 去哪裡申請 key)。每個都要實測過（測試題＋戰報）才加進來。
 MODELS = [
     ("Groq｜gpt-oss-120b（有免費額度）", MODEL, "https://console.groq.com/keys"),
+    # 2026-11-24 實測：22 題全部選對工具、戰報 2 篇程式核對全過，一題約 1.1 萬 tokens、14 秒（outputs/model_tests/gemini-3.8-flash.json）
+    ("Google｜Gemini 3.8 Flash（有免費額度）", "gemini:gemini-3.8-flash", "https://aistudio.google.com/apikey"),
 ]
 # 待測的模型：顯示名稱、每百萬 tokens 的輸入／輸出價格（美元，2026-11-23 官方頁面；None = 用免費額度）
 CANDIDATES = {

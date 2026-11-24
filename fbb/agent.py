@@ -659,7 +659,8 @@ def leader_name_errors(answer, steps):
         for x in r.get("leaders", []) if isinstance(r.get("leaders"), list) else []:
             pts = f"{x['points']:g}"
             for line in answer.splitlines():
-                if re.search(rf"(?<![\d.]){re.escape(pts)}(\.0)?(?![\d])", line) and x["player"].split()[-1] not in line:
+                # 57 分不能配到 57.5 分那行（Gemini 測試：Wheeler 57.0 被當成 Devers 那行的 57.5 → 誤報）
+                if re.search(rf"(?<![\d.]){re.escape(pts)}(?:\.0)?(?!\.?\d)", line) and x["player"].split()[-1] not in line:
                     errors.append(f"「{line.strip()}」寫了 {pts} 分卻沒寫是誰；排行榜請照 ranking_lines 一行一位寫出名字")
                     break
     return sorted(set(errors))

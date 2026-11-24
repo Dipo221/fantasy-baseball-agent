@@ -237,6 +237,14 @@ python -m venv .venv
 - `scripts/model_eval.py 模型 key檔 [--questions] [--recaps 16,23] [--name] [--course]`：22 題（`scripts/agent_testset.py`，含第 10 輪 4 題，每題有預期工具，`route_ok` 程式判斷選對工具）＋戰報；
   結果 `outputs/model_tests/<名稱>.json`（不含 key），可中斷續跑，總結含估計花費（美元、台幣約 ×32）。預設聯盟版回顧模式、Merrill 視角。
 - 使用者要放 key 檔（`.gemini_key`、`.openai_key`、`.anthropic_key`，已被 `.*_key` 忽略），並決定要測哪幾個模型。測試共 137 項（`tests/test_llm.py`）。
+- ✅ **Gemini 3.8 Flash 實測（2026-11-24，使用者綁帳單的 `.gemini_key`，花約 US$0.28）**：22 題全部選對工具、全部完成、數字都查得到來源；
+  初稿被程式抓到 4 題（自己編的 11、50、500 三個數字 → 修改後都改掉；另 1 題是程式誤報）；戰報第 16、23 週程式核對全過、內容人工看過正確。
+  一題平均 1.1 萬 tokens、14 秒。已加進 `llm.MODELS`（網站選單）。
+  - 誤報修正：`leader_name_errors` 把 Wheeler 的 57.0 比對到「Devers 57.5 分」那行 → 數字後面不能接「.數字」。
+- **公用額度（使用者 11-24 提問「有沒有免費讓大家都能用的方法」）**：使用者會另開**沒綁帳單的 Google 專案**拿新 key（`.gemini_free_key`），
+  第 3 步上線時放 Space Secrets 當聯盟公用額度（成員不用自己申請 key）。要做：每日上限（每個瀏覽器＋總量）、公用 key 一次只處理一題、
+  同隊同題沿用答案（球季已結束、資料不變）、範例題先答好、額度用完顯示中文說明、網站註明「公用額度的提問會送到 Google（免費方案條款）」。
+  Gemini 免費額度是**每個專案**一份、美西午夜（台灣冬天 16:00）重置；Groq 備用要不要用待使用者決定（會和課程版共用每天 20 萬 tokens）。
 
 ## 聯盟版規劃（2026-11-14 討論）
 

@@ -303,6 +303,15 @@ def test_leader_lines_need_names():
     assert final_cleanup("**啟示**\n  \n- 多一點。", steps)[0] == "**啟示**\n\n- 多一點。"
 
 
+def test_leader_points_do_not_match_longer_numbers():
+    """Gemini 測試第 19 題：Wheeler 57.0 分被比對到「Rafael Devers 57.5 分」那行 → 誤報沒寫名字。"""
+    from fbb.agent import leader_name_errors
+    steps = [{"kind": "tool", "request": {"tool": "team_leaders"},
+              "result": {"leaders": [{"player": "Rafael Devers", "points": 57.5}, {"player": "Zack Wheeler", "points": 57.0}]}}]
+    assert leader_name_errors("第 1 名 Rafael Devers 57.5 分\n第 2 名 Zack Wheeler 57.0 分", steps) == []
+    assert leader_name_errors("第 2 名 57 分。", steps)                       # 真的沒寫名字還是要抓
+
+
 def test_compare_chart():
     """使用者試用：「pete-crow armstrong 跟 Yordan Alvarez 得分比較，畫個圖」→ 畫了兩張單人圖，介面只顯示最後一張。
     改成一張比較圖（上：累計、下：近 4 個出賽週平均），誰超前由 Python 算。"""
