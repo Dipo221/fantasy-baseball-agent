@@ -228,6 +228,11 @@ IMG = dict(type="filepath", buttons=["download", "fullscreen"], show_label=False
 # 手機版面（大多數人用手機看）：複製按鈕浮在文字右上角，第一行留位置，不然會蓋住戰報標題
 CSS = """
 .with-copy .md > :first-child { padding-right: 2.8em; }
+/* 表格（選秀板、各隊競標成績、最終戰績、慘輸偷贏）：手機上欄位太多，原本會被壓到一個字一行 →
+   每格不換行，整張表在框框裡左右滑 */
+.prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose table th, .prose table td { white-space: nowrap; word-break: keep-all; }
+@media (max-width: 640px) { .prose table th, .prose table td { padding: 6px 9px; } }   /* 手機上格子留白小一點，一次看到更多欄 */
 """
 
 with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 86400)) as demo:
@@ -274,7 +279,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         anim_btn = gr.Button("▶ 播放排名變化動畫")
         anim = gr.Image(label="排名變化動畫", visible=False, **IMG)
         story = gr.Markdown()
-        with gr.Accordion("例行賽最終戰績", open=False):
+        with gr.Accordion("例行賽最終戰績（表格可以左右滑）", open=False):
             table = gr.Markdown()
         team_pick.change(show_standings, team_pick, [bump, story, table])
         team_pick.change(lambda _: gr.update(visible=False), team_pick, anim)
@@ -287,7 +292,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         luck_sc = gr.Image(label="運氣 vs 實力", **IMG)
         luck_run = gr.Image(label="逐週累計運氣", **IMG)
         luck_hm = gr.Image(label="換賽程矩陣", **IMG)
-        with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
+        with gr.Accordion("全聯盟慘輸／偷贏紀錄（表格可以左右滑）", open=False):
             luck_tbl = gr.Markdown()
         luck_outs = [luck_text, luck_sc, luck_run, luck_hm, luck_tbl]
         luck_pick.change(show_luck, [luck_pick, team], luck_outs)
@@ -303,7 +308,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         draft_text = gr.Markdown()
         gr.Markdown("**成交價 vs 整季分數**（虛線以上 = 超值，以下 = 買貴）")
         draft_plot = gr.Plot(label="成交價 vs 整季分數", show_label=False)
-        with gr.Accordion("這隊的選秀板", open=False):
+        with gr.Accordion("這隊的選秀板（表格可以左右滑）", open=False):
             draft_board = gr.Markdown()
         gr.Markdown("### 競標做得好，最後就會贏嗎？")
         comeback_text = gr.Markdown()
@@ -311,7 +316,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次", show_label=False)
         gr.Markdown("**分數從哪裡來**：例行賽先發分數，依球員是競標買的、撿來的、還是交易來的拆開（依最終名次排列）")
         sources_plot = gr.Plot(label="分數從哪裡來", show_label=False)
-        with gr.Accordion("各隊競標成績（和最終名次對照）", open=False):
+        with gr.Accordion("各隊競標成績（和最終名次對照；表格可以左右滑）", open=False):
             draft_league = gr.Markdown()
         gr.Markdown("### 錢該花在哪裡？")
         tier_text = gr.Markdown()
