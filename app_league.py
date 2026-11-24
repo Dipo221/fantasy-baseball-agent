@@ -4,6 +4,7 @@
 - 最上方選「我是哪一隊」：回答裡的「你」、戰報的「我方」都跟著這隊走（記在這個瀏覽器，下次打開還在）。
 - AI 用每個人自己的模型和 API key：key 只放在這個分頁的輸入框裡，按按鈕時才跟著那一次請求送出，
   伺服器不儲存（不寫檔、不寫 log、不放環境變數）。不用 AI 的內容（排名、運氣、選秀、已產生的戰報）不需要 key。
+- key 留空就用聯盟公用額度（fbb/shared.py：Gemini 3.8 Flash → Flash-Lite → Groq，每隊每天、全聯盟每天有上限）。
 - 文字有複製、下載按鈕；圖有下載、全螢幕按鈕（互動圖右上角也能存成圖片）。
 - 全站共用一組密碼：環境變數 LEAGUE_PASSWORD（Hugging Face 上放 Space Secrets）。帳號隨便填。
 
@@ -17,10 +18,11 @@ from pathlib import Path
 
 import gradio as gr
 
+from fbb import shared
 from fbb.agent import run_agent_iter
 from fbb.constants import MY_TEAM_ID, SEASON
 from fbb.data import load_season
-from fbb.llm import MODELS
+from fbb.llm import MODELS, model_label
 from fbb.session import LLMConfig, Session, use
 from fbb.webui import fig_png, footer, steps_text, text_file
 
@@ -41,6 +43,10 @@ EXAMPLES = ["我這季撿人撿得好不好？", "我這季做了哪些交易？
             "xwOBA 是什麼？跟 wOBA 差在哪？"]
 
 NEED_KEY = "這個功能要用 AI：請先打開上方的「🔑 AI 設定」，選模型並貼上你自己的 API key。"
+SHARED_NOTE = (f"**沒有 key 也能用**：key 留空就用聯盟公用額度（{' → '.join(model_label(m) for m, _ in shared.CHAIN)}，"
+               f"忙線或額度用完會自動換下一個）。每隊每天 {shared.PER_TEAM} 次（問一題 1 次、產生戰報 {shared.RECAP_COST} 次）、"
+               f"全聯盟每天 {shared.TOTAL} 次。貼上自己的 key 就用你選的模型、不受限制。\n\n"
+               "用公用額度時，問題會送到 Google 或 Groq 產生回答；備用的免費方案，內容可能被拿去改進他們的產品。")
 
 
 def _team(team):
@@ -48,27 +54,54 @@ def _team(team):
 
 
 def _session(team, model, key):
-    """聯盟版：回顧模式（球季已結束，回答寫「啟示」不寫操作建議）。"""
-    return Session(team=_team(team), llm=LLMConfig(model, (key or "").strip()), retrospective=True)
+    """聯盟版：回顧模式（球季已結束，回答寫「啟示」不寫操作建議）。key 留空 → 公用額度。"""
+    key = (key or "").strip()
+    return Session(team=_team(team), llm=LLMConfig(model, key) if key else shared.config(), retrospective=True)
+
+
+def _take_shared(team, key, cost):
+    """(是否用公用額度, 錯誤訊息)。有自己的 key 就不用；沒 key 又沒有公用額度、或今天用完了 → 錯誤訊息。"""
+    if (key or "").strip():
+        return False, ""
+    if not shared.available():
+        return False, NEED_KEY
+    ok, msg = shared.QUOTA.take(_team(team), cost)
+    return ok, msg
+
+
+def _model_footer(usage, used_shared, team):
+    lines = []
+    if usage.get("model"):
+        lines.append(f"模型：{model_label(usage['model'])}" + ("（聯盟公用額度）" if used_shared else ""))
+    lines += [f"⚠️ {x}" for x in usage.get("fallbacks", [])]
+    if used_shared:
+        lines.append(f"公用額度：這隊今天還可以用 {shared.QUOTA.left(_team(team))} 次")
+    return "\n".join(lines)
 
 
 # ---------- ①② 問軍師 ----------
 def ask(question, team, model, key):
     hidden = gr.update(visible=False)
-    if not (key or "").strip():
-        yield NEED_KEY, "", "", hidden, hidden
+    used_shared, err = _take_shared(team, key, 1)
+    if err:
+        yield err, "", "", hidden, hidden
         return
-    chart_png, last_fig = None, None
-    for t in run_agent_iter(question, session=_session(team, model, key)):
-        charts = t.get("charts") or []
-        if charts and charts[-1] is not last_fig:              # 圖換了才重新存 PNG
-            last_fig = charts[-1]
-            chart_png = fig_png(last_fig, "chart.png")
-        done = t["status"] == "完成" and t["answer"]
-        dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
-            if done else hidden
-        chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
-        yield t["answer"] or "（思考中…）", steps_text(t), footer(t), chart, dl
+    chart_png, last_fig, done = None, None, False
+    try:
+        for t in run_agent_iter(question, session=_session(team, model, key)):
+            charts = t.get("charts") or []
+            if charts and charts[-1] is not last_fig:              # 圖換了才重新存 PNG
+                last_fig = charts[-1]
+                chart_png = fig_png(last_fig, "chart.png")
+            done = t["status"] == "完成" and bool(t["answer"])
+            dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
+                if done else hidden
+            chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
+            foot = "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared, team)) if x)
+            yield t["answer"] or "（思考中…）", steps_text(t), foot, chart, dl
+    finally:
+        if used_shared and not done:                            # 沒有產生回答（出錯、關掉分頁）→ 次數還回去
+            shared.QUOTA.refund(_team(team), 1)
 
 
 # ---------- ③ 對戰戰報 ----------
@@ -100,14 +133,14 @@ def find_recap(week, team):
     p = PRESET_RECAPS / f"w{week:02d}_t{opp}.json"
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8")), \
-            f"⚠️ 這是對手 {season.team_name(opp)} 視角的戰報（文中的「我方」是對手）。要你這隊視角的版本可以按「用我的 key 產生」"
+            f"⚠️ 這是對手 {season.team_name(opp)} 視角的戰報（文中的「我方」是對手）。要你這隊視角的版本可以按「產生這隊視角的戰報」"
     return None, ""
 
 
 def _recap_outputs(r, note, week, team):
     from fbb.charts import matchup_chart
     if r is None:
-        return ("這一週還沒有戰報。可以打開「🔑 AI 設定」貼上 key，再按「用我的 key 產生」（約 2 萬 tokens、1～2 分鐘）。",
+        return ("這一週還沒有這隊視角的戰報。可以按「產生這隊視角的戰報」（約 1～2 分鐘；沒有 key 會用聯盟公用額度）。",
                 None, "", gr.update(visible=False))
     checks = "全部通過 ✅" if not r["final_program_notes"] else "⚠️ " + "；".join(r["final_program_notes"])
     info = f"{note}｜程式核對：{checks}"
@@ -125,17 +158,21 @@ def show_recap(team, week):
 
 def generate_recap(team, week, model, key):
     from fbb.recap import write_recap
-    if not (key or "").strip():
-        return NEED_KEY, None, "", gr.update(visible=False)
-    t = _team(team)
+    used_shared, err = _take_shared(team, key, shared.RECAP_COST)
+    if err:
+        return err, None, "", gr.update(visible=False)
+    t, s = _team(team), _session(team, model, key)
     try:
-        with use(_session(team, model, key)):
+        with use(s):
             r = write_recap(season, int(week), t, log=lambda m: None)
     except RuntimeError as exc:
+        if used_shared:
+            shared.QUOTA.refund(t, shared.RECAP_COST)
         return f"產生失敗：{exc}", None, "", gr.update(visible=False)
     now = dt.datetime.now(TW)
-    r.update(model=model, model_label=next(lbl for lbl, m in MODEL_CHOICES if m == model),
-             generated_at=now.strftime("%Y-%m-%d %H:%M"), team=t)
+    actual = s.usage.get("model", model)                     # 公用額度可能換過模型
+    r.update(model=actual, model_label=model_label(actual) + ("（公用額度）" if used_shared else ""),
+             generated_at=now.strftime("%Y-%m-%d %H:%M"), team=t, fallbacks=s.usage.get("fallbacks", []))
     NEW_RECAPS.mkdir(parents=True, exist_ok=True)
     (NEW_RECAPS / f"w{int(week):02d}_t{t}_{now:%Y%m%d%H%M%S}.json").write_text(
         json.dumps(r, ensure_ascii=False), encoding="utf-8")
@@ -194,9 +231,12 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
                 "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
     team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（回答裡的「你」會跟著這隊；會記在這個瀏覽器）")
     saved_team = gr.BrowserState(None, storage_key="fbb_league_team")
-    with gr.Accordion("🔑 AI 設定（問軍師、產生戰報才需要；看其他內容不用）", open=False):
-        model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型")
-        key = gr.Textbox(type="password", label="你的 API key",
+    with gr.Accordion("🔑 AI 設定（可以不設定：key 留空就用聯盟公用額度）" if shared.available()
+                      else "🔑 AI 設定（問軍師、產生戰報才需要；看其他內容不用）", open=False):
+        if shared.available():
+            gr.Markdown(SHARED_NOTE)
+        model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型（貼自己的 key 時才用得到）")
+        key = gr.Textbox(type="password", label="你的 API key（選填）" if shared.available() else "你的 API key",
                          placeholder="貼上 key：只留在這個分頁，按按鈕時才送出，伺服器不會儲存；關掉分頁就消失")
         key_help = gr.Markdown(f"還沒有 key？到 {KEY_URL[MODEL_CHOICES[0][1]]} 申請。")
         model.change(lambda m: f"還沒有 key？到 {KEY_URL[m]} 申請。", model, key_help)
@@ -219,7 +259,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         wk = gr.Dropdown(first_weeks, value=first_weeks[0][1], label="對戰週（我方 : 對手）")
         with gr.Row():
             show_btn = gr.Button("看戰報", variant="primary")
-            gen_btn = gr.Button("用我的 key 產生（約 2 萬 tokens）")
+            gen_btn = gr.Button("產生這隊視角的戰報")
         recap_info = gr.Markdown()
         recap = gr.Markdown(buttons=["copy"])
         recap_dl = gr.DownloadButton("下載戰報（.md）", visible=False, size="sm")

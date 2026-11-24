@@ -127,3 +127,37 @@ def test_bad_model_strings():
         with use(Session(llm=LLMConfig(model, "k"))):
             with pytest.raises(RuntimeError, match=msg):
                 llm.chat("s", "u")
+
+
+def test_quota_per_team_total_refund_and_new_day():
+    from fbb.shared import Quota
+    day = {"d": 1}
+    q = Quota(per_team=3, total=4, today=lambda: day["d"])
+    assert q.take(1, 2)[0] and not q.take(1, 2)[0] and q.take(1, 1)[0]      # 每隊 3 次
+    ok, msg = q.take(2, 2)
+    assert not ok and "全聯盟" in msg                                          # 全聯盟 4 次：已用 3
+    q.refund(1, 1)
+    assert q.left(1) == 1 and q.take(2, 1)[0]
+    day["d"] = 2                                                               # 隔天歸零
+    assert q.left(1) == 3
+
+
+def test_shared_config_skips_missing_keys(monkeypatch):
+    from fbb import shared
+    for _, env in shared.CHAIN:
+        monkeypatch.delenv(env, raising=False)
+    assert shared.config() is None
+    monkeypatch.setenv("SHARED_GEMINI_FREE_KEY", " free ")
+    monkeypatch.setenv("GROQ_API_KEY", "groq")
+    cfg = shared.config()
+    assert cfg.model == "gemini:gemini-3.5-flash-lite" and cfg.api_key == "free"
+    assert [f.model for f in cfg.fallbacks] == ["groq:openai/gpt-oss-120b"]
+    assert "free" not in repr(cfg) and "groq" not in repr(cfg).replace("groq:", "")            # key 不會出現在 log
+
+
+def test_fallback_not_used_for_own_key_errors(monkeypatch):
+    """自己的 key（沒有備援）失敗就直接報錯，不會偷偷改用別的模型。"""
+    monkeypatch.setitem(llm.CALLERS, "gemini", lambda *a: (_ for _ in ()).throw(FakeError("API key not valid", code=400)))
+    with use(Session(llm=LLMConfig("gemini:gemini-3.8-flash", "bad"))):
+        with pytest.raises(RuntimeError, match="API key 不對"):
+            llm.chat("s", "u")

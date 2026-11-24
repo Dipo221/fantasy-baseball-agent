@@ -19,6 +19,7 @@ class LLMConfig:
     """用哪個模型、誰的 key。api_key 只存在這個物件裡（不寫檔、不寫 log、不放環境變數）。"""
     model: str                      # AISuite 格式，例如 "groq:openai/gpt-oss-120b"
     api_key: str = field(repr=False, default="")
+    fallbacks: list = field(repr=False, default_factory=list)    # 公用額度：這個失敗（額度用完、忙線…）就依序換下一個 LLMConfig
 
     @property
     def provider(self):

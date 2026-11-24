@@ -21,7 +21,7 @@ import time
 
 import aisuite as ai
 
-from .session import current
+from .session import LLMConfig, current
 
 MODEL = "groq:openai/gpt-oss-120b"
 # 網站版可以選的模型：(顯示名稱, 模型字串, 去哪裡申請 key)。每個都要實測過（測試題＋戰報）才加進來。
@@ -182,7 +182,7 @@ def safe_error(error):
 # 所以不能看 quota、billing 這些字（2026-11-24 踩過：每分鐘限制被當成沒餘額，免費 key 測試一半題目直接失敗）；
 # 要看 description 的「requests per minute／per day limit exceeded」。Groq 的每日額度是滾動回補（tokens per day (TPD)），等得到就照常等。
 GEMINI_DAILY = r"PerDay|per day limit exceeded"
-NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|" + GEMINI_DAILY
+NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|spending cap|" + GEMINI_DAILY    # spending cap：AI Studio 每月支出上限
 
 
 OVERLOAD_RETRIES = 3       # 伺服器太忙（503 等）最多重試 3 次：等 5、10、15 秒
@@ -215,6 +215,29 @@ def rate_limit_wait(error):
 
 
 def chat(system, user, temperature=0.3, max_tokens=2500):
+    """呼叫目前 Session 的模型。有備援（公用額度）時，這個模型失敗（額度用完、忙線、key 失效…）就換下一個，
+    這一題剩下的呼叫都用新的模型；換過的紀錄放在 usage["fallbacks"]，實際用的模型在 usage["model"]。"""
+    while True:
+        try:
+            return _chat_once(system, user, temperature, max_tokens)
+        except RuntimeError as exc:
+            run = current()
+            cfg = run.llm
+            if cfg is None or not cfg.fallbacks or "拒絕" in str(exc):
+                raise
+            nxt = cfg.fallbacks[0]
+            run.llm = LLMConfig(nxt.model, nxt.api_key, fallbacks=cfg.fallbacks[1:])
+            reason = re.split(r"[（：，]", str(exc).splitlines()[0])[0][:40]           # 「Google Gemini 這個月的支出上限到了」
+            run.usage.setdefault("fallbacks", []).append(f"{model_label(cfg.model)} 暫時不能用（{reason}），改用 {model_label(nxt.model)}")
+            print(f"（{run.usage['fallbacks'][-1]}）")
+
+
+def model_label(model):
+    """網站上顯示的模型名稱（MODELS／CANDIDATES 裡有就用中文名稱）。"""
+    return CANDIDATES.get(model, (None,))[0] or next((lbl.split("（")[0] for lbl, m, _ in MODELS if m == model), model)
+
+
+def _chat_once(system, user, temperature=0.3, max_tokens=2500):
     """max_tokens 會被 Groq 算進「每分鐘用量」的預估，設太大很容易撞到 8,000 的上限（其他家會自動放大，見檔案開頭）。"""
     provider, name, key = _model_and_key()
     call = CALLERS[provider]
@@ -246,6 +269,7 @@ def chat(system, user, temperature=0.3, max_tokens=2500):
         for bag in (USAGE, current().usage):                 # 全部合計（命令列批次用）＋這個使用者這次請求的用量
             for k, v in (("calls", 1), ("tokens", inp + out), ("input", inp), ("output", out)):
                 bag[k] = bag.get(k, 0) + v
+        current().usage["model"] = f"{provider}:{name}"
         if isinstance(text, str) and text.strip():
             return text.strip()
         print("（模型這次沒有回傳文字，重試一次）")
@@ -273,6 +297,8 @@ def friendly_error(exc, provider=None):
         return f"{name} 的 API key 不對或已經失效：請確認貼上的是完整的 key、選的模型和 key 是同一家。"
     if status == 402 or re.search(r"insufficient_quota|credit.balance|no credits", detail, re.I):     # 不看 billing（Gemini 每分鐘限制也有）
         return f"{name} 帳戶的額度或付款設定有問題（餘額不足或還沒設定付款），請到 {name} 的網站確認。"
+    if "spending cap" in detail:
+        return f"{name} 這個月的支出上限到了（帳號擁有者在 AI Studio 設的），下個月才會恢復，或換一個模型。"
     if is_overloaded(exc):
         return f"{name} 的伺服器現在太忙（對方暫時的問題，不是你的 key 有錯），過幾分鐘再試，或換一個模型。"
     per_min = re.search(r"limit: (\d+), model: [^,]+, description: [^.]*per minute", detail)
