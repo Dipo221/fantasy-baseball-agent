@@ -45,6 +45,11 @@ def main():
     a = ap.parse_args()
 
     season = load_season()
+    hf_key = ROOT / ".hf_key"
+    if hf_key.exists():               # 先把網站上大家產生的戰報抓下來，已經有的組合就不重寫
+        from huggingface_hub import snapshot_download
+        snapshot_download(repo_id="Dipo221/fantasy-baseball-league-data", repo_type="dataset", local_dir=ROOT,
+                          allow_patterns=["league_recaps/*.json"], token=hf_key.read_text(encoding="utf-8").strip())
     jobs = []
     for w in parse_weeks(a.weeks, season.weeks):
         for m in season.league["schedule"]:
