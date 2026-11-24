@@ -51,31 +51,43 @@ def _dodge(rows, dx=0.11, dy=80):
     return out
 
 
+def _jitter(rows):
+    """同價錢的球員左右散開（手機版）：$1 就有 77 位、$2 有 25 位，不散開會疊成一條直線。
+    散開寬度依「到下一個價錢的距離」（對數刻度上 $1～$2 很寬、$20～$21 很窄），不會跑進隔壁價錢；固定亂數種子，每次位置一樣。"""
+    rng = np.random.default_rng(11)
+    out = {}
+    for p in sorted(rows, key=lambda p: (p["price"], p["player"])):
+        w = 0.4 * math.log10((p["price"] + 1) / p["price"])
+        out[p["player"]] = p["price"] * 10 ** rng.uniform(-w, w)
+    return out
+
+
 def draft_scatter(team_id=None, mode="league", mobile=False):
     season = load_season()
     rows = picks()
     t = trend()
     fig = go.Figure()
+    jx = _jitter(rows) if mobile else {p["player"]: p["price"] for p in rows}      # 畫在哪裡（滑過去顯示的還是實際價錢）
     xs = np.geomspace(1, max(p["price"] for p in rows) * 1.1, 80)
     fig.add_trace(go.Scatter(x=xs, y=t["a"] + t["b"] * np.sqrt(xs), mode="lines", line=dict(color="#999", dash="dash", width=1.5),
                              name=f"這個價錢的預期分數（R²={t['r2']}）", hoverinfo="skip"))
     others = [p for p in rows if p["team"] != team_id]
     mine = [p for p in rows if p["team"] == team_id]
     faint = mode == "team"
-    fig.add_trace(go.Scatter(x=[p["price"] for p in others], y=[p["season_points"] for p in others], mode="markers",
-                             marker=dict(size=6 if faint else 8, color="#d0d0d0" if faint else "#bdbdbd",
-                                         line=dict(color="white", width=1)),
+    fig.add_trace(go.Scatter(x=[jx[p["player"]] for p in others], y=[p["season_points"] for p in others], mode="markers",
+                             marker=dict(size=6 if faint or mobile else 8, color="#d0d0d0" if faint else "#bdbdbd",
+                                         opacity=0.75 if mobile else 1, line=dict(color="white", width=0.5 if mobile else 1)),
                              customdata=_custom(others), hovertemplate=HOVER, name="其他隊" if team_id else "全聯盟"))
     if team_id and mode == "league":
-        fig.add_trace(go.Scatter(x=[p["price"] for p in mine], y=[p["season_points"] for p in mine], mode="markers",
-                                 marker=dict(size=11, color=ME, line=dict(color="white", width=1.5)),
+        fig.add_trace(go.Scatter(x=[jx[p["player"]] for p in mine], y=[p["season_points"] for p in mine], mode="markers",
+                                 marker=dict(size=10 if mobile else 11, color=ME, line=dict(color="white", width=1.5)),
                                  customdata=_custom(mine), hovertemplate=HOVER, name=no_emoji(season.team_name(team_id))))
     if mode == "league":                               # 全聯盟最超值／最虧各 5 位標名字
         ranked = sorted(rows, key=lambda p: -p["value"])
         n = 3 if mobile else 5                         # 手機上標 5 位名字會疊在一起
         for k, p in enumerate(ranked[:n] + ranked[-n:]):
             step = 18 + (14 * (k % n) if mobile else 0)    # 手機上一個比一個往外拉，靠很近的兩位才不會疊字
-            fig.add_annotation(x=math.log10(p["price"]), y=p["season_points"],
+            fig.add_annotation(x=math.log10(jx[p["player"]]), y=p["season_points"],
                                text=f"{p['player'].split()[-1] if mobile else p['player']} ${p['price']}",
                                showarrow=True, arrowhead=0, arrowcolor="#bbb", ax=28, ay=-step if p["value"] > 0 else step,
                                font=dict(size=10, color="#333"))
@@ -95,13 +107,14 @@ def draft_scatter(team_id=None, mode="league", mobile=False):
     title = "競標選秀：成交價 vs 整季分數（虛線以上 = 超值，以下 = 買貴）"
     if team_id:
         title = f"{no_emoji(season.team_name(team_id))}｜" + title
-    fig.update_layout(title=None if mobile else dict(text=title, x=0.01), template="plotly_white", height=560 if mobile else 640,
+    fig.update_layout(title=None if mobile else dict(text=title, x=0.01), template="plotly_white", height=620 if mobile else 640,
                       font=dict(family=FONT, size=12 if mobile else 13),
                       legend=dict(orientation="h", y=-0.2 if mobile else -0.12, x=0),
                       xaxis=dict(title="成交價（對數刻度）" if mobile else "成交價（美元，對數刻度）", type="log",
                                  tickvals=[1, 2, 5, 10, 20, 50, 100], ticktext=["$1", "$2", "$5", "$10", "$20", "$50", "$100"]),
                       yaxis=dict(title="整季分數" if mobile else "整季 Fantasy 分數（聯盟規則）",
-                                 range=[-60, max(p["season_points"] for p in rows) * 1.08]),
+                                 range=[-160 if mobile else -60, max(p["season_points"] for p in rows) * 1.08],   # 手機：0 分以下留位置給「最虧」的名字，不然壓到 X 軸刻度
+                                 tickvals=list(range(0, 800, 100)) if mobile else None),                           # 不顯示 -100（沒有人負分）
                       margin=dict(l=50, r=10, t=20, b=120) if mobile else dict(l=70, r=30, t=60, b=80))
     return _phone(fig) if mobile else fig
 
