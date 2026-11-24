@@ -245,6 +245,15 @@ python -m venv .venv
   第 3 步上線時放 Space Secrets 當聯盟公用額度（成員不用自己申請 key）。要做：每日上限（每個瀏覽器＋總量）、公用 key 一次只處理一題、
   同隊同題沿用答案（球季已結束、資料不變）、範例題先答好、額度用完顯示中文說明、網站註明「公用額度的提問會送到 Google（免費方案條款）」。
   Gemini 免費額度是**每個專案**一份、美西午夜（台灣冬天 16:00）重置；Groq 備用要不要用待使用者決定（會和課程版共用每天 20 萬 tokens）。
+- **免費 key 實測（11-24，`.gemini_free_key`，沒綁帳單）**：
+  - **gemini-3.8-flash 免費方案一直 503 high demand／504**（10:40、11:18 都一樣；同時間綁帳單的 key 2～3 秒正常）→ 公用額度暫時不能用 3.8 Flash。
+  - **gemini-3.5-flash-lite 免費可用**：每分鐘上限 **15 次**（錯誤訊息 `limit: 15 … requests per minute`），一題 3～5 次呼叫；當天用了約 150 次還沒碰到每日上限。
+    22 題全部選對工具、戰報 2 篇程式核對全過（`outputs/model_tests/gemini-3.5-flash-lite_free.json`）。品質比 3.8 Flash 差：回答較簡短（撿人題沒寫回測結果）、
+    Judge 8 月寫「錯誤訊息：沒有出賽紀錄」、寫出 `peak_4wk_avg`、冒出西班牙文「realmente」。已加進 `llm.MODELS`。
+  - 修正：`_field_names` 認得含數字的欄位名稱；新檢查 `foreign_words`（全小寫外文單字、問題／工具結果／隊名都沒有 → 要求改中文，改完還在由 `final_cleanup` 拿掉）。
+  - 修正（llm.py）：沒餘額（OpenAI `credit_balance_exhausted`）和 Gemini 每日額度不重試；**Gemini 每分鐘限制的訊息也有「exceeded your current quota… billing」**，
+    不能看這些字（一度誤判成沒餘額），改看 description 的 `requests per minute／per day limit exceeded`；503／529 等伺服器太忙自動重試 3 次（5、10、15 秒）。
+  - OpenAI：使用者的帳戶沒有餘額（建立 key 不用錢，呼叫要先儲值），**使用者決定先不測 OpenAI**。
 
 ## 聯盟版規劃（2026-11-14 討論）
 

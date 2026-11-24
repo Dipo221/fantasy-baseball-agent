@@ -607,7 +607,7 @@ def _field_names(steps):
     def walk(x):
         if isinstance(x, dict):
             for k, v in x.items():
-                if re.fullmatch(r"[a-z_A-Z]+", k) and ("_" in k or k in ("verdict", "availability", "ok")):
+                if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", k) and ("_" in k or k in ("verdict", "availability", "ok")):   # 含數字（peak_4wk_avg）
                     keys.add(k)
                 walk(v)
         elif isinstance(x, list):
@@ -666,10 +666,14 @@ def leader_name_errors(answer, steps):
     return sorted(set(errors))
 
 
-def final_cleanup(answer, steps):
-    """最後防線（程式保證，不靠模型）：括號裡的英文欄位名稱直接拿掉；回顧題還在建議「留著、交易爭取」的句子刪掉。"""
+def final_cleanup(answer, steps, question=None):
+    """最後防線（程式保證，不靠模型）：括號裡的英文欄位名稱直接拿掉；回顧題還在建議「留著、交易爭取」的句子刪掉；
+    有給 question 時，改過還在的外文單字（realmente）直接拿掉。"""
     for k in _field_names(steps):
         answer = re.sub(rf"\s*[（(]\s*{re.escape(k)}\s*[）)]", "", answer)
+    if question is not None:
+        for w in foreign_words(answer, question, steps):
+            answer = re.sub(rf" ?(?<![A-Za-z0-9_]){w}(?![A-Za-z0-9_]) ?", "", answer)
     removed = []
     if _review_only(steps):
         answer = re.sub(rf"[（(][^（）()]*(?:{ADVICE_WORDS}|買進|賣出)[^（）()]*[）)]", "", answer)
@@ -684,6 +688,15 @@ def final_cleanup(answer, steps):
     return answer.strip(), [x.strip() for x in removed]
 
 
+def foreign_words(answer, question, steps):
+    """回答裡全小寫的外文單字（4 個字母以上），問題、工具結果、隊名裡都沒有 → 模型自己冒出來的（Flash-Lite：「realmente 計入比分」）。
+    球員名字、wOBA、Statcast 這類有大寫的不算；名詞解釋的英文原文（exit velocity）在工具結果裡，也不算。"""
+    allowed = (question + json.dumps(_results(steps), ensure_ascii=False)
+               + " ".join(t["name"] for t in load_season().teams.values())).lower()
+    text = re.sub(r"https?://\S+", "", answer)
+    return sorted({w for w in re.findall(r"(?<![A-Za-z0-9_])[a-z]{4,}(?![A-Za-z0-9_])", text) if w not in allowed})
+
+
 def answer_problems(answer, question, steps):
     notes = [f"數字 {x} 在問題和工具結果裡都找不到，請改用工具結果裡的數字或刪掉" for x in check_numbers(answer, question, steps)]
     for r in _results(steps):                                              # 別隊的交易，主詞不能寫「你」
@@ -691,6 +704,7 @@ def answer_problems(answer, question, steps):
             notes.append(f"這筆是「{r['perspective']}」的交易，不是使用者的；主詞要寫隊名，不要寫「你換來、你送出、你得到」")
     if re.search(r"\\[\[\(]|\$[^$]+\$|\\frac|\\times", answer):
         notes.append("不要用 LaTeX（例如 \\[ \\] 或 $…$），公式用一般文字寫")
+    notes += [f"「{w}」不是中文、資料裡也沒有這個字，請改成中文" for w in foreign_words(answer, question, steps)]
     return (notes + extreme_errors(answer, steps) + field_name_errors(answer, steps) + review_advice_errors(answer, steps)
             + leader_name_errors(answer, steps))
 
@@ -805,7 +819,7 @@ def _run_agent_steps(question, max_steps, chat, run):
                               packet + "\n\n原稿：\n" + answer + "\n\n要改的地方：\n" + "\n".join(problems), 0.2)
                 answer, removed = drop_unchecked_sentences(normalize_text(answer), question, trace["steps"])
                 trace["reflection"].update(after_revision=answer_problems(answer, question, trace["steps"]), removed=removed)
-            answer, dropped = final_cleanup(answer, trace["steps"])
+            answer, dropped = final_cleanup(answer, trace["steps"], question)
             if dropped:
                 trace["reflection"]["dropped_advice"] = dropped
             trace["answer"] = add_trade_date(add_sources(review_heading(answer, trace["steps"]), trace["steps"]), trace["steps"])

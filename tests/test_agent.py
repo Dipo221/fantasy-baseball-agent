@@ -326,3 +326,14 @@ def test_compare_chart():
     # 模型還是用 weekly_chart 各畫一張 → 程式合成一張比較圖
     t = run_agent("x", chat=fake_llm([J("weekly_chart", name="Aaron Judge"), J("weekly_chart", name="Kyle Stowers"), J("finish")]))
     assert len(t["charts"]) == 1 and "合成" in t["steps"][1]["result"]["note"]
+
+
+def test_flash_lite_leaks_field_names_with_digits_and_foreign_words():
+    """Gemini Flash-Lite 測試：寫出「peak_4wk_avg」（欄位名稱含數字，以前沒被認出來）、「且 realmente 計入比分」（西班牙文）。"""
+    from fbb.agent import answer_problems, final_cleanup, foreign_words
+    steps = [{"step": 1, "kind": "tool", "request": {"tool": "compare_chart", "arguments": {}},
+              "result": {"players": [{"name": "Yordan Alvarez", "peak_4wk_avg": 36.2}], "note": "exit velocity 與 launch angle"}}]
+    notes = answer_problems("Alvarez 的 peak_4wk_avg 是 36.2 分，且 realmente 計入比分。", "比較 Alvarez", steps)
+    assert any("peak_4wk_avg" in n for n in notes) and any("realmente" in n for n in notes)
+    assert foreign_words("用 exit velocity 算；hong 隊；merril madness 的球員", "merril madness 最高分", steps) == []
+    assert final_cleanup("只算先發且 realmente 計入比分的分數。", steps, "x")[0] == "只算先發且計入比分的分數。"
