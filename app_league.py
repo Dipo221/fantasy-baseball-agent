@@ -216,22 +216,25 @@ def show_draft(team, mode):
         mode = "league"
     head = (team_summary(t) if t else
             f"全聯盟 276 位、總成交 $3330。成交價只能解釋約 {trend()['r2'] * 100:.0f}% 的分數差異（R²={trend()['r2']}），受傷、爆發讓競標很像在賭。")
-    return (head, draft_scatter(t, mode), draft_board_markdown(t) if t else "（請選一隊）", league_draft_table_markdown(),
-            comeback_summary(t) if t else "選一隊就會用藍色標出來。", draft_vs_final_slope(t), score_sources_bar(t),
+    return (head, draft_scatter(t, mode, mobile=True), draft_board_markdown(t) if t else "（請選一隊）",
+            league_draft_table_markdown(), comeback_summary(t) if t else "選一隊就會用藍色標出來。",
+            draft_vs_final_slope(t, mobile=True), score_sources_bar(t, mobile=True),
             tier_takeaways() + "\n\n（選了隊伍的話，這隊的球員會加黑框。地雷：整季 < 150 分；大爆發：≥ 400 分）",
-            price_tier_strip(t))
+            price_tier_strip(t, mobile=True))
 
 
 # ---------- 版面 ----------
 IMG = dict(type="filepath", buttons=["download", "fullscreen"], show_label=False, interactive=False)
+# 手機版面（大多數人用手機看）：複製按鈕浮在文字右上角，第一行留位置，不然會蓋住戰報標題
+CSS = """
+.with-copy .md > :first-child { padding-right: 2.8em; }
+"""
 
 with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 86400)) as demo:
-    gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}　{SEASON} 球季回顧。"
-                "數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。")
-    team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（回答裡的「你」會跟著這隊；會記在這個瀏覽器）")
+    gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}　{SEASON} 球季回顧")
+    team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（記在這個瀏覽器）")
     saved_team = gr.BrowserState(None, storage_key="fbb_league_team")
-    with gr.Accordion("🔑 AI 設定（可以不設定：key 留空就用聯盟公用額度）" if shared.available()
-                      else "🔑 AI 設定（問軍師、產生戰報才需要；看其他內容不用）", open=False):
+    with gr.Accordion("🔑 AI 設定（選填）" if shared.available() else "🔑 AI 設定（問軍師、產生戰報才需要）", open=False):
         if shared.available():
             gr.Markdown(SHARED_NOTE)
         model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型（貼自己的 key 時才用得到）")
@@ -242,9 +245,9 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("問軍師"):
         q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
-        gr.Examples(EXAMPLES, inputs=q)
+        gr.Examples(EXAMPLES, inputs=q, label="範例問題（點一下帶入）")
         btn = gr.Button("問軍師", variant="primary")
-        ans = gr.Markdown(buttons=["copy"])
+        ans = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
         ans_dl = gr.DownloadButton("下載回答（.md）", visible=False, size="sm")
         chart = gr.Image(label="圖表", visible=False, **IMG)
         with gr.Accordion("Agent 每一步做了什麼", open=False):
@@ -255,23 +258,20 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("戰報"):
         first_weeks = week_choices(MY_TEAM_ID)
-        wk = gr.Dropdown(first_weeks, value=first_weeks[0][1], label="對戰週（我方 : 對手）")
-        with gr.Row():
-            show_btn = gr.Button("看戰報", variant="primary")
-            gen_btn = gr.Button("產生這隊視角的戰報")
+        wk = gr.Dropdown(first_weeks, value=first_weeks[0][1], label="對戰週（我方 : 對手）")   # 選了就直接顯示（不用再按按鈕）
         recap_info = gr.Markdown()
-        recap = gr.Markdown(buttons=["copy"])
+        recap = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
         recap_dl = gr.DownloadButton("下載戰報（.md）", visible=False, size="sm")
         recap_chart = gr.Image(label="每日得分與累計分差", **IMG)
+        gen_btn = gr.Button("產生這隊視角的戰報", size="sm")                 # 少用的功能放最下面
         recap_outs = [recap, recap_chart, recap_info, recap_dl]
-        show_btn.click(show_recap, [team, wk], recap_outs)
         wk.change(show_recap, [team, wk], recap_outs)
         gen_btn.click(generate_recap, [team, wk, model, key], recap_outs, concurrency_limit=4)
 
     with gr.Tab("排名"):
         team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
         bump = gr.Image(label="例行賽每週排名", **IMG)
-        anim_btn = gr.Button("▶ 播放動畫（第一次產生約 30 秒）")
+        anim_btn = gr.Button("▶ 播放排名變化動畫")
         anim = gr.Image(label="排名變化動畫", visible=False, **IMG)
         story = gr.Markdown()
         with gr.Accordion("例行賽最終戰績", open=False):
@@ -296,27 +296,34 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         gr.Markdown("這個聯盟是競標選秀（每隊 $280）。虛線是「這個價錢的預期分數」（用全聯盟 276 筆成交擬合），"
                     "點在虛線以上 = 超值、以下 = 買貴。點一下（手機）或滑過（電腦）可以看是誰；圖右上角可以存成圖片。")
         with gr.Row():
-            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + TEAM_CHOICES, value=MY_TEAM_ID, label="隊伍")
-            draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示")
+            # min_width：手機上放不下兩個並排就自動換行（不然隊名會被切掉），電腦上照樣並排
+            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + TEAM_CHOICES, value=MY_TEAM_ID, label="隊伍", min_width=260)
+            draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示",
+                                  min_width=260)
         draft_text = gr.Markdown()
+        gr.Markdown("**成交價 vs 整季分數**（虛線以上 = 超值，以下 = 買貴）")
         draft_plot = gr.Plot(label="成交價 vs 整季分數", show_label=False)
         with gr.Accordion("這隊的選秀板", open=False):
             draft_board = gr.Markdown()
         gr.Markdown("### 競標做得好，最後就會贏嗎？")
         comeback_text = gr.Markdown()
+        gr.Markdown("**翻身圖**：左邊是競標排名（超值分數），右邊是最終名次（含季後賽）")
         slope_plot = gr.Plot(label="翻身圖：競標排名 → 最終名次", show_label=False)
+        gr.Markdown("**分數從哪裡來**：例行賽先發分數，依球員是競標買的、撿來的、還是交易來的拆開（依最終名次排列）")
         sources_plot = gr.Plot(label="分數從哪裡來", show_label=False)
         with gr.Accordion("各隊競標成績（和最終名次對照）", open=False):
             draft_league = gr.Markdown()
         gr.Markdown("### 錢該花在哪裡？")
         tier_text = gr.Markdown()
+        gr.Markdown("**各價位的整季分數分佈**（每點一位球員；藍 = 打者、橘 = 投手；黑線 = 中位數）")
         tier_plot = gr.Plot(label="各價位的整季分數分佈", show_label=False)
         draft_outs = [draft_text, draft_plot, draft_board, draft_league, comeback_text, slope_plot, sources_plot,
                       tier_text, tier_plot]
         for comp in (draft_pick, draft_mode):
             comp.change(show_draft, [draft_pick, draft_mode], draft_outs)
 
-    gr.Markdown("<small>資料：ESPN 聯盟 2026 快照、MLB Stats API、Baseball Savant。API key 只用在你按下按鈕的那一次請求，不會被儲存。</small>")
+    gr.Markdown("<small>數字都由 Python 依聯盟計分規則計算，AI 只負責選工具和寫成人話。"
+                "資料：ESPN 聯盟 2026 快照、MLB Stats API、Baseball Savant。API key 只用在你按下按鈕的那一次請求，不會被儲存。</small>")
 
     # 「我是哪一隊」：記在瀏覽器；換隊時，戰報的週次和各分頁的隊伍跟著換
     def restore_team(saved):
@@ -355,7 +362,7 @@ if __name__ == "__main__":
         warm = lambda: (rag._model(), rag._index())
         warm() if rag.ZERO_GPU else threading.Thread(target=warm, daemon=True).start()
     demo.queue(default_concurrency_limit=8)
-    demo.launch(auth=check_login if PASSWORD else None,
+    demo.launch(auth=check_login if PASSWORD else None, css=CSS,
                 auth_message="Fantasy Baseball 軍師（聯盟版）：帳號隨便填（例如你的隊名），密碼請問聯盟管理員。",
                 # 本機用 7861（課程版 app.py 用 7860）；Hugging Face 上一定要 7860（None = Gradio 預設），不然一直卡在「啟動中」
                 server_port=None if os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("SPACE_ID") else 7861,
