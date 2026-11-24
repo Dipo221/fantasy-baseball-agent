@@ -2,7 +2,7 @@
 # 硬體是 ZeroGPU（2026-11 起免費帳號的 CPU Space 要 PRO，ZeroGPU 免費帳號可以架 2 個）：
 # torch 要用 ZeroGPU 支援的版本（官方文件列到 2.13.0），裝 PyPI 預設的 CUDA 版；名詞解釋的向量模型照樣在 CPU 上跑。
 huggingface_hub==1.33.0
-aisuite[groq]==0.2.0
+aisuite==0.2.0
 groq==1.7.0
 openai==3.57.0
 anthropic==2.12.0

@@ -1,4 +1,4 @@
-aisuite[groq]==0.2.0
+aisuite==0.2.0          # 不要寫 aisuite[groq]：那會要求 groq<1.0，和下面的 groq==1.7.0 衝突（全新安裝會失敗）
 groq==1.7.0
 # 聯盟版：使用者可以選其他家的模型（各家官方 SDK）
 openai==3.57.0
