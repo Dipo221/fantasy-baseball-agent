@@ -174,9 +174,12 @@ def safe_error(error):
     return "\n".join(lines)
 
 
-# 也是 429，但等一下不會好：沒有餘額（OpenAI credit_balance_exhausted／insufficient_quota）、Gemini 每日額度（quotaId 含 PerDay，美西午夜才重置）。
-# Groq 的每日額度是滾動回補（訊息是小寫 per day），等得到就照常等，所以不列進來。
-NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|exceeded your current quota|PerDay"
+# 也是 429，但等一下不會好：沒有餘額（OpenAI credit_balance_exhausted／insufficient_quota）、Gemini 每日額度（美西午夜才重置）。
+# 注意：Gemini 的「每分鐘」限制也寫「You exceeded your current quota, please check your plan and billing details」，
+# 所以不能看 quota、billing 這些字（2026-11-24 踩過：每分鐘限制被當成沒餘額，免費 key 測試一半題目直接失敗）；
+# 要看 description 的「requests per minute／per day limit exceeded」。Groq 的每日額度是滾動回補（tokens per day (TPD)），等得到就照常等。
+GEMINI_DAILY = r"PerDay|per day limit exceeded"
+NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|" + GEMINI_DAILY
 
 
 OVERLOAD_RETRIES = 3       # 伺服器太忙（503 等）最多重試 3 次：等 5、10、15 秒
@@ -265,11 +268,14 @@ def friendly_error(exc, provider=None):
     status = next((s for s in map(_status, _chain(exc)) if s), None)
     if status in (401, 403) or re.search(r"invalid.api.key|incorrect api key|API key not valid|authentication", detail, re.I):
         return f"{name} 的 API key 不對或已經失效：請確認貼上的是完整的 key、選的模型和 key 是同一家。"
-    if status == 402 or re.search(r"insufficient_quota|billing|credit.balance|no credits", detail, re.I):
+    if status == 402 or re.search(r"insufficient_quota|credit.balance|no credits", detail, re.I):     # 不看 billing（Gemini 每分鐘限制也有）
         return f"{name} 帳戶的額度或付款設定有問題（餘額不足或還沒設定付款），請到 {name} 的網站確認。"
     if is_overloaded(exc):
         return f"{name} 的伺服器現在太忙（對方暫時的問題，不是你的 key 有錯），過幾分鐘再試，或換一個模型。"
-    if "PerDay" in detail:
+    per_min = re.search(r"limit: (\d+), model: [^,]+, description: [^.]*per minute", detail)
+    if per_min:
+        return f"{name} 免費方案每分鐘最多呼叫 {per_min.group(1)} 次（問一題要呼叫好幾次），等一分鐘再試。"
+    if re.search(GEMINI_DAILY, detail):
         return f"{name} 今天的額度用完了：每天美西午夜重置（台灣時間冬天下午 4 點、夏天下午 3 點），之後再試，或換一個模型。"
     if status == 429 or "RESOURCE_EXHAUSTED" in detail:
         return f"{name} 的用量到上限了（每分鐘或每天的額度），過一段時間再試，或換一個模型。"

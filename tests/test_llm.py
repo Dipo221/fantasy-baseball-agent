@@ -48,6 +48,21 @@ def test_no_retry_when_waiting_wont_help(monkeypatch):
     assert len(calls) == 1
 
 
+def test_gemini_per_minute_limit_is_waited_not_billing():
+    """2026-11-24 免費 key 實測：每分鐘限制的訊息也寫「exceeded your current quota… billing details」，
+    之前被當成沒餘額、不重試，Flash-Lite 測試 22 題失敗 10 題。"""
+    per_min = FakeError(
+        "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan "
+        "and billing details. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, "
+        "limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. "
+        "See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 23.14471955s.'", code=429)
+    assert llm.rate_limit_wait(per_min) == 23.14471955
+    msg = llm.friendly_error(per_min, "gemini")
+    assert "每分鐘最多呼叫 15 次" in msg and "付款" not in msg
+    per_day = FakeError(str(per_min).replace("per minute", "per day"), code=429)
+    assert llm.rate_limit_wait(per_day) is None and "今天的額度用完" in llm.friendly_error(per_day, "gemini")
+
+
 def test_overloaded_server_is_retried(monkeypatch):
     """2026-11-24 實測：免費 key 第一次呼叫就碰到 Gemini 503「high demand」→ 以前直接失敗，現在等一下重試。"""
     busy = FakeError("503 UNAVAILABLE. This model is currently experiencing high demand.", code=503)
