@@ -266,8 +266,8 @@ python -m venv .venv
 
 ③ 上線（2026-11-24；使用者 HF 帳號 `Dipo221`（2025-09 註冊、信箱已驗證），token 在 `.hf_key`（fine-grained，自己 namespace 的 repo.write）；密碼在 `.league_password`（不要看內容））：
 - **HF 2026 起免費帳號建 CPU 的 Gradio Space 會 402（要 PRO US$9/月）**；**ZeroGPU 免費帳號（信箱驗證、註冊滿 30 天）可以架 2 個** → 使用者選 ZeroGPU。
-  網站不用 GPU（AI 走 API、名詞解釋向量模型在 CPU：`rag._model` 看到 `SPACES_ZERO_GPU` 就用 CPU），torch 釘 ZeroGPU 支援的 2.13.0（CUDA 版）、Python 3.12.12。
-  `spaces` 0.53 套件本身沒有「一定要有 @spaces.GPU 函式」的檢查。不行的話備案：PRO 或 Google Cloud Run（私人 Dataset 都能沿用）。
+  AI 走 API；只有名詞解釋的問題向量用 GPU（見下面 ③），torch 釘 ZeroGPU 支援的 2.13.0（CUDA 版）、Python 3.12.12。
+  備案（ZeroGPU 規定改了的話）：PRO 或 Google Cloud Run（私人 Dataset 都能沿用）。
 - ✅ **11-24 上線**：https://dipo221-fantasy-baseball-league.hf.space（帳號隨便填、密碼在 `.league_password`）。
   上線時踩到的坑：① `aisuite[groq]` 要求 groq<1.0 和 groq==1.7.0 衝突（全新安裝失敗）→ 改 `aisuite==0.2.0`；
   ② 沒有 GRADIO_SERVER_PORT 時程式用 7861 → Space 一直卡 APP_STARTING（要 7860）→ 有 SPACE_ID 就用預設埠，並關 SSR（本機沒測過）；
@@ -276,13 +276,13 @@ python -m venv .venv
   實測（線上）：未登入 API 401、錯密碼 400、登入後直接下載程式／資料 403；排名、動畫、運氣、戰報、選秀都正常；
   公用額度問「xwOBA 是什麼」→ Gemini 3.8 Flash、向量搜尋在 GPU 上成功；線上紀錄沒有任何 key／密碼。
   更新方式：改程式後 `scripts/deploy_space.py --go`（啟動檔沒變時會自動重啟 Space，重新下載 Dataset）。
-- 架構：**公開 Space `Dipo221/fantasy-baseball-league` 只放 `deploy/space/`**（README 設定、`app.py` 啟動檔、CPU 版 torch 的 requirements、`packages.txt` 中文字型 fonts-noto-cjk）；
+- 架構：**公開 Space `Dipo221/fantasy-baseball-league` 只放 `deploy/space/`**（README 設定、`app.py` 啟動檔、requirements（ZeroGPU 版 torch）、`packages.txt` 中文字型 fonts-noto-cjk）；
   **程式＋聯盟資料放私人 Dataset `Dipo221/fantasy-baseball-league-data`**（GitHub repo 是私人的、程式註解有隊名，公開 Space 的檔案任何人都能下載），
   `app.py` 啟動時用 Secrets 的 `HF_TOKEN` 下載到 `private/` 再執行 `app_league.py`。
-- `scripts/deploy_space.py`：預設只列清單（68 個檔案、約 30 MB：app_league.py、fbb/*.py、data/season2026、data/glossary、2026 Statcast CSV、25 篇預先產生的戰報 json、12 隊排名動畫）；
+- `scripts/deploy_space.py`：預設只列清單（74 個檔案、約 37 MB：app_league.py、fbb/*.py、data/season2026、data/glossary、2026 Statcast CSV、25 篇預先產生的戰報 json、12 隊排名動畫）；
   上傳前檢查檔案裡沒有任何 key 或 ESPN cookie 值；`--go` 才建立／上傳、設定 Secrets（HF_TOKEN、三把公用 key、`.league_password`）與 Variables（DATA_REPO、SHARED_TOTAL_DAILY）。
 - `scripts/make_animations.py`：預先產生 12 隊排名動畫（一隊約 28 秒、3 MB）。
-- `app_league.py`：在 Space 上背景預先載入 RAG 向量模型；`blocked_paths` 擋掉 fbb、data、cache_raw、app_league.py、戰報原始檔的直接下載。
+- `app_league.py`：在 Space 上開站前載入 RAG 向量模型（ZeroGPU 要在 launch 前）；`blocked_paths` 擋掉 fbb、data、cache_raw、app_league.py、戰報原始檔的直接下載。
 - 本機模擬（只用要上傳的檔案、從複製出來的資料夾執行）：未登入 API 401、錯密碼 400、登入後直接下載程式／資料 403；排名、動畫、運氣、戰報、選秀、公用額度問答都正常；紀錄沒有 key。
 
 ## 聯盟版規劃（2026-11-14 討論）
