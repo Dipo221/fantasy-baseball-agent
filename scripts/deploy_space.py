@@ -91,7 +91,10 @@ def main():
         api.add_space_secret(SPACE, name, value)
     for name, value in VARIABLES.items():
         api.add_space_variable(SPACE, name, value)
+    before = api.space_info(SPACE).sha
     api.upload_folder(folder_path=SPACE_DIR, repo_id=SPACE, repo_type="space", commit_message="更新啟動檔")
+    if api.space_info(SPACE).sha == before:          # 啟動檔沒變就不會重新建置 → 手動重啟，才會重新下載 Dataset 裡的新程式
+        api.restart_space(SPACE)
     print(f"✅ Space 已更新：https://huggingface.co/spaces/{SPACE}（建置約需幾分鐘）")
     if "LEAGUE_PASSWORD" not in secrets:
         print("⚠️ 還沒有網站密碼：到 Space 的 Settings → Variables and secrets 新增 LEAGUE_PASSWORD，不然網站不會啟動。")

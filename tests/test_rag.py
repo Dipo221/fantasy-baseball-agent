@@ -34,3 +34,17 @@ def test_top3_contains_expected(search, question):
 def test_ascii_names_match_whole_words():
     from fbb.rag import _contains
     assert not _contains("投手的 era 很高", "e") and not _contains("era", "er") and _contains("什麼是 xwoba？", "xwoba")
+
+
+def test_zero_gpu_falls_back_to_keywords(monkeypatch):
+    """聯盟版在 ZeroGPU 上：借不到 GPU（額度用完、排隊逾時）時只用名稱比對，名詞解釋照樣能用；本機出錯則照樣報錯。"""
+    from fbb import rag
+
+    def no_gpu(texts):
+        raise RuntimeError("ZeroGPU quota exceeded")
+    monkeypatch.setattr(rag, "_encode", no_gpu)
+    monkeypatch.setattr(rag, "ZERO_GPU", True)
+    assert rag.search("xwOBA 是什麼？")[0]["id"] == "expected-woba"
+    monkeypatch.setattr(rag, "ZERO_GPU", False)
+    with pytest.raises(RuntimeError):
+        rag.search("xwOBA 是什麼？")

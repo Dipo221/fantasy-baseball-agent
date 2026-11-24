@@ -38,22 +38,44 @@ def documents():
     return docs
 
 
+# Hugging Face ZeroGPU（聯盟版網站的硬體）：平常沒有 GPU，呼叫 @spaces.GPU 函式時才借一張。
+# 平台規定開站時至少要有一個 @spaces.GPU 函式（不然 RUNTIME_ERROR「No @spaces.GPU function detected during startup」），
+# 這裡就是：問題轉成向量在 GPU 上算。模型要在開站前載入並放到 "cuda"（模擬模式，平台開站時打包權重）。
+# 借不到 GPU（額度用完、排隊逾時）時，search() 退回只用名稱比對，名詞解釋照樣能用。本機沒有 spaces 套件 → 裝飾器什麼都不做。
+ZERO_GPU = bool(os.environ.get("SPACES_ZERO_GPU"))
+try:
+    import spaces
+    _on_gpu = spaces.GPU(duration=10)
+except ImportError:
+    def _on_gpu(fn):
+        return fn
+
+
 @lru_cache(maxsize=1)
 def _model():
     import torch
     from sentence_transformers import SentenceTransformer
-    # Hugging Face ZeroGPU 上 torch.cuda.is_available() 可能是假的（模擬模式，GPU 只在 @spaces.GPU 函式裡才有）→ 一律 CPU
-    device = "cuda" if torch.cuda.is_available() and not os.environ.get("SPACES_ZERO_GPU") else "cpu"
-    # 沿用 HW07：GPU 支援才用 bfloat16；CPU 用 bfloat16 反而很慢（5 份文件 30 秒），一律 float32
-    dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else torch.float32
+    device = "cuda" if ZERO_GPU or torch.cuda.is_available() else "cpu"
+    # 沿用 HW07：GPU 支援才用 bfloat16；CPU 用 bfloat16 反而很慢（5 份文件 30 秒），一律 float32。
+    # ZeroGPU 用 float32（和預先算好的文件向量一致；模擬模式下也不能先查 is_bf16_supported）
+    dtype = torch.bfloat16 if device == "cuda" and not ZERO_GPU and torch.cuda.is_bf16_supported() else torch.float32
     return SentenceTransformer(MODEL_ID, token=False, device=device,
                                config_kwargs={"vision_config": None, "audio_config": None},
                                model_kwargs={"attn_implementation": "eager", "dtype": dtype})
 
 
-def _encode(texts):
+def _encode_now(texts):
     v = _model().encode(texts, prompt="", convert_to_numpy=True, normalize_embeddings=True, show_progress_bar=False)
     return np.ascontiguousarray(v, dtype=np.float32)
+
+
+@_on_gpu
+def _encode_on_gpu(texts):
+    return _encode_now(texts)
+
+
+def _encode(texts):
+    return _encode_on_gpu(texts) if ZERO_GPU else _encode_now(texts)
 
 
 @lru_cache(maxsize=1)
@@ -95,9 +117,15 @@ def _keyword_rank(question, docs):
 
 def search(question, k=3):
     docs, index = _index()
-    qv = _encode([QUERY_TEMPLATE.format(question=question.strip())])
-    _, ids = index.search(qv, min(20, len(docs)))
-    rankings = [list(ids[0]), _keyword_rank(question, docs)]
+    rankings = [_keyword_rank(question, docs)]
+    try:
+        qv = _encode([QUERY_TEMPLATE.format(question=question.strip())])
+        _, ids = index.search(qv, min(20, len(docs)))
+        rankings.insert(0, list(ids[0]))
+    except Exception as exc:                                # 只有 ZeroGPU 上會發生（借不到 GPU）；本機出錯照樣報錯
+        if not ZERO_GPU:
+            raise
+        print(f"（借不到 GPU，名詞解釋只用名稱比對：{type(exc).__name__}）")
     scores = {}
     for ranking in rankings:                                # RRF：每個排名給 1/(60+名次)
         for r, i in enumerate(ranking):

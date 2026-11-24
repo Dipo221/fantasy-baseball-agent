@@ -348,14 +348,18 @@ if __name__ == "__main__":
             raise SystemExit("沒有設定 LEAGUE_PASSWORD（Space Secrets），為了保護聯盟資料，不啟動。")
         print("⚠️ 沒有設定 LEAGUE_PASSWORD：本機測試模式，不需要密碼。")
     if os.environ.get("SPACE_ID"):
-        # 名詞解釋的向量模型第一次要下載約 1 GB：開站時先在背景載入，第一個問名詞的人才不用等
+        # 名詞解釋的向量模型第一次要下載約 1.5 GB：開站時先載入，第一個問名詞的人才不用等。
+        # ZeroGPU 一定要在 launch 之前載入完（平台開站時打包放在 "cuda" 的權重）；其他硬體放背景就好
         import threading
         from fbb import rag
-        threading.Thread(target=lambda: (rag._model(), rag._index()), daemon=True).start()
+        warm = lambda: (rag._model(), rag._index())
+        warm() if rag.ZERO_GPU else threading.Thread(target=warm, daemon=True).start()
     demo.queue(default_concurrency_limit=8)
     demo.launch(auth=check_login if PASSWORD else None,
                 auth_message="Fantasy Baseball 軍師（聯盟版）：帳號隨便填（例如你的隊名），密碼請問聯盟管理員。",
-                server_port=None if os.environ.get("GRADIO_SERVER_PORT") else 7861,
+                # 本機用 7861（課程版 app.py 用 7860）；Hugging Face 上一定要 7860（None = Gradio 預設），不然一直卡在「啟動中」
+                server_port=None if os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("SPACE_ID") else 7861,
+                ssr_mode=False,          # Space 預設開 SSR（多一層 Node 代理）；本機測試都沒開，線上保持一樣
                 footer_links=["gradio", "settings"],
                 # 程式和原始資料不能用網址直接下載（網站只給畫好的圖和文字）；多一層保護，主要還是靠密碼
                 blocked_paths=[str(ROOT / p) for p in ("fbb", "data", "cache_raw", "app_league.py", "outputs/season2026",

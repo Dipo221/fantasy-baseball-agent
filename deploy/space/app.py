@@ -9,6 +9,10 @@ import runpy
 import sys
 from pathlib import Path
 
+try:
+    import spaces  # noqa: F401  ZeroGPU：要在 torch 之前 import（平台會自動安裝這個套件）
+except ImportError:
+    pass
 from huggingface_hub import snapshot_download
 
 target = Path(__file__).resolve().parent / "private"
