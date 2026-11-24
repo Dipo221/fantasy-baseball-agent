@@ -1,5 +1,6 @@
-# Hugging Face Space（免費 CPU）用：torch 裝 CPU 版（小很多、建置快）；不含 pytest 等開發用套件
---extra-index-url https://download.pytorch.org/whl/cpu
+# Hugging Face Space 用（不含 pytest 等開發用套件）。
+# 硬體是 ZeroGPU（2026-11 起免費帳號的 CPU Space 要 PRO，ZeroGPU 免費帳號可以架 2 個）：
+# torch 要用 ZeroGPU 支援的版本（官方文件列到 2.13.0），裝 PyPI 預設的 CUDA 版；名詞解釋的向量模型照樣在 CPU 上跑。
 huggingface_hub==1.33.0
 aisuite[groq]==0.2.0
 groq==1.7.0
@@ -14,6 +15,6 @@ opencc-python-reimplemented==0.1.7
 sentence-transformers==6.1.0
 transformers==5.20.1
 faiss-cpu==1.15.1
-torch
-torchvision
+torch==2.13.0
+torchvision==0.28.0
 plotly

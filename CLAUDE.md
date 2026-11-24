@@ -264,7 +264,11 @@ python -m venv .venv
   - AI Studio 每月支出上限：Spend 分頁 → Monthly spend cap（帳單資料最多延遲約 10 分鐘，可能小超）。
   - 11-24 使用者：**不限制每隊，只限制全聯盟每天次數**（`Quota(total)`，預設 60）。
 
-③ 上線（2026-11-24 準備中，**還沒上傳**；使用者 HF 帳號 `Dipo221`，token 在 `.hf_key`（fine-grained，自己 namespace 的 repo.write））：
+③ 上線（2026-11-24；使用者 HF 帳號 `Dipo221`（2025-09 註冊、信箱已驗證），token 在 `.hf_key`（fine-grained，自己 namespace 的 repo.write）；密碼在 `.league_password`（不要看內容））：
+- **HF 2026 起免費帳號建 CPU 的 Gradio Space 會 402（要 PRO US$9/月）**；**ZeroGPU 免費帳號（信箱驗證、註冊滿 30 天）可以架 2 個** → 使用者選 ZeroGPU。
+  網站不用 GPU（AI 走 API、名詞解釋向量模型在 CPU：`rag._model` 看到 `SPACES_ZERO_GPU` 就用 CPU），torch 釘 ZeroGPU 支援的 2.13.0（CUDA 版）、Python 3.12.12。
+  `spaces` 0.53 套件本身沒有「一定要有 @spaces.GPU 函式」的檢查。不行的話備案：PRO 或 Google Cloud Run（私人 Dataset 都能沿用）。
+- 11-24 已上傳私人 Dataset（74 個檔案、37 MB）並建立 Space（硬體 zero-a10g）、設定 Secrets。
 - 架構：**公開 Space `Dipo221/fantasy-baseball-league` 只放 `deploy/space/`**（README 設定、`app.py` 啟動檔、CPU 版 torch 的 requirements、`packages.txt` 中文字型 fonts-noto-cjk）；
   **程式＋聯盟資料放私人 Dataset `Dipo221/fantasy-baseball-league-data`**（GitHub repo 是私人的、程式註解有隊名，公開 Space 的檔案任何人都能下載），
   `app.py` 啟動時用 Secrets 的 `HF_TOKEN` 下載到 `private/` 再執行 `app_league.py`。

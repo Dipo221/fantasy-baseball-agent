@@ -5,8 +5,9 @@ colorFrom: blue
 colorTo: indigo
 sdk: gradio
 sdk_version: 6.31.0
-python_version: "3.12"
+python_version: "3.12.12"
 app_file: app.py
+suggested_hardware: zero-a10g
 pinned: false
 short_description: Private league season review (password required)
 ---

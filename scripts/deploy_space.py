@@ -84,7 +84,9 @@ def main():
                       commit_message="更新程式與資料")
     print(f"✅ 已上傳到私人 Dataset {DATA_REPO}")
 
-    api.create_repo(SPACE, repo_type="space", space_sdk="gradio", private=False, exist_ok=True)
+    # 硬體選 ZeroGPU：2026-11 起免費帳號建 CPU 的 Gradio Space 會被擋（402，要 PRO）；
+    # ZeroGPU 免費帳號（信箱驗證、註冊滿 30 天）可以架 2 個。網站本身不需要 GPU，跑在它的主機上。
+    api.create_repo(SPACE, repo_type="space", space_sdk="gradio", space_hardware="zero-a10g", private=False, exist_ok=True)
     for name, value in secrets.items():
         api.add_space_secret(SPACE, name, value)
     for name, value in VARIABLES.items():

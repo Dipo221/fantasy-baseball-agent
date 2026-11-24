@@ -7,6 +7,7 @@
 回答時附上 url，讓使用者可以點回官方原文。
 """
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -41,7 +42,8 @@ def documents():
 def _model():
     import torch
     from sentence_transformers import SentenceTransformer
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    # Hugging Face ZeroGPU 上 torch.cuda.is_available() 可能是假的（模擬模式，GPU 只在 @spaces.GPU 函式裡才有）→ 一律 CPU
+    device = "cuda" if torch.cuda.is_available() and not os.environ.get("SPACES_ZERO_GPU") else "cpu"
     # 沿用 HW07：GPU 支援才用 bfloat16；CPU 用 bfloat16 反而很慢（5 份文件 30 秒），一律 float32
     dtype = torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported() else torch.float32
     return SentenceTransformer(MODEL_ID, token=False, device=device,
