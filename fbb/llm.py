@@ -179,6 +179,15 @@ def safe_error(error):
 NO_RETRY = r"insufficient_quota|credit_balance|no credits remaining|exceeded your current quota|PerDay"
 
 
+OVERLOAD_RETRIES = 3       # 伺服器太忙（503 等）最多重試 3 次：等 5、10、15 秒
+
+
+def is_overloaded(error):
+    """伺服器那邊暫時的問題（Gemini 503「high demand」、Claude 529 overloaded、500／502／504），等一下通常就好。"""
+    return any(_status(e) in (500, 502, 503, 504, 529) or re.search(r"UNAVAILABLE|overloaded|high demand", str(e), re.I)
+               for e in _chain(error))
+
+
 def rate_limit_wait(error):
     """429 用量限制：回傳建議等幾秒；不是 429（或等了也沒用）就回傳 None。"""
     if any(re.search(NO_RETRY, str(e)) for e in _chain(error)):
@@ -217,6 +226,10 @@ def chat(system, user, temperature=0.3, max_tokens=2500):
                     print(f"（請求太大：{requested} > {limit}，回覆上限從 {max_tokens} 調成 {new_max} 再試）")
                     max_tokens = new_max
                     continue
+            if is_overloaded(exc) and attempt <= OVERLOAD_RETRIES:
+                print(f"（{PROVIDER_NAMES[provider]} 伺服器暫時太忙，等 {5 * attempt} 秒後重試）")
+                time.sleep(5 * attempt)
+                continue
             wait = rate_limit_wait(exc)
             if attempt < MAX_ATTEMPTS and wait is not None and wait <= MAX_WAIT_SECONDS:
                 wait += 2 * attempt                    # 越後面的重試等越久，避免一直剛好撞到
@@ -254,6 +267,8 @@ def friendly_error(exc, provider=None):
         return f"{name} 的 API key 不對或已經失效：請確認貼上的是完整的 key、選的模型和 key 是同一家。"
     if status == 402 or re.search(r"insufficient_quota|billing|credit.balance|no credits", detail, re.I):
         return f"{name} 帳戶的額度或付款設定有問題（餘額不足或還沒設定付款），請到 {name} 的網站確認。"
+    if is_overloaded(exc):
+        return f"{name} 的伺服器現在太忙（對方暫時的問題，不是你的 key 有錯），過幾分鐘再試，或換一個模型。"
     if "PerDay" in detail:
         return f"{name} 今天的額度用完了：每天美西午夜重置（台灣時間冬天下午 4 點、夏天下午 3 點），之後再試，或換一個模型。"
     if status == 429 or "RESOURCE_EXHAUSTED" in detail:

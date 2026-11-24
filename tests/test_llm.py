@@ -48,6 +48,27 @@ def test_no_retry_when_waiting_wont_help(monkeypatch):
     assert len(calls) == 1
 
 
+def test_overloaded_server_is_retried(monkeypatch):
+    """2026-11-24 實測：免費 key 第一次呼叫就碰到 Gemini 503「high demand」→ 以前直接失敗，現在等一下重試。"""
+    busy = FakeError("503 UNAVAILABLE. This model is currently experiencing high demand.", code=503)
+    assert llm.is_overloaded(busy) and llm.is_overloaded(FakeError("overloaded_error", status_code=529))
+    assert not llm.is_overloaded(FakeError("bad request", status_code=400))
+    assert "太忙" in llm.friendly_error(busy, "gemini")
+    replies = iter([busy, busy, ("好", 10, 5)])
+
+    def flaky(*a):
+        r = next(replies)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    waits = []
+    monkeypatch.setitem(llm.CALLERS, "gemini", flaky)
+    monkeypatch.setattr(llm.time, "sleep", waits.append)
+    with use(Session(llm=LLMConfig("gemini:gemini-3.8-flash", "k"))):
+        assert llm.chat("s", "u") == "好"
+    assert waits == [5, 10]
+
+
 def test_friendly_errors():
     assert "找不到這個模型" in llm.friendly_error(FakeError("model not found", status_code=404), "openai")
     assert "API key 不對" in llm.friendly_error(FakeError("400 API key not valid", code=400), "gemini")
