@@ -83,6 +83,12 @@ def main():
                       ignore_patterns=["**/__pycache__/**"], delete_patterns=PRIVATE_FILES,
                       commit_message="更新程式與資料")
     print(f"✅ 已上傳到私人 Dataset {DATA_REPO}")
+    recaps = ROOT / "league_recaps"
+    if recaps.exists() and any(recaps.glob("*.json")):
+        # 戰報存檔：只新增、不刪除（網站上大家產生的只在 Dataset 裡，本機沒有，不能用 delete_patterns 同步）
+        api.upload_folder(folder_path=recaps, path_in_repo="league_recaps", repo_id=DATA_REPO, repo_type="dataset",
+                          allow_patterns=["*.json"], commit_message="新增戰報")
+        print(f"✅ 戰報存檔已上傳（本機 {len(list(recaps.glob('*.json')))} 篇；Dataset 上原有的都保留）")
 
     # 硬體選 ZeroGPU：2026-11 起免費帳號建 CPU 的 Gradio Space 會被擋（402，要 PRO）；
     # ZeroGPU 免費帳號（信箱驗證、註冊滿 30 天）可以架 2 個。網站本身不需要 GPU，跑在它的主機上。

@@ -12,21 +12,33 @@ def _opp(week, team):
     return season.matchup(week, team)[0]
 
 
-def test_every_team_has_weeks():
-    for t in app.TEAMS:
-        weeks = app.week_choices(t)
-        assert len(weeks) >= 22, (t, len(weeks))              # 例行賽 22 週一定有
+def test_matches_my_team_first():
+    total = 0
+    for w, _ in [(w, None) for _, w in app.week_options()]:
+        opts = app.match_options(w, 5)
+        total += len(opts)
+        a, b = app._ab(opts[0][1])
+        if any(5 in app._ab(v) for _, v in opts):
+            assert 5 in (a, b)                                   # 第 5 隊那場排第一（預設選它）
+    assert total == 149                                          # 整季 149 場對戰（季後賽有輪空）
 
 
-def test_find_recap_preset_and_opponent_view():
-    r, note = app.find_recap(16, 2)
-    assert r and "Merrill Madness 視角" in note
+def test_recap_versions_preset_and_new(monkeypatch, tmp_path):
+    """Merrill 視角＋體育新聞有預先產生的；中立視角一開始沒有，產生後存成新版本、舊版保留。"""
+    from fbb import recap_store
+    monkeypatch.setattr(recap_store, "STORE", tmp_path)
     opp = _opp(16, 2)
-    r, note = app.find_recap(16, opp)                          # 對手看同一場：先給 Merrill 視角，並標明
-    assert r and "對手 Merrill Madness 視角" in note
-    other = next(t for t in app.TEAMS if t not in (2, opp))
-    week = next(w for _, w in app.week_choices(other) if _opp(w, other) != 2)
-    assert app.find_recap(week, other) == (None, "")
+    a, b = app._ab(next(v for _, v in app.match_options(16, 2)))
+    match = f"{a}-{b}"
+    out = app.show_recap(16, match, "a" if a == 2 else "b", "news")
+    assert "Merrill Madness 視角｜體育新聞｜預先產生" in out[2] and out[0]
+    assert "還沒有戰報" in app.show_recap(16, match, "neutral", "roast")[0]
+    fake = {"version": "v16", "facts": recap_store.load(recap_store.PRESET / "w16_t2.json")["facts"], "final": "中立版戰報",
+            "final_program_notes": [], "history": ["不存"], "calls": 3, "tokens": 100}
+    r1 = recap_store.save(fake, 16, a, b, "neutral", "roast", "Gemini 3.8 Flash", nickname="小明 [連結](http://x)", upload=False)
+    assert r1["nickname"] == "小明 連結httpx" and "history" not in recap_store.load(r1["path"])
+    out = app.show_recap(16, match, "neutral", "roast")
+    assert out[0] == "中立版戰報" and "中立｜輕鬆吐槽" in out[2] and opp in (a, b)
 
 
 def _no_shared_keys(monkeypatch):
@@ -41,7 +53,8 @@ def test_no_key_no_llm_call(monkeypatch):
     monkeypatch.setattr(llm, "chat", lambda *a, **k: (_ for _ in ()).throw(AssertionError("不該呼叫 LLM")))
     out = list(app.ask("我這季撿人撿得好不好？", 5, app.MODEL_CHOICES[0][1], "   "))
     assert out[-1][0] == app.NEED_KEY
-    assert app.generate_recap(5, 16, app.MODEL_CHOICES[0][1], "")[0] == app.NEED_KEY
+    m = app.match_options(16, 5)[0][1]
+    assert app.generate_recap(16, m, "neutral", "news", "", app.MODEL_CHOICES[0][1], "")[0] == app.NEED_KEY
 
 
 def test_password(monkeypatch):
@@ -59,8 +72,9 @@ def test_pages_render_png_for_download():
     text, *pngs, tbl = app.show_luck(7, 7)
     assert all(Path(p).exists() for p in pngs) and "碰到你時" in text
     assert "碰到他們時" in app.show_luck(7, 2)[0]                # 看別隊時不寫「你」
-    text, img, info, dl = app.show_recap(2, 16)
-    assert "Merrill Madness" in info and Path(img).exists() and dl["visible"]
+    match = app.match_options(16, 2)[0][1]
+    text, img, info, dl, ver, btn = app.show_recap(16, match, "a" if app._ab(match)[0] == 2 else "b", "news")
+    assert "Merrill Madness" in info and Path(img["value"]).exists() and img["visible"] and dl["visible"] and not ver["visible"]   # 只有一個版本：不顯示版本選單
 
 
 def _fake_agent(question, session=None):
@@ -102,7 +116,8 @@ def test_shared_quota_fallback_and_daily_limit(monkeypatch):
     assert seen == [("gemini-3.8-flash", "paid-test"), ("openai/gpt-oss-120b", "groq-test")]   # 支出上限不重試，直接換
     assert "改用 Groq" in foot and "公用額度：全聯盟今天還可以用 1 次" in foot
     assert shared.QUOTA.left() == 1
-    assert "全聯盟今天的公用額度用完了" in app.generate_recap(7, 16, app.MODEL_CHOICES[0][1], "")[0]   # 戰報要 2 次，只剩 1 次（換隊也一樣）
+    m = app.match_options(16, 7)[0][1]
+    assert "全聯盟今天的公用額度用完了" in app.generate_recap(16, m, "neutral", "news", "", app.MODEL_CHOICES[0][1], "")[0]   # 戰報要 2 次，只剩 1 次
 
     monkeypatch.setitem(llm.CALLERS, "groq", capped)            # 全部失敗 → 次數還回去
     list(app.ask("問題", 5, app.MODEL_CHOICES[0][1], ""))

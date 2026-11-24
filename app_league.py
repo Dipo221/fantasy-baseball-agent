@@ -10,27 +10,23 @@
 
 本機執行：LEAGUE_PASSWORD=自己設 .venv/bin/python app_league.py   → http://127.0.0.1:7861
 """
-import datetime as dt
 import hmac
-import json
 import os
 from pathlib import Path
 
 import gradio as gr
 
-from fbb import shared
+from fbb import recap_store, shared
 from fbb.agent import run_agent_iter
 from fbb.constants import MY_TEAM_ID, SEASON
 from fbb.data import load_season
 from fbb.llm import MODELS, model_label
+from fbb.recap import STYLES
 from fbb.session import LLMConfig, Session, use
 from fbb.webui import fig_png, footer, steps_text, text_file
 
 ROOT = Path(__file__).resolve().parent
-PRESET_RECAPS = ROOT / "outputs" / f"season{SEASON}"          # 已經產生好的戰報（目前是 Merrill Madness 視角 25 篇）
-NEW_RECAPS = ROOT / "outputs" / "league" / "recaps"            # 網站上用自己的 key 產生的（第 3、4 步改存到私人 Dataset）
 ANIM_DIR = ROOT / "outputs" / "animations"
-TW = dt.timezone(dt.timedelta(hours=8))
 season = load_season()
 
 TEAMS = sorted(season.teams, key=lambda t: season.teams[t]["playoff_seed"])
@@ -103,79 +99,103 @@ def ask(question, team, model, key):
             shared.QUOTA.refund(1)
 
 
-# ---------- ③ 對戰戰報 ----------
-def week_choices(team):
-    t, out = _team(team), []
-    for w in sorted(season.weeks):
-        try:
-            opp, m = season.matchup(w, t)
-        except KeyError:                                      # 季後賽被淘汰、沒有比賽的週
-            continue
-        if opp is None:
-            continue
-        me, op = ("home", "away") if m["home"] == t else ("away", "home")
-        out.append((f"第 {w} 週　{m[me + '_points']:g} : {m[op + '_points']:g}　{season.team_name(opp)}", w))
-    return out
+# ---------- ③ 對戰戰報：週次 → 對戰 → 視角（中立／某隊）× 風格；每次產生都存成新版本，大家共用 ----------
+STYLE_CHOICES = [(label, key) for key, (label, _) in STYLES.items()]
+REG_WEEKS = season.league["regular_season_weeks"]
+HIDDEN = gr.update(visible=False)
 
 
-def find_recap(week, team):
-    """(戰報 dict, 說明)：先找網站上產生的最新版，再找預先產生的；都沒有就看對手視角的版本。"""
-    t, week = _team(team), int(week)
-    made = sorted(NEW_RECAPS.glob(f"w{week:02d}_t{t}_*.json"))
-    if made:
-        r = json.loads(made[-1].read_text(encoding="utf-8"))
-        return r, f"{season.team_name(t)} 視角｜{r.get('generated_at', '')} 用 {r.get('model_label', '?')} 產生"
-    p = PRESET_RECAPS / f"w{week:02d}_t{t}.json"
-    if p.exists():
-        return json.loads(p.read_text(encoding="utf-8")), f"{season.team_name(t)} 視角｜預先產生"
-    opp, _ = season.matchup(week, t)
-    p = PRESET_RECAPS / f"w{week:02d}_t{opp}.json"
-    if p.exists():
-        return json.loads(p.read_text(encoding="utf-8")), \
-            f"⚠️ 這是對手 {season.team_name(opp)} 視角的戰報（文中的「我方」是對手）。要你這隊視角的版本可以按「產生這隊視角的戰報」"
-    return None, ""
+def week_options():
+    return [(f"第 {w} 週（{'例行賽' if w <= REG_WEEKS else '季後賽'}）", w) for w in sorted(season.weeks)]
 
 
-def _recap_outputs(r, note, week, team):
+def _matches(week):
+    """這週的對戰 [(主隊, 客隊, 主隊分數, 客隊分數)]（輪空的不算）。"""
+    return [(m["home"], m["away"], m["home_points"], m["away_points"]) for m in season.league["schedule"]
+            if m["week"] == int(week) and m["home"] is not None and m["away"] is not None]
+
+
+def match_options(week, me):
+    """這週的對戰選單，「我是哪一隊」那場排第一（預設選它）。"""
+    ms = sorted(_matches(week), key=lambda m: _team(me) not in m[:2])
+    return [(f"{season.team_name(a)} {pa:g} : {pb:g} {season.team_name(b)}", f"{a}-{b}") for a, b, pa, pb in ms]
+
+
+def _ab(match):
+    a, b = map(int, str(match).split("-"))
+    return a, b
+
+
+def persp_options(match):
+    """視角選項的值固定是 neutral／a／b（這場的第一、二隊），只有顯示的隊名會變：
+    Gradio 會檢查選到的值在不在「一開始的」選項裡，值跟著對戰變的話換週之後會被擋下。"""
+    a, b = _ab(match)
+    return [("中立", "neutral"), (season.team_name(a), "a"), (season.team_name(b), "b")]
+
+
+def _persp(p, match):
+    """neutral／a／b → "neutral" 或隊伍編號。"""
+    if p in ("a", "b"):
+        return _ab(match)[0 if p == "a" else 1]
+    return "neutral"
+
+
+def on_week(week, me):
+    opts = match_options(week, me)
+    return gr.update(choices=opts, value=opts[0][1] if opts else None)
+
+
+def on_match(match):
+    return gr.update(choices=persp_options(match), value="neutral") if match else gr.update(choices=[], value=None)
+
+
+def show_recap(week, match, persp, style, version=None):
+    """(戰報, 圖, 說明, 下載, 版本選單, 產生按鈕)。"""
     from fbb.charts import matchup_chart
-    if r is None:
-        return ("這一週還沒有這隊視角的戰報。可以按「產生這隊視角的戰報」（約 1～2 分鐘；沒有 key 會用聯盟公用額度）。",
-                None, "", gr.update(visible=False))
-    checks = "全部通過 ✅" if not r["final_program_notes"] else "⚠️ " + "；".join(r["final_program_notes"])
-    info = f"{note}｜程式核對：{checks}"
-    md = text_file(r["final"] + "\n", f"recap_w{int(week):02d}_t{_team(team)}.md")
-    return r["final"], fig_png(matchup_chart(r["facts"]), f"recap_w{int(week):02d}.png"), info, \
-        gr.update(visible=True, value=md)
+    if not match:
+        return "這週沒有對戰。", HIDDEN, "", HIDDEN, gr.update(choices=[], value=None, visible=False), gr.update()
+    a, b = _ab(match)
+    p = _persp(persp, match)
+    vs = recap_store.versions(week, a, b, p, style)
+    if not vs:
+        return ("這個組合還沒有戰報。可以按最下面的「產生這篇戰報」（約 1 分鐘；沒有 key 會用聯盟公用額度），"
+                "產生後大家都看得到。", HIDDEN, "", HIDDEN, gr.update(choices=[], value=None, visible=False),
+                gr.update(value="產生這篇戰報"))
+    chosen = version if version in [v["path"] for v in vs] else vs[0]["path"]
+    r = recap_store.load(chosen)
+    label = next(v["label"] for v in vs if v["path"] == chosen)
+    who = "中立" if p == "neutral" else f"{season.team_name(p)} 視角"
+    checks = "全部通過 ✅" if not r.get("final_program_notes") else "⚠️ " + "；".join(r["final_program_notes"])
+    info = f"{who}｜{STYLES[style][0]}｜{label}｜程式核對：{checks}"
+    md = text_file(r["final"] + "\n", f"recap_w{int(week):02d}_{a}v{b}.md")
+    png = fig_png(matchup_chart(r["facts"], neutral=p == "neutral"), f"recap_w{int(week):02d}.png")
+    return (r["final"], gr.update(value=png, visible=True), info, gr.update(visible=True, value=md),
+            gr.update(choices=[(v["label"], v["path"]) for v in vs], value=chosen, visible=len(vs) > 1,
+                      label=f"版本（共 {len(vs)} 個，預設最新）"),
+            gr.update(value="再產生一個新版本（舊的會保留）"))
 
 
-def show_recap(team, week):
-    if week in (None, ""):
-        return "這一隊沒有對戰紀錄。", None, "", gr.update(visible=False)
-    r, note = find_recap(week, team)
-    return _recap_outputs(r, note, week, team)
-
-
-def generate_recap(team, week, model, key):
+def generate_recap(week, match, persp, style, nickname, model, key):
     from fbb.recap import write_recap
+    if not match:
+        return "這週沒有對戰。", HIDDEN, "", HIDDEN, gr.update(), gr.update()
     used_shared, err = _take_shared(key, shared.RECAP_COST)
     if err:
-        return err, None, "", gr.update(visible=False)
-    t, s = _team(team), _session(team, model, key)
+        return err, HIDDEN, "", HIDDEN, gr.update(), gr.update()
+    a, b = _ab(match)
+    p = _persp(persp, match)
+    tid = a if p == "neutral" else p                       # 中立視角：事實以主隊為 team_a
+    s = _session(tid, model, key)
     try:
         with use(s):
-            r = write_recap(season, int(week), t, log=lambda m: None)
-    except RuntimeError as exc:
+            r = write_recap(season, int(week), tid, log=lambda m: None, neutral=p == "neutral", style=style)
+    except (RuntimeError, ValueError) as exc:
         if used_shared:
             shared.QUOTA.refund(shared.RECAP_COST)
-        return f"產生失敗：{exc}", None, "", gr.update(visible=False)
-    now = dt.datetime.now(TW)
-    actual = s.usage.get("model", model)                     # 公用額度可能換過模型
-    r.update(model=actual, model_label=model_label(actual) + ("（公用額度）" if used_shared else ""),
-             generated_at=now.strftime("%Y-%m-%d %H:%M"), team=t, fallbacks=s.usage.get("fallbacks", []))
-    NEW_RECAPS.mkdir(parents=True, exist_ok=True)
-    (NEW_RECAPS / f"w{int(week):02d}_t{t}_{now:%Y%m%d%H%M%S}.json").write_text(
-        json.dumps(r, ensure_ascii=False), encoding="utf-8")
-    return _recap_outputs(r, f"{season.team_name(t)} 視角｜剛剛用 {r['model_label']} 產生（{r['tokens']:,} tokens）", week, t)
+        return f"產生失敗：{exc}", HIDDEN, "", HIDDEN, gr.update(), gr.update()
+    actual = s.usage.get("model", model)                   # 公用額度可能換過模型
+    rec = recap_store.save(r, week, a, b, p, style, model_label(actual) + ("（公用額度）" if used_shared else ""), nickname)
+    return show_recap(week, match, persp, style, rec["path"])
 
 
 # ---------- ④ 排名、⑤ 運氣、⑥ 選秀（不用 AI） ----------
@@ -262,16 +282,29 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
             trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4)
 
     with gr.Tab("戰報"):
-        first_weeks = week_choices(MY_TEAM_ID)
-        wk = gr.Dropdown(first_weeks, value=first_weeks[0][1], label="對戰週（我方 : 對手）")   # 選了就直接顯示（不用再按按鈕）
+        first_matches = match_options(1, MY_TEAM_ID)
+        wk = gr.Dropdown(week_options(), value=1, label="週次")
+        # allow_custom_value：選項會跟著週次換（Gradio 預設只認一開始的選項）
+        match = gr.Dropdown(first_matches, value=first_matches[0][1], label="對戰（你這隊的那場排第一）", allow_custom_value=True)
+        persp = gr.Radio(persp_options(first_matches[0][1]), value="neutral", label="視角")
+        style = gr.Radio(STYLE_CHOICES, value="news", label="風格")
+        version = gr.Dropdown([], label="版本", visible=False, allow_custom_value=True)
         recap_info = gr.Markdown()
         recap = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
         recap_dl = gr.DownloadButton("下載戰報（.md）", visible=False, size="sm")
-        recap_chart = gr.Image(label="每日得分與累計分差", **IMG)
-        gen_btn = gr.Button("產生這隊視角的戰報", size="sm")                 # 少用的功能放最下面
-        recap_outs = [recap, recap_chart, recap_info, recap_dl]
-        wk.change(show_recap, [team, wk], recap_outs)
-        gen_btn.click(generate_recap, [team, wk, model, key], recap_outs, concurrency_limit=4)
+        recap_chart = gr.Image(label="每日得分與累計分差", visible=False, **IMG)
+        gr.Markdown("<small>產生的戰報會存成新版本（不會蓋掉舊的），全聯盟都看得到。</small>")
+        nick = gr.Textbox(label="署名（選填）", placeholder="例如你的暱稱，最多 20 字", max_length=20)
+        gen_btn = gr.Button("產生這篇戰報", size="sm")
+        recap_ins = [wk, match, persp, style]
+        recap_outs = [recap, recap_chart, recap_info, recap_dl, version, gen_btn]
+        # .input 只在使用者自己改的時候觸發；程式改選單時用 .then 接下去，才不會連環觸發
+        wk.input(on_week, [wk, team], match).then(on_match, match, persp).then(show_recap, recap_ins, recap_outs)
+        match.input(on_match, match, persp).then(show_recap, recap_ins, recap_outs)
+        persp.input(show_recap, recap_ins, recap_outs)
+        style.input(show_recap, recap_ins, recap_outs)
+        version.input(show_recap, recap_ins + [version], recap_outs)
+        gen_btn.click(generate_recap, recap_ins + [nick, model, key], recap_outs, concurrency_limit=4)
 
     with gr.Tab("排名"):
         team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
@@ -334,15 +367,15 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
     def restore_team(saved):
         return saved if saved in TEAMS else MY_TEAM_ID
 
-    def on_team(t):
-        weeks = week_choices(t)
-        return t, gr.update(choices=weeks, value=weeks[0][1] if weeks else None), t, t, t
+    def on_team(t, week):
+        return t, on_week(week, t), t, t, t
 
     demo.load(restore_team, saved_team, team)
-    team.change(on_team, team, [saved_team, wk, team_pick, luck_pick, draft_pick])
+    team.change(on_team, [team, wk], [saved_team, match, team_pick, luck_pick, draft_pick]).then(
+        on_match, match, persp).then(show_recap, recap_ins, recap_outs)
     demo.load(show_standings, team_pick, [bump, story, table])
     demo.load(show_luck, [luck_pick, team], luck_outs)
-    demo.load(show_recap, [team, wk], recap_outs)
+    demo.load(show_recap, recap_ins, recap_outs)
     demo.load(show_draft, [draft_pick, draft_mode], draft_outs)
 
 

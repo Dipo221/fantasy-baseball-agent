@@ -19,3 +19,5 @@ outputs/league/
 # 第 2 步測其他模型用的 key 檔（.gemini_key、.openai_key、.anthropic_key …）
 .*_key
 .league_password
+# 聯盟版戰報存檔（網站上產生的放在私人 Dataset；本機批次產生的先放這裡）
+league_recaps/

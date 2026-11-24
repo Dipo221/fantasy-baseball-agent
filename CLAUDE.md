@@ -287,6 +287,21 @@ python -m venv .venv
 - `app_league.py`：在 Space 上開站前載入 RAG 向量模型（ZeroGPU 要在 launch 前）；`blocked_paths` 擋掉 fbb、data、cache_raw、app_league.py、戰報原始檔的直接下載。
 - 本機模擬（只用要上傳的檔案、從複製出來的資料夾執行）：未登入 API 401、錯密碼 400、登入後直接下載程式／資料 403；排名、動畫、運氣、戰報、選秀、公用額度問答都正常；紀錄沒有 key。
 
+④ 其他隊戰報（2026-11-24 進行中）：
+- `fbb/recap.py` v16：`write_recap(..., neutral=False, style="news")`。
+  - **中立視角**：事實以主隊為 team_a，`neutral_view` 把欄位改成 team_a／team_b、「我方／對手」換成隊名、每天局勢的主詞改成領先的那隊（`neutral_situation`）；
+    核對時 `to_team_view` 把兩隊隊名換回我方／對手（含拿掉表情符號的寫法）沿用全部 `program_checks`，意見再 `from_team_view` 換回隊名；
+    兩隊隊名都要寫、不能出現「我方」；兩隊的板凳都算（`opp_bench_points_not_counted`，隊伍視角照舊只送我方的）。
+  - **風格** `STYLES`：news 體育新聞（原 prompt）／broadcast 熱血轉播／roast 輕鬆吐槽（只酸數據不酸人：`INSULT_RE`，改完還在就刪句）。
+  - 「領先擴大／落後縮小」核對：**只看同一個子句**的主詞，是「對手」就反過來比；中立視角子句沒主詞時兩個方向都算對（第一版看整句前面最近的主詞，舊戰報第 13、21 週誤報）。
+  - 試寫（Gemini 3.8 Flash）：中立第 16 週、中立熱血第 25 週冠軍戰、Merrill 吐槽第 9 週、網站上用公用額度產生中立第 20 週，程式核對全過；一篇 3 次呼叫、1.8～2.2 萬 tokens、32～51 秒、約 US$0.02～0.035。
+- `fbb/recap_store.py`：組合＝週 × 對戰 × 視角 × 風格，每次產生存成新檔 `league_recaps/w16_2v9_neutral_news_時間.json`（不存 history），
+  Space 上背景上傳到私人 Dataset 的 `league_recaps/`；早期 Merrill 視角 25 篇當成「Merrill 視角＋體育新聞」的一個版本；署名 `clean_nickname`（只留文字，最多 20 字）。
+- 網站戰報分頁：週次 → 對戰（你那場排第一）→ 視角（中立／兩隊，**值固定 neutral／a／b**，Gradio 只認一開始的選項）→ 風格 → 版本（多於一個才顯示）；
+  對戰、版本選單 `allow_custom_value`；使用者操作用 `.input`、程式連動用 `.then`（避免連環觸發）。產生按鈕＋署名放最下面（不藏在摺疊區）。
+- `scripts/run_league_recaps.py`：批次產生中立戰報（全季 149 場，已有的跳過、可續跑、`--workers 3`）；`deploy_space.py` 會把 `league_recaps/` 只新增不刪除地上傳。
+- **待使用者決定**：147 篇中立體育新聞要用哪個模型批次產生（3.8 Flash 約 US$4.4，會吃掉大部分每月支出上限）。
+
 ## 聯盟版規劃（2026-11-14 討論）
 
 使用者想把專案分享給聯盟成員使用，做兩個版本、共用 `fbb/`：
