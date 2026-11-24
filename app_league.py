@@ -228,7 +228,7 @@ IMG = dict(type="filepath", buttons=["download", "fullscreen"], show_label=False
 # 手機版面（大多數人用手機看）：複製按鈕浮在文字右上角，第一行留位置，不然會蓋住戰報標題
 CSS = """
 .with-copy .md > :first-child { padding-right: 2.8em; }
-/* 表格（選秀板、各隊競標成績、最終戰績、慘輸偷贏）：手機上欄位太多，原本會被壓到一個字一行 →
+/* 表格（選秀板、各隊競標成績、最終戰績、惜敗險勝）：手機上欄位太多，原本會被壓到一個字一行 →
    每格不換行，整張表在框框裡左右滑 */
 .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .prose table th, .prose table td { white-space: nowrap; word-break: keep-all; }
@@ -292,7 +292,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         luck_sc = gr.Image(label="運氣 vs 實力", **IMG)
         luck_run = gr.Image(label="逐週累計運氣", **IMG)
         luck_hm = gr.Image(label="換賽程矩陣", **IMG)
-        with gr.Accordion("全聯盟慘輸／偷贏紀錄（表格可以左右滑）", open=False):
+        with gr.Accordion("全聯盟惜敗／險勝紀錄（表格可以左右滑）", open=False):
             luck_tbl = gr.Markdown()
         luck_outs = [luck_text, luck_sc, luck_run, luck_hm, luck_tbl]
         luck_pick.change(show_luck, [luck_pick, team], luck_outs)

@@ -422,7 +422,7 @@ def schedule_swap_heatmap(highlight_id, path=None):
 
 @figure
 def running_luck_chart(team_id, path=None):
-    """逐週累計運氣（實際勝場 − 期望勝場）。▲ 慘輸（分數全聯盟前 3 卻輸）、▼ 偷贏（分數倒數 3 卻贏）。"""
+    """逐週累計運氣（實際勝場 − 期望勝場）。▲ 惜敗（分數全聯盟前 3 卻輸）、▼ 險勝（分數倒數 3 卻贏）。"""
     from .data import load_season
     from .luck import running_luck
     use_cjk_font()
@@ -439,10 +439,10 @@ def running_luck_chart(team_id, path=None):
     for wk, c, rank, res in data:
         if rank <= 3 and res == "敗":
             ax.plot(wk, c, "^", ms=11, color=OPP, markeredgecolor="white", zorder=5)
-            ax.annotate(f"慘輸：第 {rank} 高分還是輸", (wk, c), textcoords="offset points", xytext=(-8, -14), ha="right", fontsize=8.5)
+            ax.annotate(f"惜敗：第 {rank} 高分還是輸", (wk, c), textcoords="offset points", xytext=(-8, -14), ha="right", fontsize=8.5)
         if rank > n - 3 and res == "勝":
             ax.plot(wk, c, "v", ms=11, color="#2f855a", markeredgecolor="white", zorder=5)
-            ax.annotate(f"偷贏：倒數第 {n - rank + 1} 也贏", (wk, c), textcoords="offset points", xytext=(-8, 12), ha="right", fontsize=8.5)
+            ax.annotate(f"險勝：倒數第 {n - rank + 1} 也贏", (wk, c), textcoords="offset points", xytext=(-8, 12), ha="right", fontsize=8.5)
     ax.set_xticks(weeks, [str(w) for w in weeks], fontsize=9)
     ax.set_xlabel("例行賽第幾週")
     ax.set_ylabel("累計運氣（場）")

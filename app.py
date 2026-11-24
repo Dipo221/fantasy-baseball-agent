@@ -149,7 +149,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師") as demo:
         luck_sc = gr.Plot(label="運氣 vs 實力", show_label=False)
         luck_run = gr.Plot(label="逐週累計運氣", show_label=False)
         luck_hm = gr.Plot(label="換賽程矩陣", show_label=False)
-        with gr.Accordion("全聯盟慘輸／偷贏紀錄", open=False):
+        with gr.Accordion("全聯盟惜敗／險勝紀錄", open=False):
             luck_tbl = gr.Markdown()
         luck_pick.change(show_luck, luck_pick, [luck_text, luck_sc, luck_run, luck_hm, luck_tbl])
     with gr.Tab("⑥ 競標選秀"):

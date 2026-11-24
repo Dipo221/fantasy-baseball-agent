@@ -3,7 +3,7 @@
 - 期望勝場（all-play）：每週拿自己的分數跟全聯盟另外 11 隊比，贏幾隊就得幾分之幾場勝，代表「實力」；
   實際勝場 − 期望勝場 ＝ 賽程運氣（正 = 運氣好，負 = 被賽程坑）。
 - 換賽程矩陣：如果 A 隊每週的分數不變、但改打 B 隊的賽程，A 會贏幾場。
-- 慘輸：分數全聯盟前 3 卻輸；偷贏：分數全聯盟倒數 3 卻贏。
+- 惜敗：分數全聯盟前 3 卻輸；險勝：分數全聯盟倒數 3 卻贏。
 """
 from functools import lru_cache
 
@@ -83,7 +83,7 @@ def running_luck(team):
 
 @lru_cache(maxsize=1)
 def bad_beats_and_steals(top=3):
-    """全聯盟的慘輸（分數前 3 卻輸）與偷贏（分數倒數 3 卻贏）。"""
+    """全聯盟的惜敗（分數前 3 卻輸）與險勝（分數倒數 3 卻贏）。"""
     season = load_season()
     scores, opp, result = _tables()
     n = len(season.teams)
@@ -122,21 +122,21 @@ def luck_story(team):
              f"{abs(r['opp_extra_vs_you']):g} 分",
              f"- 換賽程：用自己的賽程 {fmt(own)} 勝；換成 {season.team_name(best_b)} 的賽程最多 {fmt(swap[(team, best_b)])} 勝、"
              f"換成 {season.team_name(worst_b)} 的賽程最少 {fmt(swap[(team, worst_b)])} 勝",
-             f"- 慘輸（分數全聯盟前 3 卻輸）{len(mine_b)} 次" + ("：" + "、".join(
+             f"- 惜敗（分數全聯盟前 3 卻輸）{len(mine_b)} 次" + ("：" + "、".join(
                  f"第 {b['week']} 週 {fmt(b['points'])} 分（第 {b['rank']} 高）輸給 {b['opponent']}" for b in mine_b) if mine_b else ""),
-             f"- 偷贏（分數全聯盟倒數 3 卻贏）{len(mine_s)} 次" + ("：" + "、".join(
+             f"- 險勝（分數全聯盟倒數 3 卻贏）{len(mine_s)} 次" + ("：" + "、".join(
                  f"第 {s['week']} 週 {fmt(s['points'])} 分贏 {s['opponent']}" for s in mine_s) if mine_s else "")]
     return "\n".join(lines)
 
 
 def beats_table_markdown():
-    """全聯盟慘輸／偷贏紀錄（表格）。"""
+    """全聯盟惜敗／險勝紀錄（表格）。"""
     beats, steals = bad_beats_and_steals()
     fmt = lambda x: f"{x:g}"
-    out = ["**慘輸**（分數全聯盟前 3 高卻輸）", "", "| 週 | 隊伍 | 分數（全聯盟第幾高） | 對手 | 對手分數 |", "|---|---|---|---|---|"]
+    out = ["**惜敗**（分數全聯盟前 3 高卻輸）", "", "| 週 | 隊伍 | 分數（全聯盟第幾高） | 對手 | 對手分數 |", "|---|---|---|---|---|"]
     out += [f"| {b['week']} | {b['team']} | {fmt(b['points'])}（第 {b['rank']}） | {b['opponent']} | {fmt(b['opp_points'])} |"
             for b in sorted(beats, key=lambda b: b["rank"])]
-    out += ["", "**偷贏**（分數全聯盟倒數 3 卻贏）", "", "| 週 | 隊伍 | 分數（全聯盟第幾高） | 對手 | 對手分數 |", "|---|---|---|---|---|"]
+    out += ["", "**險勝**（分數全聯盟倒數 3 卻贏）", "", "| 週 | 隊伍 | 分數（全聯盟第幾高） | 對手 | 對手分數 |", "|---|---|---|---|---|"]
     out += [f"| {s['week']} | {s['team']} | {fmt(s['points'])}（第 {s['rank']}） | {s['opponent']} | {fmt(s['opp_points'])} |"
             for s in sorted(steals, key=lambda s: -s["rank"])]
     return "\n".join(out)
