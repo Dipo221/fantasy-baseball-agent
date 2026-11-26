@@ -17,7 +17,7 @@ from pathlib import Path
 import gradio as gr
 
 from fbb import recap_store, shared
-from fbb.examples import CATEGORIES, examples_for
+from fbb.examples import CATEGORIES, COUNTS, examples_for
 from fbb.agent import run_agent_iter
 from fbb.constants import MY_TEAM_ID, SEASON
 from fbb.data import load_season
@@ -252,12 +252,13 @@ CSS = """
 .with-copy .md > :first-child { padding-right: 2.8em; }
 /* 表格（選秀板、各隊競標成績、最終戰績、惜敗險勝）：手機上欄位太多，原本會被壓到一個字一行 →
    每格不換行，整張表在框框裡左右滑 */
-/* 範例問題：按鈕靠左、可以換行（手機上題目比較長） */
+/* 範例問題：類別是一排可以左右滑的標籤；題目按鈕靠左、可以換行 */
+.example-head { font-size: 0.9em; margin-bottom: -8px; }
+.chip-row { flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; padding-bottom: 4px; scrollbar-width: thin; }
+.chip-row > * { flex: 0 0 auto !important; }
+.chip { white-space: nowrap !important; border-radius: 999px !important; padding: 4px 12px !important; }
+.example-list { gap: 6px !important; }
 .example-btn { justify-content: flex-start !important; text-align: left !important; white-space: normal !important; height: auto !important; }
-.example-head { font-size: 0.9em; margin-bottom: -6px; }
-.example-cat { padding: 4px 12px !important; margin: 0 !important; }
-.example-cat .label-wrap { padding: 4px 0 !important; font-size: 0.95em; }
-.example-cat + .example-cat { margin-top: -8px !important; }
 .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .prose table th, .prose table td { white-space: nowrap; word-break: keep-all; }
 @media (max-width: 640px) { .prose table th, .prose table td { padding: 6px 9px; } }   /* 手機上格子留白小一點，一次看到更多欄 */
@@ -278,17 +279,17 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("問軍師"):
         q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
-        gr.Markdown("📋 範例問題：點類別展開，點題目帶入問題框（題目會跟著上面選的隊伍換）", elem_classes="example-head")
-        first = examples_for(MY_TEAM_ID)
-        example_btns = []
-        for cat in CATEGORIES:
-            with gr.Accordion(cat, open=False, elem_classes="example-cat"):
-                for text in first[cat]:
-                    b = gr.Button(text, size="sm", variant="secondary", elem_classes="example-btn")
-                    b.click(lambda v: v, b, q, show_progress="hidden")
-                    example_btns.append(b)
         btn = gr.Button("問軍師", variant="primary")
         ask_status = gr.Markdown(shared.status_line())
+        # 範例問題（11-27 使用者：直排的類別太長，問完要滑很遠才看到回答）→ 類別是一排可以左右滑的標籤，
+        # 點了才展開那類的題目、一次只開一類，點同一個標籤或選了題目就收起來
+        gr.Markdown("📋 範例問題（左右滑選類別 →）", elem_classes="example-head")
+        open_cat = gr.State(None)
+        with gr.Row(elem_classes="chip-row"):
+            chips = [gr.Button(cat, size="sm", variant="secondary", scale=0, min_width=0, elem_classes="chip") for cat in CATEGORIES]
+        with gr.Column(visible=False, elem_classes="example-list") as ex_list:
+            ex_btns = [gr.Button("", size="sm", variant="secondary", elem_classes="example-btn", visible=False)
+                       for _ in range(max(COUNTS.values()))]
         ans = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
         ans_dl = gr.DownloadButton("下載回答（.md）", visible=False, size="sm")
         chart = gr.Image(label="圖表", visible=False, **IMG)
@@ -391,8 +392,19 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         return t, on_week(week, t), t, t, t
 
     demo.load(restore_team, saved_team, team)
-    team.change(lambda t: [gr.update(value=x) for c in CATEGORIES for x in examples_for(t)[c]], team, example_btns,
-                show_progress="hidden")
+    # 範例問題的標籤：點了展開那類（換成這隊的題目）、再點一次收起；選了題目就帶入問題框並收起；換隊時收起
+    def _examples(cat, team_id):
+        qs = examples_for(team_id)[cat] if cat else []
+        return ([cat, gr.update(visible=bool(cat))]
+                + [gr.update(variant="primary" if c == cat else "secondary") for c in CATEGORIES]
+                + [gr.update(value=qs[i], visible=True) if i < len(qs) else gr.update(visible=False) for i in range(len(ex_btns))])
+
+    ex_outs = [open_cat, ex_list, *chips, *ex_btns]
+    for chip, cat in zip(chips, CATEGORIES):
+        chip.click(lambda cur, t, cat=cat: _examples(None if cur == cat else cat, t), [open_cat, team], ex_outs, show_progress="hidden")
+    for b in ex_btns:
+        b.click(lambda v, t: [v] + _examples(None, t), [b, team], [q, *ex_outs], show_progress="hidden")
+    team.change(lambda t: _examples(None, t), team, ex_outs, show_progress="hidden")
     team.change(on_team, [team, wk], [saved_team, match, team_pick, luck_pick, draft_pick]).then(
         on_match, match, persp).then(show_recap, recap_ins, recap_outs)
     demo.load(show_standings, team_pick, [bump, story, table])
