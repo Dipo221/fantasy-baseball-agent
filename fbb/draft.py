@@ -83,7 +83,7 @@ def team_summary(team_id):
     return "\n".join([
         f"**{season.team_name(team_id)}**：花 ${sum(p['price'] for p in mine)} 買 {len(mine)} 位，整季合計 {fmt(round(sum(p['season_points'] for p in mine), 1))} 分，"
         f"超值分數合計 {round(league[team_id], 1):+g}（全聯盟第 {rank}）。",
-        f"- 最超值：{best['player']}（${best['price']}，{fmt(best['season_points'])} 分，比這價錢的預期多 {best['value']:+g}）",
+        f"- 最超值：{best['player']}（${best['price']}，{fmt(best['season_points'])} 分，比這價錢的預期 {best['value']:+g}）",
         f"- 最虧：{worst['player']}（${worst['price']}，{fmt(worst['season_points'])} 分，比預期 {worst['value']:+g}）",
         f"- 留到球季結束的有 {kept}/{len(mine)} 位；選來的人留在隊上、放先發時替這隊拿了 {fmt(round(sum(p['points_for_team'] for p in mine), 1))} 分",
     ])
@@ -240,3 +240,48 @@ def tier_takeaways():
     best_h = max((r for r in tier_stats() if r["kind"] == "打者"), key=lambda r: r["beat_expected"])
     lines.append(f"- **打者的甜蜜點在 {best_h['tier']}**：{best_h['beat_expected']:.0%} 超出這價錢的預期（打者各價位最高）")
     return "\n".join(lines)
+
+
+def _pick_line(p):
+    """一位球員的競標結果（Python 寫好的一句）。"""
+    kind = "投手" if p["pitcher"] else "打者" if p["pitcher"] is False else "球員"
+    verdict = (f"比這價錢的預期多 {p['value']:g} 分（超值）" if p["value"] > 0 else f"比這價錢的預期少 {-p['value']:g} 分")
+    stay = "留到球季結束" if p["kept_all_season"] else f"只待了 {p['days_kept']} 天"
+    return (f"{p['player']}（{kind}）${p['price']}：整季 {p['season_points']:g} 分，這價錢預期 {p['expected_points']:g} 分，{verdict}；"
+            f"{stay}，替 {p['team_name']} 拿了 {p['points_for_team']:g} 分")
+
+
+def draft_review(team=None):
+    """agent 工具：競標選秀回顧。team=None → 使用者的隊；team="all" → 全聯盟（最超值、最虧、最貴、各隊競標排名、價位結論）。
+    11-27 模擬聯盟成員：「我選秀花最多錢的那個盤子是誰」「標最貴的前三隻盤不盤」「選秀最虧的一隻」都答不出來。"""
+    from .moves import _team_id
+    season = load_season()
+    rows = picks()
+    agg = {}
+    for p in rows:
+        agg[p["team"]] = agg.get(p["team"], 0) + p["value"]
+    draft_rank = {t: i for i, t in enumerate(sorted(agg, key=lambda t: -agg[t]), 1)}
+    tr = trend()
+    note = (f"這個聯盟是競標選秀（每隊 ${season.league.get('auction_budget', 280)}）。預期分數＝用全聯盟 {len(rows)} 筆成交擬合「分數 = a + b × √價格」；"
+            f"超值分數＝整季實際分數 − 這價錢的預期分數（正＝超值、負＝虧）。成交價只能解釋 {tr['r2']:.0%} 的分數差異，受傷、爆發讓競標很像在賭。"
+            "整季分數是球員在 MLB 實際比賽依聯盟規則算的（不管在哪隊、有沒有放先發）")
+    if str(team).strip().lower() in ("all", "league", "全聯盟"):
+        by_value = sorted(rows, key=lambda p: -p["value"])
+        return {"ok": True, "note": note,
+                "best_values": [_pick_line(p) for p in by_value[:5]],
+                "worst_values": [_pick_line(p) for p in by_value[-5:][::-1]],
+                "most_expensive": [_pick_line(p) for p in sorted(rows, key=lambda p: -p["price"])[:5]],
+                "team_draft_ranking": [f"第 {draft_rank[t]} 名 {season.team_name(t)}：超值分數合計 {agg[t]:+.1f}，"
+                                       f"最終名次第 {season.teams[t]['final_rank']} 名" for t in sorted(agg, key=lambda t: draft_rank[t])],
+                "price_tier_takeaways": tier_takeaways().replace("**", "").replace("- ", "").splitlines()}
+    t = _team_id(team)
+    mine = [p for p in rows if p["team"] == t]
+    by_value = sorted(mine, key=lambda p: -p["value"])
+    return {"ok": True, "team": season.team_name(t), "note": note,
+            "summary": team_summary(t).replace("**", ""),
+            "draft_rank_vs_final": comeback_summary(t).replace("**", ""),
+            "most_expensive_3": [_pick_line(p) for p in sorted(mine, key=lambda p: -p["price"])[:3]],
+            "best_values_3": [_pick_line(p) for p in by_value[:3]],
+            "worst_values_3": [_pick_line(p) for p in by_value[-3:][::-1]],
+            "all_picks_by_price": [f"{p['player']} ${p['price']}：{p['season_points']:g} 分（{p['value']:+g}）"
+                                   for p in sorted(mine, key=lambda p: -p["price"])]}

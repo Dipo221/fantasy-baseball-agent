@@ -33,3 +33,44 @@ def test_registered_and_no_tool_reply():
         assert "英文名字" not in no_tool_reply() and "輕鬆吐槽" not in no_tool_reply()        # 課程版沒有戰報風格
     with use(Session(team=2, retrospective=True)):
         assert "輕鬆吐槽" in no_tool_reply()
+
+
+def test_playoff_cutoff_and_points_against_split():
+    """11-27：「季後賽門檻要幾勝」寫成 13 勝（第 6 名其實 Yunlin Bear 12-10）；「總失分 7285.5，比聯盟平均少 1840」把得分差接到失分。"""
+    with use(Session(team=4)):
+        cut = team_season("all")["playoff_cutoff"]
+        r = team_season("阿倫甲基")["regular_season"]
+    assert "第 6 名 Yunlin Bear 12-10-0" in cut and "第 7 名 Linling Team 11-11-0 沒進" in cut
+    assert "失分" not in r["summary"] and "全聯盟最低" in r["summary"] and "總失分" in r["points_against_summary"]
+
+
+def test_standing_claims_checked():
+    from fbb.agent import _bad_standings
+    steps = [{"kind": "tool", "request": {"tool": "team_season"}, "result": {}}]
+    assert _bad_standings("- 例行賽第 6 名 YU's Cool Team 戰績為 14-8-0", steps) == ["例行賽第 6 名 YU's Cool Team"]
+    assert not _bad_standings("YU's Cool Team 例行賽第 3 名，最終第 6 名；Yunlin Bear 12-10-0", steps)
+    assert _bad_standings("阿倫甲基 戰績 3-19-0", steps)
+    assert not _bad_standings("例行賽第 6 名 YU's Cool Team", [])                 # 沒用 team_season（例如球員排行榜）不查
+
+
+def test_roast_refused_without_llm_and_partial_team_names():
+    from fbb.agent import detect_teams, run_agent
+
+    def no_llm(*a, **k):
+        raise AssertionError("嗆人要由程式直接拒絕，不該呼叫模型")
+    with use(Session(team=4, retrospective=True)):
+        t = run_agent("幫我嘴阿倫甲基一下", chat=no_llm)
+        assert "嗆人、罵人我不做" in t["answer"] and t["tokens"] == 0
+        assert "Ozuna Lost The Job" in detect_teams("誰幫我看一下 Ozuna 發生啥事")          # 只寫隊名的一部分
+        assert detect_teams("Merril 那隻投手") == {}                                          # Merrill Kelly 是投手，不硬猜
+
+
+def test_draft_review():
+    """11-27：「我選秀花最多錢的那個盤子是誰」「標最貴的前三隻盤不盤」「選秀最虧的一隻」沒有工具。"""
+    from fbb.agent import TOOLS
+    with use(Session(team=4)):
+        r = TOOLS["draft_review"]()
+        a = TOOLS["draft_review"]("all")
+    assert r["most_expensive_3"][0].startswith("Shohei Ohtani（打者）$109：整季 659 分") and "Giancarlo Stanton" in r["worst_values_3"][0]
+    assert len(r["all_picks_by_price"]) == 23 and "競標第 4 → 最終第 10" in r["draft_rank_vs_final"]
+    assert a["worst_values"][0].startswith("Garrett Crochet（投手）$46") and a["best_values"][0].startswith("Cam Schlittler")

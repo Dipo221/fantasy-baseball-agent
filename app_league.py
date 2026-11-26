@@ -83,7 +83,7 @@ def ask(question, team, model, key):
     if err:
         yield err, "", "", hidden, hidden
         return
-    chart_png, last_fig, done = None, None, False
+    chart_png, last_fig, done, spent = None, None, False, True
     try:
         for t in run_agent_iter(question, session=_session(team, model, key)):
             charts = t.get("charts") or []
@@ -91,13 +91,14 @@ def ask(question, team, model, key):
                 last_fig = charts[-1]
                 chart_png = fig_png(last_fig, "chart.png")
             done = t["status"] == "完成" and bool(t["answer"])
+            spent = t.get("tokens", 1) > 0                       # 程式直接回覆（例如拒絕嗆人）沒有呼叫模型，不扣次數
             dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
                 if done else hidden
             chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
             foot = "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared)) if x)
             yield t["answer"] or "（思考中…）", steps_text(t), foot, chart, dl
     finally:
-        if used_shared and not done:                            # 沒有產生回答（出錯、關掉分頁）→ 次數還回去
+        if used_shared and (not done or not spent):                            # 沒有產生回答（出錯、關掉分頁）→ 次數還回去
             shared.QUOTA.refund(1)
 
 

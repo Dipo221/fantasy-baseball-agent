@@ -271,6 +271,11 @@ def tool_season_leaders(role="all", period="season"):
     return {**season_leaders(role, start, end), "period_label": label}
 
 
+def tool_draft_review(team=None):
+    from .draft import draft_review
+    return draft_review(team)
+
+
 def tool_team_season(team=None, opponent=None):
     from .team_season import team_season
     return team_season(team, opponent)
@@ -287,16 +292,17 @@ TOOLS = {"find_player": tool_find_player, "fantasy_points": tool_fantasy_points,
          "my_roster": tool_my_roster, "evaluate_trade": tool_evaluate_trade, "review_trade": tool_review_trade,
          "find_trades": tool_find_trades, "review_pickups": tool_review_pickups,
          "team_leaders": tool_team_leaders, "season_leaders": tool_season_leaders,
-         "compare_chart": tool_compare_chart, "team_season": tool_team_season}
+         "compare_chart": tool_compare_chart, "team_season": tool_team_season,
+         "draft_review": tool_draft_review}
 REQUIRED = {"find_player": {"name"}, "fantasy_points": {"name"}, "luck_check": {"name"}, "compare_players": {"names"},
             "explain_term": {"question"}, "weekly_chart": {"name"}, "point_value": {"event"},
             "free_agents": {"as_of"}, "player_outlook": {"name", "as_of"}, "my_roster": {"as_of"},
             "evaluate_trade": {"give", "get", "as_of"}, "review_trade": {"give", "get", "date"}, "find_trades": set(),
             "review_pickups": set(), "team_leaders": set(),
-            "season_leaders": set(), "compare_chart": {"names"}, "team_season": set()}
+            "season_leaders": set(), "compare_chart": {"names"}, "team_season": set(), "draft_review": set()}
 OPTIONAL = {"fantasy_points": {"period"}, "luck_check": {"year"}, "compare_players": {"period"}, "weekly_chart": {"period"},
             "free_agents": {"kind"}, "find_trades": {"name", "team", "review"}, "review_trade": {"team"}, "review_pickups": {"team"},
-            "team_leaders": {"team", "kind"}, "season_leaders": {"role", "period"}, "team_season": {"team", "opponent"},
+            "team_leaders": {"team", "kind"}, "season_leaders": {"role", "period"}, "team_season": {"team", "opponent"}, "draft_review": {"team"},
             "compare_chart": {"period"}}
 
 ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN H2H 積分制聯盟，2026 球季已結束）。你不回答問題、不自己算數字；每次只輸出一個 JSON，決定下一步要用哪個工具。
@@ -341,6 +347,9 @@ ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN 
     有 opponent 就加兩隊對戰紀錄。arguments：team（選填，預設使用者的隊伍；全聯盟最終排名填 "all"）、opponent（選填，對手隊名）。
     「我最終排第幾」「我為什麼沒進季後賽、輸在哪」「我是不是很衰」「我跟某隊對戰幾勝幾敗」「我整季總分跟聯盟平均比」
     「冠軍為什麼能贏」「誰是冠軍、最終排名」都用它。問「我是不是很衰／運氣」沒指定球員時，指的是隊伍的賽程運氣，用 team_season，不是 luck_check。
+19. draft_review：競標選秀回顧（這個聯盟是競標選秀，每隊 $280）：花最多錢的、最超值、最虧（「盤子」）、選來的人留不留得住、
+    競標成績全聯盟排第幾和最終名次比較。arguments：team（選填，預設使用者的隊伍；全聯盟的最超值、最虧、最貴、各隊競標排名填 "all"）。
+    「我選秀花最多錢的是誰」「標最貴的幾隻盤不盤」「選秀最虧的是誰」「誰是今年選秀最大盤子」「選秀誰選得最好」都用它。
 
 detected_teams 是程式從問題裡找到的聯盟隊名（例如 {"Ozuna Lost The Job": "聯盟隊伍"}）：這些是隊伍，不是球員，
 要當 team 參數用（例如 find_trades、review_pickups、team_leaders 的 team），不要拿去 find_player。
@@ -393,7 +402,8 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    沒有表現數據（例如那段期間沒出賽）時，不要建議撿或買，改成建議查其他期間。
 4. 解釋名詞時只根據 explain_term 回傳的官方文字，用中文白話說明；不要自己編定義或門檻數字。公式、縮寫保留英文原文（例如 SF、HBP），不要自己翻譯。
    計分問題照 point_value 的 breakdown 寫，不要自己拆解或加總。
-5. 工具回傳 ok=false 或有沒查到的部分：直接說明，不要猜。
+5. 工具回傳 ok=false 或有沒查到的部分：直接說明，不要猜。使用者問的數據工具結果裡沒有（例如 OPS、打擊率排名、ERA 排行、隊伍的失誤數）：
+   結論第一句就說「沒有這項數據」，再說明改用什麼回答（例如聯盟積分排行），不要把別的數據當成使用者問的那一項。
 6. 撿人回顧（review_pickups）：撿人次數、總分、平均都照工具結果寫；比較撿人整體貢獻時用總分排名（total_rank_in_league），
    並照 rank_note 說明串流投手會拉低平均；最成功、最後悔照 best_pickups、most_regretted_drops；
    問全聯盟或其他隊誰撿得最好時照 league_best_pickups、best_pickups_other_teams（附隊名）。
@@ -405,11 +415,13 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    team_season：名次、戰績、總得分照 regular_season 的 summary 寫；沒進季後賽照 missed_by 寫差多少；
    運氣照 luck（luck_wins、luck_rank、bad_beats、lucky_wins）寫，季後賽照 playoffs.games 逐場寫（round 是第幾輪）；
    「輸在哪」可以從 close_games（差一點輸掉的比賽）、總得分排名、運氣三方面說，不要自己推論球員層面的原因；對戰紀錄照 head_to_head 的 summary 寫。
+   draft_review：每位球員照 most_expensive、best_values、worst_values 那幾句寫（價錢、整季分數、預期、超值或虧多少都寫好了），
+   「盤子」＝花了錢卻比預期少很多；說明預期分數時照 note（成交價只能解釋一小部分，很像在賭）。
    回顧類的問題包括 team_leaders、season_leaders；撿人（review_pickups）不是交易，不要寫成「這筆交易」。
    交易／撿人：結論照 evaluate_trade、review_trade 的 verdict 或 free_agents 的排序寫；算式照 calculation、after_trade_calculation 寫，不要自己列算式；
    review_trade 要寫出交易生效日（trade_date_note）、交易後的期間，以及換來的人真的替那一隊拿了幾分（points_that_counted）；
    主詞照 perspective：使用者自己的交易寫「你」，別隊的交易一律寫隊名；
-   回顧類的問題（review_trade、find_trades、review_pickups、team_leaders、season_leaders、team_season）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
+   回顧類的問題（review_trade、find_trades、review_pickups、team_leaders、season_leaders、team_season、draft_review）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
    串流投手的取捨），不要寫「留著、交易、撿起來、觀望、等賽季結束再看」——球季已經結束了；
    find_trades 有 summary 時，結論照 summary 寫，每一筆照 review 寫；預估（weekly_projection）和事後實際（actual_next_4_weeks、backtest_note）
    要分開寫清楚，事後實際的部分標明「回測：之後 4 週實際」。weekly_projection、projection 一律寫「每週預估」「預估」（不要翻成「投影」）。說明預估方法時只能說「整季平均為主、往聯盟平均收縮、乘上近 4 週出賽數」。
@@ -420,10 +432,13 @@ NO_TOOL_REPLY = ("我是「Fantasy Baseball 軍師」，只回答這個聯盟 20
                  "這題沒有查到資料，所以我不憑印象回答（容易出錯）。\n\n"
                  "可以這樣問：\n"
                  "- **你這隊**：「我最終排第幾？為什麼沒進季後賽？」「我是不是很衰？」「我跟某隊對戰幾勝幾敗？」「我這季誰最有貢獻？」\n"
-                 "- **交易、撿人**：「我的交易有賺嗎？」「我撿人撿得好不好？最後悔放掉誰？」「如果我在第 5 週用 A 換 B 划算嗎？」\n"
+                 "- **交易、撿人、選秀**：「我的交易有賺嗎？」「我撿人撿得好不好？最後悔放掉誰？」「我選秀最虧的是誰？」「如果我在第 5 週用 A 換 B 划算嗎？」\n"
                  "- **球員**：「大谷今年拿幾分？」「Judge 是不是運氣不好？」「比較 A 和 B，畫圖」「今年最強的後援投手是誰？」\n"
                  "- **規則、名詞**：「全壘打幾分？」「板凳分數算不算？」「xwOBA 是什麼？」\n\n"
                  "閒聊、嗆人我不會；明年（2027）的事也沒有資料。")
+# 11-27「幫我嘴阿倫甲基一下」模型照做（「完全是陪打的角色」）。「抓出來鞭」「笑死」這種語氣詞不算（問的是正經問題）
+ROAST_RE = re.compile(r"(?:嘴|嗆|罵|噴|酸|嘲笑|幹譙|洗臉)\s*(?:他|她|它|他們|一下|爆|死|人)|幫我(?:嘴|嗆|罵|噴|酸|嘲笑|笑)|笑(?:他|她)一下")
+ROAST_REPLY = "嗆人、罵人我不做（怕越嗆越過分）。想知道這隊整季的成績、運氣或交易，可以直接問，例如「阿倫甲基今年怎麼了？」。"
 NO_TOOL_LEAGUE_NOTE = "想看酸數據的文章，可以到「戰報」分頁選「輕鬆吐槽」風格。"     # 聯盟版才有風格可選
 
 
@@ -536,7 +551,16 @@ def detect_teams(question):
                       for n in (len(name) - 1, len(name), len(name) + 1) for i in range(0, max(1, len(q) - n + 1)))
         if hit:
             found[t["name"]] = "使用者自己的隊伍" if tid == my_team() else "聯盟隊伍"
+            continue
+        words = [w for w in re.findall(r"[a-z]{4,}", name) if w not in TEAM_COMMON_WORDS]
+        hit = next((w for w in words if re.search(rf"(?<![a-z]){w}(?![a-z])", q)), None)
+        if hit:                                     # 11-27「Ozuna 發生啥事」：只寫隊名的一部分 → 提示可能是這隊（也可能是同名球員）
+            found[t["name"]] = (f"問題只寫了「{hit}」：可能是指這隊（{'使用者自己的隊伍' if tid == my_team() else '聯盟隊伍'}），"
+                                "也可能是同名的球員；找不到這位球員時就當成這隊")
     return found
+
+
+TEAM_COMMON_WORDS = {"team", "cool", "lost", "madness", "bear", "the", "job"}
 
 
 def agent_step(question, steps, step_no, max_steps, chat):
@@ -723,6 +747,40 @@ def _bad_counts(answer, steps):
     return errors
 
 
+def _bad_standings(answer, steps):
+    """隊伍名次、戰績：「第 6 名 YU's Cool Team」「阿倫甲基 2-20-0」要和真的一樣（11-27 Flash-Lite 把第 3 名的 YU's 寫成第 6 名）。
+    只在用了 team_season 的題目查（球員排行榜的「第 1 名 Ohtani …，hong」不是隊伍名次）。"""
+    if not any(s["kind"] == "tool" and s["request"] and s["request"]["tool"] == "team_season" for s in steps):
+        return []
+    from .standings import standings_after
+    season = load_season()
+    table = {r["team_id"]: r for r in standings_after(season.league["regular_season_weeks"])}
+    num = r"\d{1,2}|[一二兩三四五六七八九十]{1,3}"
+    bad = []
+    for tid, t in season.teams.items():
+        r = table[tid]
+        ranks = {"例行賽": {r["rank"]}, "最終": {t["final_rank"]}, "最後": {t["final_rank"]}, "": {r["rank"], t["final_rank"]}}
+        record = f"{r['wins']}-{r['losses']}-{r['ties']}"
+        for name in {t["name"], re.sub(r"[\U00010000-\U0010FFFF\u2600-\u27BF\uFE0F]", "", t["name"]).strip()}:
+            if len(name) < 2:
+                continue
+            n = re.escape(name)
+            for m in re.finditer(rf"(例行賽|最終|最後)?\s*第\s*({num})\s*名\s*(?:的|是|為)?\s*「?{n}", answer):
+                if _zh_num(m.group(2)) not in ranks[m.group(1) or ""]:
+                    bad.append(m.group().strip())
+            for m in re.finditer(rf"{n}」?\s*(?:（[^）]*）)?\s*(例行賽|最終|最後)?\s*(?:排名|排)?\s*第\s*({num})\s*名", answer):
+                if _zh_num(m.group(2)) not in ranks[m.group(1) or ""]:
+                    bad.append(m.group())
+            for m in re.finditer(rf"{n}」?[^，。；\n\d]{{0,12}}?(\d{{1,2}}-\d{{1,2}}(?:-\d{{1,2}})?)", answer):
+                if m.group(1) not in (record, record.rsplit("-", 1)[0] if r["ties"] == 0 else record):
+                    bad.append(m.group())
+    return sorted(set(bad))
+
+
+def standing_errors(answer, steps):
+    return [f"「{x}」和真正的名次／戰績不一樣：照 team_season 的 league_table、regular_season、playoffs 寫" for x in _bad_standings(answer, steps)]
+
+
 def leader_name_errors(answer, steps):
     """排行榜題：回答裡出現某位球員的分數，同一行就要有他的名字（防止「其餘分別為 357、349…」只列分數）。"""
     errors = []
@@ -749,7 +807,7 @@ def final_cleanup(answer, steps, question=None):
         for w in foreign_words(answer, question, steps):
             answer = re.sub(rf" ?(?<![A-Za-z0-9_]){w}(?![A-Za-z0-9_]) ?", "", answer)
     removed = []
-    for bad in _bad_counts(answer, steps):                  # 改過還數錯 → 那一句刪掉
+    for bad in _bad_counts(answer, steps) + _bad_standings(answer, steps):     # 改過還錯 → 那一句刪掉
         for sent in re.split(r"(?<=[。！？\n])", answer):
             if bad in sent:
                 answer = answer.replace(sent, "", 1)
@@ -785,7 +843,7 @@ def answer_problems(answer, question, steps):
         notes.append("不要用 LaTeX（例如 \\[ \\] 或 $…$），公式用一般文字寫")
     notes += [f"「{w}」不是中文、資料裡也沒有這個字，請改成中文" for w in foreign_words(answer, question, steps)]
     return (notes + extreme_errors(answer, steps) + field_name_errors(answer, steps) + review_advice_errors(answer, steps)
-            + leader_name_errors(answer, steps) + count_errors(answer, steps))
+            + leader_name_errors(answer, steps) + count_errors(answer, steps) + standing_errors(answer, steps))
 
 
 def drop_unchecked_sentences(answer, question, steps):
@@ -827,7 +885,7 @@ def add_trade_date(answer, steps):
     return answer
 
 
-REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders", "season_leaders", "team_season"}
+REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders", "season_leaders", "team_season", "draft_review"}
 
 
 def review_heading(answer, steps):
@@ -881,6 +939,11 @@ def _run_agent_steps(question, max_steps, chat, run):
         yield trace
         return
     question = question.strip()
+    if ROAST_RE.search(question):                     # 要 AI 嗆人、罵人：程式直接拒絕，不呼叫模型（11-27 使用者決定，怕越嗆越過分）
+        trace.update(answer=ROAST_REPLY + (NO_TOOL_LEAGUE_NOTE if run.retrospective else ""), status="完成",
+                     stop_reason="要求嗆人或罵人，由程式直接回覆（沒有呼叫模型）", tokens=0, usage=dict(run.usage), charts=[])
+        yield trace
+        return
     stage = "工具調度"
     try:
         for n in range(1, max_steps + 1):

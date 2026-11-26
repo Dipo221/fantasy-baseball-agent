@@ -56,8 +56,16 @@ def team_season(team=None, opponent=None):
     from .moves import _team_id
     season = load_season()
     if str(team).strip().lower() in ("all", "league", "全聯盟"):
+        reg = season.league["regular_season_weeks"]
+        cut = season.league["playoff_team_count"]
+        rows = standings_after(reg)
+        last_in, first_out = rows[cut - 1], rows[cut]
+        rec = lambda r: f"{r['wins']}-{r['losses']}-{r['ties']}"
         return {"ok": True, "league_table": _league_table(),
-                "note": "rank 是例行賽名次（前 6 名進季後賽）、final_rank 是季後賽打完的最終名次；冠軍是 final_rank 第 1 名"}
+                "playoff_cutoff": (f"前 {cut} 名進季後賽：最後一張門票是第 {cut} 名 {_name(last_in['team_id'])} {rec(last_in)}，"
+                                   f"第 {cut + 1} 名 {_name(first_out['team_id'])} {rec(first_out)} 沒進"),
+                "note": "rank 是例行賽名次（前 6 名進季後賽）、final_rank 是季後賽打完的最終名次；冠軍是 final_rank 第 1 名。"
+                        "季後賽門檻照 playoff_cutoff 寫"}
     t = _team_id(team)
     reg = season.league["regular_season_weeks"]
     cut = season.league["playoff_team_count"]
@@ -67,6 +75,8 @@ def team_season(team=None, opponent=None):
     pf_rank = sorted((r["points_for"] for r in table), reverse=True).index(row["points_for"]) + 1
     avg_pf = round(sum(r["points_for"] for r in table) / len(table), 1)
     pa = round(sum(g[4] for g in games), 1)
+    all_pa = sorted((round(sum(g[4] for g in weekly_results() if g[1] == r["team_id"]), 1) for r in table), reverse=True)
+    pa_rank = all_pa.index(pa) + 1
     made = row["rank"] <= cut
     last_in = table[cut - 1]
     out = {"ok": True, "team": _name(t),
@@ -74,9 +84,11 @@ def team_season(team=None, opponent=None):
                "rank": row["rank"], "teams": len(table), "record": f"{row['wins']}-{row['losses']}-{row['ties']}",
                "points_for": row["points_for"], "points_for_rank": pf_rank, "league_avg_points_for": avg_pf,
                "vs_league_avg": round(row["points_for"] - avg_pf, 1), "points_against": pa,
-               "summary": (f"例行賽第 {row['rank']} 名（{row['wins']}-{row['losses']}-{row['ties']}）；總得分 {row['points_for']:g}，"
-                           f"全聯盟第 {pf_rank} 高，比聯盟平均 {avg_pf:g} {'多' if row['points_for'] >= avg_pf else '少'} "
-                           f"{abs(round(row['points_for'] - avg_pf, 1)):g} 分；總失分 {pa:g}")},
+               "summary": (f"例行賽第 {row['rank']} 名（{row['wins']}-{row['losses']}-{row['ties']}）；總得分 {row['points_for']:g}"
+                           f"（{'全聯盟最低' if pf_rank == len(table) else f'全聯盟第 {pf_rank} 高'}），"
+                           f"比聯盟平均 {avg_pf:g} {'多' if row['points_for'] >= avg_pf else '少'} "
+                           f"{abs(round(row['points_for'] - avg_pf, 1)):g} 分"),
+               "points_against_summary": f"總失分（對手在這隊身上拿的分數）{pa:g}，全聯盟第 {pa_rank} 多"},
            "playoffs": {"made_playoffs": made, "seed": row["rank"] if made else None,
                         "final_rank": season.teams[t]["final_rank"], "games": _playoff_games(t)},
            "rank_path": team_story(t).replace("**", "")}
