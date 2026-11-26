@@ -21,6 +21,7 @@ import time
 
 import aisuite as ai
 
+from . import shared
 from .session import LLMConfig, current
 
 MODEL = "groq:openai/gpt-oss-120b"
@@ -265,7 +266,11 @@ def _chat_once(system, user, temperature=0.3, max_tokens=2500):
                 print(f"（{PROVIDER_NAMES[provider]} 每分鐘用量到上限，等 {wait:.0f} 秒後重試）")
                 time.sleep(wait)
                 continue
+            if shared.is_shared_groq(provider, key):
+                shared.GROQ.observe_error(safe_error(exc))          # 每日額度用完 → 校正網站上顯示的 Groq 剩餘額度
             raise RuntimeError(friendly_error(exc, provider)) from None
+        if shared.is_shared_groq(provider, key):
+            shared.GROQ.add(inp + out)
         for bag in (USAGE, current().usage):                 # 全部合計（命令列批次用）＋這個使用者這次請求的用量
             for k, v in (("calls", 1), ("tokens", inp + out), ("input", inp), ("output", out)):
                 bag[k] = bag.get(k, 0) + v

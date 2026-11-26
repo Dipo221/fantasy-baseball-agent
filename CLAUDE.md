@@ -265,6 +265,11 @@ python -m venv .venv
   - 實測（本機，三把 key 用環境變數傳入）：key 留空問「聯盟分數最高的後援投手」→ Gemini 3.8 Flash 回答、次數扣 1、伺服器紀錄沒有 key。測試共 147 項。
   - AI Studio 每月支出上限：Spend 分頁 → Monthly spend cap（帳單資料最多延遲約 10 分鐘，可能小超）。
   - 11-24 使用者：**不限制每隊，只限制全聯盟每天次數**（`Quota(total)`，預設 60）。
+  - **Groq 剩多少（11-26 使用者要求給大家看，接受「約」；不顯示 3.8 Flash 花費）**：Groq 回應標頭只有每天次數（1000）和每分鐘 tokens（8000），
+    **沒有每天 tokens 還剩多少**（11-26 實測）。`shared.GroqMeter` 用水桶估：公用 Groq key（`is_shared_groq`，使用者自己的 Groq key 不算）每次成功就加 tokens、
+    每秒回補 上限÷86,400；碰到 TPD 錯誤就用訊息裡的 Limit／Used 校正。看不到別處（課程版、本機）用掉的量、Space 重啟歸零。
+    `shared.status_line()` 顯示在「問軍師」按鈕下、「產生這篇戰報」按鈕下（開頁面、問完、產生完都更新）；說明寫在 AI 設定裡。
+    實測：3.8 Flash 到支出上限（使用者設每月 20）→ Groq 回答、9,876 tokens，顯示從 20.0 萬降到 19.0 萬。
 
 ③ 上線（2026-11-24；使用者 HF 帳號 `Dipo221`（2025-09 註冊、信箱已驗證），token 在 `.hf_key`（fine-grained，自己 namespace 的 repo.write）；密碼在 `.league_password`（不要看內容））：
 - **HF 2026 起免費帳號建 CPU 的 Gradio Space 會 402（要 PRO US$9/月）**；**ZeroGPU 免費帳號（信箱驗證、註冊滿 30 天）可以架 2 個** → 使用者選 ZeroGPU。

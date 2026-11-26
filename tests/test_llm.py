@@ -164,3 +164,32 @@ def test_fallback_not_used_for_own_key_errors(monkeypatch):
     with use(Session(llm=LLMConfig("gemini:gemini-3.8-flash", "bad"))):
         with pytest.raises(RuntimeError, match="API key 不對"):
             llm.chat("s", "u")
+
+
+def test_groq_meter_drains_and_calibrates():
+    """11-26：Groq 不提供每天還剩多少 → 網站自己估（水桶：用掉的加進去、每秒回補 上限÷86,400），碰到用完的錯誤就校正。"""
+    from fbb import shared
+    t = {"now": 0.0}
+    m = shared.GroqMeter(limit=200_000, now=lambda: t["now"])
+    assert m.left() == 200_000 and m.status() == "Groq 約剩 20.0 萬 tokens（約 20 題／10 篇戰報）"
+    m.add(50_000)
+    assert m.left() == 150_000
+    t["now"] = 43_200                                                          # 半天後回補 10 萬
+    assert m.left() == 200_000
+    m.observe_error("Rate limit reached for model `openai/gpt-oss-120b` in organization `org_x` service tier `on_demand` "
+                    "on tokens per day (TPD): Limit 200000, Used 199500, Requested 6000. Please try again in 39m.")
+    assert m.left() == 500 and m.status() == "Groq 暫時用完，約 68 分鐘後回補到夠問一題"
+    m.observe_error("tokens per minute (TPM): Limit 8000, Used 7900")         # 每分鐘的限制不影響每日估計
+    assert m.left() == 500
+
+
+def test_groq_meter_counts_only_shared_key(monkeypatch):
+    from fbb import shared
+    monkeypatch.setenv("GROQ_API_KEY", "shared-groq")
+    monkeypatch.setattr(shared, "GROQ", shared.GroqMeter())
+    monkeypatch.setitem(llm.CALLERS, "groq", lambda *a: ("好", 700, 300))
+    with use(Session(llm=LLMConfig("groq:openai/gpt-oss-120b", "shared-groq"))):
+        llm.chat("s", "u")
+    with use(Session(llm=LLMConfig("groq:openai/gpt-oss-120b", "someone-else"))):    # 別人自己的 Groq key 不算
+        llm.chat("s", "u")
+    assert 198_990 <= shared.GROQ.left() <= 199_000

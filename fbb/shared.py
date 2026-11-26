@@ -12,7 +12,9 @@ key 只從環境變數讀（Hugging Face 上放 Space Secrets），不寫檔、�
 """
 import datetime as dt
 import os
+import re
 import threading
+import time
 
 from .session import LLMConfig
 
@@ -72,3 +74,76 @@ class Quota:
 
 
 QUOTA = Quota()
+
+
+# ---------- Groq 剩多少（11-26 使用者要求給大家看；可以接受「約」） ----------
+GROQ_DAILY = 200_000            # gpt-oss-120b 免費方案每天 tokens（真正的上限以錯誤訊息裡的 Limit 為準）
+TOKENS_PER_QUESTION = 10_000    # 問一題約 3,500～10,000 tokens（取保守的）
+TOKENS_PER_RECAP = 20_000       # 一篇戰報約 1.6～2.5 萬
+
+
+class GroqMeter:
+    """估計公用 Groq key 用掉多少每日額度。
+
+    Groq 不提供「今天還剩多少 tokens」（回應標頭只有每天次數、每分鐘 tokens；11-26 實測確認），
+    只有用完時的錯誤訊息會寫「Limit 200000, Used 199500 … try again in 7m12s」。
+    Groq 的每日額度是邊用邊回補（差 1,000 tokens 要等約 7 分鐘 ≈ 每秒回補 上限÷86,400），
+    所以用「水桶」估：網站每次用 Groq 就加進去、隨時間漏掉；碰到用完的錯誤就照訊息裡的真實用量校正。
+    看不到的：同一把 key 在別的地方（課程版、本機測試）用掉的量；Space 重新啟動會歸零 → 顯示「約」。
+    """
+
+    def __init__(self, limit=GROQ_DAILY, now=time.time):
+        self.limit = limit
+        self._now = now
+        self._lock = threading.Lock()
+        self._used, self._t = 0.0, now()
+
+    def _drain(self):
+        t = self._now()
+        self._used = max(0.0, self._used - self.limit / 86_400 * (t - self._t))
+        self._t = t
+
+    def add(self, tokens):
+        with self._lock:
+            self._drain()
+            self._used += tokens
+
+    def observe_error(self, text):
+        """Groq 每日額度用完的錯誤訊息 → 用裡面的真實上限和用量校正。"""
+        m = re.search(r"tokens per day \(TPD\): Limit (\d+), Used (\d+)", text or "")
+        if m:
+            with self._lock:
+                self._drain()
+                self.limit, self._used = int(m.group(1)), float(m.group(2))
+
+    def left(self):
+        with self._lock:
+            self._drain()
+            return max(0, int(self.limit - self._used))
+
+    def status(self):
+        """給大家看的一行說明。"""
+        left = self.left()
+        if left < TOKENS_PER_QUESTION:
+            mins = (TOKENS_PER_QUESTION - left) / (self.limit / 86_400) / 60
+            when = f"約 {mins:.0f} 分鐘" if mins < 90 else f"約 {mins / 60:.1f} 小時"
+            return f"Groq 暫時用完，{when}後回補到夠問一題"
+        return f"Groq 約剩 {left / 10_000:.1f} 萬 tokens（約 {left // TOKENS_PER_QUESTION} 題／{left // TOKENS_PER_RECAP} 篇戰報）"
+
+
+GROQ = GroqMeter()
+
+
+def is_shared_groq(provider, key):
+    """這次呼叫用的是不是公用的 Groq key（使用者自己貼的 Groq key 不算）。key=None 是課程版／本機的預設 key。"""
+    return provider == "groq" and (key is None or key == os.environ.get("GROQ_API_KEY", "").strip())
+
+
+def status_line():
+    """網站上顯示的公用額度狀態（沒有公用額度就空白）。"""
+    if not available():
+        return ""
+    parts = [f"全聯盟今天還剩 {QUOTA.left()} 次"]
+    if os.environ.get("GROQ_API_KEY", "").strip():
+        parts.append(GROQ.status())
+    return "<small>📊 公用額度：" + "｜".join(parts) + "</small>"

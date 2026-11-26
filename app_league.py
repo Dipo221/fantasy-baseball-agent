@@ -42,6 +42,8 @@ NEED_KEY = "這個功能要用 AI：請先打開上方的「🔑 AI 設定」，
 SHARED_NOTE = (f"**沒有 key 也能用**：key 留空就用聯盟公用額度（{' → '.join(model_label(m) for m, _ in shared.CHAIN)}，"
                f"忙線或額度用完會自動換下一個）。全聯盟每天共 {shared.TOTAL} 次（問一題 1 次、產生戰報 {shared.RECAP_COST} 次）。"
                "貼上自己的 key 就用你選的模型、不受限制。\n\n"
+               f"「Groq 約剩多少」是網站自己估的：Groq 每天上限約 {shared.GROQ_DAILY // 10_000} 萬 tokens、邊用邊回補"
+               "（用完後每 7 分鐘左右回補 1,000），不會在固定時間歸零；網站重新啟動後會從滿的開始估，額度真的用完時會自動校正。\n\n"
                "用公用額度時，問題會送到 Google 或 Groq 產生回答；備用的免費方案，內容可能被拿去改進他們的產品。")
 
 
@@ -272,6 +274,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
         gr.Examples(EXAMPLES, inputs=q, label="範例問題（點一下帶入）")
         btn = gr.Button("問軍師", variant="primary")
+        ask_status = gr.Markdown(shared.status_line())
         ans = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
         ans_dl = gr.DownloadButton("下載回答（.md）", visible=False, size="sm")
         chart = gr.Image(label="圖表", visible=False, **IMG)
@@ -279,7 +282,8 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
             steps = gr.Textbox(lines=12, show_label=False)
         foot = gr.Markdown()
         for trigger in (btn.click, q.submit):
-            trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4)
+            trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4).then(
+                shared.status_line, None, ask_status)
 
     with gr.Tab("戰報"):
         first_matches = match_options(1, MY_TEAM_ID)
@@ -296,6 +300,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         gr.Markdown("<small>產生的戰報會存成新版本（不會蓋掉舊的），全聯盟都看得到。</small>")
         nick = gr.Textbox(label="署名（選填）", placeholder="例如你的暱稱，最多 20 字", max_length=20)
         gen_btn = gr.Button("產生這篇戰報", size="sm")
+        recap_status = gr.Markdown(shared.status_line())
         recap_ins = [wk, match, persp, style]
         recap_outs = [recap, recap_chart, recap_info, recap_dl, version, gen_btn]
         # .input 只在使用者自己改的時候觸發；程式改選單時用 .then 接下去，才不會連環觸發
@@ -304,7 +309,8 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         persp.input(show_recap, recap_ins, recap_outs)
         style.input(show_recap, recap_ins, recap_outs)
         version.input(show_recap, recap_ins + [version], recap_outs)
-        gen_btn.click(generate_recap, recap_ins + [nick, model, key], recap_outs, concurrency_limit=4)
+        gen_btn.click(generate_recap, recap_ins + [nick, model, key], recap_outs, concurrency_limit=4).then(
+            shared.status_line, None, recap_status)
 
     with gr.Tab("排名"):
         team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
@@ -377,6 +383,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
     demo.load(show_luck, [luck_pick, team], luck_outs)
     demo.load(show_recap, recap_ins, recap_outs)
     demo.load(show_draft, [draft_pick, draft_mode], draft_outs)
+    demo.load(lambda: (shared.status_line(),) * 2, None, [ask_status, recap_status])   # 每次打開頁面重新估
 
 
 PASSWORD = os.environ.get("LEAGUE_PASSWORD", "")
