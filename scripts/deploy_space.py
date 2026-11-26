@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 USER = "Dipo221"
 DATA_REPO = f"{USER}/fantasy-baseball-league-data"     # 私人 Dataset
 SPACE = f"{USER}/fantasy-baseball-league"              # 公開 Space（網站有 Gradio 密碼）
-PRIVATE_FILES = ["app_league.py", "fbb/*.py", "data/season2026/*", "data/glossary/*", "data/statcast_expected_*_2026.csv",
+PRIVATE_FILES = ["app_league.py", "fbb/*.py", "data/season2026/*", "data/glossary/*", "data/statcast_expected_*.csv",
                  "outputs/season2026/w*.json", "outputs/animations/standings_t*.gif"]
 SPACE_DIR = ROOT / "deploy" / "space"
 SECRETS = {"HF_TOKEN": ROOT / ".hf_key",
