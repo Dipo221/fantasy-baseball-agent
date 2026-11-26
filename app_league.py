@@ -4,7 +4,7 @@
 - 最上方選「我是哪一隊」：回答裡的「你」、戰報的「我方」都跟著這隊走（記在這個瀏覽器，下次打開還在）。
 - AI 用每個人自己的模型和 API key：key 只放在這個分頁的輸入框裡，按按鈕時才跟著那一次請求送出，
   伺服器不儲存（不寫檔、不寫 log、不放環境變數）。不用 AI 的內容（排名、運氣、選秀、已產生的戰報）不需要 key。
-- key 留空就用聯盟公用額度（fbb/shared.py：Gemini 3.8 Flash → Flash-Lite → Groq，全聯盟每天有次數上限）。
+- key 留空就用聯盟公用額度（fbb/shared.py：Gemini 3.8 Flash → Groq → Flash-Lite，全聯盟每天有次數上限）。
 - 文字有複製、下載按鈕；圖有下載、全螢幕按鈕（互動圖右上角也能存成圖片）。
 - 全站共用一組密碼：環境變數 LEAGUE_PASSWORD（Hugging Face 上放 Space Secrets）。帳號隨便填。
 

@@ -1,9 +1,9 @@
 """聯盟公用額度：沒有自己 API key 的人，也能用網站擁有者提供的 key 問軍師、產生戰報。
 
-順序（2026-11-24 使用者決定）：
+順序（2026-11-24 使用者決定；11-26 改成 Groq 第二、Flash-Lite 第三）：
   1. Gemini 3.8 Flash（綁帳單的 key；品質最好，帳號擁有者在 AI Studio 設每月支出上限）
-  2. Gemini 3.5 Flash-Lite（沒綁帳單的免費 key；每分鐘 15 次）
-  3. Groq gpt-oss-120b（免費；和課程版共用每天 20 萬 tokens）
+  2. Groq gpt-oss-120b（免費；和課程版共用每天 20 萬 tokens）
+  3. Gemini 3.5 Flash-Lite（沒綁帳單的免費 key；每分鐘 15 次）
 前一個失敗（額度用完、忙線、到了支出上限）就自動換下一個（llm.chat 處理）。沒設定的 key 直接跳過。
 
 key 只從環境變數讀（Hugging Face 上放 Space Secrets），不寫檔、不寫 log。
@@ -17,8 +17,8 @@ import threading
 from .session import LLMConfig
 
 CHAIN = [("gemini:gemini-3.8-flash", "SHARED_GEMINI_PAID_KEY"),
-         ("gemini:gemini-3.5-flash-lite", "SHARED_GEMINI_FREE_KEY"),
-         ("groq:openai/gpt-oss-120b", "GROQ_API_KEY")]
+         ("groq:openai/gpt-oss-120b", "GROQ_API_KEY"),
+         ("gemini:gemini-3.5-flash-lite", "SHARED_GEMINI_FREE_KEY")]
 TOTAL = int(os.environ.get("SHARED_TOTAL_DAILY", "60"))             # 全聯盟每天幾次（問一題 1 次、產生一篇戰報 2 次）
 RECAP_COST = 2                                                       # 戰報約 2 萬 tokens，大約是問一題的 2 倍
 TW = dt.timezone(dt.timedelta(hours=8))

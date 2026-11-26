@@ -257,7 +257,7 @@ python -m venv .venv
     不能看這些字（一度誤判成沒餘額），改看 description 的 `requests per minute／per day limit exceeded`；503／529 等伺服器太忙自動重試 3 次（5、10、15 秒）。
   - OpenAI：使用者的帳戶沒有餘額（建立 key 不用錢，呼叫要先儲值），**使用者決定先不測 OpenAI**。
 - ✅ **公用額度（11-24 使用者決定：Flash-Lite 品質不夠就用綁帳單的 key＋AI Studio 每月支出上限；Groq 當備用；有人會貼自己的 key）**：
-  - `fbb/shared.py`：`CHAIN` = 3.8 Flash（`SHARED_GEMINI_PAID_KEY`）→ Flash-Lite（`SHARED_GEMINI_FREE_KEY`）→ Groq（`GROQ_API_KEY`），沒設定的跳過；
+  - `fbb/shared.py`：`CHAIN` = 3.8 Flash（`SHARED_GEMINI_PAID_KEY`）→ Groq（`GROQ_API_KEY`）→ Flash-Lite（`SHARED_GEMINI_FREE_KEY`）（11-26 使用者要求 Groq 第二、Flash-Lite 第三），沒設定的跳過；
     `QUOTA`：每隊每天 10 次、全聯盟每天 60 次（環境變數 `SHARED_PER_TEAM_DAILY`、`SHARED_TOTAL_DAILY` 可改；問一題 1 次、戰報 2 次；失敗會還；台灣午夜歸零；存在記憶體，重啟歸零）。
   - `LLMConfig.fallbacks`＋`llm.chat`：這個模型失敗（支出上限 `spending cap`、每日額度、忙線、key 失效…）就換下一個，這題剩下的呼叫都用新模型；
     `usage["model"]` 實際用的模型、`usage["fallbacks"]` 換過的紀錄（網站頁尾顯示）。自己的 key 沒有備援，失敗直接報錯。

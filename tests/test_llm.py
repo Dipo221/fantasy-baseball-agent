@@ -149,9 +149,12 @@ def test_shared_config_skips_missing_keys(monkeypatch):
     assert shared.config() is None
     monkeypatch.setenv("SHARED_GEMINI_FREE_KEY", " free ")
     monkeypatch.setenv("GROQ_API_KEY", "groq")
-    cfg = shared.config()
-    assert cfg.model == "gemini:gemini-3.5-flash-lite" and cfg.api_key == "free"
-    assert [f.model for f in cfg.fallbacks] == ["groq:openai/gpt-oss-120b"]
+    cfg = shared.config()                                                      # 沒有 3.8 Flash → Groq 第一、Flash-Lite 備援
+    assert cfg.model == "groq:openai/gpt-oss-120b" and cfg.api_key == "groq"
+    assert [f.model for f in cfg.fallbacks] == ["gemini:gemini-3.5-flash-lite"] and cfg.fallbacks[0].api_key == "free"
+    monkeypatch.setenv("SHARED_GEMINI_PAID_KEY", "paid")
+    assert [shared.config().model] + [f.model for f in shared.config().fallbacks] == [
+        "gemini:gemini-3.8-flash", "groq:openai/gpt-oss-120b", "gemini:gemini-3.5-flash-lite"]   # 11-26：Groq 第二、Flash-Lite 第三
     assert "free" not in repr(cfg) and "groq" not in repr(cfg).replace("groq:", "")            # key 不會出現在 log
 
 
