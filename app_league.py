@@ -253,8 +253,10 @@ CSS = """
 /* 表格（選秀板、各隊競標成績、最終戰績、惜敗險勝）：手機上欄位太多，原本會被壓到一個字一行 →
    每格不換行，整張表在框框裡左右滑 */
 /* 範例問題：類別是一排可以左右滑的標籤；題目按鈕靠左、可以換行 */
-.example-head { font-size: 0.9em; margin-bottom: -8px; }
-.chip-row { flex-wrap: nowrap !important; overflow-x: auto; gap: 6px !important; padding-bottom: 4px; scrollbar-width: thin; }
+/* 11-27 使用者：「範例問題」那行可以上下滑 → Gradio 的區塊預設 overflow: auto，文字比框高一點就能捲；標籤列只准左右滑 */
+.example-head { font-size: 0.9em; overflow: visible !important; }
+.chip-row { flex-wrap: nowrap !important; overflow-x: auto !important; overflow-y: hidden !important; gap: 6px !important;
+            padding-bottom: 4px; scrollbar-width: thin; }
 .chip-row > * { flex: 0 0 auto !important; }
 .chip { white-space: nowrap !important; border-radius: 999px !important; padding: 4px 12px !important; }
 .example-list { gap: 6px !important; }
