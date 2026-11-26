@@ -271,6 +271,16 @@ def tool_season_leaders(role="all", period="season"):
     return {**season_leaders(role, start, end), "period_label": label}
 
 
+def tool_stat_leaders(stat, scope="players", order=None, year=2026):
+    from .stat_leaders import stat_leaders
+    return stat_leaders(stat, scope or "players", order, year)
+
+
+def tool_bench_report(team=None):
+    from .bench import bench_report
+    return bench_report(team)
+
+
 def tool_draft_review(team=None):
     from .draft import draft_review
     return draft_review(team)
@@ -293,16 +303,17 @@ TOOLS = {"find_player": tool_find_player, "fantasy_points": tool_fantasy_points,
          "find_trades": tool_find_trades, "review_pickups": tool_review_pickups,
          "team_leaders": tool_team_leaders, "season_leaders": tool_season_leaders,
          "compare_chart": tool_compare_chart, "team_season": tool_team_season,
-         "draft_review": tool_draft_review}
+         "draft_review": tool_draft_review, "stat_leaders": tool_stat_leaders, "bench_report": tool_bench_report}
 REQUIRED = {"find_player": {"name"}, "fantasy_points": {"name"}, "luck_check": {"name"}, "compare_players": {"names"},
             "explain_term": {"question"}, "weekly_chart": {"name"}, "point_value": {"event"},
             "free_agents": {"as_of"}, "player_outlook": {"name", "as_of"}, "my_roster": {"as_of"},
             "evaluate_trade": {"give", "get", "as_of"}, "review_trade": {"give", "get", "date"}, "find_trades": set(),
             "review_pickups": set(), "team_leaders": set(),
-            "season_leaders": set(), "compare_chart": {"names"}, "team_season": set(), "draft_review": set()}
+            "season_leaders": set(), "compare_chart": {"names"}, "team_season": set(), "draft_review": set(), "stat_leaders": {"stat"},
+            "bench_report": set()}
 OPTIONAL = {"fantasy_points": {"period"}, "luck_check": {"year"}, "compare_players": {"period"}, "weekly_chart": {"period"},
             "free_agents": {"kind"}, "find_trades": {"name", "team", "review"}, "review_trade": {"team"}, "review_pickups": {"team"},
-            "team_leaders": {"team", "kind"}, "season_leaders": {"role", "period"}, "team_season": {"team", "opponent"}, "draft_review": {"team"},
+            "team_leaders": {"team", "kind"}, "season_leaders": {"role", "period"}, "team_season": {"team", "opponent"}, "draft_review": {"team"}, "stat_leaders": {"scope", "order", "year"}, "bench_report": {"team"},
             "compare_chart": {"period"}}
 
 ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN H2H 積分制聯盟，2026 球季已結束）。你不回答問題、不自己算數字；每次只輸出一個 JSON，決定下一步要用哪個工具。
@@ -350,6 +361,17 @@ ROUTER_PROMPT = """你是「Fantasy Baseball 軍師」的工具調度員（ESPN 
 19. draft_review：競標選秀回顧（這個聯盟是競標選秀，每隊 $280）：花最多錢的、最超值、最虧（「盤子」）、選來的人留不留得住、
     競標成績全聯盟排第幾和最終名次比較。arguments：team（選填，預設使用者的隊伍；全聯盟的最超值、最虧、最貴、各隊競標排名填 "all"）。
     「我選秀花最多錢的是誰」「標最貴的幾隻盤不盤」「選秀最虧的是誰」「誰是今年選秀最大盤子」「選秀誰選得最好」都用它。
+20. stat_leaders：MLB 真實數據排行（不是聯盟積分）：打擊率 AVG、上壘率 OBP、長打率 SLG、OPS、全壘打 HR、打點 RBI、得分 R、安打 H、保送 BB、
+    盜壘 SB、打者被三振 SO、守備失誤 E、防禦率 ERA、WHIP、每九局三振 K9、投手三振 K、勝投 W、救援 SV、中繼 HLD、優質先發 QS、投球局數 IP、被全壘打 HRA；
+    Statcast：wOBA、xwOBA、xBA、xSLG、xERA、ERA-xERA（投手運氣）、wOBA-xwOBA（打者運氣）。
+    arguments：stat（上面的代碼）、scope（選填：players 球員排行（預設）、teams 聯盟 12 隊（只算放先發那天）、improvement 2025→2026 進步最多（只有 Statcast））、
+    order（選填：high／low，預設照這項數據好的方向）、year（選填，Statcast 才有 2025）。
+    「誰的 OPS 最高」「我隊打擊率排第幾」（scope=teams）「哪隊失誤最多」（stat=E、scope=teams）「xERA 跟 ERA 落差最大」（stat=ERA-xERA）
+    「wOBA 進步最多」（scope=improvement）都用它。問聯盟積分（Fantasy 分數）排行用 season_leaders，問 MLB 數據用 stat_leaders。
+    Barrel%、擊球初速、仰角、轉速沒有資料。
+21. bench_report：整季板凳與陣容管理（例行賽）：板凳分數（卡在板凳沒算到的分數）、先發欄位空轉（打者放先發那天沒上場，最能看出有沒有每天調陣容）、
+    板凳上的最高分。arguments：team（選填，預設使用者的隊伍；全聯盟排行填 "all"）。
+    「誰常常忘記換人、陣容擺爛」「卡多少分數在板凳」「我是不是常忘記調陣容」都用它。
 
 detected_teams 是程式從問題裡找到的聯盟隊名（例如 {"Ozuna Lost The Job": "聯盟隊伍"}）：這些是隊伍，不是球員，
 要當 team 參數用（例如 find_trades、review_pickups、team_leaders 的 team），不要拿去 find_player。
@@ -402,7 +424,7 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    沒有表現數據（例如那段期間沒出賽）時，不要建議撿或買，改成建議查其他期間。
 4. 解釋名詞時只根據 explain_term 回傳的官方文字，用中文白話說明；不要自己編定義或門檻數字。公式、縮寫保留英文原文（例如 SF、HBP），不要自己翻譯。
    計分問題照 point_value 的 breakdown 寫，不要自己拆解或加總。
-5. 工具回傳 ok=false 或有沒查到的部分：直接說明，不要猜。使用者問的數據工具結果裡沒有（例如 OPS、打擊率排名、ERA 排行、隊伍的失誤數）：
+5. 工具回傳 ok=false 或有沒查到的部分：直接說明，不要猜。使用者問的數據工具結果裡沒有（例如 Barrel%、擊球初速）：
    結論第一句就說「沒有這項數據」，再說明改用什麼回答（例如聯盟積分排行），不要把別的數據當成使用者問的那一項。
 6. 撿人回顧（review_pickups）：撿人次數、總分、平均都照工具結果寫；比較撿人整體貢獻時用總分排名（total_rank_in_league），
    並照 rank_note 說明串流投手會拉低平均；最成功、最後悔照 best_pickups、most_regretted_drops；
@@ -415,13 +437,15 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    team_season：名次、戰績、總得分照 regular_season 的 summary 寫；沒進季後賽照 missed_by 寫差多少；
    運氣照 luck（luck_wins、luck_rank、bad_beats、lucky_wins）寫，季後賽照 playoffs.games 逐場寫（round 是第幾輪）；
    「輸在哪」可以從 close_games（差一點輸掉的比賽）、總得分排名、運氣三方面說，不要自己推論球員層面的原因；對戰紀錄照 head_to_head 的 summary 寫。
+   stat_leaders：排行照 ranking_lines 一行一位照抄，隊伍排名照 your_team 寫，門檻照 qualified_note 說明；
+   bench_report：結論照 verdict 寫（空轉比平均少＝比較勤快，不要說反），數字照 summary、ranking 寫；說明「空轉」時照 note（就算每天調也會有空轉，要和全聯盟最少的比），不要把板凳分數高直接說成偷懶。
    draft_review：每位球員照 most_expensive、best_values、worst_values 那幾句寫（價錢、整季分數、預期、超值或虧多少都寫好了），
    「盤子」＝花了錢卻比預期少很多；說明預期分數時照 note（成交價只能解釋一小部分，很像在賭）。
    回顧類的問題包括 team_leaders、season_leaders；撿人（review_pickups）不是交易，不要寫成「這筆交易」。
    交易／撿人：結論照 evaluate_trade、review_trade 的 verdict 或 free_agents 的排序寫；算式照 calculation、after_trade_calculation 寫，不要自己列算式；
    review_trade 要寫出交易生效日（trade_date_note）、交易後的期間，以及換來的人真的替那一隊拿了幾分（points_that_counted）；
    主詞照 perspective：使用者自己的交易寫「你」，別隊的交易一律寫隊名；
-   回顧類的問題（review_trade、find_trades、review_pickups、team_leaders、season_leaders、team_season、draft_review）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
+   回顧類的問題（review_trade、find_trades、review_pickups、team_leaders、season_leaders、team_season、draft_review、stat_leaders、bench_report）最後一段的標題改成「**啟示**」，寫從這些結果學到什麼（例如買在傷兵回歸前、
    串流投手的取捨），不要寫「留著、交易、撿起來、觀望、等賽季結束再看」——球季已經結束了；
    find_trades 有 summary 時，結論照 summary 寫，每一筆照 review 寫；預估（weekly_projection）和事後實際（actual_next_4_weeks、backtest_note）
    要分開寫清楚，事後實際的部分標明「回測：之後 4 週實際」。weekly_projection、projection 一律寫「每週預估」「預估」（不要翻成「投影」）。說明預估方法時只能說「整季平均為主、往聯盟平均收縮、乘上近 4 週出賽數」。
@@ -442,7 +466,14 @@ ROAST_REPLY = "嗆人、罵人我不做（怕越嗆越過分）。想知道這�
 NO_TOOL_LEAGUE_NOTE = "想看酸數據的文章，可以到「戰報」分頁選「輕鬆吐槽」風格。"     # 聯盟版才有風格可選
 
 
-def no_tool_reply():
+def no_tool_reply(question=""):
+    """沒有用工具時程式寫好的回覆。問的是沒存的數據（Barrel%、擊球初速…）就直接說沒有、有哪些（11-27 調度員知道沒有就直接結束）。"""
+    from .stat_leaders import NOT_STORED
+    hit = next((w for w in NOT_STORED if w in question.lower()), None)
+    if hit:
+        return (f"沒有「{hit}」這類數據（Barrel%、擊球初速、仰角、轉速、衝刺速度都沒有存）。"
+                "有的是 MLB 實際成績（打擊率、上壘率、長打率、OPS、全壘打、打點、盜壘、守備失誤、防禦率、WHIP、三振、救援、中繼）"
+                "和 Statcast 的 wOBA、xwOBA、xBA、xSLG、xERA（也可以比 2025 到 2026 進步多少），例如「今年 xwOBA 進步最多的是誰？」。")
     return NO_TOOL_REPLY + (NO_TOOL_LEAGUE_NOTE if current().retrospective else "")
 
 
@@ -485,7 +516,7 @@ def execute_request(req):
 
 ARG_TYPES = {"name": str, "names": list, "period": str, "question": str, "year": (int, str), "event": str,
              "as_of": str, "kind": str, "give": list, "get": list, "date": str, "team": (str, type(None)), "review": (bool, int, str),
-             "opponent": (str, type(None))}
+             "opponent": (str, type(None)), "stat": str, "scope": str, "order": (str, type(None))}
 TYPE_NAMES = {str: "文字", list: "陣列", (int, str): "年份數字", (str, type(None)): "隊名文字", (bool, int, str): "true／false"}
 
 
@@ -885,7 +916,8 @@ def add_trade_date(answer, steps):
     return answer
 
 
-REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders", "season_leaders", "team_season", "draft_review"}
+REVIEW_TOOLS = {"review_trade", "find_trades", "review_pickups", "team_leaders", "season_leaders", "team_season", "draft_review",
+                "stat_leaders", "bench_report"}
 
 
 def review_heading(answer, steps):
@@ -960,7 +992,7 @@ def _run_agent_steps(question, max_steps, chat, run):
         if trace["steps"][-1]["kind"] == "clarify" and len(trace["steps"]) == 1:
             trace["answer"] = "還需要一點資訊：" + trace["steps"][-1]["result"]["question"]
         elif not any(s["kind"] == "tool" and s["result"].get("ok") is not None for s in trace["steps"]):
-            trace["answer"] = no_tool_reply()
+            trace["answer"] = no_tool_reply(question)
             trace["stop_reason"] += "；沒有用到任何工具，由程式直接回覆"
         else:
             packet = {"original_question": question, "steps": compact_steps(trace["steps"]),

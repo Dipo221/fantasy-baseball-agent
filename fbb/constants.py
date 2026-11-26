@@ -19,6 +19,8 @@ PITCHING = {33: "GS", 34: "OUTS", 35: "BF", 37: "H", 39: "BB", 45: "ER", 46: "HR
 # 其他計分項目（2026-11-09 用 MLB 官方紀錄逐筆驗證）：6 = 長打數（2B+3B+HR）、30 = 完全打擊、72 = 守備失誤
 BATTING.update({6: "XBH", 30: "CYC"})
 FIELDING = {72: "E"}
+# 自訂代碼（ESPN 沒有、不計分）：觸身球、高飛犧牲打，算 OBP／OPS 用（11-27 從 MLB 逐場紀錄補進快照，scripts/add_obp_stats.py）
+EXTRA_BATTING = {1001: "HBP", 1002: "SF"}
 
 # 自訂代碼（不是 ESPN 的）：當天打了幾場（只有雙重賽才記，值為 2）
 GAMES = 999

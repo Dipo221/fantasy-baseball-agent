@@ -78,7 +78,7 @@ def _convert(group, s):
         return {0: g("atBats"), 1: g("hits"), 3: g("doubles"), 4: g("triples"), 5: g("homeRuns"),
                 6: g("doubles") + g("triples") + g("homeRuns"), 10: g("baseOnBalls"), 16: g("plateAppearances"),
                 20: g("runs"), 21: g("rbi"), 23: g("stolenBases"), 24: g("caughtStealing"), 27: g("strikeOuts"),
-                30: cycle}
+                30: cycle, 1001: g("hitByPitch"), 1002: g("sacFlies")}      # 1001、1002 是自訂代碼（算 OBP 用，不計分）
     if group == "pitching":
         qs = int(g("gamesStarted") > 0 and g("outs") >= 18 and g("earnedRuns") <= 3)
         return {33: g("gamesStarted"), 34: g("outs"), 35: g("battersFaced"), 37: g("hits"), 39: g("baseOnBalls"), 45: g("earnedRuns"),

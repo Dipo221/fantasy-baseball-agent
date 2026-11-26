@@ -233,7 +233,8 @@ def _shift(date, days):
 
 def _team_id(team):
     """隊名或 id → id；None、空字串、「我／我方／我的隊」都代表使用者的隊伍（調度員常傳空字串）。"""
-    if team is None or str(team).strip() in ("", "我", "我方", "我的隊", "我的隊伍", "me", "my team"):
+    if team is None or str(team).strip().lower() in ("", "我", "我方", "我的隊", "我的隊伍", "me", "my team", "default", "預設",
+                                                     "使用者", "使用者的隊伍", "user", "mine", "你", "你的隊伍", "自己"):   # 11-27 Groq 填 "default"
         return my_team()
     season = load_season()
     if isinstance(team, int) or str(team).isdigit():
