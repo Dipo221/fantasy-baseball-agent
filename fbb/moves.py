@@ -202,7 +202,21 @@ def evaluate_trade(give, get, as_of, with_actual=True):
         out["backtest_actual_net_per_week"] = real
         out["backtest_note"] = (f"事後驗證（之後 4 週實際）：每週淨變化 {real:+g} 分，"
                                 + ("和預估方向一致" if (real > 0) == (net > 0) else "和預估方向相反"))
+        out["lesson"] = trade_lesson(net, real)
     return out
+
+
+def trade_lesson(net, real):
+    """假設交易的「啟示」（聯盟版：球季已結束，不給操作建議），由 Python 依預估和回測寫好。
+    11-26 Groq 寫出「不划算……建議放掉或拿去交易 Rasmussen」，建議和結論矛盾。"""
+    if abs(net) <= 1:
+        return f"當時的預估差不多（每週 {net:+g} 分），之後 4 週實際每週 {real:+g} 分。"
+    good = net > 0
+    if (real > 0) == good:
+        return (f"當時的預估（每週 {net:+g} 分）和之後 4 週的實際結果（每週 {real:+g} 分）都顯示這筆交易"
+                + ("划算，換了會更好。" if good else "不划算，不換是對的。"))
+    return (f"當時的預估是{'划算' if good else '不划算'}（每週 {net:+g} 分），但之後 4 週實際每週 {real:+g} 分，結果相反："
+            "預估只看交易前的表現，短期結果不一定照預估走。")
 
 
 def _roster_ids(team, date):

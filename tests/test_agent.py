@@ -344,3 +344,31 @@ def test_projection_not_translated_as_touying():
     from fbb.agent import final_cleanup
     text, _ = final_cleanup("- Drew Rasmussen 週投影 10.6 分\n- Tatis 每週投影 8.9 分，投影只看交易前", [])
     assert "投影" not in text and "Drew Rasmussen 每週預估 10.6 分" in text and "Tatis 每週預估 8.9 分，預估只看" in text
+
+
+def test_detect_dates_chinese_week_numbers():
+    """11-26 使用者用 Flash-Lite 問「如果我在第五週用 Drew Rasmussen 換 Tatis」→ 程式沒認出「第五週」，模型反問哪一天。"""
+    from fbb.agent import detect_dates
+    assert detect_dates("如果我在第五週用Drew Rasmussen換Tatis，划算嗎") == {"week_5": "第五週"}
+    assert list(detect_dates("第十週、第十二周、第二十五週、第 18 週")) == ["week_10", "week_12", "week_25", "week_18"]
+    assert detect_dates("第一百週") == {}
+
+
+def test_hypothetical_trade_lesson_in_retrospective():
+    """11-26 Groq：「不划算……建議放掉或拿去交易 Rasmussen」（建議和結論矛盾）→ 聯盟版（回顧模式）的假設交易，
+    最後一段改成「啟示」，內容由 Python 依預估＋回測寫好。課程版照舊可以給建議。"""
+    from fbb.agent import _review_only, final_cleanup, resolve_date, review_heading, trade_lessons
+    from fbb.moves import evaluate_trade, trade_lesson
+    from fbb.session import Session, use
+    assert "不換是對的" in trade_lesson(-1.7, -13.4) and "結果相反" in trade_lesson(-1.7, 5) and "差不多" in trade_lesson(0.5, 3)
+    with use(Session(team=3)):                                                     # 🚧in TSGH 第 5 週（使用者的截圖）
+        r = evaluate_trade(["Drew Rasmussen"], ["Fernando Tatis Jr."], resolve_date("week_5"))
+    steps = [{"kind": "tool", "request": {"tool": "evaluate_trade"}, "result": r}]
+    draft = "**結論**：不划算。\n\n**建議**：你已持有 Drew Rasmussen，建議「放掉或拿去交易」以免持續損失分數。"
+    with use(Session(team=3, retrospective=True)):
+        assert _review_only(steps)
+        text, _ = final_cleanup(draft, steps)
+        text = trade_lessons(review_heading(text, steps), steps)
+    assert "**啟示**：" + r["lesson"] in text and "放掉" not in text and "建議" not in text and text.startswith("**結論**")
+    with use(Session(team=3)):                                                  # 課程版：照舊是回測建議
+        assert not _review_only(steps) and trade_lessons(draft, steps) == draft

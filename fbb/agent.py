@@ -463,11 +463,27 @@ def compact_steps(steps):
     return rows
 
 
+def _zh_num(text):
+    """「5」「五」「十二」「二十五」→ 整數（週次用，1～99）；看不懂回傳 None。11-26：使用者寫「第五週」，以前只認「第 5 週」，
+    Flash-Lite 因此反問「第 5 週的哪一天」。"""
+    if text.isdigit():
+        return int(text)
+    d = {c: i for i, c in enumerate("零一二三四五六七八九")} | {"兩": 2}
+    tens, _, ones = text.partition("十")
+    if "十" not in text:
+        return d.get(text) if len(text) == 1 else None
+    if any(c not in d for c in tens + ones) or len(tens) > 1 or len(ones) > 1:
+        return None
+    return (d[tens] if tens else 1) * 10 + (d[ones] if ones else 0)
+
+
 def detect_dates(question):
     """Python 先從問題裡找出時間點，換算成 as_of 代碼交給調度員（不讓模型自己判讀「第 18 週」）。"""
     found = {}
-    for m in re.finditer(r"第\s*(\d{1,2})\s*週", question):
-        found[f"week_{int(m.group(1))}"] = m.group()
+    for m in re.finditer(r"第\s*(\d{1,2}|[一二三四五六七八九十兩]{1,3})\s*[週周]", question):
+        n = _zh_num(m.group(1))
+        if n:
+            found[f"week_{n}"] = m.group()
     for m in re.finditer(r"(?<!\d)(\d{1,2})\s*[/月]\s*(\d{1,2})\s*[日號]?", question):
         mo, d = int(m.group(1)), int(m.group(2))
         if 3 <= mo <= 9 and 1 <= d <= 31:
@@ -630,8 +646,8 @@ def _review_only(steps):
     used = {s["request"]["tool"] for s in steps if s["kind"] == "tool" and s["request"]}
     if not used:
         return False
-    if current().retrospective:
-        return not used & BACKTEST_TOOLS
+    if current().retrospective:                  # 11-26：假設交易（evaluate_trade）在回顧模式也當回顧，最後一段寫「啟示」
+        return not used & (BACKTEST_TOOLS - {"evaluate_trade"})
     return used <= REVIEW_TOOLS | {"find_player"}
 
 
@@ -673,6 +689,7 @@ def final_cleanup(answer, steps, question=None):
     for k in _field_names(steps):
         answer = re.sub(rf"\s*[（(]\s*{re.escape(k)}\s*[）)]", "", answer)
     answer = re.sub(r"每?週投影", "每週預估", answer).replace("投影", "預估")     # projection 直翻（11-26 Groq：「週投影 10.6 分」）
+    answer = re.sub(r"(?<![每本該這上下當此])週(?:投手?|打者)預估", "每週預估", answer)     # 「週投預估」「週打者預估」
     if question is not None:
         for w in foreign_words(answer, question, steps):
             answer = re.sub(rf" ?(?<![A-Za-z0-9_]){w}(?![A-Za-z0-9_]) ?", "", answer)
@@ -760,6 +777,20 @@ def review_heading(answer, steps):
     return answer
 
 
+def trade_lessons(answer, steps):
+    """回顧模式的假設交易：「啟示」整段由程式換成 evaluate_trade 的 lesson（Python 依預估＋回測寫好，不會和結論矛盾）。"""
+    if not (current().retrospective and _review_only(steps)):
+        return answer
+    rows = [r for r in _results(steps) if r.get("lesson")]
+    if not rows:
+        return answer
+    answer = re.sub(r"\n*\*\*(?:啟示|建議)\*\*.*\Z", "", answer, flags=re.S).strip()
+    if len(rows) == 1:
+        return answer + f"\n\n**啟示**：{rows[0]['lesson']}"
+    names = lambda side: "、".join(x["name"] for x in side)
+    return answer + "\n\n**啟示**：\n" + "\n".join(f"- 用 {names(r['give'])} 換 {names(r['get'])}：{r['lesson']}" for r in rows)
+
+
 def normalize_text(answer):
     """模型偶爾用特殊連字號（2026‑04‑21）或特殊空白，看起來一樣但程式比對會失敗，先統一。"""
     answer = re.sub(r"[\u2010-\u2015\u2212]", "-", answer)
@@ -824,7 +855,8 @@ def _run_agent_steps(question, max_steps, chat, run):
             answer, dropped = final_cleanup(answer, trace["steps"], question)
             if dropped:
                 trace["reflection"]["dropped_advice"] = dropped
-            trace["answer"] = add_trade_date(add_sources(review_heading(answer, trace["steps"]), trace["steps"]), trace["steps"])
+            answer = trade_lessons(review_heading(answer, trace["steps"]), trace["steps"])
+            trace["answer"] = add_trade_date(add_sources(answer, trace["steps"]), trace["steps"])
         trace["unchecked_numbers"] = check_numbers(trace["answer"], question, trace["steps"])
         trace["status"] = "完成"
     except RuntimeError as exc:
