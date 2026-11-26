@@ -91,7 +91,7 @@ def _index():
     docs = documents()
     cache = GLOSSARY / "index_vectors.npy"
     meta = GLOSSARY / "index_meta.json"
-    sig = [d["id"] + str(len(d["text"])) for d in docs]
+    sig = [d["id"] + str(len(d["text"])) + d["title"] for d in docs]       # 標題也會被轉成向量（11-27 改標題時沒重算）
     if cache.exists() and meta.exists() and json.loads(meta.read_text()) == sig:
         vecs = np.load(cache)
     else:                                                   # 文件有變動才重算向量
@@ -137,5 +137,6 @@ def search(question, k=3):
     for ranking in rankings:                                # RRF：每個排名給 1/(60+名次)
         for r, i in enumerate(ranking):
             scores[i] = scores.get(i, 0) + 1 / (60 + r)
-    top = sorted(scores, key=lambda i: -scores[i])[:k]
+    named = set(rankings[-1])                               # 同分時，名稱／標籤比對到的優先（11-27「板凳」和向量第一名的 OBP 同分）
+    top = sorted(scores, key=lambda i: (-scores[i], i not in named))[:k]
     return [{**docs[i], "score": round(scores[i], 4)} for i in top]

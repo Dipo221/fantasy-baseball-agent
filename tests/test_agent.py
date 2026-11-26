@@ -391,7 +391,7 @@ def test_bench_rule_found_and_no_unrelated_source():
     """11-27 Flash-Lite（為什麼板凳分數不算）：規則第一段沒被搜到 → 模型湊出「全壘打 +3 分」，程式又附上不相關的 OBP 出處。"""
     from fbb.agent import add_sources
     from fbb.rag import search
-    assert any("板凳" in d["title"] for d in search("板凳分數不算"))
+    assert any("板凳" in d["title"] for d in search("板凳分數不算")) and "板凳" in search("板凳")[0]["title"]   # 同分時關鍵字優先
     hr = next(d for d in search("全壘打幾分") if "打者計分" in d["title"])
     assert "一支全壘打實際 +6 分" in hr["text"]
     obp = {"title": "上壘率、OBP（on base percentage）", "source": "https://www.mlb.com/glossary/standard-stats/on-base-percentage", "tags": ["上壘"]}
