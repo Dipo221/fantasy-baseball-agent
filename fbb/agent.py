@@ -944,6 +944,12 @@ def trade_lessons(answer, steps):
     return answer + "\n\n**啟示**：\n" + "\n".join(f"- 用 {names(r['give'])} 換 {names(r['get'])}：{r['lesson']}" for r in rows)
 
 
+def paragraph_breaks(answer):
+    """「**數據**：」「**啟示**：」這些段落標題前面一定空一行（11-27：Flash-Lite 只換一行，Markdown 會把標題黏在上一段、
+    或併進上面清單的最後一點）。只動空白，不改內容。"""
+    return re.sub(r"\n+(?=\*\*[^*\n]{1,12}\*\*)", "\n\n", answer).strip()
+
+
 def normalize_text(answer):
     """模型偶爾用特殊連字號（2026‑04‑21）或特殊空白，看起來一樣但程式比對會失敗，先統一。"""
     answer = re.sub(r"[\u2010-\u2015\u2212]", "-", answer)
@@ -1014,7 +1020,7 @@ def _run_agent_steps(question, max_steps, chat, run):
             if dropped:
                 trace["reflection"]["dropped_advice"] = dropped
             answer = trade_lessons(review_heading(answer, trace["steps"]), trace["steps"])
-            trace["answer"] = add_trade_date(add_sources(answer, trace["steps"]), trace["steps"])
+            trace["answer"] = paragraph_breaks(add_trade_date(add_sources(answer, trace["steps"]), trace["steps"]))
         trace["unchecked_numbers"] = check_numbers(trace["answer"], question, trace["steps"])
         trace["status"] = "完成"
     except RuntimeError as exc:

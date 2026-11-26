@@ -397,3 +397,11 @@ def test_bench_rule_found_and_no_unrelated_source():
     obp = {"title": "上壘率、OBP（on base percentage）", "source": "https://www.mlb.com/glossary/standard-stats/on-base-percentage", "tags": ["上壘"]}
     steps = [{"kind": "tool", "request": {"tool": "explain_term"}, "result": {"documents": [obp]}}]
     assert add_sources("只有先發欄位的分數會計入比分。", steps) == "只有先發欄位的分數會計入比分。"
+
+
+def test_paragraph_breaks_before_headings():
+    """11-27 Flash-Lite：「…Mason Miller。\\n**數據**：」「- 第 5 名…\\n**啟示**：」只換一行，Markdown 會黏在一起。"""
+    from fbb.agent import paragraph_breaks
+    text = "**結論**：A。\n**數據**：\n- 第 1 名 X\n- 第 5 名 Y\n**啟示**：Z"
+    assert paragraph_breaks(text) == "**結論**：A。\n\n**數據**：\n- 第 1 名 X\n- 第 5 名 Y\n\n**啟示**：Z"
+    assert paragraph_breaks("- 第 1 名 **Ohtani** 659 分") == "- 第 1 名 **Ohtani** 659 分"        # 行中的粗體不動

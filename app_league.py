@@ -76,6 +76,28 @@ def _model_footer(usage, used_shared):
 
 
 # ---------- ①② 問軍師 ----------
+# 思考中的小動畫（11-27 使用者：要明顯看得出 agent 還在想）：跳動的 ⚾＋閃爍的點點＋一行「正在做什麼」
+TOOL_LABELS = {"find_player": "找球員", "fantasy_points": "聯盟分數", "luck_check": "Statcast 運氣", "compare_players": "球員比較",
+               "explain_term": "名詞解釋", "weekly_chart": "畫走勢圖", "point_value": "計分規則", "free_agents": "自由球員",
+               "player_outlook": "球員近況", "my_roster": "當時的陣容", "evaluate_trade": "試算交易", "review_trade": "回顧交易",
+               "find_trades": "交易紀錄", "review_pickups": "撿人回顧", "team_leaders": "隊上得分王", "season_leaders": "積分排行",
+               "compare_chart": "畫比較圖", "team_season": "隊伍整季成績", "draft_review": "競標選秀", "stat_leaders": "MLB 數據排行",
+               "bench_report": "板凳與陣容", "plan": "規劃步驟"}
+
+
+def thinking_html(steps):
+    if not steps:
+        doing = "理解問題、決定要查什麼"
+    elif steps[-1]["kind"] == "finish":
+        doing = "資料查好了，正在寫回答（寫完會再由程式核對數字）"
+    else:
+        req = steps[-1].get("request") or {}
+        doing = f"第 {len(steps)} 步：剛查完「{TOOL_LABELS.get(req.get('tool'), req.get('tool') or '整理格式')}」，決定下一步"
+    return ('<div class="thinking"><span class="ball">⚾</span><b>軍師思考中</b>'
+            '<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>'
+            f'<div class="thinking-doing">{doing}</div>')
+
+
 def ask(question, team, model, key):
     hidden = gr.update(visible=False)
     used_shared, err = _take_shared(key, 1)
@@ -83,6 +105,7 @@ def ask(question, team, model, key):
         yield err, "", "", hidden, hidden
         return
     chart_png, last_fig, done, spent = None, None, False, True
+    yield thinking_html(None), "", "", hidden, hidden              # 一按下去就出現動畫（也把上一題的回答、圖清掉）
     try:
         for t in run_agent_iter(question, session=_session(team, model, key)):
             charts = t.get("charts") or []
@@ -94,8 +117,10 @@ def ask(question, team, model, key):
             dl = gr.update(visible=True, value=text_file(f"# 問題\n{question}\n\n# 軍師的回答\n{t['answer']}\n", "answer.md")) \
                 if done else hidden
             chart = gr.update(value=chart_png, visible=True) if chart_png else hidden     # 有圖才出現（手機上不佔空間）
-            foot = "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared)) if x)
-            yield t["answer"] or "（思考中…）", steps_text(t), foot, chart, dl
+            running = t["status"].startswith("執行中")
+            foot = "" if running else "\n".join(x for x in (footer(t), _model_footer(t.get("usage", {}), used_shared)) if x)
+            text = t["answer"] if done else thinking_html(t["steps"]) if running else (t["answer"] or f"⚠️ {t['status']}")
+            yield text, steps_text(t), foot, chart, dl
     finally:
         if used_shared and (not done or not spent):                            # 沒有產生回答（出錯、關掉分頁）→ 次數還回去
             shared.QUOTA.refund(1)
@@ -252,6 +277,15 @@ CSS = """
 .with-copy .md > :first-child { padding-right: 2.8em; }
 /* 表格（選秀板、各隊競標成績、最終戰績、惜敗險勝）：手機上欄位太多，原本會被壓到一個字一行 →
    每格不換行，整張表在框框裡左右滑 */
+/* 思考中的動畫 */
+.thinking { display: flex; align-items: center; gap: 8px; font-size: 1.05em; padding-top: 6px; }
+.thinking .ball { display: inline-block; font-size: 1.3em; animation: fbb-bounce 0.55s ease-in-out infinite alternate; }
+.thinking .dots i { font-style: normal; font-weight: bold; animation: fbb-blink 1.2s infinite; }
+.thinking .dots i:nth-child(2) { animation-delay: 0.2s; }
+.thinking .dots i:nth-child(3) { animation-delay: 0.4s; }
+.thinking-doing { font-size: 0.85em; opacity: 0.75; margin: 2px 0 6px 2.1em; }
+@keyframes fbb-bounce { from { transform: translateY(2px) rotate(0deg); } to { transform: translateY(-7px) rotate(200deg); } }
+@keyframes fbb-blink { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
 /* 範例問題：類別是一排可以左右滑的標籤；題目按鈕靠左、可以換行 */
 /* 11-27 使用者：「範例問題」那行可以上下滑 → Gradio 的區塊預設 overflow: auto，文字比框高一點就能捲；標籤列只准左右滑 */
 .example-head { font-size: 0.9em; overflow: visible !important; }
@@ -281,7 +315,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("問軍師"):
         q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
-        btn = gr.Button("問軍師", variant="primary")
+        btn = gr.Button("問軍師", variant="primary", elem_id="ask-btn")
         ask_status = gr.Markdown(shared.status_line())
         # 範例問題（11-27 使用者：直排的類別太長，問完要滑很遠才看到回答）→ 類別是一排可以左右滑的標籤，
         # 點了才展開那類的題目、一次只開一類，點同一個標籤或選了題目就收起來
@@ -297,9 +331,10 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         chart = gr.Image(label="圖表", visible=False, **IMG)
         with gr.Accordion("Agent 每一步做了什麼", open=False):
             steps = gr.Textbox(lines=12, show_label=False)
-        foot = gr.Markdown()
+        foot = gr.Markdown(line_breaks=True)                     # 頁尾每一行分開（停止原因、數字核對、模型、公用額度）
         for trigger in (btn.click, q.submit):
-            trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4).then(
+            trigger(ask, [q, team, model, key], [ans, steps, foot, chart, ans_dl], concurrency_limit=4,
+                    show_progress="hidden").then(                 # 不用 Gradio 的橘色進度條（會壓到下面的框），改用自己的動畫
                 shared.status_line, None, ask_status)
 
     with gr.Tab("戰報"):
