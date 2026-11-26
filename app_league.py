@@ -300,14 +300,26 @@ CSS = """
 @media (max-width: 640px) { .prose table th, .prose table td { padding: 6px 9px; } }   /* 手機上格子留白小一點，一次看到更多欄 */
 """
 
+# 11-27 使用者：手機上點選單會跳出鍵盤（Gradio 的下拉選單是可以打字篩選的輸入框）。大部分選單用 filterable=False 關掉；
+# 「對戰」「版本」的選項會跟著週次換，Gradio 規定要 allow_custom_value＝一定可以打字 → 用這段把所有選單的輸入框設成不叫出鍵盤
+NO_KEYBOARD_JS = """<script>
+(() => {
+  const fix = () => document.querySelectorAll('.wrap-inner input, input[role="listbox"], .dropdown input').forEach(el => {
+    if (el.getAttribute('inputmode') !== 'none') { el.setAttribute('inputmode', 'none'); el.setAttribute('readonly', ''); }
+  });
+  new MutationObserver(fix).observe(document.documentElement, {childList: true, subtree: true});
+  document.addEventListener('DOMContentLoaded', fix);
+})();
+</script>"""
+
 with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 86400)) as demo:
     gr.Markdown(f"# ⚾ Fantasy Baseball 軍師\n{season.league['name']}　{SEASON} 球季回顧")
-    team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（記在這個瀏覽器）")
+    team = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="我是哪一隊（記在這個瀏覽器）", filterable=False)
     saved_team = gr.BrowserState(None, storage_key="fbb_league_team")
     with gr.Accordion("🔑 AI 設定（選填）" if shared.available() else "🔑 AI 設定（問軍師、產生戰報才需要）", open=False):
         if shared.available():
             gr.Markdown(SHARED_NOTE)
-        model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型（貼自己的 key 時才用得到）")
+        model = gr.Dropdown(MODEL_CHOICES, value=MODEL_CHOICES[0][1], label="模型（貼自己的 key 時才用得到）", filterable=False)
         key = gr.Textbox(type="password", label="你的 API key（選填）" if shared.available() else "你的 API key",
                          placeholder="貼上 key：只留在這個分頁，按按鈕時才送出，伺服器不會儲存；關掉分頁就消失")
         key_help = gr.Markdown(f"還沒有 key？到 {KEY_URL[MODEL_CHOICES[0][1]]} 申請。")
@@ -339,7 +351,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("戰報"):
         first_matches = match_options(1, MY_TEAM_ID)
-        wk = gr.Dropdown(week_options(), value=1, label="週次")
+        wk = gr.Dropdown(week_options(), value=1, label="週次", filterable=False)
         # allow_custom_value：選項會跟著週次換（Gradio 預設只認一開始的選項）
         match = gr.Dropdown(first_matches, value=first_matches[0][1], label="對戰（你這隊的那場排第一）", allow_custom_value=True)
         persp = gr.Radio(persp_options(first_matches[0][1]), value="neutral", label="視角")
@@ -365,7 +377,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
             shared.status_line, None, recap_status)
 
     with gr.Tab("排名"):
-        team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）")
+        team_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊（其他隊會變成灰色）", filterable=False)
         bump = gr.Image(label="例行賽每週排名", **IMG)
         anim_btn = gr.Button("▶ 播放排名變化動畫")
         anim = gr.Image(label="排名變化動畫", visible=False, **IMG)
@@ -378,7 +390,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("運氣"):
         gr.Markdown("期望勝場：每週拿分數跟全聯盟另外 11 隊比，贏幾隊就算幾成勝場，代表實力。運氣 ＝ 實際勝場 − 期望勝場（和局算半勝）。")
-        luck_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊")
+        luck_pick = gr.Dropdown(TEAM_CHOICES, value=MY_TEAM_ID, label="要看哪一隊", filterable=False)
         luck_text = gr.Markdown()
         luck_sc = gr.Image(label="運氣 vs 實力", **IMG)
         luck_run = gr.Image(label="逐週累計運氣", **IMG)
@@ -393,7 +405,7 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
                     "點在虛線以上 = 超值、以下 = 買貴。點一下（手機）或滑過（電腦）可以看是誰；圖右上角可以存成圖片。")
         with gr.Row():
             # min_width：手機上放不下兩個並排就自動換行（不然隊名會被切掉），電腦上照樣並排
-            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + TEAM_CHOICES, value=MY_TEAM_ID, label="隊伍", min_width=260)
+            draft_pick = gr.Dropdown([("全聯盟（不強調）", 0)] + TEAM_CHOICES, value=MY_TEAM_ID, label="隊伍", min_width=260, filterable=False)
             draft_mode = gr.Radio([("全聯盟 276 位", "league"), ("只看這隊（頭像）", "team")], value="league", label="顯示",
                                   min_width=260)
         draft_text = gr.Markdown()
@@ -472,7 +484,7 @@ if __name__ == "__main__":
         warm = lambda: (rag._model(), rag._index())
         warm() if rag.ZERO_GPU else threading.Thread(target=warm, daemon=True).start()
     demo.queue(default_concurrency_limit=8)
-    demo.launch(auth=check_login if PASSWORD else None, css=CSS,
+    demo.launch(auth=check_login if PASSWORD else None, css=CSS, head=NO_KEYBOARD_JS,
                 auth_message="Fantasy Baseball 軍師（聯盟版）：帳號隨便填（例如你的隊名），密碼請問聯盟管理員。",
                 # 本機用 7861（課程版 app.py 用 7860）；Hugging Face 上一定要 7860（None = Gradio 預設），不然一直卡在「啟動中」
                 server_port=None if os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("SPACE_ID") else 7861,
