@@ -7,6 +7,7 @@
 - 每週預估 = 預估每場 × 近 28 天平均每週出賽數（最近因傷缺陣的，預估自然會低）
 注意：不能用整季的 Statcast 預期數據來做回測，那等於偷看未來。
 """
+import re
 import datetime as dt
 from functools import lru_cache
 
@@ -233,8 +234,8 @@ def _shift(date, days):
 
 def _team_id(team):
     """隊名或 id → id；None、空字串、「我／我方／我的隊」都代表使用者的隊伍（調度員常傳空字串）。"""
-    if team is None or str(team).strip().lower() in ("", "我", "我方", "我的隊", "我的隊伍", "me", "my team", "default", "預設",
-                                                     "使用者", "使用者的隊伍", "user", "mine", "你", "你的隊伍", "自己"):   # 11-27 Groq 填 "default"
+    t = "" if team is None else str(team).strip().lower()
+    if t in ("", "我", "我方", "me", "my team", "default", "預設", "user", "mine", "你") or re.search(r"使用者|自己|我的|你的|我方", t):
         return my_team()
     season = load_season()
     if isinstance(team, int) or str(team).isdigit():
@@ -378,6 +379,12 @@ def find_trades(name=None, team=None, review=False):
                     "review_args": {"give": gave, "get": got, "date": t["date"], "team": None if a == my_team() else season.team_name(a)}})
     result = {"ok": True, "trades": out, "count": len(out),
               "note": "全聯盟這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"}
+    if tid is not None:
+        result["note"] = f"{season.team_name(tid)}這季的交易（不含球季結束後的交易）；要回顧哪一筆，就把 review_args 原封不動交給 review_trade"
+        if not out:                                       # 11-27：Yunlin Bear 整季 0 交易，模型拿全聯盟的 16 筆回答「你的交易」
+            result["summary"] = f"{season.team_name(tid)}這季沒有做任何交易" + ("（不含球季結束後的交易）" if name is None else f"（和 {name} 有關的）")
+    else:
+        result["scope"] = "全聯盟（不是某一隊的交易；問「我的交易」要把 team 填「我」）"
     if review and out:                                   # 一次回顧全部（一隊做了好幾筆時，不用叫好幾次工具）
         for t in out:
             a = t["review_args"]

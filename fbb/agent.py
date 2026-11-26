@@ -398,7 +398,8 @@ last_30_days（球季最後 30 天，天數可改）、2026-08（某個月）、
 - 你會收到使用者問題、已完成的步驟與 Python 回傳結果。remaining_tool_calls 是你還能呼叫工具的次數。一次只做一步，同樣的工具和參數不要重複呼叫。
 - 使用者問的每一件事都有工具結果才 finish。例如「是不是運氣不好」要 luck_check；「值不值得留、表現如何」一定要 fantasy_points（只畫圖不夠，要圖的話再加 weekly_chart）；
   問打擊率、長打率、wOBA 等實際數據也用 luck_check（裡面有實際值和預期值）；問名詞意思或聯盟規則要 explain_term。
-- 問「我的交易、我的撿人」但沒指定哪一筆：直接回顧全部（find_trades 的 team 不填、review=true；撿人用 review_pickups），不要用 clarify 問哪一筆。
+- 問「我的交易、我的撿人」但沒指定哪一筆：直接回顧全部（find_trades 的 team 填「我」、review=true；撿人用 review_pickups），不要用 clarify 問哪一筆。
+  find_trades 的 team 不填＝全聯盟所有隊的交易，只有問全聯盟時才不填。
   問一隊整季的表現、名次、運氣時直接用 team_season，不要用 clarify 問哪一週。
 - 問明年、下一季（2027）的事（例如明年選秀選誰）：這裡只有 2026 球季的資料，直接 finish，不要 clarify。
 - 使用者給的數字（例如「打擊率 .350」）要用工具查證，不要用 clarify 叫使用者提供資料來源。

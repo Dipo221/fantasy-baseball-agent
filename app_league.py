@@ -17,6 +17,7 @@ from pathlib import Path
 import gradio as gr
 
 from fbb import recap_store, shared
+from fbb.examples import CATEGORIES, examples_for
 from fbb.agent import run_agent_iter
 from fbb.constants import MY_TEAM_ID, SEASON
 from fbb.data import load_season
@@ -34,9 +35,7 @@ TEAM_CHOICES = [(season.team_name(t), t) for t in TEAMS]
 MODEL_CHOICES = [(label, model) for label, model, _ in MODELS]
 KEY_URL = {model: url for _, model, url in MODELS}
 
-EXAMPLES = ["我這季撿人撿得好不好？", "我這季做了哪些交易？做得好嗎？", "我隊上單週最高得分的球員是誰？",
-            "今年聯盟分數最高的後援投手是誰？", "比較 Pete Crow-Armstrong 和 Yordan Alvarez，畫圖比較一下",
-            "xwOBA 是什麼？跟 wOBA 差在哪？"]
+# 範例問題：分類、跟著選的隊伍換（fbb/examples.py；11-27 使用者要求，讓剛用的人知道能問什麼、知道會依自己的隊伍回答）
 
 NEED_KEY = "這個功能要用 AI：請先打開上方的「🔑 AI 設定」，選模型並貼上你自己的 API key。"
 SHARED_NOTE = (f"**沒有 key 也能用**：key 留空就用聯盟公用額度（{' → '.join(model_label(m) for m, _ in shared.CHAIN)}，"
@@ -253,6 +252,12 @@ CSS = """
 .with-copy .md > :first-child { padding-right: 2.8em; }
 /* 表格（選秀板、各隊競標成績、最終戰績、惜敗險勝）：手機上欄位太多，原本會被壓到一個字一行 →
    每格不換行，整張表在框框裡左右滑 */
+/* 範例問題：按鈕靠左、可以換行（手機上題目比較長） */
+.example-btn { justify-content: flex-start !important; text-align: left !important; white-space: normal !important; height: auto !important; }
+.example-head { font-size: 0.9em; margin-bottom: -6px; }
+.example-cat { padding: 4px 12px !important; margin: 0 !important; }
+.example-cat .label-wrap { padding: 4px 0 !important; font-size: 0.95em; }
+.example-cat + .example-cat { margin-top: -8px !important; }
 .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .prose table th, .prose table td { white-space: nowrap; word-break: keep-all; }
 @media (max-width: 640px) { .prose table th, .prose table td { padding: 6px 9px; } }   /* 手機上格子留白小一點，一次看到更多欄 */
@@ -273,7 +278,15 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
 
     with gr.Tab("問軍師"):
         q = gr.Textbox(label="問題", placeholder="例如：我這季撿人撿得好不好？", lines=2)
-        gr.Examples(EXAMPLES, inputs=q, label="範例問題（點一下帶入）")
+        gr.Markdown("📋 範例問題：點類別展開，點題目帶入問題框（題目會跟著上面選的隊伍換）", elem_classes="example-head")
+        first = examples_for(MY_TEAM_ID)
+        example_btns = []
+        for cat in CATEGORIES:
+            with gr.Accordion(cat, open=False, elem_classes="example-cat"):
+                for text in first[cat]:
+                    b = gr.Button(text, size="sm", variant="secondary", elem_classes="example-btn")
+                    b.click(lambda v: v, b, q, show_progress="hidden")
+                    example_btns.append(b)
         btn = gr.Button("問軍師", variant="primary")
         ask_status = gr.Markdown(shared.status_line())
         ans = gr.Markdown(buttons=["copy"], elem_classes="with-copy")
@@ -378,6 +391,8 @@ with gr.Blocks(title="Fantasy Baseball 軍師｜聯盟版", delete_cache=(3600, 
         return t, on_week(week, t), t, t, t
 
     demo.load(restore_team, saved_team, team)
+    team.change(lambda t: [gr.update(value=x) for c in CATEGORIES for x in examples_for(t)[c]], team, example_btns,
+                show_progress="hidden")
     team.change(on_team, [team, wk], [saved_team, match, team_pick, luck_pick, draft_pick]).then(
         on_match, match, persp).then(show_recap, recap_ins, recap_outs)
     demo.load(show_standings, team_pick, [bump, story, table])
