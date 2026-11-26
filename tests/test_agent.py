@@ -337,3 +337,10 @@ def test_flash_lite_leaks_field_names_with_digits_and_foreign_words():
     assert any("peak_4wk_avg" in n for n in notes) and any("realmente" in n for n in notes)
     assert foreign_words("用 exit velocity 算；hong 隊；merril madness 的球員", "merril madness 最高分", steps) == []
     assert final_cleanup("只算先發且 realmente 計入比分的分數。", steps, "x")[0] == "只算先發且計入比分的分數。"
+
+
+def test_projection_not_translated_as_touying():
+    """11-26 使用者截圖（Groq）：「Drew Rasmussen 週投影 10.6 分」——weekly_projection 被直翻成「投影」，由程式改成「預估」。"""
+    from fbb.agent import final_cleanup
+    text, _ = final_cleanup("- Drew Rasmussen 週投影 10.6 分\n- Tatis 每週投影 8.9 分，投影只看交易前", [])
+    assert "投影" not in text and "Drew Rasmussen 每週預估 10.6 分" in text and "Tatis 每週預估 8.9 分，預估只看" in text
