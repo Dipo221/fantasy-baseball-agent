@@ -15,7 +15,11 @@ def rules_markdown(season):
     sc = sorted(season.scoring.items(), key=lambda kv: (-kv[1], kv[0]))
     bat = [k for k, _ in sc if k < 32 or k == 72]
     pit = [k for k, _ in sc if k not in bat]
-    fmt = lambda k: f"- {NAMES.get(k, f'statId {k}')}：{season.scoring[k]:+g} 分"
+    # 11-27：只寫「全壘打（HR）：+3 分」，模型會說「全壘打 +3 分」（一支全壘打其實 +6）→ 這幾項直接附上一支安打實際幾分
+    hit_note = {1: f"（每支安打都有這 {season.scoring.get(1, 0):+g}；長打另外再加）",
+                6: f"（二壘、三壘安打實際各 {sc_hit(season, 'double'):+g} 分＝安打＋長打）",
+                5: f"（只是「全壘打」這一項；一支全壘打實際 {sc_hit(season, 'hr'):+g} 分＝安打＋長打＋全壘打，另外還有得分、打點）"}
+    fmt = lambda k: f"- {NAMES.get(k, f'statId {k}')}：{season.scoring[k]:+g} 分{hit_note.get(k, '')}"
     slots = {SLOTS.get(int(k), k): v for k, v in lg["lineup_slot_counts"].items() if v}
     lines = [
         f"# {lg['name']} 聯盟規則（{lg['season']} 球季，ESPN Fantasy Baseball）",

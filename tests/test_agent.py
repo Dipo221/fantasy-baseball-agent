@@ -372,3 +372,28 @@ def test_hypothetical_trade_lesson_in_retrospective():
     assert "**啟示**：" + r["lesson"] in text and "放掉" not in text and "建議" not in text and text.startswith("**結論**")
     with use(Session(team=3)):                                                  # 課程版：照舊是回測建議
         assert not _review_only(steps) and trade_lessons(draft, steps) == draft
+
+
+def test_role_count_claims_checked():
+    """11-27 Flash-Lite（MVP 題）：前 5 名只有 3 位先發投手，卻寫「排行榜前五名中有四位是先發投手」。"""
+    from fbb.agent import TOOLS, count_errors, final_cleanup
+    r = TOOLS["season_leaders"]("all", "season")
+    assert r["role_counts"] == "前 5 名：先發投手 3 位、打者 2 位"
+    steps = [{"kind": "tool", "request": {"tool": "season_leaders"}, "result": r}]
+    bad = "**結論**：Ohtani 是 MVP。\n**啟示**：排行榜前五名中有四位是先發投手，顯示投手很重要。"
+    assert count_errors(bad, steps) and not count_errors("前 5 名中有 3 位是先發投手", steps)
+    assert not count_errors("兩位先發投手 Misiorowski 和 Schlittler 緊追在後", steps)        # 點名的不查
+    text, removed = final_cleanup(bad, steps)
+    assert "四位" not in text and text.startswith("**結論**") and removed
+
+
+def test_bench_rule_found_and_no_unrelated_source():
+    """11-27 Flash-Lite（為什麼板凳分數不算）：規則第一段沒被搜到 → 模型湊出「全壘打 +3 分」，程式又附上不相關的 OBP 出處。"""
+    from fbb.agent import add_sources
+    from fbb.rag import search
+    assert any("板凳" in d["title"] for d in search("板凳分數不算"))
+    hr = next(d for d in search("全壘打幾分") if "打者計分" in d["title"])
+    assert "一支全壘打實際 +6 分" in hr["text"]
+    obp = {"title": "上壘率、OBP（on base percentage）", "source": "https://www.mlb.com/glossary/standard-stats/on-base-percentage", "tags": ["上壘"]}
+    steps = [{"kind": "tool", "request": {"tool": "explain_term"}, "result": {"documents": [obp]}}]
+    assert add_sources("只有先發欄位的分數會計入比分。", steps) == "只有先發欄位的分數會計入比分。"

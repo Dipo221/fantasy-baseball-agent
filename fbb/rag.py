@@ -20,6 +20,10 @@ DOCUMENT_TEMPLATE = "title: {title} | text: {text}"
 QUERY_TEMPLATE = "task: search result | query: {question}"
 
 
+RULE_NAMES = {"賽制與名單（先發、板凳、傷兵名單）": ["板凳", "先發欄位", "傷兵名單", "計入比分", "名單欄位", "賽制", "季後賽", "幾隊"],
+              "計分小提醒": ["一支全壘打", "全壘打幾分", "安打幾分", "一局幾分"]}
+
+
 def documents():
     docs = []
     for e in json.loads((GLOSSARY / "mlb_glossary.json").read_text(encoding="utf-8")):
@@ -32,9 +36,12 @@ def documents():
     rules = (GLOSSARY / "league_rules.md").read_text(encoding="utf-8")
     for i, part in enumerate(re.split(r"\n(?=## )", rules)):
         head = part.strip().splitlines()[0].lstrip("# ").strip()
-        docs.append({"id": f"league-rules-{i}", "title": f"聯盟規則：{head}", "names": [head], "tags": ["聯盟規則", "計分", "扣幾分", "值幾分"],
+        if i == 0:                  # 11-27：第一段的標題是聯盟名稱，問「板凳分數為什麼不算」搜不到 → 給它自己的標題和關鍵字
+            head = "賽制與名單（先發、板凳、傷兵名單）"
+        docs.append({"id": f"league-rules-{i}", "title": f"聯盟規則：{head}", "names": [head] + RULE_NAMES.get(head, []),
+                     "tags": ["聯盟規則", "計分", "扣幾分", "值幾分"],
                      "text": part.strip(),
-                     "source": "聯盟設定（ESPN），由 fbb/rules_doc.py 產生"})
+                     "source": "本聯盟的 ESPN 設定（程式從聯盟設定整理）"})
     return docs
 
 

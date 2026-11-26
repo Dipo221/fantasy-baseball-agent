@@ -64,7 +64,7 @@ def team_leaders(team=None, kind="week", top=5):
         out.append(r)
     who = "全聯盟" if league else ("你" if tid == my_team() else season.team_name(tid))
     res = {"ok": True, "perspective": who, "kind": f"{KINDS[kind]}最高得分球員（前 {len(out)} 名）",
-           "leaders": out, "ranking_lines": ranking_lines(out),
+           "leaders": out, "ranking_lines": ranking_lines(out), "role_counts": role_counts(out),
            "note": "只算放在先發欄位（不是板凳）、真的計入比分的分數（板凳、傷兵名單不算）；球員換隊前後分開算。2026 例行賽＋季後賽。"
                    "role 是球員類型（打者／先發投手／後援投手），和「放在先發欄位」無關"}
     if kind == "week":
@@ -91,6 +91,13 @@ def ranking_lines(leaders):
         extra = "，".join(x for x in (when, team) if x)
         out.append(f"第 {i} 名 {r['player']}（{r['role']}）{r['points']} 分" + (f"，{extra}" if extra else ""))
     return out
+
+
+def role_counts(leaders):
+    """前 N 名各類型幾位，由 Python 數好（11-27 Flash-Lite：前 5 名只有 3 位先發投手，卻寫「有四位」）。"""
+    from collections import Counter
+    c = Counter(r["role"] for r in leaders)
+    return f"前 {len(leaders)} 名：" + "、".join(f"{k} {v} 位" for k, v in c.most_common())
 
 
 def pitcher_role(mid, start=None, end=None):
@@ -138,7 +145,7 @@ def season_leaders(role="all", start=None, end=None, top=10):
         rows.append(row)
     rows.sort(key=lambda r: -r["points"])
     out = rows[:top]
-    return {"ok": True, "role": ROLES[role], "leaders": out, "ranking_lines": ranking_lines(out[:5]),
+    return {"ok": True, "role": ROLES[role], "leaders": out, "ranking_lines": ranking_lines(out[:5]), "role_counts": role_counts(out[:5]),
             "role_note": "先發／後援依這段期間實際出賽：一半以上的出賽是先發就算先發投手" if role != "打者" else "",
             "note": f"依聯盟計分規則算 MLB 實際比賽的分數（不管在哪一隊、有沒有放先發）。範圍：2026 有被聯盟任一隊放進名單過的球員＋部分自由球員，共 {len(players)} 位。",
             "innings_note": "局數寫法 6.2 表示 6 又 2/3 局"}

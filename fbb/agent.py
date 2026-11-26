@@ -398,7 +398,7 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    並照 rank_note 說明串流投手會拉低平均；最成功、最後悔照 best_pickups、most_regretted_drops；
    問全聯盟或其他隊誰撿得最好時照 league_best_pickups、best_pickups_other_teams（附隊名）。
    team_leaders：照 leaders 的順序寫，球員、分數、哪一週（或哪天）、哪一隊都照抄（提到其他名次時也寫出球員名字）；比較單週分數時照 week_note 提醒天數不同。
-   team_leaders、season_leaders 的排行照 ranking_lines 一行一位照抄（不要只列分數不寫名字）；
+   team_leaders、season_leaders 的排行照 ranking_lines 一行一位照抄（不要只列分數不寫名字）；幾位打者、幾位投手照 role_counts 寫，不要自己數；
    compare_chart：誰超前照 total_leader_changes 寫、手感照 peak_4wk_avg、last_4wk_avg 寫；說明圖時照 chart_note（「近 4 個出賽週平均」＝最近 4 個有出賽的週的平均，沒出賽的週跳過）。
    season_leaders：照 leaders 的順序寫，標明 period_label 和類型（role）；後援投手有 role_detail（搖擺人）要說明；
    role 是球員類型，「先發投手」和「放在先發欄位」是兩回事，打者不要寫成「先發」。
@@ -694,6 +694,35 @@ def review_advice_errors(answer, steps):
     return errors
 
 
+ROLE_WORDS = r"先發投手|後援投手|打者|投手"
+
+
+def count_errors(answer, steps):
+    return [f"「{x}」數量不對：照工具結果的 role_counts 寫，不要自己數" for x in _bad_counts(answer, steps)]
+
+
+def _bad_counts(answer, steps):
+    """排行榜題：「前五名中有四位是先發投手」這種自己數的數量，要和排行榜裡的類型一致（11-27 Flash-Lite 數錯）。
+    只查「前 N 名／排行／榜」後面跟著的數量，「兩位先發投手 A 和 B」這種點名的不查。"""
+    boards = [r["leaders"] for r in _results(steps) if r.get("ranking_lines") and r.get("leaders")]
+    if not boards:
+        return []
+    num = r"\d{1,2}|[一二兩三四五六七八九十]{1,2}"
+    pat = rf"(?:前\s*({num})\s*(?:名|位)|排行榜?|榜單?)[^。\n；]{{0,10}}?有\s*({num})\s*(?:位|名|人)\s*(?:是|為)?\s*({ROLE_WORDS})"
+    errors = []
+    for m in re.finditer(pat, answer):
+        top = _zh_num(m.group(1)) if m.group(1) else None
+        n, role = _zh_num(m.group(2)), m.group(3)
+        ok = False
+        for rows in boards:
+            rows = rows[:top] if top else rows[:5]
+            real = sum(r["role"] == role or (role == "投手" and r["role"].endswith("投手")) for r in rows)
+            ok = ok or real == n
+        if not ok:
+            errors.append(m.group())
+    return errors
+
+
 def leader_name_errors(answer, steps):
     """排行榜題：回答裡出現某位球員的分數，同一行就要有他的名字（防止「其餘分別為 357、349…」只列分數）。"""
     errors = []
@@ -720,6 +749,11 @@ def final_cleanup(answer, steps, question=None):
         for w in foreign_words(answer, question, steps):
             answer = re.sub(rf" ?(?<![A-Za-z0-9_]){w}(?![A-Za-z0-9_]) ?", "", answer)
     removed = []
+    for bad in _bad_counts(answer, steps):                  # 改過還數錯 → 那一句刪掉
+        for sent in re.split(r"(?<=[。！？\n])", answer):
+            if bad in sent:
+                answer = answer.replace(sent, "", 1)
+                removed.append(sent)
     if _review_only(steps):
         answer = re.sub(rf"[（(][^（）()]*(?:{ADVICE_WORDS}|買進|賣出)[^（）()]*[）)]", "", answer)
         for sent in re.split(r"(?<=[。！？\n])", answer):
@@ -751,7 +785,7 @@ def answer_problems(answer, question, steps):
         notes.append("不要用 LaTeX（例如 \\[ \\] 或 $…$），公式用一般文字寫")
     notes += [f"「{w}」不是中文、資料裡也沒有這個字，請改成中文" for w in foreign_words(answer, question, steps)]
     return (notes + extreme_errors(answer, steps) + field_name_errors(answer, steps) + review_advice_errors(answer, steps)
-            + leader_name_errors(answer, steps))
+            + leader_name_errors(answer, steps) + count_errors(answer, steps))
 
 
 def drop_unchecked_sentences(answer, question, steps):
@@ -766,7 +800,7 @@ def drop_unchecked_sentences(answer, question, steps):
 
 
 def add_sources(answer, steps):
-    """用到名詞解釋時，由程式附上官方出處（不靠模型記得寫）。只附回答裡真的提到的名詞；都沒對上就附第一份。"""
+    """用到名詞解釋時，由程式附上官方出處（不靠模型記得寫）。只附回答裡真的提到的名詞（名稱或中文標籤）；都沒對上就不附。"""
     docs = []
     for s in steps:
         if s["kind"] == "tool" and s["request"]["tool"] == "explain_term" and isinstance(s["result"], dict):
@@ -774,7 +808,9 @@ def add_sources(answer, steps):
     low = answer.lower()
     used = [d for d in docs if any(n.strip() and n.strip().lower() in low
                                    for n in re.split(r"[、（）()｜]", d["title"]) if len(n.strip()) >= 2)]
-    used = used or docs[:1]
+    # 11-27：以前都沒對上就附第一份 → 板凳題附了不相關的 OBP；改成用文件的中文標籤再比一次，還是沒有就不附
+    used = used or [d for d in docs if any(t.strip() and len(t.strip()) >= 2 and t.strip().lower() in low
+                                           for t in d.get("tags", []) if t not in ("計分", "聯盟規則", "扣幾分", "值幾分"))]
     lines = []
     for d in used:
         line = f"- {d['title'].split('｜')[0]}：{d['source']}"
