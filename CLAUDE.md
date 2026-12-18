@@ -389,6 +389,16 @@ python -m venv .venv
 
 **使用者決定（12-18）**：① 現有 repo `Dipo221/fantasy-baseball-agent` 改公開（已檢查歷史沒有 key、聯盟資料只有隊名；email 只在 commit 作者欄）；
 ② 聯盟網站放**連結＋截圖，不給密碼**；③ 簡報用 **HTML 投影片轉 PDF**（像 HW10）。
+④ **Demo 影片由 Claude Code 做**（使用者 12-18 選）：無頭 Chrome 錄網站實際操作＋簡報頁當段落卡＋ffmpeg 合成、燒中文字幕；
+旁白用 **AI 語音 edge-tts 男聲 `zh-TW-YunJheNeural`**（講稿會送到微軟的服務 → 稿子裡不放名字、學號，只放在畫面上）；
+先寫講稿給使用者改再做；簡報「生成式 AI 使用說明」要註明影片由 Claude Code 剪輯、配音用微軟 AI 語音。
+- 簡報：`slides/index.html` → `python slides/build_pdf.py` → `slides/FantasyBaseball_期末簡報.pdf`（18 頁）；「我的理解」原話在 `slides/我的理解.md`。
+- **Demo 影片**（12-18 第一版 2:43）：講稿 `slides/影片講稿.md`（使用者確認）→ ① 本機聯盟版（Flash-Lite 公用 key）＋ `slides/video/record_site.py ask|chart|recap 資料夾`
+  錄網站（CDP screencast；**screencast 只照 CSS 像素輸出，deviceScaleFactor 沒用 → 視窗 1920×1080＋整頁 CSS zoom 1.6**；
+  zoom 下 Gradio 下拉清單位置被放大兩次 → `fix_dropdown` 除回去；長清單用鍵盤 ↓ 選；假游標要除 zoom）→
+  ② `slides/video/build_video.py 錄影資料夾 [Colab 截圖]`：逐句 edge-tts（偶爾斷線，有重試）、旁白對齊錄影事件、AI 思考壓成 2.5 秒標「快轉」、
+  簡報頁當段落卡、燒字幕、loudnorm → `slides/FantasyBaseball_demo.mp4`（不進 git）。第 8 段等使用者的 Colab 截圖再重做。
+  錄影時 Flash-Lite 曾寫「Zack Wheeler 超前 Zack Wheeler」（同一人），數字核對抓不到 → 重錄（還沒加程式檢查）。
 
 - **Colab notebook**：`FantasyBaseball_Final.ipynb` 由 `scripts/build_notebook.py` 產生（**改腳本再重產，不要手改 .ipynb**）。
   0 固定四行 → 1 安裝／clone／中文字型 → 2 算分與排名驗證 → 3 Groq 金鑰 → 4 戰報（顯示＋現場產生第 16 週）→ 5 ① agent

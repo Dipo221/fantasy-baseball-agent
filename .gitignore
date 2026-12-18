@@ -21,3 +21,5 @@ outputs/league/
 .league_password
 # 聯盟版戰報存檔（網站上產生的放在私人 Dataset；本機批次產生的先放這裡）
 league_recaps/
+# Demo 影片（上傳 YouTube，不放 git；用 slides/video/build_video.py 重做）
+slides/*.mp4
