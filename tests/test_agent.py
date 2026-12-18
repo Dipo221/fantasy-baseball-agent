@@ -405,3 +405,17 @@ def test_paragraph_breaks_before_headings():
     text = "**結論**：A。\n**數據**：\n- 第 1 名 X\n- 第 5 名 Y\n**啟示**：Z"
     assert paragraph_breaks(text) == "**結論**：A。\n\n**數據**：\n- 第 1 名 X\n- 第 5 名 Y\n\n**啟示**：Z"
     assert paragraph_breaks("- 第 1 名 **Ohtani** 659 分") == "- 第 1 名 **Ohtani** 659 分"        # 行中的粗體不動
+
+
+def test_notebook_run_my_team_and_empty_advice():
+    """12-18 課程版 notebook 用 Groq 全部執行：bench_report 的 team 填 "my" → 找不到隊伍反問；
+    OPS 排行最後多一段「**啟示** 此為純統計查詢，無需進行交易或撿人操作。」"""
+    from fbb.agent import final_cleanup
+    from fbb.moves import _team_id
+    from fbb.session import Session, use
+    with use(Session(team=5)):
+        assert all(_team_id(x) == 5 for x in ("my", "My", "myself", "ours"))
+    text, _ = final_cleanup("**結論**：OPS 最高是 Yordan Alvarez。\n\n**啟示**\n此為純統計查詢，無需進行交易或撿人操作。", [])
+    assert text == "**結論**：OPS 最高是 Yordan Alvarez。"
+    keep = "**結論**：不划算。\n\n**建議**：不需要換，留著 A。"
+    assert final_cleanup(keep, [])[0] == keep                       # 真的建議（不需要換）不能被當成空段落刪掉

@@ -1,5 +1,5 @@
 """產生期末繳交用的 Colab notebook（FantasyBaseball_Final.ipynb）。
-老師公布期末格式後，改這支腳本再重新產生，不要手動改 .ipynb。
+改這支腳本再重新產生，不要手動改 .ipynb。（12-18 依老師公布的期末規定更新：繳交簡報 PDF，裡面附這本 notebook 的 Colab 連結）
 用法：python scripts/build_notebook.py
 """
 from pathlib import Path
@@ -27,10 +27,11 @@ md("""
 
 | 功能 | 使用的技術（對應課程） | 這本 notebook 的段落 |
 |---|---|---|
-| ① 球員分析 | Tool Use、RAG（MLB 官方名詞表＋聯盟規則）、Router | 第 5 節 |
+| ① 球員分析＋整季回顧（21 個工具） | Tool Use、RAG（MLB 官方名詞表＋聯盟規則）、Router | 第 5 節 |
 | ② 交易／撿人評估（含回測、回顧） | Planning、Tool Use | 第 6 節 |
 | ③ 每週對戰戰報 | Reflection（程式核對＋LLM 查核＋修改） | 第 4 節 |
 | 加分：排名走勢、運氣分析、競標選秀 | Python 分析＋圖表 | 第 7 節 |
+| 聯盟版網站（給聯盟 12 隊成員用） | Hugging Face Spaces、多模型備援 | 第 8 節 |
 
 **設計原則：數字和規則都由 Python 負責，LLM 只負責理解問題、選工具、寫成人話；能用程式保證的，就不要只靠 prompt。**
 
@@ -56,7 +57,7 @@ from pathlib import Path
 
 IN_COLAB = "google.colab" in sys.modules
 if IN_COLAB:
-    %pip install -q "aisuite[groq]==0.2.0" "groq==1.7.0" "gradio==6.31.0" "opencc-python-reimplemented==0.1.7" \\
+    %pip install -q "aisuite==0.2.0" "groq==1.7.0" "gradio==6.31.0" "opencc-python-reimplemented==0.1.7" \\
         "sentence-transformers==6.1.0" "transformers==5.20.1" "faiss-cpu==1.15.1" plotly
     if not Path("fantasy-baseball-agent").exists():
         subprocess.run(["git", "clone", "-q", "https://github.com/{REPO}.git"], check=True)
@@ -129,15 +130,19 @@ md("""
 """)
 code("""
 from fbb.recap import write_recap
-result = write_recap(season, 16, 2)
-print("定稿程式核對：", result["final_program_notes"] or "全部通過", "｜LLM 呼叫", result["calls"], "次、", result["tokens"], "tokens")
-display(Markdown(result["final"]))
+try:
+    result = write_recap(season, 16, 2)
+    print("定稿程式核對：", result["final_program_notes"] or "全部通過", "｜LLM 呼叫", result["calls"], "次、", result["tokens"], "tokens")
+    display(Markdown(result["final"]))
+except Exception as e:                       # 額度用完時印出原因，不要讓「全部執行」停在這裡
+    print("⚠️ 這次沒有產生戰報：", llm.friendly_error(e) if hasattr(llm, "friendly_error") else e)
 """)
 md("""
 ## 5. ① 球員分析 Agent（Tool Use＋RAG）
 
 調度員（LLM）每一步只輸出一個 JSON 選工具 → Python 執行 → 資料夠了交給回答者寫成人話，最後程式核對回答裡的數字。
-工具：找球員、依聯盟規則算分、Statcast 實際 vs 預期（運氣）、比較球員、畫趨勢圖、名詞解釋（RAG）、計分值幾分……
+工具（21 個）：找球員、依聯盟規則算分、Statcast 實際 vs 預期（運氣）、比較球員、畫趨勢圖、名詞解釋（RAG）、計分值幾分、
+整季戰績與季後賽、隊上貢獻排行、競標選秀回顧、MLB 真實數據排行（OPS、ERA、xwOBA 進步…）、板凳與陣容管理……
 """)
 code("""
 from fbb.agent import run_agent
@@ -148,6 +153,9 @@ def show(question):
     for s in t["steps"]:
         req = s["request"]
         print(f"  第 {s['step']} 步｜{req['tool'] if req else '格式錯誤'} {json.dumps(req['arguments'], ensure_ascii=False) if req else ''}")
+    if not t["answer"]:                       # 額度用完等錯誤：印出原因（12-18 全部執行時 Groq 每日額度用完，只看到空白）
+        print("⚠️", t.get("status", "沒有產生回答"))
+        return t
     display(Markdown(t["answer"]))
     print("數字核對：", t["unchecked_numbers"] or "全部查得到來源", "｜", t.get("tokens", 0), "tokens")
     for fig in t.get("charts", []):
@@ -158,6 +166,20 @@ _ = show("Bobby Witt Jr. 今年是不是運氣不好？")
 """)
 code("""
 _ = show("我們聯盟一支全壘打值幾分？")
+""")
+md("""
+### 整季回顧的問題（後來依「聯盟成員會問什麼」新增的工具）
+
+請其他模型扮演第一次用的聯盟成員想問題、實際測試後，補上答不出來的類型：整季戰績與季後賽、選秀、MLB 真實數據排行、板凳管理。
+""")
+code("""
+_ = show("我最終排第幾？季後賽輸在哪？")
+""")
+code("""
+_ = show("這季誰的 OPS 最高？")
+""")
+code("""
+_ = show("我是不是常常忘記調陣容？卡了多少分數在板凳？")
 """)
 md("""
 ## 6. ② 交易／撿人評估（Planning＋回測）
@@ -214,6 +236,9 @@ md("""
 ## 8. Gradio 介面
 
 所有功能的互動介面（球員分析／交易撿人、對戰戰報、排名走勢與動畫、運氣分析、競標選秀）。
+
+> 另外有給聯盟 12 隊成員用的**聯盟版網站**（Hugging Face Spaces，聯盟共用密碼）：https://dipo221-fantasy-baseball-league.hf.space
+> 可以選「我是哪一隊」、範例問題跟著隊伍換、手機可用；和這本 notebook 共用同一份核心程式 `fbb/`。
 """)
 code("""
 import app

@@ -439,7 +439,7 @@ ANSWER_PROMPT = """你是「Fantasy Baseball 軍師」，像懂數據的老玩�
    運氣照 luck（luck_wins、luck_rank、bad_beats、lucky_wins）寫，季後賽照 playoffs.games 逐場寫（round 是第幾輪）；
    「輸在哪」可以從 close_games（差一點輸掉的比賽）、總得分排名、運氣三方面說，不要自己推論球員層面的原因；對戰紀錄照 head_to_head 的 summary 寫。
    stat_leaders：排行照 ranking_lines 一行一位照抄，隊伍排名照 your_team 寫，門檻照 qualified_note 說明；
-   bench_report：結論照 verdict 寫（空轉比平均少＝比較勤快，不要說反），數字照 summary、ranking 寫；說明「空轉」時照 note（就算每天調也會有空轉，要和全聯盟最少的比），不要把板凳分數高直接說成偷懶。
+   bench_report：結論照 verdict（空轉）和 bench_verdict（板凳分數）寫（空轉比平均少＝比較勤快、板凳分數少＝沒什麼分數卡在板凳，不要說反），數字照 summary、ranking 寫；說明「空轉」時照 note（就算每天調也會有空轉，要和全聯盟最少的比），不要把板凳分數高直接說成偷懶。
    draft_review：每位球員照 most_expensive、best_values、worst_values 那幾句寫（價錢、整季分數、預期、超值或虧多少都寫好了），
    「盤子」＝花了錢卻比預期少很多；說明預期分數時照 note（成交價只能解釋一小部分，很像在賭）。
    回顧類的問題包括 team_leaders、season_leaders；撿人（review_pickups）不是交易，不要寫成「這筆交易」。
@@ -852,6 +852,8 @@ def final_cleanup(answer, steps, question=None):
                 answer = answer.replace(sent, head.group().rstrip() + "\n" if head else "", 1)
                 removed.append(sent[head.end():] if head else sent)
         answer = re.sub(r"\n*\*\*[^*]{1,6}\*\*[:：]?\s*$", "", answer.strip())       # 段落整段刪光，標題也拿掉
+    # 沒內容的「建議／啟示」段落（12-18 Groq：「**啟示** 此為純統計查詢，無需進行交易或撿人操作。」）→ 整段拿掉
+    answer = re.sub(r"\n*\*\*(?:建議|啟示)\*\*[:：]?\s*[^\n]*(?:純(?:統計|數據)?查詢|無需|不需要?進行|沒有(?:需要|建議))[^\n]*\s*$", "", answer.strip())
     answer = re.sub(r"\n[ \t]+(?=\n)", "\n", answer)                                  # 只有空白的行（刪句後留下的）
     answer = re.sub(r"\n{3,}", "\n\n", answer)
     return answer.strip(), [x.strip() for x in removed]

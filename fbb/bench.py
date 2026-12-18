@@ -45,11 +45,26 @@ def _stats():
 
 
 def _rank(values, tid, high_first=True):
-    """名次（同分並列）：「第 8 多」或「並列第 7 多」。11-27：hong 和 TSGH 板凳分數都是 122.5，以前寫第 8、模型自己改成並列。"""
+    """名次（同分並列），排在後半段改說「第幾少」：「第 5 多」「並列第 7 多」「全聯盟最少」。
+    11-27：hong 和 TSGH 板凳分數都是 122.5，以前寫第 8、模型自己改成並列。
+    12-18：Merrill 板凳分數 21.5 是全聯盟最少，寫成「第 12 多」→ Groq 讀成「偏多」、啟示也講反。"""
     v = values[tid]
-    better = sum((x > v) if high_first else (x < v) for x in values.values())
-    tied = sum(x == v for x in values.values()) > 1
-    return f"{'並列' if tied else ''}第 {better + 1}"
+    more = sum((x > v) if high_first else (x < v) for x in values.values())
+    less = sum((x < v) if high_first else (x > v) for x in values.values())
+    tied = "並列" if sum(x == v for x in values.values()) > 1 else ""
+    if more < len(values) / 2:
+        return f"{tied}第 {more + 1} 多" if more else f"{tied}最多"
+    return f"{tied}第 {less + 1} 少" if less else f"{tied}最少"
+
+
+def _bench_verdict(points, all_points):
+    """板凳分數的結論也由 Python 判斷（12-18 Groq 把全聯盟最少說成「偏多」）。"""
+    avg = sum(all_points) / len(all_points)
+    if points <= min(all_points):
+        return f"板凳分數 {points:g}，全聯盟最少（平均 {avg:.0f}）：幾乎沒有分數卡在板凳"
+    if points < avg:
+        return f"板凳分數 {points:g}，比全聯盟平均 {avg:.0f} 少：卡在板凳的分數不多"
+    return f"板凳分數 {points:g}，比全聯盟平均 {avg:.0f} 多：有不少分數卡在板凳（也可能只是板凳深、不一定是忘記換人）"
 
 
 def _verdict(rate, rates):
@@ -57,6 +72,8 @@ def _verdict(rate, rates):
     avg, low = sum(rates) / len(rates), min(rates)
     if rate <= low + 0.01:
         return f"空轉比例 {rate:.1%}，接近全聯盟最少的 {low:.1%}：幾乎每天都有調陣容"
+    if abs(rate - avg) <= 0.006:          # 12-18：19.1% vs 平均 18.6%（各隊標準差約 1.9 個百分點）說成「比較常空轉」太重
+        return f"空轉比例 {rate:.1%}，和全聯盟平均 {avg:.1%} 差不多：陣容管理在聯盟中間"
     if rate < avg:
         return f"空轉比例 {rate:.1%}，比全聯盟平均 {avg:.1%} 低：陣容管理比平均勤快"
     return f"空轉比例 {rate:.1%}，比全聯盟平均 {avg:.1%} 高：比較常讓沒上場的打者占著先發欄位"
@@ -88,8 +105,9 @@ def bench_report(team=None):
     top = sorted(v["bench_games"], key=lambda g: -g[0])[:5]
     return {"ok": True, "team": name(t), "note": note,
             "summary": (f"例行賽先發欄位空轉 {idle[t]} 人次（打者先發 {v['hitter_starts']} 人次的 {idle[t] / v['hitter_starts']:.1%}），"
-                        f"全聯盟{_rank(idle, t)} 多；板凳分數 {bench[t]:g}，全聯盟{_rank(bench, t)} 多；"
+                        f"全聯盟{_rank(idle, t)}；板凳分數 {bench[t]:g}，全聯盟{_rank(bench, t)}；"
                         f"傷兵名單上拿的分數 {round(v['il_points'], 1):g}"),
             "league_avg": (f"全聯盟平均：空轉 {sum(idle.values()) / len(idle):.0f} 人次、板凳分數 {sum(bench.values()) / len(bench):.0f}"),
             "verdict": _verdict(idle[t] / v["hitter_starts"], [idle[x] / st[x]["hitter_starts"] for x in st]),
+            "bench_verdict": _bench_verdict(bench[t], list(bench.values())),
             "biggest_bench_games": [f"{p[1]} {p[2]}（第 {p[3]} 週）在板凳上拿了 {p[0]:g} 分" for p in top]}

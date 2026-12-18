@@ -38,7 +38,13 @@ def test_bench_report():
     with use(Session(team=4)):
         me = bench_report()
         lg = bench_report("all")
-    assert "全聯盟第 8 多；板凳分數 122.5，全聯盟並列第 7 多" in me["summary"] and "最少的是 15.8%" in me["note"]
+    assert "最少的是 15.8%" in me["note"]
+    # 12-18：排在後半段寫「第幾少」（以前 Merrill 板凳分數最少寫成「第 12 多」，Groq 讀成偏多）
+    assert "全聯盟第 5 少；板凳分數 122.5，全聯盟並列第 5 少" in me["summary"]
+    assert me["bench_verdict"].startswith("板凳分數 122.5，比全聯盟平均 235 少")
+    mine = bench_report(None)                                   # 沒有 Session → Merrill
+    assert "板凳分數 21.5，全聯盟最少" in mine["summary"] and "全聯盟第 5 多" in mine["summary"]
+    assert "全聯盟最少" in mine["bench_verdict"] and "差不多" in mine["verdict"]
     assert lg["idle_starts_ranking"][0].startswith("第 1 名 阿倫甲基：先發欄位空轉 377 人次")
     assert lg["bench_points_ranking"][0] == "第 1 名 阿倫甲基：板凳分數 902.5"
     assert "比平均勤快" in me["verdict"]
