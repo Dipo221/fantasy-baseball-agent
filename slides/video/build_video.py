@@ -93,7 +93,7 @@ def card_images():
         if not (d / f"p{page}.png").exists():
             run(["pdftoppm", "-r", "144", "-f", str(page), "-l", str(page), "-singlefile", "-png", str(pdf), str(d / f"p{page}")])
     html = (SLIDES / "index.html").read_text(encoding="utf-8")
-    html = re.sub(r'\s*<span class="k">▶ Demo 影片</span><span class="todo">[^<]*</span>', "", html)
+    html = re.sub(r'\s*<span class="k">▶ Demo 影片</span><span[^>]*>.*?</span>(?=\s*<span class="k">)', "", html, flags=re.S)
     html = html.replace("<head>", f'<head><base href="{SLIDES.as_uri()}/">', 1)
     tmp = WORK / "cover.html"
     tmp.write_text(html, encoding="utf-8")

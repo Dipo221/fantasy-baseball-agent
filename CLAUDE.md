@@ -398,6 +398,7 @@ python -m venv .venv
   zoom 下 Gradio 下拉清單位置被放大兩次 → `fix_dropdown` 除回去；長清單用鍵盤 ↓ 選；假游標要除 zoom）→
   ② `slides/video/build_video.py 錄影資料夾 [Colab 截圖]`：逐句 edge-tts（偶爾斷線，有重試）、旁白對齊錄影事件、AI 思考壓成 2.5 秒標「快轉」、
   簡報頁當段落卡、燒字幕、loudnorm → `slides/FantasyBaseball_demo.mp4`（不進 git）。第 8 段等使用者的 Colab 截圖再重做。
+  **已上傳 YouTube（12-18，使用者）：https://youtu.be/1ci1KZ9vBNo**（第一版；第 8 段畫面是封面，沒有換 Colab 截圖）。
   錄影時 Flash-Lite 曾寫「Zack Wheeler 超前 Zack Wheeler」（同一人），數字核對抓不到 → 重錄（還沒加程式檢查）。
 
 - **Colab notebook**：`FantasyBaseball_Final.ipynb` 由 `scripts/build_notebook.py` 產生（**改腳本再重產，不要手改 .ipynb**）。

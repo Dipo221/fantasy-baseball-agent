@@ -4,6 +4,8 @@
 
 <a href="https://colab.research.google.com/github/Dipo221/fantasy-baseball-agent/blob/main/FantasyBaseball_Final.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
+▶ **Demo 影片（2 分 43 秒）**：https://youtu.be/1ci1KZ9vBNo
+
 用中文問 ESPN Fantasy Baseball（H2H 積分制、12 隊私人聯盟）的問題，或選一個對戰週，
 Agent 依**我們聯盟自己的計分規則**查真實數據、用 Python 算分，再寫成回答或對戰戰報。
 
