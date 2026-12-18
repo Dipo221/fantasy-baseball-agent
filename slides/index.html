@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Fantasy Baseball 軍師｜期末專案簡報</title>
+<!-- 期末繳交用簡報（一頁一張 1280×720）。轉 PDF：python slides/build_pdf.py -->
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fbfaf7;--fg:#1f2a37;--h:#0f1b2d;--muted:#6b7684;--accent:#e8590c;--accent2:#1c5d99;--panel:#f1efe9;--line:#e2ded5;--good:#2b8a3e}
+html{background:#ddd}
+body{font-family:"Noto Sans CJK TC","Noto Sans TC",sans-serif;color:var(--fg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:var(--bg);padding:44px 60px 40px;display:flex;flex-direction:column;page-break-after:always;break-after:page;margin:0 auto 24px}
+@media print{html{background:none}.slide{margin:0}}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--accent)}
+.kicker{font-size:17px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+h1{font-size:38px;line-height:1.25;font-weight:900;color:var(--h);margin-bottom:18px}
+h2{font-size:22px;font-weight:700;color:var(--accent2);margin:4px 0 8px}
+p,li{font-size:20px;line-height:1.55}
+ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+li{padding-left:24px;position:relative}
+li::before{content:"⚾";position:absolute;left:0;top:1px;font-size:14px}
+ul.plain li::before{content:"–";color:var(--accent);font-weight:700;font-size:20px;top:0}
+strong{color:var(--h)}
+.hl{color:var(--accent);font-weight:700}
+.row{display:flex;gap:30px;flex:1;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(15,27,45,.12);background:#111}
+.shot img{display:block;width:100%}
+.cap{font-size:14px;color:var(--muted);margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+th{color:var(--accent);border-bottom:2px solid var(--accent);font-weight:700;white-space:nowrap}
+td b{color:var(--h)}
+table.nw td:first-child{white-space:nowrap}
+.callout{background:var(--panel);border-left:5px solid var(--accent2);border-radius:6px;padding:12px 18px;font-size:19px;line-height:1.55}
+.quote{background:#fff4ec;border-left:5px solid var(--accent);border-radius:6px;padding:12px 18px;font-size:19px;line-height:1.6}
+.quote .who{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.todo{border:3px dashed var(--accent);border-radius:10px;background:#fff8f2;color:var(--accent);display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:700;line-height:1.6;padding:16px}
+.pill{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700;margin-right:6px}
+.pill.b{background:var(--accent2)}
+.big{font-size:46px;font-weight:900;color:var(--accent);line-height:1}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat .lbl{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.4}
+.pageno{position:absolute;right:28px;bottom:16px;font-size:13px;color:var(--muted)}
+a{color:var(--accent2)}
+/* 封面 */
+.cover{justify-content:center;background:linear-gradient(135deg,#0f1b2d 0%,#1c3557 100%);color:#fff}
+.cover::before{width:16px}
+.cover h1{color:#fff;font-size:62px;margin-bottom:8px}
+.cover .sub{font-size:26px;color:#ffd8bf;margin-bottom:34px}
+.cover .meta{font-size:21px;color:#dfe6ee;margin-bottom:26px}
+.links{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:19px;align-items:center}
+.links .k{color:#ffb98a;font-weight:700}
+.links a{color:#fff;text-decoration:underline}
+.links .todo{font-size:18px;padding:6px 12px;justify-content:flex-start;background:rgba(255,255,255,.08);border-color:#ffb98a;color:#ffb98a}
+</style>
+</head>
+<body>
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="kicker" style="color:#ffb98a">生成式 AI 期末專案</div>
+  <h1>Fantasy Baseball 軍師 ⚾</h1>
+  <div class="sub">會查數據、會寫戰報的 AI 助理（ESPN Fantasy Baseball，H2H 積分制）</div>
+  <div class="meta">淡江大學　615470183　電機系碩一　鄭名陽</div>
+  <div class="links">
+    <span class="k">▶ Demo 影片</span><span class="todo">（待補：YouTube 影片連結，三分鐘內）</span>
+    <span class="k">Colab</span><a href="https://colab.research.google.com/github/Dipo221/fantasy-baseball-agent/blob/main/FantasyBaseball_Final.ipynb">colab.research.google.com/github/Dipo221/fantasy-baseball-agent/blob/main/FantasyBaseball_Final.ipynb</a>
+    <span class="k">聯盟網站</span><span><a href="https://dipo221-fantasy-baseball-league.hf.space">dipo221-fantasy-baseball-league.hf.space</a>（給聯盟 12 隊成員用，有密碼保護）</span>
+    <span class="k">GitHub</span><a href="https://github.com/Dipo221/fantasy-baseball-agent">github.com/Dipo221/fantasy-baseball-agent</a>
+  </div>
+</section>
+
+<!-- 2 使用的模型 -->
+<section class="slide">
+  <div class="kicker">一、使用的模型</div>
+  <h1>同一份核心程式，兩個版本、不同的模型</h1>
+  <table>
+    <tr><th>模型</th><th>用在哪裡</th><th>為什麼選它</th></tr>
+    <tr><td><b>Groq｜openai/gpt-oss-120b</b><br><span class="cap">AISuite 呼叫</span></td><td><span class="pill">課程版</span>Colab notebook、Gradio：調度員選工具、回答者、戰報寫手、查核編輯</td><td>課程規定的免費模型，助教用自己的 Colab Secrets 就能「全部執行」</td></tr>
+    <tr><td><b>Google｜Gemini 3.8 Flash／3.5 Flash-Lite</b></td><td><span class="pill b">聯盟版</span>網站的聯盟公用額度：3.8 Flash → Groq → Flash-Lite 依序備援</td><td>22 題測試題全部選對工具；成員不用自己申請 key 也能問</td></tr>
+    <tr><td><b>google/embeddinggemma</b><br><span class="cap">sentence-transformers</span></td><td>RAG：MLB 官方名詞表＋聯盟計分規則轉成向量，找出相關段落</td><td>中文口語問法（「運氣好不好」）也找得到正確名詞</td></tr>
+    <tr><td><b>使用者自己的 key</b></td><td>網站的「AI 設定」可選 GPT／Gemini／Claude／Groq</td><td>key 只用在那一次請求，不儲存</td></tr>
+    <tr><td><b>Claude Code（Anthropic）</b></td><td>開發助手：寫程式、測試、除錯（見最後的「生成式 AI 使用說明」）</td><td>—</td></tr>
+  </table>
+  <div class="callout" style="margin-top:16px"><strong>設計原則：</strong>數字和規則都由 <span class="hl">Python</span> 負責，LLM 只負責理解問題、選工具、寫成人話；能用程式保證的，就不要只靠 prompt。</div>
+  <div class="pageno">2</div>
+</section>
+
+<!-- 3 目的 -->
+<section class="slide">
+  <div class="kicker">二、專案目的</div>
+  <h1>幫 Fantasy Baseball 玩家做決策、把每週對戰寫成故事</h1>
+  <div class="row">
+    <div class="col">
+      <h2>目標使用者</h2>
+      <ul>
+        <li>我自己，以及同一個 ESPN 私人聯盟的 <strong>12 隊玩家</strong>（H2H 積分制、22 項自訂計分規則、競標選秀）</li>
+      </ul>
+      <h2>想解決的問題</h2>
+      <ul>
+        <li>每週花好幾個小時研究數據、調整陣容，決定撿誰、跟誰交易時常常猶豫</li>
+        <li>ESPN 只給分數，不會解釋「這個球員是不是運氣不好」「這筆交易划不划算」</li>
+        <li>一般 AI 不知道<strong>我們聯盟自己的計分規則</strong>，算出來的分數不對</li>
+        <li>每週對戰的過程沒有紀錄，整季結束就忘了</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="quote">我玩 Fantasy Baseball 已經兩年了，我很喜歡在球季中分析以及研究球員的數據，並套用到自己的陣容中……但有時候也會很猶豫自己做的決定好不好，要多方面比較都會很花時間，所以就有這個想法請 AI 幫助我，並且把每週的對戰內容自動寫成戰報……在一整季結束後，這些紀錄剛好可以串成一段故事。<span class="who">— 我的發想動機（期末專案發想，2026-11-06）</span></div>
+      <h2>三個功能</h2>
+      <table>
+        <tr><td><b>① 球員分析＋整季回顧</b></td><td>用中文問，Agent 查真實數據回答</td></tr>
+        <tr><td><b>② 交易／撿人評估</b></td><td>預估＋回測：建議到底準不準</td></tr>
+        <tr><td><b>③ 每週對戰戰報</b></td><td>像體育新聞一樣寫出整週的過程</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pageno">3</div>
+</section>
+
+<!-- 4 架構 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜系統架構</div>
+  <h1>Python 負責數字，LLM 負責選工具和寫成人話</h1>
+  <div class="row">
+    <div class="col" style="flex:0 0 520px">
+      <ul>
+        <li><strong>資料</strong>：ESPN 聯盟 2026 整季快照（12 隊、187 天、57,821 筆球員日）、MLB Stats API 逐場紀錄、Baseball Savant（Statcast）</li>
+        <li><strong>算分</strong>：Python 依聯盟 22 項計分規則重算，<span class="hl">和 ESPN 逐筆比對 0 筆不一致</span></li>
+        <li><strong>Agent</strong>：調度員每一步只輸出一個 JSON 選工具 → Python 執行 → 回答者寫成人話</li>
+        <li><strong>檢查</strong>：程式核對回答裡每個數字都查得到來源；改不好的句子由程式直接刪掉（最後防線）</li>
+        <li><strong>外殼</strong>：Colab notebook、Gradio、HF Spaces 網站都共用同一份 <code>fbb/</code></li>
+      </ul>
+    </div>
+    <div class="col" style="align-items:center">
+      <img src="../圖/圖1_系統架構.png" style="height:540px;width:auto;border-radius:8px;border:1px solid var(--line);background:#fff">
+      <div class="cap">發想階段畫的架構圖，實作照這個方向完成</div>
+    </div>
+  </div>
+  <div class="pageno">4</div>
+</section>
+
+<!-- 5 資料層 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜資料層</div>
+  <h1>先讓分數 100% 正確：真實資料踩過的坑</h1>
+  <table>
+    <tr><th>問題</th><th>怎麼發現</th><th>處理</th></tr>
+    <tr><td><b>雙重賽</b>：同一天 ESPN 給兩筆成績，只取第一筆會算錯</td><td>整季重算，249 筆和 ESPN 對不上</td><td>同一天每一場加總 → 57,821 筆全部一致</td></tr>
+    <tr><td><b>計分代碼 72 是打者守備失誤</b>（不是我以為的投手觸身球）</td><td>用 MLB 逐場紀錄算分和 ESPN 比對</td><td>抽樣找出規律、改對代碼</td></tr>
+    <tr><td><b>Statcast 欄位名稱和數值相反</b>（est_woba_minus_woba_diff 其實是「實際 − 預期」）</td><td>對照原始數值</td><td>一律用實際值、預期值自己算</td></tr>
+    <tr><td><b>同名球員</b>（5 位 Luis Garcia）</td><td>MLB 搜尋結果</td><td>每位候選人逐場算分、和 ESPN 每日分數比對</td></tr>
+    <tr><td><b>ESPN 只看得到自己參與的交易</b></td><td>我發現「整季不是只有我做交易」</td><td>用名單快照偵測全聯盟 16 筆交易</td></tr>
+    <tr><td><b>排名同分</b>：三隊 8-14</td><td>和 ESPN 季後賽種子比對</td><td>照 ESPN 規則：勝率 → 彼此對戰 → 總得分</td></tr>
+  </table>
+  <div class="callout" style="margin-top:14px">LLM 再會寫，資料錯了也沒用。所以第一步是<strong>自動測試：每位球員每天的分數、每場對戰總分、最終排名都要和 ESPN 一致</strong>。</div>
+  <div class="pageno">5</div>
+</section>
+
+<!-- 6 戰報 Reflection -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜③ 每週對戰戰報（Reflection）</div>
+  <h1>寫手寫、程式核對、查核編輯挑錯，再修改</h1>
+  <div class="row">
+    <div class="col" style="flex:0 0 470px">
+      <img src="../圖/圖2_對戰戰報流程.png" style="width:100%;border-radius:6px;border:1px solid var(--line);background:#fff">
+      <ul>
+        <li>Python 先整理「事實」：每天比分、局勢（領先擴大、被反超）、MVP、扯後腿</li>
+        <li>LLM 寫手寫初稿 → <strong>程式核對</strong>（數字、球員、局勢用詞）＋ <strong>LLM 查核編輯</strong></li>
+        <li>查核意見也要<strong>先經程式驗證</strong>才採用（查核 LLM 曾把對的改錯）</li>
+        <li>改不好的句子由程式刪掉 → 簡轉繁</li>
+        <li>全季 <span class="hl">25 週</span>都產生好，程式核對全部通過；網站上可選視角（中立／某隊）與風格（體育新聞／熱血轉播／輕鬆吐槽）</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="shot"><img src="figures/web_d_recap16_crop.png"></div>
+      <div class="cap">聯盟網站的戰報分頁：第 16 週 303.5 : 303.5 平手（Gemini 3.8 Flash 產生，程式核對全部通過）</div>
+    </div>
+  </div>
+  <div class="pageno">6</div>
+</section>
+
+<!-- 7 戰報改良 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜調整與引導的過程（戰報 v1～v15）</div>
+  <h1>每抓到一種錯，就改成由程式保證</h1>
+  <table>
+    <tr><th>版本</th><th>LLM 實際犯的錯</th><th>改成由程式保證</th></tr>
+    <tr><td>demo</td><td>自己加總算錯（62 vs 61）；<b>查核 LLM 把對的改錯</b></td><td>合計由 Python 算；查核意見的數字也要在事實裡</td></tr>
+    <tr><td>v1</td><td>還落後 83.5 分卻寫「翻盤」</td><td>每天的局勢由 Python 判斷，逆轉類詞要和局勢一致</td></tr>
+    <tr><td>v4</td><td>「最大、首次、本週最佳」是自己推論的，而且錯</td><td>Python 先算好「亮點」；比較性說法必須有依據</td></tr>
+    <tr><td>v6</td><td>把兩位球員的三振扣分自己加總成 −33（還配錯人），改兩次都沒改掉</td><td><b>最後防線</b>：還有事實外數字的句子由程式刪掉</td></tr>
+    <tr><td>v9</td><td>Kyle Stowers 拼成 Stovers</td><td>名字和本週名單比對、相近就自動改正</td></tr>
+    <tr><td>v12</td><td>一次請求超過 Groq 每分鐘 8,000 tokens 上限</td><td>精簡送給 LLM 的事實；超過時自動調低回覆上限</td></tr>
+    <tr><td>v13</td><td><b>程式自己出錯</b>：簡繁轉換把「投手表現」轉成「投手錶現」</td><td>改成逐字簡轉繁</td></tr>
+    <tr><td>v14</td><td>「Wheeler 單日斬獲 101 分」（101 是全隊得分）</td><td>球員分數不能超過本週球員單日最高</td></tr>
+  </table>
+  <div class="callout" style="margin-top:12px">引導 LLM 的方式從「在 prompt 裡多寫一條規則」逐漸變成「<strong>寫成自動測試＋程式檢查</strong>」：戰報檢查的測試有 39 項，每一項都是真的出過的錯。</div>
+  <div class="pageno">7</div>
+</section>
+
+<!-- 8 Agent -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜① 球員分析 Agent（Tool Use＋RAG＋Router）</div>
+  <h1>21 個工具：LLM 選工具，Python 算答案</h1>
+  <div class="row">
+    <div class="col" style="flex:0 0 470px">
+      <table class="nw">
+        <tr><th>類別</th><th>工具（例）</th></tr>
+        <tr><td><b>球員</b></td><td>找球員、聯盟分數、Statcast 運氣、比較圖、趨勢圖</td></tr>
+        <tr><td><b>規則與名詞</b></td><td>RAG 名詞解釋（附出處）、事件值幾分</td></tr>
+        <tr><td><b>交易／撿人</b></td><td>自由球員、交易評估、交易回顧、找交易、撿人回顧</td></tr>
+        <tr><td><b>整季回顧</b></td><td>戰績與季後賽、貢獻排行、競標選秀、板凳與陣容管理</td></tr>
+        <tr><td><b>MLB 數據</b></td><td>OPS、ERA、xwOBA 進步…排行</td></tr>
+      </table>
+      <ul style="margin-top:12px">
+        <li>每一步的 JSON、理由、Python 結果都顯示在「Agent 每一步做了什麼」</li>
+        <li>回答下方：<strong>數字核對：全部數字都查得到來源 ✅</strong></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="shot"><img src="figures/web_d_ask_bench_crop.png"></div>
+      <div class="cap">網站實際畫面：「我是不是常常忘記調陣容？」→ bench_report → 結論、數據、啟示（Gemini 3.5 Flash-Lite）</div>
+    </div>
+  </div>
+  <div class="pageno">8</div>
+</section>
+
+<!-- 9 畫圖、交易回顧 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜① ② 實際問答</div>
+  <h1>會畫圖比較，也會回顧真實的交易</h1>
+  <div class="row">
+    <div class="col">
+      <div class="shot" style="height:470px"><img src="figures/web_d_ask_chart_crop.png"></div>
+      <div class="cap">「比較 Zack Wheeler 和 Bryce Harper，畫圖比較一下」→ compare_chart：累計分數＋近 4 週手感</div>
+    </div>
+    <div class="col">
+      <div class="shot" style="height:470px"><img src="figures/web_d_ask_trade_crop.png"></div>
+      <div class="cap">「回顧我用 Freddie Freeman 換 Zack Wheeler 的那筆交易」→ find_trades → review_trade：事後 +288 分</div>
+    </div>
+  </div>
+  <div class="pageno">9</div>
+</section>
+
+<!-- 10 回測 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜② 交易／撿人評估（Planning＋回測）</div>
+  <h1>建議準不準？回到球季中的那一天驗證</h1>
+  <div class="row">
+    <div class="col">
+      <img src="../圖/圖3_回測方法.png" style="width:100%;border:1px solid var(--line);border-radius:6px;background:#fff">
+      <p style="font-size:18px">只用那天以前的資料預估，再拿之後的實際分數比對（<strong>不能偷看未來</strong>）。</p>
+      <h2>預估方法是比較出來的（5,136 個「球員 × 日期」）</h2>
+      <table>
+        <tr><th>方法</th><th>打者誤差</th><th>投手誤差</th></tr>
+        <tr><td>最近 14 天（手感正熱）</td><td>1.470（最差）</td><td>3.776（最差）</td></tr>
+        <tr><td>整季平均</td><td>1.166</td><td>3.035</td></tr>
+        <tr><td><b>採用：整季為主＋往聯盟平均收縮</b></td><td><b>1.124</b></td><td>3.335（小樣本也能用）</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <h2>撿人回測（9 個時間點，每次挑 5 位自由球員）</h2>
+      <div style="display:flex;gap:12px">
+        <div class="stat" style="flex:1"><div class="big">10.2</div><div class="lbl">我們的預估挑的人<br>撿來後實際每週分數</div></div>
+        <div class="stat" style="flex:1"><div class="big" style="color:var(--muted)">8.2</div><div class="lbl">挑近 14 天手感最熱的</div></div>
+        <div class="stat" style="flex:1"><div class="big" style="color:var(--muted)">7.1</div><div class="lbl">全部候選平均</div></div>
+      </div>
+      <h2 style="margin-top:14px">誠實面對限制</h2>
+      <div class="callout">我自己的兩筆交易（4/21 換來 Wheeler、8/9 換來 Snell），用交易當時的資料預估都是「不划算」，事後卻大賺 <strong>+288、+67 分</strong>：兩位當時都在傷兵名單、還沒出賽，只看交易前數據的模型看不出來。</div>
+    </div>
+  </div>
+  <div class="pageno">10</div>
+</section>
+
+<!-- 11 Agent 改良 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜調整與引導的過程（Agent 各輪）</div>
+  <h1>試用抓到的錯，一樣改成由程式保證</h1>
+  <table>
+    <tr><th>來源</th><th>實際犯的錯</th><th>怎麼改</th></tr>
+    <tr><td>第 1 輪</td><td>建議「把 Witt 加入你的隊伍」（他在別隊）；「全壘打 +5 分」（應為 6）</td><td>Python 判斷球員屬於哪隊；新工具：事件值幾分由 Python 拆解</td></tr>
+    <tr><td>第 4 輪</td><td>格式錯一次後卡住，重複到用完 7 步（浪費 3 萬 tokens）；照抄 prompt 範例的「第 18 週」</td><td>同樣的錯連續兩次就停；Python 先從問題找出時間點</td></tr>
+    <tr><td>我試用</td><td>「我在 8/9 拿 Aranda、Holmes 換 Snell，划算嗎」：查 8/9 名單（交易已生效）而失敗</td><td>新工具：回顧已完成交易（自動找生效日、只比交易後）</td></tr>
+    <tr><td>我截圖</td><td>回答出現「週投影 10.6 分」（weekly_projection 直譯）</td><td>程式把「投影」改成「每週預估」</td></tr>
+    <tr><td>我試用</td><td>問「第五週」答不出來（只認「第 5 週」）</td><td>程式認得國字週次</td></tr>
+    <tr><td>模擬成員</td><td>MVP 題「前五名有四位先發投手」（其實 3 位）；季後賽門檻答成 13 勝</td><td>人數由 Python 數好；名次和戰績由程式比對</td></tr>
+    <tr><td>交件前<br>全部執行</td><td>板凳分數全聯盟最少，工具寫「第 12 多」→ Groq 讀成偏多、建議也講反</td><td>後半段改寫「第 N 少／最少」，結論由 Python 判斷</td></tr>
+  </table>
+  <div class="pageno">11</div>
+</section>
+
+<!-- 12 模擬成員 -->
+<section class="slide">
+  <div class="kicker">三、專案重點｜測試不同的輸入與情境</div>
+  <h1>請其他模型扮演第一次用的聯盟成員</h1>
+  <div class="row">
+    <div class="col">
+      <div class="quote">因為我是設計者，我知道這個東西是怎麼做的，我沒辦法完全假扮使用者去使用這個網站，所以我才請其他模型假扮完全不了解的成員。<span class="who">— 我的理解（Q5）</span></div>
+      <h2>流程</h2>
+      <ul>
+        <li>Gemini Flash-Lite、Groq 各扮 5 種成員（休閒玩家、數據控、前段班、新手、群組活躍分子），想了 <strong>120 題</strong></li>
+        <li>挑出 34 題代表性的實際跑：<strong>約 19 題答得好</strong></li>
+        <li>答不出來的類型 → 新增 4 個工具：<span class="hl">整季戰績與季後賽、競標選秀、MLB 數據排行、板凳管理</span></li>
+        <li>修完後，網站上的 <strong>28 題範例問題全部答對</strong>、畫圖 4 題都有圖</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>哪些題目由我決定「不做」</h2>
+      <table>
+        <tr><td><b>幫我嗆某一隊</b></td><td>一律拒絕（由程式直接回覆，不讓 AI 越嗆越嚴重）</td></tr>
+        <tr><td><b>上半季／下半季</b></td><td>MLB 沒有上下半季，是隊名的中職梗，不會有人這樣問</td></tr>
+        <tr><td><b>某一週怎麼輸的</b></td><td>直接看戰報就好</td></tr>
+        <tr><td><b>以為球季還在進行</b></td><td>大家都知道球季已經結束</td></tr>
+      </table>
+      <h2 style="margin-top:12px">自動測試</h2>
+      <div style="display:flex;gap:12px">
+        <div class="stat" style="flex:1"><div class="big">180</div><div class="lbl">項自動測試全部通過<br>（假 LLM 照劇本回話，不花 token）</div></div>
+        <div class="stat" style="flex:1"><div class="big">0</div><div class="lbl">筆分數和 ESPN 不一致<br>（57,821 筆球員日）</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">12</div>
+</section>
+
+<!-- 13 成果：網站 -->
+<section class="slide">
+  <div class="kicker">四、最終成果｜聯盟網站（Hugging Face Spaces）</div>
+  <h1>給聯盟 12 隊成員用，手機隨時可以問</h1>
+  <div class="row">
+    <div class="col" style="flex:0 0 400px">
+      <ul>
+        <li>選「我是哪一隊」：回答、範例問題都換成那一隊的視角</li>
+        <li><strong>範例問題分 7 類</strong>、左右滑選類別，題目用那隊真的球員、對手、交易</li>
+        <li>沒有 API key 也能用：<strong>聯盟公用額度</strong>（每天次數上限、Groq 剩多少給大家看）</li>
+        <li>戰報可選視角與風格，產生後全聯盟都看得到、舊版本保留</li>
+        <li>排名走勢動畫、運氣分析、競標選秀回顧</li>
+        <li>思考中有動畫和「正在做什麼」；點選單不會跳出鍵盤</li>
+      </ul>
+      <div class="cap" style="margin-top:10px">網站有聯盟共用密碼保護聯盟資料，所以簡報用截圖和 Demo 影片展示。</div>
+    </div>
+    <div class="col" style="flex-direction:row;gap:14px">
+      <div style="flex:1"><div class="shot"><img src="figures/web_m_範例_crop.png"></div><div class="cap">問軍師＋範例問題</div></div>
+      <div style="flex:1"><div class="shot"><img src="figures/web_m_戰報_crop.png"></div><div class="cap">戰報：視角、風格</div></div>
+      <div style="flex:1"><div class="shot"><img src="figures/web_m_排名_crop.png"></div><div class="cap">排名走勢</div></div>
+    </div>
+  </div>
+  <div class="pageno">13</div>
+</section>
+
+<!-- 14 成果：Colab -->
+<section class="slide">
+  <div class="kicker">四、最終成果｜課程版 Colab notebook</div>
+  <h1>助教按「全部執行」就能重現所有功能</h1>
+  <div class="row">
+    <div class="col" style="flex:0 0 430px">
+      <table>
+        <tr><th>節</th><th>內容</th></tr>
+        <tr><td>2</td><td>依聯盟規則重算 vs ESPN：不一致 0 筆</td></tr>
+        <tr><td>4</td><td>戰報：看一篇＋現場產生一篇（印出每輪 Reflection）</td></tr>
+        <tr><td>5</td><td>球員分析、整季回顧（每一步選了哪個工具）</td></tr>
+        <tr><td>6</td><td>回測表、撿人與交易回顧</td></tr>
+        <tr><td>7</td><td>排名走勢、運氣、競標選秀圖表</td></tr>
+        <tr><td>8–9</td><td>Gradio 介面、自動測試</td></tr>
+      </table>
+      <ul class="plain" style="margin-top:10px">
+        <li>只讀專案裡的資料快照，不需要登入 ESPN</li>
+        <li>Groq 金鑰從 Colab Secrets 讀；額度用完會印出中文原因、不會卡住</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="todo" style="flex:1">（待補：Colab 實際執行的截圖）<br>建議：第 2 節「不一致 0 筆」、第 4 節 Reflection 過程、<br>第 5 節 Agent 每一步＋回答</div>
+    </div>
+  </div>
+  <div class="pageno">14</div>
+</section>
+
+<!-- 15 加分分析 -->
+<section class="slide">
+  <div class="kicker">四、最終成果｜加分分析（Python 計算，不用 LLM）</div>
+  <h1>排名走勢、運氣、競標選秀</h1>
+  <div class="row">
+    <div class="col">
+      <div class="shot" style="background:#fff"><img src="figures/nb_standings.png"></div>
+      <div class="cap">Merrill Madness 例行賽第 4、最終第 3；22 週中有 18 週在季後賽區</div>
+    </div>
+    <div class="col">
+      <div class="shot" style="background:#fff"><img src="figures/nb_luck.png"></div>
+      <div class="cap">運氣：實際 13.5 勝 vs 期望 13.59 勝；換成別隊的賽程最多 16.5 勝</div>
+      <div class="callout" style="font-size:17px">競標選秀：Merrill 競標排第 12 → 最終第 3，<strong>翻身幅度全聯盟第 1</strong>；頂級投手最值得花大錢、便宜投手是地雷區</div>
+    </div>
+  </div>
+  <div class="pageno">15</div>
+</section>
+
+<!-- 16 反思 -->
+<section class="slide">
+  <div class="kicker">專案反思</div>
+  <h1>取捨、限制與未來</h1>
+  <div class="row">
+    <div class="col">
+      <h2>設計上的取捨</h2>
+      <ul class="plain">
+        <li><strong>程式保證 vs 只寫 prompt</strong>：程式檢查比較可靠，但每種錯都要另外寫，程式越來越多</li>
+        <li><strong>免費 vs 付費模型</strong>：Groq 免費但每天 20 萬 tokens、每分鐘 8,000 tokens，一題要等 50～80 秒；Gemini 3.8 Flash 品質好但要錢</li>
+        <li><strong>回顧 vs 建議</strong>：球季已結束，網站改成只回顧、不給「趁低買進」這種建議；課程版照發想設計給建議</li>
+        <li><strong>公開 vs 保護</strong>：程式公開在 GitHub，聯盟網站用密碼</li>
+      </ul>
+      <h2>目前的限制</h2>
+      <ul class="plain">
+        <li>交易預估看不出傷兵復出的價值（Wheeler、Snell）</li>
+        <li>只做 2026 一季；ESPN 非官方 API、cookie 會過期</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="quote">我覺得沒辦法完全了解其他聯盟成員的想法，就算 AI 告訴你說你這筆交易划算，你也不能保證那個人一定同意你的想法；另外也沒辦法預測球員未來的表現，只能用推測的，但我覺得這就是棒球有趣的地方，永遠沒辦法預先猜到接下來發生什麼事。新球季的話我想試試看這個功能能不能幫助我做出更好的決策，因為目前都是用已經完成的球季去測試的，所以還沒辦法完全用到當初做這個網站的目的。<span class="who">— 我的反思（Q6）</span></div>
+      <h2>未來（2027 球季）</h2>
+      <ul class="plain">
+        <li>球季中每天自動抓資料，真的用在每週撿人、交易決策上</li>
+        <li>每週一自動把戰報推到聯盟的 Discord</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pageno">16</div>
+</section>
+
+<!-- 17 生成式 AI 使用說明 -->
+<section class="slide">
+  <div class="kicker">生成式 AI 使用說明</div>
+  <h1>請 Claude Code 做了什麼、我的理解</h1>
+  <div class="row">
+    <div class="col">
+      <h2>請 AI 做的事</h2>
+      <ul class="plain">
+        <li>依我的需求寫程式：資料抓取、算分、Agent、戰報、網站、自動測試</li>
+        <li>找出錯誤並修正、整理改良紀錄</li>
+        <li>做這份簡報的版型與截圖</li>
+      </ul>
+      <h2>我自己決定、找出來的</h2>
+      <ul class="plain">
+        <li>功能與設計：三個功能、聯盟版網站、回顧模式、範例問題分類、嗆人一律拒絕、用語（競標、惜敗、險勝）</li>
+        <li>自己試用找到的問題：「週投影」、「第五週」、手機點選單跳出鍵盤、範例那行能上下滑</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>我的理解（我自己的回答）</h2>
+      <table style="font-size:16px">
+        <tr><td><b>為什麼數字由 Python 算？</b></td><td>因為 LLM 有可能會算錯。</td></tr>
+        <tr><td><b>戰報為什麼要核對？查核意見為什麼也要驗證？</b></td><td>因為 LLM 寫出來可能也會不小心編造數據。因為核查的也是 LLM，所以有可能會不小心把對的改成錯的。</td></tr>
+        <tr><td><b>回測為什麼只能用那天以前的資料？</b></td><td>有可能會因為事先知道後面的結果來影響做出的判斷。</td></tr>
+        <tr><td><b>名詞、規則為什麼用 RAG？</b></td><td>因為 LLM 不知道我們聯盟全壘打值幾分，也有可能 LLM 理解的 xwOBA 是錯的。</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="pageno">17</div>
+</section>
+
+<!-- 18 Prompt 截圖 -->
+<section class="slide">
+  <div class="kicker">生成式 AI 使用說明｜Prompt 與生成結果</div>
+  <h1>和 Claude Code 的對話截圖</h1>
+  <div class="row">
+    <div class="todo" style="flex:1">（待補：Claude Code 對話截圖 1）<br>建議：我提出需求的 Prompt＋AI 的回覆</div>
+    <div class="todo" style="flex:1">（待補：Claude Code 對話截圖 2）<br>建議：我試用找到錯（例如「週投影」截圖）→ AI 修正的結果</div>
+  </div>
+  <div class="pageno">18</div>
+</section>
+
+</body>
+</html>
